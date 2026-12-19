@@ -81,7 +81,9 @@ const { endpoint = '/api/chat.php' } = Astro.props;
     outline: 3px solid var(--line, #ffb81c);
     outline-offset: 3px;
   }
-  .osf-chat-launcher[hidden] {
+  .osf-chat-launcher[hidden],
+  /* don't sit on top of the site's open mobile menu (Header.astro <details class="menu">) */
+  body:has(details.menu[open]) .osf-chat-launcher {
     display: none;
   }
   .osf-chat-launcher[aria-busy='true'] {
