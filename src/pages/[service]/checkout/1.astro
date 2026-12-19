@@ -1,0 +1,365 @@
+---
+// Booking (pay online) or free-survey request page for every service: /{service}/checkout/1.
+// The form itself (live price, Stripe hand-off, ?error= / ?cancelled=1 messages) is <BookingForm>.
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import BookingForm from '../../../components/booking/BookingForm.astro';
+import Icon from '../../../components/Icon.astro';
+import { PRICING } from '../../../lib/pricing';
+import { clip } from '../../../lib/blog';
+import { breadcrumbSchema } from '../../../lib/schema';
+import {
+  checkoutPath,
+  detailsPath,
+  hoursLabel,
+  serviceWaText,
+  services,
+  site,
+  telHref,
+  waHref,
+  type Service,
+} from '../../../lib/site';
+
+export const getStaticPaths = (() =>
+  services.map((s) => {
+    if (!PRICING.services[s.slug]) throw new Error(`pricing.json has no entry for ${s.slug}`);
+    return { params: { service: s.slug }, props: { service: s } };
+  })) satisfies GetStaticPaths;
+
+interface Props {
+  service: Service;
+}
+const { service } = Astro.props;
+const path = checkoutPath(service.slug);
+const pricing = PRICING.services[service.slug];
+const isQuote = pricing.mode === 'quote';
+const isEmergency = service.slug === 'emergency';
+const name = service.name;
+const vat = `${PRICING.vatBasisPoints / 100}%`;
+
+const h1 = isEmergency
+  ? 'Book an emergency call-out in Dubai'
+  : isQuote
+    ? `Request a free survey: ${name}`
+    : `Book ${name} in Dubai`;
+const title = clip(
+  isEmergency
+    ? 'Emergency Call-Out in Dubai, Book Online | One Step Fix It'
+    : isQuote
+      ? `Free Survey: ${name} | One Step Fix It`
+      : `Book ${name} in Dubai | One Step Fix It`,
+  60,
+);
+const description = clip(
+  isEmergency
+    ? `Book an emergency plumber, electrician or handyman in Dubai online, ${site.emergency.hours.replace('-', ' to ')}. Response ${site.emergency.responseTime}. Or call or WhatsApp now.`
+    : isQuote
+      ? `Request a free survey for ${name} in Dubai. We visit, measure and send you a fixed written quote. There’s nothing to pay now.`
+      : `Book ${name} in Dubai online: choose your options, see the full price with ${vat} VAT, pick a time and pay securely. Or call or WhatsApp us.`,
+  160,
+);
+const lede = isEmergency
+  ? `For burst pipes, leaks, power cuts and other urgent problems. Emergency visits ${site.emergency.hours.replace('-', ' to ')}, usually within ${site.emergency.responseTime}. If water or power is a danger right now, call us instead of booking.`
+  : isQuote
+    ? 'Tell us about the job and when suits you. We visit, measure and agree the scope, then send a fixed written quote. There’s nothing to pay now.'
+    : `Choose your options and you’ll see the full price, with ${vat} VAT shown separately, before you pay. We call to confirm your visit time.`;
+
+const crumbs = isEmergency
+  ? [
+      { name: 'Home', path: '/' },
+      { name: 'Emergency call-out', path },
+    ]
+  : [
+      { name: 'Home', path: '/' },
+      { name, path: detailsPath(service.slug) },
+      { name: isQuote ? 'Free survey' : 'Book online', path },
+    ];
+
+const steps = isQuote
+  ? [
+      { title: 'We call you', text: 'Our team calls within working hours to confirm the survey time.' },
+      { title: 'Free survey visit', text: 'We look at the job, take measurements and talk through what you want.' },
+      { title: 'Fixed written quote', text: 'You get a written quote for the agreed work. You decide, with no obligation.' },
+    ]
+  : [
+      { title: 'Pay securely online', text: 'You pay on Stripe’s secure page. A confirmation e-mail with your booking reference follows.' },
+      { title: 'We confirm your visit', text: 'Our team calls or WhatsApps you to confirm the time.' },
+      {
+        title: isEmergency ? 'A technician comes out' : 'We do the job',
+        text: 'If the job turns out to need more than you booked, we explain it and agree the price with you before doing it.',
+      },
+    ];
+const waText = serviceWaText(name, service.mode);
+---
+
+<BaseLayout title={title} description={description} path={path} schema={[breadcrumbSchema(crumbs)]}>
+  <section class="khero on-plum">
+    <div class="wrap khero__inner">
+      <Breadcrumbs crumbs={crumbs} />
+      <h1>{h1}</h1>
+      <p class="lede">{lede}</p>
+      <p class="khero__meta">
+        <Icon name="clock" size={20} />
+        {isEmergency ? `Emergency calls ${site.emergency.hours.replace('-', ' to ')}` : hoursLabel}
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap layout">
+    <div class="main booking">
+      <BookingForm service={service.slug} />
+    </div>
+
+    <aside class="side" aria-label="What happens next">
+      <section class="side__card" aria-labelledby="next-h">
+        <h2 id="next-h" class="side__title">What happens next</h2>
+        <ol class="route route--plum side__route">
+          {
+            steps.map((s) => (
+              <li>
+                <span class="route__title">{s.title}</span>
+                <span class="route__text">{s.text}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+      <section class="side__card side__card--talk" aria-labelledby="talk-h">
+        <h2 id="talk-h" class="side__title">Rather talk to someone?</h2>
+        <p class="side__text">Call or WhatsApp {site.phoneDisplay} and we’ll {isQuote ? 'arrange the survey' : 'book it for you'}.</p>
+        <div class="side__btns">
+          <a class="btn btn--line" href={telHref}><Icon name="phone" />Call {site.phoneDisplay}</a>
+          <a class="btn" href={waHref(waText)} target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><Icon name="whatsapp" />WhatsApp us</a>
+        </div>
+        {
+          service.hasDetailsPage && (
+            <a class="side__back" href={detailsPath(service.slug)}>
+              What’s included in {name}
+              <Icon name="arrow" size={20} />
+            </a>
+          )
+        }
+      </section>
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .khero {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--s-6) var(--s-7);
+    border-bottom: var(--line-w) solid var(--line);
+  }
+  .khero__inner {
+    display: grid;
+    gap: var(--s-4);
+    justify-items: start;
+  }
+  .khero h1 {
+    font-size: var(--step-4);
+    max-width: 22ch;
+  }
+  .khero .lede {
+    max-width: 56ch;
+  }
+  .khero__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--ink-on-plum-2);
+  }
+
+  .layout {
+    display: grid;
+    gap: var(--s-7);
+    padding-block: var(--s-7) var(--section);
+  }
+  .main {
+    min-width: 0;
+  }
+
+  /* BookingForm in the design system (it reads these custom properties) */
+  .booking {
+    --color-primary: var(--plum-800);
+    --color-on-primary: #fff;
+    --color-text: var(--ink);
+    --color-text-muted: var(--ink-2);
+    --color-surface: #fff;
+    --color-border: var(--plum-200);
+    --color-danger: var(--error);
+    --space: var(--s-5);
+  }
+  .booking :global(.osf-booking) {
+    max-inline-size: 46rem;
+  }
+  .booking :global(.osf-section) {
+    gap: var(--s-2);
+    padding: var(--s-5);
+    border: 0;
+    border-top: var(--line-w) solid var(--plum-800);
+    border-radius: 0 0 var(--radius) var(--radius);
+    background: var(--plum-50);
+  }
+  .booking :global(.osf-summary) {
+    background: #fff;
+    border-top-color: var(--line);
+    box-shadow: var(--shadow-2);
+  }
+  .booking :global(.osf-h) {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-2);
+    line-height: 1.15;
+    color: var(--plum-800);
+  }
+  .booking :global(.osf-choice legend),
+  .booking :global(.osf-label) {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .booking :global(.osf-pill span) {
+    min-block-size: 2.75rem;
+    padding: 0.45rem 1rem;
+    border: 1.5px solid var(--plum-200);
+    background: #fff;
+    font-weight: 600;
+    color: var(--plum-800);
+    transition:
+      background-color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out);
+  }
+  .booking :global(.osf-pill:hover span) {
+    border-color: var(--plum-300);
+  }
+  .booking :global(.osf-pill input:checked + span) {
+    background: var(--plum-800);
+    border-color: var(--plum-800);
+    color: #fff;
+  }
+  .booking :global(.osf-input) {
+    min-block-size: 3rem;
+    padding: 0.65rem 0.9rem;
+    border: 2px solid var(--plum-200);
+    border-radius: var(--radius);
+    background: #fff;
+  }
+  .booking :global(.osf-input:hover) {
+    border-color: var(--plum-300);
+  }
+  .booking :global(.osf-input:focus-visible),
+  .booking :global(.osf-input:focus) {
+    outline: none;
+    border-color: var(--plum-700);
+    box-shadow: 0 0 0 4px rgb(255 184 28 / 0.5);
+  }
+  .booking :global(.osf-input[aria-invalid='true']) {
+    border-color: var(--error);
+  }
+  .booking :global(.osf-summary__total th),
+  .booking :global(.osf-summary__total td) {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    color: var(--plum-800);
+    border-top-color: var(--plum-800);
+    padding-top: var(--s-2);
+  }
+  .booking :global(.osf-submit) {
+    justify-self: start;
+    min-block-size: 3.25rem;
+    padding: 0.75rem 1.6rem;
+    border: 2px solid var(--line);
+    background: var(--line);
+    color: var(--line-ink);
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    transition:
+      background-color 0.2s var(--ease-out),
+      box-shadow 0.25s var(--ease-out),
+      transform 0.25s var(--ease-out);
+  }
+  .booking :global(.osf-submit:hover:not(:disabled)) {
+    background: #ffc847;
+    border-color: #ffc847;
+    box-shadow: var(--shadow-2);
+    transform: translateY(-1px);
+  }
+  .booking :global(.osf-submit:focus-visible) {
+    outline: 3px solid var(--plum-600);
+    outline-offset: 3px;
+  }
+  .booking :global(.osf-status) {
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-weight: 600;
+  }
+  .booking :global(.osf-hint),
+  .booking :global(.osf-note) {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .booking :global(.osf-note) {
+    font-size: var(--step-0);
+    padding: var(--s-3) var(--s-4);
+    border-left: var(--line-w) solid var(--plum-800);
+    background: var(--plum-50);
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+
+  .side {
+    display: grid;
+    gap: var(--s-5);
+    align-content: start;
+  }
+  .side__card {
+    display: grid;
+    gap: var(--s-4);
+    padding: var(--s-5);
+    border-radius: 0 0 var(--radius) var(--radius);
+    background: #fff;
+    border-top: var(--line-w) solid var(--plum-800);
+    box-shadow: inset 0 0 0 1px var(--rule);
+  }
+  .side__card--talk {
+    border-top-color: var(--line);
+    box-shadow: var(--shadow-2);
+  }
+  .side__title {
+    font-size: var(--step-2);
+    line-height: 1.1;
+    color: var(--plum-800);
+  }
+  .side__route {
+    --route-gap: var(--s-5);
+  }
+  .side__route :global(.route__title) {
+    color: var(--plum-800);
+  }
+  .side__text {
+    color: var(--ink-2);
+  }
+  .side__btns {
+    display: grid;
+    gap: var(--s-2);
+  }
+  .side__back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-weight: 600;
+  }
+  @media (min-width: 64rem) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr) 22rem;
+      gap: var(--s-8);
+    }
+    .side {
+      position: sticky;
+      top: calc(var(--header-h) + var(--s-5));
+    }
+  }
+</style>

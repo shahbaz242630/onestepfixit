@@ -52,19 +52,19 @@
   "process": [
     {
       "title": "Share your idea",
-      "text": "Book online, call or WhatsApp us with what you want built or fitted. Photos of the space and rough measurements help."
+      "text": "Book online and pay for the first hour, or call or WhatsApp us with what you want built or fitted. Photos of the space and rough measurements help."
     },
     {
       "title": "We agree design and scope",
-      "text": "We confirm sizes, layout, materials and finish with you, along with the price and timing."
+      "text": "We confirm sizes, layout, materials, finish and timing with you. If the job needs more than the first hour, we agree the extra cost before we start."
     },
     {
       "title": "Our carpenter builds and fits",
       "text": "The work is made and installed as agreed, with the area cleaned up after fitting."
     },
     {
-      "title": "Check and pay",
-      "text": "We go over the finished work with you, checking doors, drawers and fittings, then you pay for the agreed job. VAT at 5% applies."
+      "title": "Check it together",
+      "text": "We go over the finished work with you, checking doors, drawers and fittings. The first hour was paid when you booked; extra time and materials are paid on site against a receipt, as agreed."
     }
   ],
   "dubai": {
@@ -93,7 +93,7 @@
     },
     {
       "q": "How is the price decided?",
-      "a": "It depends on the size of the piece, the materials and the finish. Send us photos and measurements by WhatsApp or book online, and we will confirm the price before work starts. VAT at 5% applies."
+      "a": "You book and pay for the first hour online. Bigger pieces depend on size, materials and finish: we agree the full price with you before work starts, and extra time and materials are paid on site against a receipt. VAT at 5% applies."
     }
   ],
   "related": ["kitchen-works", "wooden-flooring", "home-renovations"],

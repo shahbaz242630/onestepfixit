@@ -1,20 +1,239 @@
 ---
-// Price region for a service page.
-// The payments agent owns src/data/pricing.json + src/lib/pricing.ts and injects
-// "from" prices here later (HTML table, VAT stated — never prices as images).
-// Until then this renders only the slot content (or nothing) — no invented prices.
+// Price region for a service page. Everything comes from src/data/pricing.json
+// via src/lib/price-table.ts (same quote() the booking form and the server use):
+// prices are HTML text, VAT stated, never images. Quote-first services show
+// "free survey, then a fixed written quote" instead of prices.
+import Icon from './Icon.astro';
+import { aed, priceTable } from '../lib/price-table';
+import { checkoutPath, serviceBySlug } from '../lib/site';
+
 interface Props {
   slug: string;
 }
 const { slug } = Astro.props;
+const data = priceTable(slug);
+const service = serviceBySlug(slug);
+const name = service?.name ?? slug;
+const isQuote = !data || data.mode === 'quote';
+const headingId = `prices-${slug}-h`;
+const vat = data && data.mode === 'book' ? `+ ${data.vatPercent}% VAT` : '';
 ---
 
-<div class="price-region" data-price-slot={slug}>
-  <slot />
-</div>
+<section class="price-region" data-price-slot={slug} aria-labelledby={headingId}>
+  <h2 id={headingId}>{isQuote ? `${name}: how pricing works` : `${name} prices`}</h2>
+  {
+    data && data.mode === 'book' ? (
+      <>
+        {data.matrix ? (
+          <div class="pt-scroll">
+            <table class="pt">
+              <caption>Prices in AED, {vat}. VAT is shown separately before you pay.</caption>
+              <thead>
+                <tr>
+                  <td />
+                  {data.matrix.columns.map((c) => (
+                    <th scope="col">{c}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {data.matrix.rows.map((r) => (
+                  <tr>
+                    <th scope="row">{r.label}</th>
+                    {r.fils.map((f) => (
+                      <td>{f === null ? '–' : `AED ${aed(f)}`}</td>
+                    ))}
+                  </tr>
+                ))}
+                {data.addOns.map((a) => (
+                  <tr class="pt__addon">
+                    <th scope="row">Add {a.label.toLowerCase()}</th>
+                    <td colspan={data.matrix!.columns.length}>
+                      + AED {aed(a.fils)}
+                      {a.perUnit && ' per unit'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <table class="pt">
+            <caption>Prices in AED, {vat}. VAT is shown separately before you pay.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Service</th>
+                <th scope="col">Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.rows.map((r) => (
+                <tr>
+                  <th scope="row">{r.label}</th>
+                  <td>AED {aed(r.fils)}</td>
+                </tr>
+              ))}
+              {data.addOns.map((a) => (
+                <tr class="pt__addon">
+                  <th scope="row">Add {a.label.toLowerCase()}{a.perUnit && ', per unit'}</th>
+                  <td>+ AED {aed(a.fils)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        {data.note && <p class="pt__note">{data.note}</p>}
+        {data.survey.length > 0 && (
+          <ul class="pt__survey">
+            {data.survey.map((s) => (
+              <li>
+                <strong>
+                  {s.field}: {s.label}.
+                </strong>{' '}
+                {s.hint ?? 'Free survey, then a fixed written quote.'}
+              </li>
+            ))}
+          </ul>
+        )}
+        <a class="btn btn--line pt__btn" href={checkoutPath(slug)}>
+          <Icon name="calendar" />
+          Book now
+        </a>
+      </>
+    ) : (
+      <>
+        <div class="pt__free">
+          <p class="pt__free-title">Free survey, then a fixed written quote</p>
+          <p>
+            Every job is different, so we don’t publish a price list for {name}. We visit, measure and agree the scope
+            with you, then send a fixed written quote. There’s nothing to pay for the survey.
+          </p>
+          {data?.note && <p>{data.note}</p>}
+        </div>
+        <a class="btn btn--line pt__btn" href={checkoutPath(slug)}>
+          <Icon name="quote" />
+          Get a quote
+        </a>
+      </>
+    )
+  }
+</section>
 
 <style>
-  .price-region:empty {
-    display: none;
+  .price-region {
+    display: grid;
+    gap: var(--s-4);
+    min-width: 0;
+  }
+  .price-region > * {
+    min-width: 0;
+  }
+  .price-region > h2 {
+    font-size: var(--step-3);
+    margin-bottom: var(--s-1);
+  }
+  .pt-scroll {
+    width: 100%;
+    overflow-x: auto;
+  }
+  .pt {
+    width: 100%;
+    border-top: var(--line-w) solid var(--plum-800);
+  }
+  .pt caption {
+    caption-side: bottom;
+    text-align: start;
+    padding-top: var(--s-3);
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .pt th,
+  .pt td {
+    padding: 0.8rem 0.75rem 0.8rem 0;
+    border-bottom: 1px solid var(--rule);
+    text-align: start;
+    vertical-align: top;
+  }
+  .pt thead th {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-0);
+    color: var(--plum-800);
+    line-height: 1.25;
+  }
+  .pt tbody th {
+    font-weight: 400;
+  }
+  .pt td {
+    text-align: end;
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--plum-800);
+    padding-right: 0;
+    padding-left: 0.75rem;
+  }
+  .pt thead th:not(:first-child) {
+    text-align: end;
+    padding-right: 0;
+    padding-left: 0.75rem;
+  }
+  .pt__addon th,
+  .pt__addon td {
+    background: var(--plum-50);
+  }
+  .pt__addon th {
+    padding-left: 0.75rem;
+  }
+  .pt__addon td {
+    padding-right: 0.75rem;
+  }
+  .pt__note {
+    color: var(--ink-2);
+    max-width: 68ch;
+  }
+  .pt__survey {
+    list-style: none;
+    padding: var(--s-4) var(--s-5);
+    display: grid;
+    gap: var(--s-2);
+    background: var(--plum-50);
+    border-radius: var(--radius);
+    max-width: 68ch;
+  }
+  .pt__survey strong {
+    color: var(--plum-800);
+  }
+  .pt__free {
+    display: grid;
+    gap: var(--s-3);
+    max-width: 68ch;
+    padding: var(--s-5) var(--s-6);
+    border-top: var(--line-w) solid var(--plum-800);
+    border-radius: 0 0 var(--radius) var(--radius);
+    background: var(--plum-50);
+  }
+  .pt__free-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-2);
+    line-height: 1.15;
+    color: var(--plum-800);
+  }
+  .pt__btn {
+    justify-self: start;
+    margin-top: var(--s-2);
+  }
+  @media (max-width: 39.99rem) {
+    .pt th,
+    .pt td {
+      padding-block: 0.6rem;
+    }
+    .pt td,
+    .pt thead th:not(:first-child) {
+      padding-left: 0.5rem;
+    }
+    .pt thead th {
+      font-size: var(--step--1);
+    }
   }
 </style>
