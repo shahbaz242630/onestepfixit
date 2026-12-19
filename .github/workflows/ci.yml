@@ -63,6 +63,46 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
+  php:
+    name: PHP tests and lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.2' # Hostinger runtime; keep the code 8.2-compatible
+          extensions: curl, json
+          coverage: none
+          tools: none
+
+      - name: Lint every server PHP file
+        run: find server -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: PHP tests (pricing parity, webhook signatures, validation)
+        run: php server/tests/run.php
+
+  semgrep:
+    name: Semgrep (PHP)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Image pinned by digest (semgrep 1.190.0). Run with docker directly: JS
+      # actions cannot run inside the Alpine-based semgrep container.
+      - name: Semgrep scan (php + secrets rulesets)
+        run: >-
+          docker run --rm --network=host
+          -v "${GITHUB_WORKSPACE}:/src" -w /src
+          semgrep/semgrep@sha256:7addb2e70ff1a67e571b3b5ace219c6148b3cb0ba533008a6e1cf5d6ef164402
+          semgrep scan --config p/php --config p/secrets --error --metrics=off server/
+
   secrets:
     name: Secret scan
     runs-on: ubuntu-latest
