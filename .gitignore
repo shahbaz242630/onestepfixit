@@ -1,0 +1,88 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# ALLOWLIST. This repo is PUBLIC. Everything is ignored unless named below.
+#
+# A new file at the root (a handoff doc, a backup, a secret) stays local until
+# someone deliberately adds a `!` line for it. Denylists leak: they only block
+# what you thought of in advance.
+#
+# Local only, never in this repo:
+#   ALL documents (owner rule 2026-12-19: only code goes to GitHub).
+#   site/ (old Laravel app incl. real .env + Stripe live keys), live-backup/
+#   (files + DB dump), docs/ (research), every *.md/*.pdf/*.docx document,
+#   CLAUDE.md + handoffs (server details), .claude/, .playwright-mcp/, .mcp.json
+# ═══════════════════════════════════════════════════════════════════════════════
+
+/*
+
+# repo plumbing
+!/.gitignore
+!/.gitattributes
+!/.gitleaks.toml
+!/.github/
+!/.env.example
+
+# build config
+!/astro.config.mjs
+!/tsconfig.json
+!/package.json
+!/package-lock.json
+
+# scripts (credentials come from environment variables only)
+!/scripts/
+!/tests/
+
+# the website itself
+!/src/
+!/public/
+# server-side PHP (payment/contact endpoints) — config with real keys is never committed
+!/server/
+
+# ── never, even inside allowed folders ──────────────────────────────────────────
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+id_ed25519*
+*credential*
+*secret*
+config.php
+config.server.php
+!config.example.php
+*.sql
+*.sql.gz
+*.dump
+*.zip
+*.tar
+*.tar.gz
+*.bak
+*.log
+*.map
+.DS_Store
+Thumbs.db
+
+# documents never go to GitHub, in any folder (owner rule)
+*.md
+*.mdx
+*.txt
+!/public/robots.txt
+!/public/llms.txt
+!/public/*-indexnow.txt
+*.doc
+*.docx
+*.pdf
+*.xlsx
+*.csv
+
+# exception: blog posts ARE website content (published pages), not documents
+!/src/content/
+!/src/content/**/
+!/src/content/**/*.md
+!/src/content/**/*.mdx

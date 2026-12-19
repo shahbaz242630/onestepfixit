@@ -1,0 +1,11 @@
+*                   @shahbaz242630
+
+# Pipeline, secret-scan rules and anything that decides what goes public or live.
+/.github/           @shahbaz242630
+/.gitignore         @shahbaz242630
+/.gitleaks.toml     @shahbaz242630
+/scripts/           @shahbaz242630
+/server/            @shahbaz242630
+/package.json       @shahbaz242630
+/package-lock.json  @shahbaz242630
+/public/.htaccess   @shahbaz242630

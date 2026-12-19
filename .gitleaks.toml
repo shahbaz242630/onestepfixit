@@ -1,0 +1,49 @@
+# gitleaks config. This repo is PUBLIC: CI blocks any commit gitleaks flags.
+# Default rules plus custom rules for the providers this business actually uses.
+# Allowlists must stay as tight as possible (exact value, or path AND shape).
+
+[extend]
+useDefault = true
+
+# Stripe: live/test secret and restricted keys, webhook signing secrets.
+[[rules]]
+id = "stripe-secret-key"
+description = "Stripe secret or restricted key"
+regex = '''\b(?:sk|rk)_(?:live|test)_[A-Za-z0-9]{16,}'''
+keywords = ["sk_live_", "sk_test_", "rk_live_", "rk_test_"]
+
+[[rules]]
+id = "stripe-webhook-secret"
+description = "Stripe webhook signing secret"
+regex = '''\bwhsec_[A-Za-z0-9]{16,}'''
+keywords = ["whsec_"]
+
+# Laravel app key (old site) — must never appear anywhere.
+[[rules]]
+id = "laravel-app-key"
+description = "Laravel APP_KEY"
+regex = '''APP_KEY\s*=\s*base64:[A-Za-z0-9+/=]{20,}'''
+keywords = ["app_key"]
+
+# Passwords assigned literal values (DB, mail/SMTP, FTP, SSH).
+[[rules]]
+id = "password-assignment"
+description = "DB/MAIL/SMTP/FTP/SSH password assigned a literal value"
+regex = '''(?i)(?:DB|MAIL|SMTP|FTP|SSH)_PASS(?:WORD)?\s*[=:]\s*['"]?([^\s'"$]{6,})'''
+secretGroup = 1
+keywords = ["_pass"]
+
+# Private keys of any kind.
+[[rules]]
+id = "private-key-block"
+description = "Private key block"
+regex = '''-----BEGIN (?:[A-Z ]+ )?PRIVATE KEY-----'''
+keywords = ["private key"]
+
+# .env.example documents variable names with obvious placeholders only.
+[[allowlists]]
+description = ".env.example placeholders"
+condition = "AND"
+paths = ['''^\.env\.example$''']
+regexTarget = "match"
+regexes = ['''=(?:change-me|your-[a-z-]+)$''']

@@ -1,0 +1,2 @@
+# Store every file byte-for-byte: Windows CRLF never changes content or hashes.
+* -text
