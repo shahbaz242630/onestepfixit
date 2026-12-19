@@ -1,0 +1,632 @@
+[
+ {
+  "path": "/",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/10-common-ac-repair-issues-and-how-to-prevent-them",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/about-us",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/ac-cleaning/checkout/1",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/ac-cleaning/details",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/annual-maintenance-contract-in-dubai-comprehensive-packages-for-every-need",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/annual-maintenance-contract-in-dubai-know-this-before-picking-one",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/annual-maintenance-contract-in-dubai-the-key-to-a-hassle-free-home",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/annual-maintenance-contract-services-in-dubai",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/annual-maintenance-contract-villa-annual-maintenance-contract-in-dubai",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/annual-maintenance-contract/checkout/1",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/annual-maintenance-contract/details",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/beat-the-heat-before-it-strikes-4-reasons-to-service-your-ac-before-summer",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/before-after-full-home-renovation-projects-in-dubai-that-will-inspire-your-next-upgrade",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/blogs",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/budget-friendly-renovation-in-dubai-full-renovation-in-6-weeks",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/carpenter-and-handyman/checkout/1",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/carpenter-and-handyman/details",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/choosing-the-right-provider-for-your-annual-maintenance-contract-in-dubai",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/complete-home-repairs-in-dubai-from-repairs-to-full-renovations-weve-got-you-covered",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/comprehensive-full-home-maintenance-in-dubai-everything-you-need-to-know",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/comprehensive-roof-waterproofing-in-dubai-from-leaky-roofs-to-lasting-protection",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/contact-us",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/corporate-clients/checkout/1",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/corporate-clients/details",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/create-your-dream-garden-professional-garden-works-full-home-renovation-in-dubai",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/creating-functional-and-stylish-homes-the-full-renovation-experience-with-one-step-fix-it",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/dubai-living-upgraded-how-full-home-renovation-in-dubai-can-transform-your-space",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/electric-water-heater/checkout/1",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/electric-water-heater/details",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/elevate-your-home-with-premium-wooden-flooring-services-in-dubai",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/elevate-your-space-with-a-stunning-tv-wall-upgrade-in-dubai-full-home-renovation-in-dubai",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/emergency/checkout/1",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/emergency/details",
+  "oldStatus": 500,
+  "action": "redirect",
+  "to": "/emergency/checkout/1"
+ },
+ {
+  "path": "/essential-home-maintenance-tips-to-keep-your-apartment-in-dubai-in-top-condition",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/expert-home-renovation-in-dubai-from-concept-to-completion",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/expert-insulation-work-in-dubai-a-key-element-of-full-home-renovation",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/expert-plumbing-and-electrician-services-in-dubai-one-step-fix-it",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/expert-plumbing-and-electrician-services-in-dubai-your-trusted-partner-for-full-home-renovation",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/from-old-to-outstanding-real-stories-of-home-renovations-in-dubai-that-paid-off",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/full-home-maintenance-ac-electrical-plumbing-services-dubai",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/full-home-maintenance-in-dubai-how-regular-upgrades-can-save-you-thousands",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/full-home-maintenance-in-dubai-villas-apartments-kept-in-perfect-shape",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/full-home-renovation-in-dubai-a-step-by-step-guide-to-transforming-your-home",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/full-home-renovation-in-dubai-transform-your-living-space-with-expert-solutions",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/full-home-renovation-in-dubai-transform-your-space-with-expert-solutions",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/full-home-renovation-in-dubai-transforming-your-living-space",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/full-home-renovation-services-in-dubai-transform-your-home-with-one-step-fix-it",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/future-of-property-investment-in-dubai-luxury-sustainability-tech",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/garden-works/checkout/1",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/garden-works/details",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/home-painting/checkout/1",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/home-painting/details",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/home-renovations-in-dubai-enhance-comfort-value",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/home-renovations/checkout/1",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/home-renovations/details",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/how-much-does-it-cost-to-renovate-a-villa-in-dubai-full-home-renovation-in-dubai",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/how-to-choose-an-annual-maintenance-contract-provider",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/how-to-choose-the-best-home-renovation-company-in-dubai-for-a-hassle-free-upgrade",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/how-to-plan-a-budget-friendly-full-home-renovation-in-dubai-without-cutting-corners",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/how-to-simplify-home-renovation-and-maintenance-in-dubai-with-one-step-fix-it",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/insulation-work/checkout/1",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/insulation-work/details",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/kitchen-works/checkout/1",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/kitchen-works/details",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/latest-home-renovation-trends-in-dubai-modern-designs-for-a-luxury-lifestyle",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/login",
+  "oldStatus": 200,
+  "action": "gone",
+  "note": "old admin auth, removed"
+ },
+ {
+  "path": "/luxury-villa-renovations-in-dubai-elevate-your-living-experience",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/luxury-villa-renovations-in-dubai-elevate-your-living-experience-1",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/maximize-comfort-and-style-trending-home-renovation-ideas-in-dubai-this-year",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/modern-kitchen-designs-in-dubai-upgrade-your-space-with-style-functionality",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/planning-a-full-home-renovation-in-dubai-heres-what-most-people-forget-but-you-shouldnt",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/plumbing-and-electrician/checkout/1",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/plumbing-and-electrician/details",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/professional-carpentry-and-handyman-services-in-dubai-transform-your-home-with-one-step-fix-it",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/professional-home-painting-services-near-me-in-dubai-quality-and-affordability",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/register",
+  "oldStatus": 200,
+  "action": "gone",
+  "note": "old admin auth, removed"
+ },
+ {
+  "path": "/renovation-trends-for-2024-in-dubai-for-villas-apartments-full-home-renovation-in-dubai",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/review-us",
+  "oldStatus": 404,
+  "action": "redirect",
+  "to": "/reviews"
+ },
+ {
+  "path": "/reviews",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/roof-waterproofing-services-in-dubai-enhance-comfort-and-quality",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/roof-waterproofing/checkout/1",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/roof-waterproofing/details",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/simplify-home-ownership-with-full-home-maintenance-services-in-dubai",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/sitting-lounge-upgrade-transform-your-living-space-with-style-comfort",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/stay-cool-and-breathe-fresh-professional-ac-cleaning-services-in-dubai",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/the-benefits-of-a-sitting-lounge-upgrade-comfort-aesthetics-functionality",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/the-benefits-of-living-in-a-gated-community-in-dubai-enhance-comfort-and-quality",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/the-complete-guide-to-full-home-renovation-in-dubai-from-planning-to-execution",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/the-complete-guide-to-full-home-renovation-in-dubai-what-every-homeowner-should-know-before-starting",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/the-cost-of-full-home-renovation-in-dubai-budgeting-tips-for-a-stylish-makeover",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/the-impact-of-rain-destruction-in-dubai-2024-and-how-one-step-fix-it-can-help",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/the-importance-of-regular-home-maintenance-in-dubai-for-long-lasting-comfort",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/the-major-benefits-of-luxury-villa-renovation-in-dubai",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/the-smart-homeowners-guide-to-full-home-renovation-in-dubai-costs-trends-timeframes",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/the-ultimate-guide-to-annual-maintenance-contracts-in-dubai-benefits-and-services",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/the-ultimate-guide-to-annual-maintenance-contracts-in-dubai-benefits-for-homeowners",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/the-ultimate-guide-to-home-cleaning-in-dubai-tips-for-a-spotless-space",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/tiles-and-marbles/checkout/1",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/tiles-and-marbles/details",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/top-10-up-and-coming-areas-in-dubai-to-invest-in-properties-full-home-renovation-in-dubai",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/top-4-home-maintenance-trends-for-2024",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/top-7-mistakes-to-avoid-during-a-full-home-renovation-in-dubai-and-what-professionals-do-differently",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/top-7-renovation-mistakes-to-avoid-when-upgrading-your-dubai-home",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/top-home-maintenance-services-in-dubai-keeping-your-villas-and-apartments-in-perfect-condition",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/top-home-renovation-trends-in-dubai-you-need-to-know-in-2024",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/top-reasons-to-invest-in-an-annual-maintenance-contract-today",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/transform-your-home-with-expert-home-painting-services-in-dubai-full-home-renovation-services-by-one-step-fix-it",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/transform-your-kitchen-with-one-step-fix-it-full-home-renovation-in-dubai",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/transform-your-outdoor-space-with-one-step-fix-it-garden-works-services-in-dubai-full-home-renovation-services",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/transform-your-space-with-a-luxurious-lounge-upgrade-in-dubai-full-home-renovation-in-dubai",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/upgrade-your-home-with-expert-renovation-services-in-dubai",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/villa-or-apartment-which-is-better-to-live-in-dubai",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/villa-renovations-in-dubai-transform-your-luxury-space-with-one-step-fix-it",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/what-to-expect-during-a-full-home-renovation-in-dubai-a-step-by-step-experience-guide",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/why-an-annual-maintenance-contract-in-dubai-is-essential-for-your-property",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/why-full-home-renovation-in-dubai-increases-property-value-and-attracts-buyers",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/why-full-home-renovation-in-dubai-is-a-smart-investment-in-2025",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/why-getting-an-annual-maintenance-contract-is-a-must-now-more-than-ever",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/why-home-maintenance-in-dubai-is-essential-for-villas-apartments",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/why-now-is-the-best-time-for-a-full-home-renovation-in-dubai-expert-tips-local-trends",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/why-you-need-an-annual-maintenance-contract-in-dubai",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/wooden-flooring/checkout/1",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/wooden-flooring/details",
+  "oldStatus": 200,
+  "action": "keep"
+ },
+ {
+  "path": "/home",
+  "oldStatus": 404,
+  "action": "redirect",
+  "to": "/"
+ }
+]
