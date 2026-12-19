@@ -1,0 +1,13 @@
+# /api — only the four endpoint scripts may be requested. Everything else
+# (dotfiles, backups, stray files) is refused. Apache 2.4 / LiteSpeed.
+Options -Indexes -MultiViews
+
+Require all denied
+<FilesMatch "^(checkout|quote|contact|stripe-webhook)\.php$">
+    Require all granted
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Cache-Control "no-store"
+</IfModule>

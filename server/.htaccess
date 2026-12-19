@@ -1,0 +1,5 @@
+# server/ — nothing in here is meant to be fetched by a browser.
+# Best practice: deploy server/ OUTSIDE public_html and expose only api/ (see
+# api/.htaccess). This file is the safety net if it ever lands in the web root.
+Options -Indexes
+Require all denied
