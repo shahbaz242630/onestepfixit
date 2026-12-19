@@ -52,14 +52,14 @@ export function stripScriptsAndStyles(html) {
   let out = html;
   do {
     prev = out;
-    out = out.replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, '');
+    out = out.replace(/<(script|style)\b[\s\S]*?<\/\1\b[^>]*>/gi, '');
   } while (out !== prev);
   return out;
 }
 
 /** <script> elements with their attributes and inline body. */
 export function scripts(html) {
-  return [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)].map((m) => ({
+  return [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)].map((m) => ({
     attrs: attrs(`<script${m[1]}>`),
     body: m[2],
   }));
