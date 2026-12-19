@@ -41,3 +41,15 @@ updates:
     groups:
       composer-minor-and-patch:
         update-types: [minor, patch]
+
+  # Apache test image (tests/apache/Dockerfile, pinned by digest).
+  - package-ecosystem: docker
+    directory: /tests/apache
+    schedule:
+      interval: weekly
+      day: monday
+      time: '05:00'
+      timezone: Asia/Dubai
+    open-pull-requests-limit: 2
+    cooldown:
+      default-days: 7

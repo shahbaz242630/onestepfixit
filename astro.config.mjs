@@ -1,5 +1,10 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+import { buildLastmodIndex } from './scripts/lastmod.mjs';
+import { SITEMAP_EXCLUDE, urlPath } from './scripts/url-rules.mjs';
+
+const lastmod = buildLastmodIndex();
 
 // Old Laravel URLs have no trailing slash (/about-us, /ac-cleaning/details,
 // /{blog-slug}). We keep them byte-for-byte: pages build to `about-us.html`
@@ -9,5 +14,27 @@ export default defineConfig({
   trailingSlash: 'never',
   build: {
     format: 'file',
+    // Strict CSP (style-src 'self', script-src 'self'): no inline <style>/<script>.
+    inlineStylesheets: 'never',
   },
+  vite: {
+    build: {
+      // Astro inlines scripts/assets below this size; 0 keeps every script in a
+      // file so the CSP never needs 'unsafe-inline' or hashes.
+      assetsInlineLimit: 0,
+    },
+  },
+  integrations: [
+    sitemap({
+      // Exclusions + reasoning: scripts/url-rules.mjs (SITEMAP_EXCLUDE).
+      filter: (page) => !SITEMAP_EXCLUDE.some((re) => re.test(urlPath(page))),
+      // lastmod = real edit dates only (scripts/lastmod.mjs); never build time.
+      serialize(item) {
+        const date = lastmod.get(urlPath(item.url));
+        if (date) item.lastmod = date.toISOString();
+        else delete item.lastmod;
+        return item;
+      },
+    }),
+  ],
 });
