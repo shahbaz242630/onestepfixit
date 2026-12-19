@@ -35,7 +35,7 @@ const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
           </div>
           <div>
             <dt><Icon name="whatsapp" size={20} />WhatsApp</dt>
-            <dd><a href={waHref()} target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{site.phoneDisplay}</a></dd>
+            <dd><a href={waHref()} target="_blank" rel="noopener" aria-label={`${site.phoneDisplay} on WhatsApp`}>{site.phoneDisplay}</a></dd>
           </div>
           <div>
             <dt><Icon name="mail" size={20} />Email</dt>

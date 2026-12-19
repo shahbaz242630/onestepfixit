@@ -179,7 +179,7 @@ const waText = serviceWaText(service.name, service.mode);
   <section class="band on-plum" aria-labelledby="band-h">
     <div class="wrap band__grid">
       <div>
-        <h2 id="band-h">{isQuote ? `Planning ${service.name.toLowerCase()}?` : `Need ${service.name.toLowerCase()}?`}</h2>
+        <h2 id="band-h">{isQuote ? `Planning ${service.name}?` : `Need ${service.name}?`}</h2>
         <p class="lede">Send us a photo on WhatsApp or call, or go straight to {isQuote ? 'the quote form' : 'online booking'}.</p>
       </div>
       <ContactRoute bookHref={checkoutPath(service.slug)} bookLabel={ctaLabel} bookNote={ctaNote} waText={waText} />
