@@ -1,0 +1,153 @@
+---
+// All services drawn as stations on two plum lines (a line map, not a card grid).
+import Icon from './Icon.astro';
+import summaries from '../data/service-summaries.json';
+import { detailServices, detailsPath } from '../lib/site';
+
+interface Props {
+  headingLevel?: 'h3' | 'h4';
+}
+const { headingLevel = 'h3' } = Astro.props;
+const Tag = headingLevel;
+const half = Math.ceil(detailServices.length / 2);
+const lines = [detailServices.slice(0, half), detailServices.slice(half)];
+const blurb = (slug: string) => (summaries as Record<string, string>)[slug] ?? '';
+---
+
+<div class="linemap">
+  {
+    lines.map((group) => (
+      <ul class="linemap__line">
+        {group.map((s) => (
+          <li>
+            <a href={detailsPath(s.slug)} class="stop">
+              <span class="stop__body">
+                <Tag class="stop__name">{s.name}</Tag>
+                <span class="stop__blurb">{blurb(s.slug)}</span>
+              </span>
+              <span class="stop__meta">
+                <span class:list={['tag', s.mode === 'book' ? 'tag--book' : 'tag--quote']}>
+                  {s.mode === 'book' ? 'Book online' : 'Get a quote'}
+                </span>
+                <Icon name="arrow" class="stop__arrow" />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    ))
+  }
+</div>
+
+<style>
+  .linemap {
+    display: grid;
+    gap: 0;
+  }
+  .linemap__line {
+    --st: 22px;
+    list-style: none;
+    padding: 0;
+    position: relative;
+  }
+  .linemap__line li {
+    position: relative;
+    padding-left: calc(var(--st) + 1.1rem);
+  }
+  .linemap__line li::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--st) / 2 - var(--line-w) / 2);
+    top: 0;
+    bottom: 0;
+    width: var(--line-w);
+    background: var(--plum-800);
+  }
+  .linemap__line li::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.05rem;
+    width: var(--st);
+    height: var(--st);
+    border-radius: 50%;
+    background: #fff;
+    border: 5px solid var(--plum-800);
+    box-sizing: border-box;
+    transition:
+      border-color 0.2s var(--ease-out),
+      transform 0.25s var(--ease-out);
+  }
+  .linemap__line li:has(.stop:hover)::after,
+  .linemap__line li:has(.stop:focus-visible)::after {
+    border-color: var(--line);
+    transform: scale(1.18);
+  }
+  /* line terminals: the line starts at the first station and ends at the last */
+  .linemap__line:first-child li:first-child::before {
+    top: 1.75rem;
+  }
+  .linemap__line:last-child li:last-child::before {
+    bottom: auto;
+    height: 1.75rem;
+  }
+  .stop {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding: 1rem 0.75rem 1rem 0.5rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.2s var(--ease-out);
+  }
+  .stop:hover {
+    background: var(--plum-50);
+    color: var(--ink);
+  }
+  .stop__body {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .stop__name {
+    font-size: var(--step-1);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--plum-800);
+  }
+  .stop__blurb {
+    color: var(--ink-2);
+    font-size: var(--step--1);
+    line-height: 1.45;
+  }
+  .stop__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.4rem;
+    flex: none;
+  }
+  .stop :global(.stop__arrow) {
+    color: var(--plum-700);
+    transition: transform 0.25s var(--ease-out);
+  }
+  .stop:hover :global(.stop__arrow) {
+    transform: translateX(4px);
+  }
+
+  @media (min-width: 48rem) {
+    .linemap {
+      grid-template-columns: 1fr 1fr;
+      gap: 0 var(--s-7);
+    }
+    .linemap__line li:first-child::before {
+      top: 1.75rem;
+    }
+    .linemap__line li:last-child::before {
+      bottom: auto;
+      height: 1.75rem;
+    }
+  }
+</style>

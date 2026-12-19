@@ -1,0 +1,50 @@
+---
+// Visible Q&A: every answer is on the page (no accordions) so people and
+// Bing/Copilot can read it. No FAQPage markup (Google retired FAQ rich results).
+interface Props {
+  items: { q: string; a: string }[];
+  headingLevel?: 'h3' | 'h4';
+}
+const { items, headingLevel = 'h3' } = Astro.props;
+const Tag = headingLevel;
+---
+
+<div class="faq">
+  {
+    items.map((f) => (
+      <div class="faq__item">
+        <Tag class="faq__q">{f.q}</Tag>
+        <p class="faq__a">{f.a}</p>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .faq {
+    display: grid;
+    gap: 0;
+    border-top: 2px solid var(--plum-800);
+  }
+  .faq__item {
+    display: grid;
+    gap: var(--s-2);
+    padding-block: var(--s-5);
+    border-bottom: 1px solid var(--rule);
+  }
+  .faq__q {
+    font-size: var(--step-1);
+    line-height: 1.25;
+    color: var(--plum-800);
+  }
+  .faq__a {
+    color: var(--ink-2);
+    max-width: 68ch;
+  }
+  @media (min-width: 56rem) {
+    .faq__item {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--s-6);
+    }
+  }
+</style>

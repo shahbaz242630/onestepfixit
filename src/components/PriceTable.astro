@@ -1,0 +1,20 @@
+---
+// Price region for a service page.
+// The payments agent owns src/data/pricing.json + src/lib/pricing.ts and injects
+// "from" prices here later (HTML table, VAT stated — never prices as images).
+// Until then this renders only the slot content (or nothing) — no invented prices.
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+---
+
+<div class="price-region" data-price-slot={slug}>
+  <slot />
+</div>
+
+<style>
+  .price-region:empty {
+    display: none;
+  }
+</style>

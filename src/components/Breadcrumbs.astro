@@ -1,0 +1,68 @@
+---
+// Visible breadcrumb trail drawn as a short line with stations.
+// Pair it with breadcrumbSchema(crumbs) from src/lib/schema.ts in the page's `schema` prop
+// (the layout prints JSON-LD in <head>).
+import type { Crumb } from '../lib/schema';
+
+interface Props {
+  crumbs: Crumb[];
+  tone?: 'plum' | 'light';
+}
+const { crumbs, tone = 'plum' } = Astro.props;
+---
+
+<nav class:list={['crumbs', `crumbs--${tone}`]} aria-label="Breadcrumb">
+  <ol>
+    {
+      crumbs.map((c, i) => (
+        <li>
+          {i < crumbs.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  .crumbs ol {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0;
+    font-size: var(--step--1);
+    font-weight: 600;
+  }
+  .crumbs li {
+    display: inline-flex;
+    align-items: center;
+  }
+  .crumbs li + li::before {
+    content: '';
+    width: 1.5rem;
+    height: 3px;
+    margin-inline: 0.5rem;
+    background: var(--line);
+    border-radius: 2px;
+  }
+  .crumbs a {
+    text-decoration: none;
+  }
+  .crumbs a:hover {
+    text-decoration: underline;
+  }
+  .crumbs--plum,
+  .crumbs--plum a {
+    color: var(--ink-on-plum-2);
+  }
+  .crumbs--plum [aria-current] {
+    color: #fff;
+  }
+  .crumbs--light a {
+    color: var(--plum-700);
+  }
+  .crumbs--light [aria-current] {
+    color: var(--ink-2);
+  }
+</style>
