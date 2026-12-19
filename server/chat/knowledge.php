@@ -43,8 +43,8 @@ Company
 - Name: One Step Fix It ("Make it right in just one step")
 - Area served: Dubai, United Arab Emirates
 - Phone: +971 50 369 9774 (tel:+971503699774); WhatsApp: https://wa.me/971503699774; email: admin@onestepfixit.com
-- Office hours: 08:00 to 18:00, every day
-- Normal appointments can be booked between 08:00 and 18:00, up to 60 days ahead.
+- Office hours: 08:00 to 17:30, every day
+- Normal appointments can be booked between 08:00 and 17:30, up to 60 days ahead.
 - Emergency call-outs: 05:00 to 23:00, response time 1-3 hours within Dubai.
 - Currency AED. VAT 5% is added to every price.
 - Payment for bookable services: by card online at booking (secure Stripe checkout).

@@ -24,8 +24,7 @@
       "Sunday"
     ],
     "opens": "08:00",
-    "closes": "18:00",
-    "_confirm": "TO CONFIRM with owner: old schema says 08:00-18:00 daily; old checkout says emergency calls 05:00-23:00 with 1-3 h response; old homepage says 24/7"
+    "closes": "17:30"
   },
   "emergency": {
     "hours": "05:00-23:00",

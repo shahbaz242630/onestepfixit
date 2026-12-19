@@ -62,7 +62,7 @@ final class Validate
         }
 
         if (!empty($rules['schedule'])) {
-            $hours = $rules['hours'] ?? ['from' => '08:00', 'to' => '18:00'];
+            $hours = $rules['hours'] ?? ['from' => '08:00', 'to' => '17:30'];
             $maxDays = $rules['maxDaysAhead'] ?? 60;
             $date = self::str($in, 'date') ?? '';
             $time = self::str($in, 'time') ?? '';
