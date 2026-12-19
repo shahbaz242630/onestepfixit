@@ -498,8 +498,8 @@ table {
   white-space: nowrap;
 }
 .tag--book {
-  background: var(--line);
-  color: var(--line-ink);
+  background: var(--plum-100);
+  color: var(--plum-800);
 }
 .tag--quote {
   background: var(--plum-100);

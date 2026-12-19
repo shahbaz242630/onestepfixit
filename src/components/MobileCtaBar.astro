@@ -39,16 +39,16 @@ const { bookHref, bookLabel, waText } = Astro.props;
     gap: 0.4rem;
     min-height: 3rem;
     border-radius: var(--radius);
-    color: #fff;
-    background: rgb(255 255 255 / 0.1);
+    color: var(--line-ink);
+    background: var(--line);
     font-family: var(--font-display);
     font-weight: 700;
     font-size: 1.0625rem;
     text-decoration: none;
   }
   .cta-bar__item:hover {
-    color: #fff;
-    background: rgb(255 255 255 / 0.18);
+    color: var(--line-ink);
+    background: #ffc847;
   }
   .cta-bar__item--wa {
     background: #fff;
@@ -59,12 +59,13 @@ const { bookHref, bookLabel, waText } = Astro.props;
     background: var(--plum-50);
   }
   .cta-bar__item--book {
-    background: var(--line);
-    color: var(--line-ink);
+    background: transparent;
+    color: #fff;
+    box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.6);
   }
   .cta-bar__item--book:hover {
-    background: #ffc847;
-    color: var(--line-ink);
+    background: rgb(255 255 255 / 0.08);
+    color: #fff;
   }
   @media (min-width: 64rem) {
     .cta-bar {

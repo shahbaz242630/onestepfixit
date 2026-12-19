@@ -7,8 +7,7 @@ import ContactRoute from '../../components/ContactRoute.astro';
 import Faq from '../../components/Faq.astro';
 import Icon from '../../components/Icon.astro';
 import PriceTable from '../../components/PriceTable.astro';
-import ServiceCard from '../../components/ServiceCard.astro';
-import summaries from '../../data/service-summaries.json';
+import ServiceLineMap from '../../components/ServiceLineMap.astro';
 import { breadcrumbSchema, serviceSchema } from '../../lib/schema';
 import {
   checkoutPath,
@@ -42,7 +41,6 @@ const contentFiles = import.meta.glob<ServiceContent>('../../data/service-conten
   import: 'default',
 });
 const banners = import.meta.glob<ImageMetadata>('../../assets/banners/*.jpg', { eager: true, import: 'default' });
-const thumbs = import.meta.glob<ImageMetadata>('../../assets/services/*.jpg', { eager: true, import: 'default' });
 
 const contentFor = (slug: string) => contentFiles[`../../data/service-content/${slug}.json`];
 
@@ -58,10 +56,9 @@ if (!c) throw new Error(`Missing src/data/service-content/${service.slug}.json`)
 
 const path = detailsPath(service.slug);
 const isQuote = service.mode === 'quote';
-const ctaLabel = isQuote ? 'Get a quote' : 'Book now';
+const ctaLabel = isQuote ? 'Get a quote' : 'Book online';
 const ctaNote = isQuote ? 'Tell us about the job' : 'Choose a time online';
 const banner = banners[`../../assets/banners/${service.slug}.jpg`];
-const thumb = (s: Service) => thumbs[`../../assets/services/${s.legacyImage}`];
 const related = c.related.map((slug) => serviceBySlug(slug)).filter((s): s is Service => Boolean(s?.hasDetailsPage));
 
 const crumbs = [
@@ -73,7 +70,6 @@ const schema = [
   breadcrumbSchema(crumbs),
 ];
 const waText = serviceWaText(service.name, service.mode);
-const blurb = (slug: string) => (summaries as Record<string, string>)[slug];
 ---
 
 <BaseLayout title={c.title} description={c.description} path={path} schema={schema}>
@@ -83,10 +79,7 @@ const blurb = (slug: string) => (summaries as Record<string, string>)[slug];
         <Breadcrumbs crumbs={crumbs} />
         <h1>{c.h1}</h1>
         <p class="lede">{c.lede}</p>
-        <p class="shero__meta">
-          <span class:list={['tag', isQuote ? 'tag--quote' : 'tag--book']}>{isQuote ? 'Quote first' : 'Book online'}</span>
-          <span>{hoursLabel}</span>
-        </p>
+        <p class="shero__meta">{hoursLabel}</p>
       </div>
       <div class="shero__route">
         <ContactRoute bookHref={checkoutPath(service.slug)} bookLabel={ctaLabel} bookNote={ctaNote} waText={waText} extend />
@@ -94,26 +87,19 @@ const blurb = (slug: string) => (summaries as Record<string, string>)[slug];
     </div>
   </section>
 
-  {
-    banner && (
-      <div class="strip">
-        <Image
-          src={banner}
-          alt={c.imageAlt}
-          widths={[640, 1024, 1400]}
-          sizes="100vw"
-          loading="eager"
-          class="strip__img"
-        />
-      </div>
-    )
-  }
-
   <div class="wrap layout">
     <article class="main">
       <section class="block prose" aria-label="About this service">
         {c.intro.map((p) => <p>{p}</p>)}
       </section>
+
+      {
+        banner && (
+          <figure class="photo">
+            <Image src={banner} alt={c.imageAlt} widths={[640, 960, 1400]} sizes="(min-width: 64rem) 48rem, 100vw" class="photo__img" />
+          </figure>
+        )
+      }
 
       <section class="block" aria-labelledby="inc-h">
         <h2 id="inc-h">What’s included</h2>
@@ -205,20 +191,7 @@ const blurb = (slug: string) => (summaries as Record<string, string>)[slug];
       <section class="section" aria-labelledby="rel-h">
         <div class="wrap">
           <h2 id="rel-h" class="rel-h">Related services</h2>
-          <ul class="related">
-            {related.map((r) => (
-              <li>
-                <ServiceCard
-                  slug={r.slug}
-                  name={r.name}
-                  mode={r.mode}
-                  blurb={blurb(r.slug)}
-                  image={thumb(r)}
-                  alt=""
-                />
-              </li>
-            ))}
-          </ul>
+          <ServiceLineMap slugs={related.map((r) => r.slug)} />
         </div>
       </section>
     )
@@ -230,6 +203,7 @@ const blurb = (slug: string) => (summaries as Record<string, string>)[slug];
     position: relative;
     overflow: hidden;
     padding-block: var(--s-6) var(--s-7);
+    border-bottom: var(--line-w) solid var(--line);
   }
   .shero__grid {
     display: grid;
@@ -244,7 +218,7 @@ const blurb = (slug: string) => (summaries as Record<string, string>)[slug];
   .shero h1 {
     font-size: clamp(2.375rem, 1.7rem + 3.4vw, 4.5rem);
     line-height: 1.02;
-    max-width: 16ch;
+    max-width: 20ch;
   }
   .shero .lede {
     max-width: 50ch;
@@ -270,13 +244,14 @@ const blurb = (slug: string) => (summaries as Record<string, string>)[slug];
     }
   }
 
-  .strip {
-    border-top: var(--line-w) solid var(--line);
+  .photo {
+    margin: 0;
+    border-bottom: var(--line-w) solid var(--line);
     background: var(--plum-100);
   }
-  .strip__img {
+  .photo__img {
     width: 100%;
-    height: clamp(9rem, 4rem + 14vw, 19rem);
+    aspect-ratio: 1400 / 420;
     object-fit: cover;
   }
 
@@ -437,16 +412,5 @@ const blurb = (slug: string) => (summaries as Record<string, string>)[slug];
   .rel-h {
     font-size: var(--step-3);
     margin-bottom: var(--s-6);
-  }
-  .related {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: var(--s-5);
-  }
-  @media (min-width: 48rem) {
-    .related {
-      grid-template-columns: repeat(3, 1fr);
-    }
   }
 </style>

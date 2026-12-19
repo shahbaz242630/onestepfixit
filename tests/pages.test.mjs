@@ -24,7 +24,7 @@ const pages = [
 
 const read = (f) => readFileSync(join(DIST, f), 'utf8');
 const decode = (s) =>
-  s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const titles = new Set();
 
 for (const [path, file] of pages) {
