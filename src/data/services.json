@@ -1,0 +1,137 @@
+[
+  {
+    "id": 7,
+    "slug": "home-painting",
+    "name": "Home Painting",
+    "mode": "book",
+    "hasDetailsPage": true,
+    "legacyImage": "home-painting.jpg",
+    "order": 1
+  },
+  {
+    "id": 1,
+    "slug": "ac-cleaning",
+    "name": "AC Cleaning",
+    "mode": "book",
+    "hasDetailsPage": true,
+    "legacyImage": "ac-cleaning.jpg",
+    "order": 2
+  },
+  {
+    "id": 8,
+    "slug": "plumbing-and-electrician",
+    "name": "Plumbing & Electrician",
+    "mode": "book",
+    "hasDetailsPage": true,
+    "legacyImage": "plumbing-and-sanitary.jpg",
+    "order": 3
+  },
+  {
+    "id": 3,
+    "slug": "carpenter-and-handyman",
+    "name": "Carpenter & Handyman",
+    "mode": "book",
+    "hasDetailsPage": true,
+    "legacyImage": "carpentry.jpg",
+    "order": 4
+  },
+  {
+    "id": 9,
+    "slug": "kitchen-works",
+    "name": "Kitchen Works",
+    "mode": "quote",
+    "hasDetailsPage": true,
+    "legacyImage": "kitchen.jpg",
+    "order": 5
+  },
+  {
+    "id": 4,
+    "slug": "roof-waterproofing",
+    "name": "Roof Waterproofing",
+    "mode": "book",
+    "hasDetailsPage": true,
+    "legacyImage": "roof-waterproofing.jpg",
+    "order": 6
+  },
+  {
+    "id": 5,
+    "slug": "insulation-work",
+    "name": "Insulation Work",
+    "mode": "quote",
+    "hasDetailsPage": true,
+    "legacyImage": "insulation-work.jpg",
+    "order": 7
+  },
+  {
+    "id": 10,
+    "slug": "tiles-and-marbles",
+    "name": "Tiles & Marbles",
+    "mode": "quote",
+    "hasDetailsPage": true,
+    "legacyImage": "tiles-and-marbles.jpg",
+    "order": 8
+  },
+  {
+    "id": 6,
+    "slug": "wooden-flooring",
+    "name": "Wooden Flooring",
+    "mode": "quote",
+    "hasDetailsPage": true,
+    "legacyImage": "wooden-flooring.jpg",
+    "order": 9
+  },
+  {
+    "id": 13,
+    "slug": "garden-works",
+    "name": "Garden Works",
+    "mode": "quote",
+    "hasDetailsPage": true,
+    "legacyImage": "garden-works.jpg",
+    "order": 10
+  },
+  {
+    "id": 2,
+    "slug": "home-renovations",
+    "name": "Full Home Renovations",
+    "mode": "quote",
+    "hasDetailsPage": true,
+    "legacyImage": "home-renovations.jpg",
+    "order": 11
+  },
+  {
+    "id": 15,
+    "slug": "electric-water-heater",
+    "name": "Electric Water Heater",
+    "mode": "book",
+    "hasDetailsPage": true,
+    "legacyImage": "electric-water-heater.jpg",
+    "order": 12
+  },
+  {
+    "id": 11,
+    "slug": "corporate-clients",
+    "name": "Corporate Clients",
+    "mode": "quote",
+    "hasDetailsPage": true,
+    "legacyImage": "corporate-clients.jpg",
+    "order": 13
+  },
+  {
+    "id": 12,
+    "slug": "annual-maintenance-contract",
+    "name": "Annual Maintenance Contract",
+    "mode": "quote",
+    "hasDetailsPage": true,
+    "legacyImage": "annual-maintenance-contract.jpg",
+    "order": 14
+  },
+  {
+    "id": 14,
+    "slug": "emergency",
+    "name": "Emergency",
+    "mode": "book",
+    "hasDetailsPage": false,
+    "legacyImage": "",
+    "order": 15
+  }
+]
