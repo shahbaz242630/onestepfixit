@@ -1,0 +1,319 @@
+{
+  "$comment": "Single source of truth for online booking prices. Read by src/lib/pricing.ts (browser live price) and server/lib/Pricing.php (the amount actually charged). All money is integer fils (1 AED = 100 fils). Prices extracted from the old Laravel checkout (resources/views/checkout/step1.blade.php). Schema: see the header comment in src/lib/pricing.ts.",
+  "schemaVersion": 1,
+  "currency": "aed",
+  "vatBasisPoints": 500,
+  "vatLabel": "VAT 5%",
+  "bookingWindow": {
+    "maxDaysAhead": 60,
+    "defaultHours": { "from": "08:00", "to": "18:00" }
+  },
+  "services": {
+    "home-painting": {
+      "name": "Home Painting",
+      "mode": "book",
+      "note": "Prices cover labour and paint for an apartment. Villas get a free survey and a written quote.",
+      "fields": [
+        {
+          "name": "homeType",
+          "type": "choice",
+          "label": "Property type",
+          "default": "apartment",
+          "options": [
+            { "value": "apartment", "label": "Apartment" },
+            { "value": "villa", "label": "Villa", "quote": true, "hint": "Villas need a free survey first, then we send a fixed quote." }
+          ]
+        },
+        {
+          "name": "roomType",
+          "type": "choice",
+          "label": "Apartment type",
+          "default": "bedroom",
+          "when": { "homeType": "apartment" },
+          "options": [
+            { "value": "bedroom", "label": "Bedroom apartment" },
+            { "value": "studio", "label": "Studio" }
+          ]
+        },
+        {
+          "name": "rooms",
+          "type": "int",
+          "label": "Number of bedrooms",
+          "default": 1,
+          "min": 1,
+          "max": 10,
+          "presets": [1, 2, 3, 4],
+          "when": { "homeType": "apartment", "roomType": "bedroom" }
+        },
+        {
+          "name": "wallType",
+          "type": "choice",
+          "label": "Wall colours",
+          "default": "same",
+          "when": { "homeType": "apartment" },
+          "options": [
+            { "value": "same", "label": "Same colour on all walls" },
+            { "value": "different", "label": "Different colours" }
+          ]
+        },
+        {
+          "name": "ceiling",
+          "type": "bool",
+          "label": "Add ceiling painting",
+          "default": false,
+          "when": { "homeType": "apartment" }
+        }
+      ],
+      "lines": [
+        {
+          "type": "match",
+          "label": "Apartment painting",
+          "cases": [
+            { "if": { "roomType": "studio", "wallType": "same" }, "label": "Studio painting, same colour", "amountFils": 60000 },
+            { "if": { "roomType": "studio", "wallType": "different" }, "label": "Studio painting, different colours", "amountFils": 85000 },
+            { "if": { "roomType": "bedroom", "rooms": 1, "wallType": "same" }, "label": "1-bedroom painting, same colour", "amountFils": 85000 },
+            { "if": { "roomType": "bedroom", "rooms": 1, "wallType": "different" }, "label": "1-bedroom painting, different colours", "amountFils": 115000 },
+            { "if": { "roomType": "bedroom", "rooms": 2, "wallType": "same" }, "label": "2-bedroom painting, same colour", "amountFils": 110000 },
+            { "if": { "roomType": "bedroom", "rooms": 2, "wallType": "different" }, "label": "2-bedroom painting, different colours", "amountFils": 140000 },
+            { "if": { "roomType": "bedroom", "rooms": 3, "wallType": "same" }, "label": "3-bedroom painting, same colour", "amountFils": 150000 },
+            { "if": { "roomType": "bedroom", "rooms": 3, "wallType": "different" }, "label": "3-bedroom painting, different colours", "amountFils": 210000 },
+            { "if": { "roomType": "bedroom", "rooms": 4, "wallType": "same" }, "label": "4-bedroom painting, same colour", "amountFils": 195000 },
+            { "if": { "roomType": "bedroom", "rooms": 4, "wallType": "different" }, "label": "4-bedroom painting, different colours", "amountFils": 240000 },
+            {
+              "if": { "roomType": "bedroom" },
+              "label": "{rooms}-bedroom painting",
+              "linear": { "field": "rooms", "baseFils": 195000, "perUnitFils": 50000, "from": 4 }
+            }
+          ]
+        },
+        { "type": "flag", "field": "ceiling", "label": "Ceiling painting", "amountFils": 15000 }
+      ]
+    },
+    "ac-cleaning": {
+      "name": "AC Cleaning",
+      "mode": "book",
+      "fields": [
+        {
+          "name": "homeType",
+          "type": "choice",
+          "label": "Property type",
+          "default": "apartment",
+          "options": [
+            { "value": "apartment", "label": "Apartment" },
+            { "value": "villa", "label": "Villa" }
+          ]
+        },
+        {
+          "name": "units",
+          "type": "int",
+          "label": "Number of AC units",
+          "default": 1,
+          "min": 1,
+          "max": 30,
+          "presets": [1, 2, 3, 4]
+        },
+        { "name": "ductCleaning", "type": "bool", "label": "Add duct & deep cleaning (AED 210 per unit)", "default": false }
+      ],
+      "lines": [
+        { "type": "perUnit", "field": "units", "label": "AC cleaning, {units} × AED 250", "unitFils": 25000 },
+        { "type": "flag", "field": "ductCleaning", "label": "Duct & deep cleaning, {units} × AED 210", "amountFils": 21000, "multiplyBy": "units" }
+      ]
+    },
+    "plumbing-and-electrician": {
+      "name": "Plumbing & Electrician",
+      "mode": "book",
+      "note": "AED 150 per hour. You pay the first hour now; extra hours and materials are charged on site against the receipt.",
+      "fields": [
+        {
+          "name": "homeType",
+          "type": "choice",
+          "label": "Property type",
+          "default": "apartment",
+          "options": [
+            { "value": "apartment", "label": "Apartment" },
+            { "value": "villa", "label": "Villa" }
+          ]
+        },
+        {
+          "name": "trade",
+          "type": "choice",
+          "label": "Who do you need?",
+          "default": "plumber",
+          "options": [
+            { "value": "plumber", "label": "Plumber" },
+            { "value": "electrician", "label": "Electrician" }
+          ]
+        }
+      ],
+      "lines": [
+        { "type": "choice", "field": "trade", "label": "{trade}, first hour", "pricesFils": { "plumber": 15000, "electrician": 15000 } }
+      ]
+    },
+    "carpenter-and-handyman": {
+      "name": "Carpenter & Handyman",
+      "mode": "book",
+      "note": "AED 150 per hour. You pay the first hour now; extra hours and materials are charged on site against the receipt.",
+      "fields": [
+        {
+          "name": "homeType",
+          "type": "choice",
+          "label": "Property type",
+          "default": "apartment",
+          "options": [
+            { "value": "apartment", "label": "Apartment" },
+            { "value": "villa", "label": "Villa" }
+          ]
+        }
+      ],
+      "lines": [
+        { "type": "fixed", "label": "Carpenter / handyman, first hour", "amountFils": 15000 }
+      ]
+    },
+    "roof-waterproofing": {
+      "name": "Roof Waterproofing",
+      "mode": "book",
+      "note": "Villa roof waterproofing and pipe insulation with booster, clear roofs up to 425 m². Roofs with stones or an existing membrane need a free survey first.",
+      "fields": [
+        {
+          "name": "homeType",
+          "type": "choice",
+          "label": "Property type",
+          "default": "villa",
+          "options": [
+            { "value": "villa", "label": "Villa" },
+            { "value": "apartment", "label": "Apartment", "quote": true, "hint": "Apartment roofs need a free survey first, then we send a fixed quote." }
+          ]
+        },
+        {
+          "name": "roofType",
+          "type": "choice",
+          "label": "Roof condition",
+          "default": "plain",
+          "when": { "homeType": "villa" },
+          "options": [
+            { "value": "plain", "label": "Plain roof, no obstructions" },
+            { "value": "covered", "label": "Stones or existing waterproof membrane", "quote": true, "hint": "We need to survey this roof first, then we send a fixed quote." }
+          ]
+        }
+      ],
+      "lines": [
+        { "type": "fixed", "label": "Roof waterproofing and pipe insulation (clear roof up to 425 m²)", "amountFils": 1270000 }
+      ]
+    },
+    "electric-water-heater": {
+      "name": "Electric Water Heater",
+      "mode": "book",
+      "note": "Includes removal and disposal of the old heater, installation of the new one with all materials, a 5-year warranty, and ceiling paint touch-up if the leak damaged it.",
+      "fields": [
+        {
+          "name": "homeType",
+          "type": "choice",
+          "label": "Property type",
+          "default": "apartment",
+          "options": [
+            { "value": "apartment", "label": "Apartment" },
+            { "value": "villa", "label": "Villa" }
+          ]
+        },
+        {
+          "name": "size",
+          "type": "choice",
+          "label": "Water heater size",
+          "default": "50l",
+          "options": [
+            { "value": "50l", "label": "50 litres" },
+            { "value": "80l", "label": "80 litres" },
+            { "value": "100l", "label": "100 litres" }
+          ]
+        }
+      ],
+      "lines": [
+        { "type": "choice", "field": "size", "label": "Electric water heater {size}, supplied and installed", "pricesFils": { "50l": 160000, "80l": 210000, "100l": 280000 } }
+      ]
+    },
+    "emergency": {
+      "name": "Emergency",
+      "mode": "book",
+      "note": "Emergency calls 5 am to 11 pm. Response time 1 to 3 hours within Dubai; rain or road closures can make it longer.",
+      "notesRequired": true,
+      "notesLabel": "What is the emergency?",
+      "hours": { "from": "05:00", "to": "23:00" },
+      "fields": [
+        {
+          "name": "homeType",
+          "type": "choice",
+          "label": "Property type",
+          "default": "apartment",
+          "options": [
+            { "value": "apartment", "label": "Apartment" },
+            { "value": "villa", "label": "Villa" }
+          ]
+        }
+      ],
+      "lines": [
+        { "type": "fixed", "label": "Emergency call-out", "amountFils": 25000 }
+      ]
+    },
+    "kitchen-works": {
+      "name": "Kitchen Works",
+      "mode": "quote",
+      "fields": [
+        { "name": "homeType", "type": "choice", "label": "Property type", "default": "apartment", "options": [ { "value": "apartment", "label": "Apartment" }, { "value": "villa", "label": "Villa" } ] }
+      ],
+      "lines": []
+    },
+    "insulation-work": {
+      "name": "Insulation Work",
+      "mode": "quote",
+      "fields": [
+        { "name": "homeType", "type": "choice", "label": "Property type", "default": "apartment", "options": [ { "value": "apartment", "label": "Apartment" }, { "value": "villa", "label": "Villa" } ] }
+      ],
+      "lines": []
+    },
+    "tiles-and-marbles": {
+      "name": "Tiles & Marbles",
+      "mode": "quote",
+      "note": "Tile polishing, marble polishing, installation of tiles and marble, and removal of tiles and marble.",
+      "fields": [
+        { "name": "homeType", "type": "choice", "label": "Property type", "default": "apartment", "options": [ { "value": "apartment", "label": "Apartment" }, { "value": "villa", "label": "Villa" } ] }
+      ],
+      "lines": []
+    },
+    "wooden-flooring": {
+      "name": "Wooden Flooring",
+      "mode": "quote",
+      "fields": [
+        { "name": "homeType", "type": "choice", "label": "Property type", "default": "apartment", "options": [ { "value": "apartment", "label": "Apartment" }, { "value": "villa", "label": "Villa" } ] }
+      ],
+      "lines": []
+    },
+    "garden-works": {
+      "name": "Garden Works",
+      "mode": "quote",
+      "fields": [
+        { "name": "homeType", "type": "choice", "label": "Property type", "default": "villa", "options": [ { "value": "apartment", "label": "Apartment" }, { "value": "villa", "label": "Villa" } ] }
+      ],
+      "lines": []
+    },
+    "home-renovations": {
+      "name": "Full Home Renovations",
+      "mode": "quote",
+      "fields": [
+        { "name": "homeType", "type": "choice", "label": "Property type", "default": "apartment", "options": [ { "value": "apartment", "label": "Apartment" }, { "value": "villa", "label": "Villa" } ] }
+      ],
+      "lines": []
+    },
+    "corporate-clients": {
+      "name": "Corporate Clients",
+      "mode": "quote",
+      "fields": [],
+      "lines": []
+    },
+    "annual-maintenance-contract": {
+      "name": "Annual Maintenance Contract",
+      "mode": "quote",
+      "fields": [],
+      "lines": []
+    }
+  }
+}
