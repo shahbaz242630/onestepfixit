@@ -1,0 +1,60 @@
+{
+  "slug": "electric-water-heater",
+  "title": "Electric Water Heater Repair & Installation in Dubai",
+  "description": "Electric water heater installation, repair, maintenance and replacement in Dubai homes. No hot water or a leaking tank? Book a technician online or call us.",
+  "h1": "Electric Water Heater Repair & Installation in Dubai",
+  "lede": "We install, repair, maintain and replace electric water heaters in Dubai apartments and villas, and help you choose the right unit when it is time to upgrade.",
+  "intro": [
+    "When the water heater stops working, it affects showers, cooking and cleaning straight away. Our technicians diagnose the problem, carry out repairs where it makes sense, and tell you clearly when replacement is the better option.",
+    "If you are replacing an old unit or fitting a new one, we help you weigh up size, energy efficiency, space and budget. We work with storage tank, tankless and hybrid systems."
+  ],
+  "included": [
+    { "title": "Water heater installation", "text": "Fitting new electric water heaters and connecting them safely to your water and power supply." },
+    { "title": "Repairs", "text": "Diagnosing and fixing common problems such as no hot water, not enough hot water, leaks and tripping power." },
+    { "title": "Maintenance", "text": "Routine checks and servicing to help prevent leaks, sediment build-up and inefficient heating." },
+    { "title": "Replacement", "text": "Removing an old or failed unit and installing a suitable replacement." },
+    { "title": "Choosing the right unit", "text": "Advice on storage tank, tankless and hybrid models based on your household's hot water use, space and budget." }
+  ],
+  "signs": [
+    "No hot water, or hot water runs out much faster than before",
+    "Water is leaking from the tank, valve or pipes around the heater",
+    "The heater trips the circuit breaker or makes rumbling noises",
+    "Hot water looks rusty or discoloured",
+    "The unit is old and you are considering a replacement"
+  ],
+  "process": [
+    { "title": "Book or contact us", "text": "Book online, call or WhatsApp us and describe the problem or the unit you need installed." },
+    { "title": "Confirm the visit", "text": "We confirm the appointment time and any details we need, such as the type of heater and where it is installed." },
+    { "title": "Diagnosis and work", "text": "Our technician inspects the heater, explains what is needed and carries out the repair, servicing or installation." },
+    { "title": "Test and pay", "text": "We test that hot water is working properly with you, then settle payment. VAT at 5% applies." }
+  ],
+  "dubai": {
+    "heading": "Water heaters in Dubai homes",
+    "paragraphs": [
+      "Dubai's hard water leaves mineral scale and sediment inside water heaters over time. This can reduce heating efficiency, cause noise and contribute to leaks, so periodic maintenance helps a unit last longer.",
+      "Water heaters are often installed in tight spaces such as false ceilings, lofts or utility cupboards, particularly in apartments, which affects access and replacement. In summer, mains water can already be warm, so many households use their heater much more in the cooler months; it is a good idea to have it checked before winter."
+    ]
+  },
+  "faq": [
+    { "q": "Why is my water heater not producing hot water?", "a": "Common causes include a tripped breaker, a faulty heating element or thermostat, or a fault in the wiring. A technician needs to inspect the unit safely to find the cause." },
+    { "q": "Should I repair or replace my water heater?", "a": "If the fault is a part such as an element or thermostat, repair is often worthwhile. If the tank itself is leaking or corroded, replacement is usually the better option. We explain the options after inspecting it." },
+    { "q": "What type of water heater should I choose?", "a": "It depends on how much hot water your household uses, the space available and your budget. We can advise on storage tank, tankless and hybrid models." },
+    { "q": "Does hard water damage water heaters?", "a": "Hard water leaves scale and sediment in the tank and on heating elements, which can reduce efficiency and shorten the unit's life. Regular maintenance helps limit this." },
+    { "q": "How do I book a water heater technician?", "a": "Book online, call or WhatsApp us and describe the problem. We confirm a time and our technician comes to inspect and fix the heater. VAT at 5% applies." }
+  ],
+  "related": ["plumbing-and-electrician", "annual-maintenance-contract", "carpenter-and-handyman"],
+  "imageAlt": "Technician tightening a valve on a wall-mounted electric water heater",
+  "legacy": {
+    "title": "Electric Water Heater Dubai | One Step Fix It",
+    "description": "Reliable electric water heater services in Dubai. One Step Fix It ensures comfort. Call 050 369 9774 for fast repairs!"
+  },
+  "ownerConfirm": [
+    "Old copy says customers can choose from tankless, storage tank and hybrid models - confirm we supply/install all three types.",
+    "Old meta description promised 'fast repairs' (not used in new copy) - confirm if a response-time commitment exists."
+  ],
+  "todoOwner": [
+    "TODO(owner): Confirm whether we supply the replacement water heater units or install customer-supplied units.",
+    "TODO(owner): Add call-out/inspection fee or starting price if you want it shown.",
+    "TODO(owner): Add any warranty on repairs or installations."
+  ]
+}

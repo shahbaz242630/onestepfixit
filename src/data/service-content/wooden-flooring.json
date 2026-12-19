@@ -1,0 +1,58 @@
+{
+  "slug": "wooden-flooring",
+  "title": "Wooden Flooring Installation in Dubai | One Step Fix It",
+  "description": "Hardwood, engineered, laminate and parquet flooring installed in Dubai, plus sanding and refinishing of existing wood floors. Request a quote for your home.",
+  "h1": "Wooden Flooring Installation in Dubai",
+  "lede": "We install hardwood, engineered wood, laminate and parquet floors in Dubai homes, and sand and refinish existing wooden floors.",
+  "intro": [
+    "Wooden flooring adds warmth to a room and can be suited to different styles and budgets. We help you choose between solid hardwood, engineered wood, laminate and parquet, then handle the installation and finishing.",
+    "If you already have wood floors that look worn or scratched, sanding and refinishing can bring them back without a full replacement."
+  ],
+  "included": [
+    { "title": "Hardwood flooring installation", "text": "Fitting solid hardwood floors with careful preparation and finishing." },
+    { "title": "Engineered wood flooring", "text": "Installation of engineered wood, which has a real wood top layer over a more stable core." },
+    { "title": "Laminate flooring", "text": "Laminate floors for a wood look at a lower cost, suitable for many rooms." },
+    { "title": "Parquet flooring", "text": "Parquet floors laid in patterned layouts for a classic finish." },
+    { "title": "Floor sanding and refinishing", "text": "Sanding down worn or scratched wooden floors and applying a fresh finish." }
+  ],
+  "signs": [
+    "Your wooden floor is scratched, faded or has lost its finish",
+    "Boards are gapping, lifting or creaking",
+    "You want to replace old carpet or tiles with a wood-look floor",
+    "You are renovating and want a warmer feel in bedrooms or living areas"
+  ],
+  "process": [
+    { "title": "Tell us what you need", "text": "Call, WhatsApp or request a quote online with the rooms, approximate size and the type of flooring you have in mind." },
+    { "title": "Site visit and quote", "text": "We measure, check the existing floor and subfloor, discuss options and send a written quote. VAT at 5% applies." },
+    { "title": "Installation or refinishing", "text": "We prepare the subfloor, then install the new flooring or sand and refinish your existing floor as agreed." },
+    { "title": "Walk-through and handover", "text": "We check the finished floor with you, tidy up and settle payment, and explain how to care for it." }
+  ],
+  "dubai": {
+    "heading": "Wooden floors in Dubai's climate",
+    "paragraphs": [
+      "Wood reacts to heat and humidity. In Dubai, homes move between humid summer air outside and air-conditioned rooms inside, so leaving proper expansion gaps and letting flooring settle in the room before fitting helps avoid gaps and lifting later.",
+      "Fine dust and sand act like sandpaper on wooden floors, so door mats and regular dry cleaning help a finish last longer. In apartments, many buildings require management approval before flooring work starts and may have rules about working hours or sound insulation under floors, so it is worth checking with your building first."
+    ]
+  },
+  "faq": [
+    { "q": "Which is better for Dubai homes: hardwood, engineered wood or laminate?", "a": "It depends on the room, your budget and how much maintenance you want. Engineered wood is generally more stable than solid hardwood when temperature and humidity change, while laminate is a lower-cost wood-look option. We will talk through the options during the site visit." },
+    { "q": "Can you install wooden flooring over existing tiles?", "a": "Often it is possible, depending on the condition and level of the tiles and the height available at doors. We check this on site before recommending an approach." },
+    { "q": "Can my old wooden floor be sanded instead of replaced?", "a": "Solid hardwood and many engineered floors can be sanded and refinished. Laminate cannot be sanded, so damaged laminate boards usually need replacing." },
+    { "q": "Is wooden flooring suitable for bathrooms or kitchens?", "a": "Wood is generally not recommended for areas that get wet regularly, such as bathrooms. We can suggest suitable options for kitchens and other areas when we see the space." },
+    { "q": "How do I get a price?", "a": "Request a quote online, call or WhatsApp us with the rooms and the type of flooring you want. We confirm the measurements and send a written quote, with VAT at 5% applied." }
+  ],
+  "related": ["tiles-and-marbles", "carpenter-and-handyman", "home-renovations"],
+  "imageAlt": "Wood-effect floor boards being clicked into place during installation",
+  "legacy": {
+    "title": "Wooden Flooring Dubai | One Step Fix It",
+    "description": "Elegant wooden flooring in Dubai by One Step Fix It. Perfect for home renovations. Call 050 369 9774 for a free quote!"
+  },
+  "ownerConfirm": [
+    "Old meta description promised a 'free quote' (not used in new copy) - confirm if quotes/site visits are free so it can be stated."
+  ],
+  "todoOwner": [
+    "TODO(owner): Confirm whether we supply flooring materials or install customer-supplied materials.",
+    "TODO(owner): Add any workmanship warranty on flooring installation, if offered.",
+    "TODO(owner): Confirm whether we install over existing tiles (FAQ says 'often possible, checked on site')."
+  ]
+}

@@ -1,0 +1,55 @@
+---
+// DRAFT — owner review required before launch (TODO(owner)): legal entity name,
+// trade licence number, payment terms (deposits for quote jobs), workmanship warranty.
+import LegalPage from '../components/LegalPage.astro';
+import { mailHref, site } from '../lib/site';
+---
+
+<LegalPage
+  title="Terms & Conditions | One Step Fix It"
+  description="The terms that apply when you book, request a quote or pay for a One Step Fix It service in Dubai."
+  path="/terms"
+  heading="Terms and conditions"
+  updated="19 December 2026"
+>
+  <h2>About these terms</h2>
+  <p>
+    These terms apply when you book a service, accept a quote or pay {site.name} through this website, by phone or on
+    WhatsApp. By booking or paying you agree to them.
+  </p>
+
+  <h2>Bookings and quotes</h2>
+  <ul>
+    <li>Fixed-scope services can be booked and paid for online. The booking covers the work described on the service page.</li>
+    <li>Larger works are quoted first. A quote is based on what you tell us and what we see on site, and states what it includes.</li>
+    <li>If we find something on site that changes the job, we explain it and agree any extra cost with you before doing it.</li>
+  </ul>
+
+  <h2>Prices and payment</h2>
+  <p>
+    Prices are in {site.currency}. VAT at {Math.round(site.vatRate * 100)}% applies and is shown separately. Online card
+    payments are processed securely by Stripe.
+  </p>
+
+  <h2>Access, permits and your property</h2>
+  <ul>
+    <li>Please make sure we can access the property at the agreed time, with parking or a gate pass where needed.</li>
+    <li>Many buildings and communities require a work permit or approval before work starts. We’ll tell you what is usually needed; the permit itself is normally issued to the property owner or tenant.</li>
+    <li>Please move valuables and fragile items away from the work area.</li>
+  </ul>
+
+  <h2>Changes and cancellations</h2>
+  <p>See our <a href="/refund-policy">refund and cancellation policy</a>.</p>
+
+  <h2>Our responsibility</h2>
+  <p>
+    We carry out work with reasonable care and skill. If you are not happy with the work, tell us as soon as possible so
+    we can inspect it and put it right. Nothing in these terms limits rights you have under UAE consumer protection law.
+  </p>
+
+  <h2>Law</h2>
+  <p>These terms are governed by the laws of the Emirate of Dubai and the federal laws of the UAE.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about these terms: <a href={mailHref}>{site.email}</a>.</p>
+</LegalPage>

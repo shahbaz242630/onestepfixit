@@ -1,0 +1,107 @@
+{
+  "slug": "home-painting",
+  "title": "Home & Villa Painting in Dubai | One Step Fix It",
+  "description": "Interior, exterior and villa painting in Dubai, plus wallpaper fitting and removal. Tell us about your rooms and book a painter online, by call or WhatsApp.",
+  "h1": "Home Painting Services in Dubai",
+  "lede": "We paint apartments and villas in Dubai, inside and out, from single rooms and ceilings to full exteriors, and we also fit and remove wallpaper.",
+  "intro": [
+    "Fresh paint protects your walls as well as changing how a room feels. Whether you are refreshing one bedroom, repainting a whole apartment before moving in or out, or redoing the outside of a villa, our painters prepare the surfaces properly and leave the space clean when they finish.",
+    "If you are still deciding on colours or finishes, tell us what you have in mind. We can talk you through the options for each room and for exterior walls, so you can choose with confidence before any work starts."
+  ],
+  "included": [
+    {
+      "title": "Interior wall and ceiling painting",
+      "text": "Bedrooms, living areas, hallways and ceilings in apartments and villas, with surfaces prepared before painting."
+    },
+    {
+      "title": "Exterior house painting",
+      "text": "Repainting outside walls with paints suited to strong sun, so the colour holds up better over time."
+    },
+    {
+      "title": "Villa painting",
+      "text": "Full or partial villa repaints, inside and out, with extra care on exterior walls that take the most sun."
+    },
+    {
+      "title": "Wallpaper installation",
+      "text": "Hanging new wallpaper neatly, with the wall prepared so the paper sits flat."
+    },
+    {
+      "title": "Wallpaper removal and repainting",
+      "text": "Taking old wallpaper off and painting the wall underneath, if you would rather have a painted finish."
+    },
+    {
+      "title": "Colour and finish advice",
+      "text": "Help choosing colours and paint types for each room before the job begins."
+    }
+  ],
+  "signs": [
+    "Walls are faded, marked or patchy after years of use",
+    "You are moving in or out and want the walls back to a clean, even finish",
+    "Exterior paint on your villa has faded or is flaking in the sun",
+    "Old wallpaper is peeling or you want to change it",
+    "You are renovating and want rooms painted to match a new look"
+  ],
+  "process": [
+    {
+      "title": "Tell us about the job",
+      "text": "Book online, call or WhatsApp us with the rooms or walls you want painted. Photos help us understand the size and condition of the surfaces."
+    },
+    {
+      "title": "We confirm scope, colours and timing",
+      "text": "We agree what will be painted, the colours and finish, and a date that suits you and your building."
+    },
+    {
+      "title": "Our painters prepare and paint",
+      "text": "Furniture and floors are covered, surfaces are prepared, and the painting is done room by room."
+    },
+    {
+      "title": "Walk-through and payment",
+      "text": "We check the finished walls with you before we leave, then you pay for the agreed work. VAT at 5% applies."
+    }
+  ],
+  "dubai": {
+    "heading": "Painting homes in Dubai's climate",
+    "paragraphs": [
+      "Dubai's strong sun is hard on exterior paint. South- and west-facing walls fade faster than those in shade, and dust settles on outside surfaces, so good preparation and a paint made for exterior use matter more here than in milder climates.",
+      "Indoors, humidity and air conditioning can leave damp patches or marks around windows and AC units. In apartments and gated communities, building management often sets working hours and may ask for approval before painters arrive, especially for exterior or shared areas, so it helps to check with them early."
+    ]
+  },
+  "faq": [
+    {
+      "q": "Do you paint both apartments and villas?",
+      "a": "Yes. We paint apartments and villas in Dubai, including interior walls, ceilings and villa exteriors."
+    },
+    {
+      "q": "Can you help me choose colours?",
+      "a": "Yes. Tell us how you use each room and the look you want, and we will suggest colours and finishes before work starts. The final choice is always yours."
+    },
+    {
+      "q": "Do I need permission from my building before painting?",
+      "a": "Many buildings and communities require tenants or owners to notify building management or get approval before contractors start, and some set fixed working hours. We recommend checking with your building management before the date is booked."
+    },
+    {
+      "q": "Do you remove wallpaper as well as install it?",
+      "a": "Yes. We can hang new wallpaper, or take old wallpaper down and paint the wall underneath instead."
+    },
+    {
+      "q": "How is the price worked out?",
+      "a": "It depends on the number and size of rooms, the condition of the walls and whether exterior work is included. Send us details or photos by WhatsApp or book online and we will confirm the price before work starts. VAT at 5% applies."
+    }
+  ],
+  "related": ["home-renovations", "carpenter-and-handyman", "roof-waterproofing"],
+  "imageAlt": "Smiling painter in a hard hat holding up a paint roller",
+  "legacy": {
+    "title": "Home Painting Dubai | One Step Fix It",
+    "description": "Professional home painting in Dubai by One Step Fix It. Quality finishes for your renovation. Call 050 369 9774 for a free quote!"
+  },
+  "ownerConfirm": [
+    "Wallpaper installation and removal is offered (from old page)",
+    "Old page promised projects are 'finished within the committed time' — not used in visible copy; confirm if you want a timing commitment stated",
+    "Old meta description offered a 'free quote' — confirm whether painting quotes are free before we say so"
+  ],
+  "todoOwner": [
+    "TODO(owner): Which paint brands/types do you normally use (interior and exterior)? We can mention them once confirmed.",
+    "TODO(owner): Is paint included in the price or supplied separately? Is there any warranty on painting work?",
+    "TODO(owner): Typical time to paint a room / a 1–2 bedroom apartment / a villa exterior, if you want to share it."
+  ]
+}

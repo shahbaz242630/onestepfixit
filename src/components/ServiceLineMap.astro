@@ -1,0 +1,208 @@
+---
+// Services drawn as stations on lines (a line map, not a card grid).
+// Default: two named lines — the amber "Book online" line and the plum "Quote first" line.
+// With `slugs`, draws one short line of just those services (e.g. related services).
+import Icon from './Icon.astro';
+import summaries from '../data/service-summaries.json';
+import { detailServices, detailsPath, type Service } from '../lib/site';
+
+interface Props {
+  slugs?: string[];
+  /** heading level for line names; stop names use the next level down */
+  headingLevel?: 'h3' | 'h4';
+}
+const { slugs, headingLevel = 'h3' } = Astro.props;
+const LineTag = headingLevel;
+const StopTag = slugs ? headingLevel : 'h4';
+const blurb = (slug: string) => (summaries as Record<string, string>)[slug] ?? '';
+
+type Line = { name?: string; note?: string; tone: 'book' | 'quote'; stops: Service[] };
+const lines: Line[] = slugs
+  ? [
+      {
+        tone: 'quote',
+        stops: slugs.map((s) => detailServices.find((d) => d.slug === s)).filter((s): s is Service => !!s),
+      },
+    ]
+  : [
+      {
+        name: 'Book online',
+        note: 'Fixed jobs you can book straight away',
+        tone: 'book',
+        stops: detailServices.filter((s) => s.mode === 'book'),
+      },
+      {
+        name: 'Quote first',
+        note: 'Bigger works we look at and quote before starting',
+        tone: 'quote',
+        stops: detailServices.filter((s) => s.mode === 'quote'),
+      },
+    ];
+---
+
+<div class:list={['linemap', { 'linemap--single': !!slugs }]}>
+  {
+    lines.map((line) => (
+      <div class:list={['line', `line--${line.tone}`]}>
+        {line.name && (
+          <div class="line__head">
+            <LineTag class="line__name">{line.name}</LineTag>
+            <p class="line__note">{line.note}</p>
+          </div>
+        )}
+        <ul class="line__stops">
+          {line.stops.map((s) => (
+            <li>
+              <a href={detailsPath(s.slug)} class="stop">
+                <span class="stop__body">
+                  <StopTag class="stop__name">{s.name}</StopTag>
+                  <span class="stop__blurb">{blurb(s.slug)}</span>
+                </span>
+                <Icon name="arrow" class="stop__arrow" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .linemap {
+    display: grid;
+    gap: var(--s-7);
+  }
+  .line {
+    --c: var(--plum-800);
+    --st: 22px;
+  }
+  .line--book {
+    --c: var(--line);
+  }
+  .line__head {
+    position: relative;
+    display: grid;
+    gap: var(--s-1);
+    margin-bottom: var(--s-3);
+    padding-left: calc(var(--st) + 1.1rem);
+  }
+  /* route badge in the line's colour */
+  .line__head::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.2rem;
+    width: var(--st);
+    height: 1.6rem;
+    border-radius: 4px;
+    background: var(--c);
+  }
+  .line__name {
+    font-size: var(--step-2);
+    line-height: 1.1;
+    color: var(--plum-800);
+  }
+  .line__note {
+    color: var(--ink-2);
+    font-size: var(--step--1);
+  }
+  .line__stops {
+    list-style: none;
+    padding: 0;
+  }
+  .line__stops li {
+    position: relative;
+    padding-left: calc(var(--st) + 1.1rem);
+  }
+  .line__stops li::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--st) / 2 - var(--line-w) / 2);
+    top: 0;
+    bottom: 0;
+    width: var(--line-w);
+    background: var(--c);
+  }
+  .line__stops li:first-child::before {
+    top: 1.75rem;
+  }
+  .line__stops li:last-child::before {
+    bottom: auto;
+    height: 1.75rem;
+  }
+  .line__stops li:only-child::before {
+    display: none;
+  }
+  .line__stops li::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.05rem;
+    width: var(--st);
+    height: var(--st);
+    border-radius: 50%;
+    background: #fff;
+    border: 5px solid var(--c);
+    box-sizing: border-box;
+    transition: transform 0.25s var(--ease-out);
+  }
+  /* terminus: the last stop is a solid station */
+  .line__stops li:last-child::after {
+    background: var(--c);
+  }
+  .line__stops li:has(.stop:hover)::after,
+  .line__stops li:has(.stop:focus-visible)::after {
+    transform: scale(1.2);
+  }
+  .stop {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding: 1rem 0.75rem 1rem 0.5rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.2s var(--ease-out);
+  }
+  .stop:hover {
+    background: var(--plum-50);
+    color: var(--ink);
+  }
+  .stop__body {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .stop__name {
+    font-size: var(--step-1);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--plum-800);
+  }
+  .stop__blurb {
+    color: var(--ink-2);
+    font-size: var(--step--1);
+    line-height: 1.45;
+  }
+  .stop :global(.stop__arrow) {
+    flex: none;
+    margin-top: 0.15rem;
+    color: var(--plum-700);
+    transition: transform 0.25s var(--ease-out);
+  }
+  .stop:hover :global(.stop__arrow) {
+    transform: translateX(4px);
+  }
+  @media (min-width: 48rem) {
+    .linemap {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+    .linemap--single {
+      grid-template-columns: 1fr;
+      max-width: 44rem;
+    }
+  }
+</style>

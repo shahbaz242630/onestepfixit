@@ -1,16 +1,376 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactRoute from '../components/ContactRoute.astro';
+import ServiceLineMap from '../components/ServiceLineMap.astro';
+import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
+import ReviewsWidget from '../components/ReviewsWidget.astro';
+import { businessSchema } from '../lib/schema';
+import { detailServices, hoursLabel, mailHref, site, telHref, waHref } from '../lib/site';
+
+const title = 'Handyman & Home Maintenance in Dubai | One Step Fix It';
+const description =
+  'AC cleaning, plumbing, electrical, painting, carpentry and renovations for Dubai apartments and villas. Call, WhatsApp or book online.';
+
+const steps = [
+  {
+    title: 'Tell us what needs fixing',
+    text: 'Call, send a WhatsApp with a photo, or book online. A short description is enough to start.',
+  },
+  {
+    title: 'We confirm the job and a time',
+    text: 'We check the details with you, agree what will be done and set a visit that suits you.',
+  },
+  {
+    title: 'A technician comes to you',
+    text: 'The right person for the trade arrives at your apartment, villa or office in Dubai and does the work.',
+  },
+  {
+    title: 'Check it together',
+    text: 'Before we leave, we show you what was done. If something is not right, tell us straight away.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Which parts of Dubai do you cover?',
+    a: `We work across ${site.areaServed}, in apartments, villas and offices. Tell us your community or building when you get in touch and we will confirm the visit.`,
+  },
+  {
+    q: 'How do I book a job?',
+    a: 'For fixed jobs such as AC cleaning, painting or plumbing you can book online from the service page. For larger works such as kitchens, flooring or renovations, request a quote. You can also call or WhatsApp us for anything.',
+  },
+  {
+    q: 'Can I send photos before you visit?',
+    a: 'Yes. A photo or short video on WhatsApp helps us understand the problem and send the right technician with the right parts.',
+  },
+  {
+    q: 'What are your working hours?',
+    a: `${hoursLabel}. Message us on WhatsApp at any time and we will reply during working hours.`,
+  },
+  {
+    q: 'Do your prices include VAT?',
+    a: `Prices are in ${site.currency}. VAT at ${Math.round(site.vatRate * 100)}% applies and is shown separately before you pay.`,
+  },
+];
+
+const reasons = [
+  {
+    title: `${detailServices.length} trades, one contact`,
+    text: 'AC, plumbing, electrical, painting, carpentry, flooring, waterproofing and full renovations. You don’t need a different company for every job.',
+  },
+  {
+    title: 'Book small jobs, quote big ones',
+    text: 'Routine work can be booked online in a few steps. Bigger projects get a proper look and a written quote first.',
+  },
+  {
+    title: 'Talk to a person',
+    text: 'Call or WhatsApp and you reach our team directly. Send a photo and we’ll tell you what the job needs.',
+  },
+  {
+    title: 'Built for Dubai homes',
+    text: 'Heat, dust and humidity are hard on ACs, roofs and paintwork. We plan the work around them and around your building’s rules.',
+  },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title={title} description={description} path="/" schema={[businessSchema()]}>
+  <!-- Hero: the route is the first viewport -->
+  <section class="hero on-plum">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <h1>Home repairs in Dubai, sorted in one step.</h1>
+        <p class="lede">
+          AC cleaning, plumbing, electrical, painting, carpentry and renovations for apartments and villas. Call,
+          WhatsApp or book online, and we come to you.
+        </p>
+        <p class="hero__hours"><Icon name="clock" size={20} />{hoursLabel}</p>
+      </div>
+      <div class="hero__route">
+        <ContactRoute bookHref="#services" bookLabel="Book online" bookNote="Choose a service below" extend />
+      </div>
+    </div>
+  </section>
+
+  <!-- Services as a line map -->
+  <section class="section" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="services-h">What we fix</h2>
+        <p>Pick a service to see what’s included, how the visit works and the questions people usually ask.</p>
+      </div>
+      <ServiceLineMap />
+      <p class="emergency">
+        Something urgent, like a burst pipe or no power? <a href={telHref}>Call {site.phoneDisplay}</a> or
+        <a href={waHref('Hi One Step Fix It, I have an urgent problem at home.')} target="_blank" rel="noopener"
+          >WhatsApp us</a
+        > and tell us what’s happening.
+      </p>
+    </div>
+  </section>
+
+  <!-- How it works: four stations -->
+  <section class="section section--tint" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-h">How a job works</h2>
+        <p>The same four stops for a dripping tap or a full villa repaint.</p>
+      </div>
+      <ol class="route route--h route--plum how">
+        {
+          steps.map((s) => (
+            <li>
+              <span class="route__title">{s.title}</span>
+              <span class="route__text">{s.text}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Why us: plain reasons, no invented stats -->
+  <section class="section why on-plum" aria-labelledby="why-h">
+    <div class="wrap why__grid">
+      <div class="why__head">
+        <h2 id="why-h">Why people call us</h2>
+        <p class="lede">One company that picks up the phone, turns up and does the job properly.</p>
+      </div>
+      <ul class="why__list">
+        {
+          reasons.map((r) => (
+            <li>
+              <h3>{r.title}</h3>
+              <p>{r.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Real Google reviews (Elfsight widget, below the fold) -->
+  <section class="section" aria-labelledby="reviews-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="reviews-h">What customers say</h2>
+        <p>Reviews from our Google Business Profile, written by customers.</p>
+      </div>
+      <ReviewsWidget appId="80129dc0-16b8-45a4-9991-b7a4521c6673" />
+    </div>
+  </section>
+
+  <!-- Areas summary in prose -->
+  <section class="section section--tint" aria-labelledby="areas-h">
+    <div class="wrap areas">
+      <h2 id="areas-h">Across Dubai, wherever you live</h2>
+      <div class="prose">
+        <p>
+          We work in apartment towers, townhouses and villas across {site.areaServed}, as well as offices and shops.
+          Apartment jobs often need a work permit or access arranged with building management, and villa communities
+          have their own rules for contractors. Tell us where you are and we’ll plan the visit around them.
+        </p>
+        <p><a href="/areas">How we cover Dubai <Icon name="arrow" size={18} class="inline-icon" /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faq-h">Questions we get asked</h2>
+      </div>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section section--tint" aria-labelledby="contact-h">
+    <div class="wrap contact">
+      <div>
+        <h2 id="contact-h">Get in touch</h2>
+        <p class="lede">The quickest way is WhatsApp: send a photo and a line about the problem.</p>
+        <dl class="contact__list">
+          <div><dt>Phone</dt><dd><a href={telHref}>{site.phoneDisplay}</a></dd></div>
+          <div><dt>Email</dt><dd><a href={mailHref}>{site.email}</a></dd></div>
+          <div><dt>Hours</dt><dd>{hoursLabel}</dd></div>
+          <div><dt>Area</dt><dd>All of {site.areaServed}; we come to you</dd></div>
+        </dl>
+      </div>
+      <div class="contact__route">
+        <ContactRoute tone="light" bookHref="#services" bookLabel="Book online" bookNote="Choose a service above" />
+        <p class="contact__form"><a href="/contact-us">Prefer a form? Send us a message</a></p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(2.25rem, 1.5rem + 4vw, 6rem) clamp(2.5rem, 2rem + 4vw, 6rem);
+    border-bottom: var(--line-w) solid var(--line);
+  }
+  .hero__grid {
+    position: relative;
+    display: grid;
+    gap: var(--s-6);
+    align-items: center;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 1.6rem + 4.4vw, 5.25rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    max-width: 13ch;
+  }
+  .hero .lede {
+    margin-top: var(--s-4);
+  }
+  .hero__hours {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: var(--s-5);
+    font-weight: 600;
+    color: var(--ink-on-plum-2);
+  }
+  .hero__hours :global(svg) {
+    color: var(--line);
+  }
+  @media (min-width: 60rem) {
+    .hero__grid {
+      grid-template-columns: 1.25fr 1fr;
+      gap: var(--s-8);
+    }
+    .hero__route {
+      justify-self: end;
+      width: 100%;
+      max-width: 26rem;
+    }
+  }
+
+  .emergency {
+    margin-top: var(--s-6);
+    padding: var(--s-4) var(--s-5);
+    background: var(--plum-50);
+    border-radius: var(--radius);
+    max-width: 52rem;
+  }
+  .emergency a {
+    font-weight: 600;
+  }
+
+  .how {
+    margin-top: var(--s-2);
+  }
+  .how :global(.route__title) {
+    color: var(--plum-800);
+  }
+
+  .why__grid {
+    display: grid;
+    gap: var(--s-7);
+  }
+  .why__head h2 {
+    font-size: var(--step-4);
+  }
+  .why__head .lede {
+    margin-top: var(--s-4);
+  }
+  .why__list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0;
+  }
+  .why__list li {
+    padding-block: var(--s-5);
+    border-top: 2px solid rgb(255 255 255 / 0.16);
+  }
+  .why__list li:first-child {
+    border-top-color: var(--line);
+  }
+  .why__list h3 {
+    font-size: var(--step-2);
+  }
+  .why__list p {
+    margin-top: var(--s-2);
+    color: var(--ink-on-plum-2);
+    max-width: 52ch;
+  }
+  @media (min-width: 56rem) {
+    .why__grid {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: var(--s-8);
+    }
+    .why__head {
+      position: sticky;
+      top: calc(var(--header-h) + var(--s-6));
+      align-self: start;
+    }
+  }
+
+  .areas {
+    display: grid;
+    gap: var(--s-5);
+  }
+  .areas h2 {
+    font-size: var(--step-3);
+    max-width: 22ch;
+  }
+  .areas a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    font-weight: 600;
+  }
+  @media (min-width: 56rem) {
+    .areas {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: var(--s-8);
+    }
+  }
+
+  .contact {
+    display: grid;
+    gap: var(--s-7);
+  }
+  .contact h2 {
+    font-size: var(--step-4);
+  }
+  .contact .lede {
+    margin-top: var(--s-4);
+  }
+  .contact__list {
+    display: grid;
+    gap: var(--s-3);
+    margin-top: var(--s-6);
+  }
+  .contact__list div {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: var(--s-4);
+    padding-bottom: var(--s-3);
+    border-bottom: 1px solid var(--rule);
+  }
+  .contact__list dt {
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .contact__list dd a {
+    font-weight: 600;
+  }
+  .contact__form {
+    margin-top: var(--s-5);
+    padding-left: 2.5rem;
+  }
+  @media (min-width: 56rem) {
+    .contact {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s-8);
+      align-items: center;
+    }
+  }
+</style>
