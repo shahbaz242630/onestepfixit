@@ -65,7 +65,7 @@ const inServices = path.endsWith('/details') || path.includes('/checkout/');
       <a class="btn btn--ghost btn--sm call" href={telHref}>
         <Icon name="phone" /><span class="call__num">{site.phoneDisplay}</span><span class="call__short">Call</span>
       </a>
-      <a class="btn btn--sm wa" href={waHref(waText)} target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+      <a class="btn btn--sm wa" href={waHref(waText)} target="_blank" rel="noopener">
         <Icon name="whatsapp" /><span>WhatsApp</span>
       </a>
     </div>
@@ -101,7 +101,7 @@ const inServices = path.endsWith('/details') || path.includes('/checkout/');
         </ul>
         <div class="menu__ctas">
           <a class="btn btn--line" href={telHref}><Icon name="phone" />Call {site.phoneDisplay}</a>
-          <a class="btn" href={waHref(waText)} target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+          <a class="btn" href={waHref(waText)} target="_blank" rel="noopener"
             ><Icon name="whatsapp" />WhatsApp</a
           >
         </div>

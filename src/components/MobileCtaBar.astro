@@ -14,7 +14,7 @@ const { bookHref, bookLabel, waText } = Astro.props;
 
 <nav class="cta-bar" aria-label="Quick contact">
   <a href={telHref} class="cta-bar__item"><Icon name="phone" /><span>Call</span></a>
-  <a href={waHref(waText)} class="cta-bar__item cta-bar__item--wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+  <a href={waHref(waText)} class="cta-bar__item cta-bar__item--wa" target="_blank" rel="noopener"
     ><Icon name="whatsapp" /><span>WhatsApp</span></a
   >
   <a href={bookHref} class="cta-bar__item cta-bar__item--book"><Icon name="calendar" /><span>{bookLabel}</span></a>

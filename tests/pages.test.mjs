@@ -83,7 +83,15 @@ test('WhatsApp + call links on every page, built from site.json (wa.me digits on
     assert.ok(html.includes(`href="https://wa.me/${digits}?text=`), `${path}: WhatsApp link`);
     assert.ok(html.includes(`href="tel:${site.phone}"`), `${path}: tel link`);
     assert.doesNotMatch(html, /wa\.me\/\+/, `${path}: wa.me must not contain '+'`);
-    assert.match(html, /aria-label="Chat on WhatsApp"/);
+    // Every WhatsApp link must have an accessible name that mentions WhatsApp
+    // (visible text, or an aria-label that starts with the visible text).
+    for (const m of html.matchAll(/<a\b[^>]*href="https:\/\/wa\.me\/[^"]*"[^>]*>([\s\S]*?)<\/a>/g)) {
+      const tag = m[0].slice(0, m[0].indexOf('>') + 1);
+      const text = m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      const label = (tag.match(/aria-label="([^"]*)"/) || [])[1];
+      assert.ok(/whatsapp/i.test(label ?? text), `${path}: WhatsApp link needs a name mentioning WhatsApp`);
+      if (label) assert.ok(label.startsWith(text), `${path}: aria-label must start with visible text`);
+    }
   }
 });
 

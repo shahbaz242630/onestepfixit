@@ -169,7 +169,7 @@ const bookNote = primary ? primary.name : 'Choose a service';
         <p class="side__text">Send us a photo on WhatsApp or call. We’ll tell you what the job needs.</p>
         <div class="side__btns">
           <a class="btn btn--line" href={telHref}><Icon name="phone" />Call {site.phoneDisplay}</a>
-          <a class="btn" href={waHref(waText)} target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><Icon name="whatsapp" />WhatsApp</a>
+          <a class="btn" href={waHref(waText)} target="_blank" rel="noopener"><Icon name="whatsapp" />WhatsApp</a>
           {
             primary && (
               <a class="btn btn--ghost" href={bookHref}>
