@@ -131,7 +131,14 @@ function normaliseHtml(html, post) {
   // headings: bold inside a heading is redundant
   h = h.replace(/<(h[1-6])>([\s\S]*?)<\/\1>/gi, (_, tag, inner) => `<${tag}>${inner.replace(/<\/?strong>/gi, '')}</${tag}>`);
   // duplicate H1 (same as title) → drop. Tag-stripped text is only compared, never output.
-  const plain = (s) => clean(s.replace(/<[^>]*>/g, '').replace(/[<>]/g, '')).toLowerCase();
+  const plain = (s) => {
+    let prev;
+    do {
+      prev = s;
+      s = s.replace(/<[^>]*>/g, '');
+    } while (s !== prev);
+    return clean(s).toLowerCase();
+  };
   h = h.replace(/<h1>([\s\S]*?)<\/h1>/gi, (m, inner) => (plain(inner) === plain(post.name) ? '' : m));
   // <br> spam: collapse runs, drop at start/end of blocks
   h = h.replace(/(<br\s*\/?>\s*){2,}/gi, '<br>');
