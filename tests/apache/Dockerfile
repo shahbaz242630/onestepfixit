@@ -13,6 +13,7 @@ RUN sed -i \
       conf/httpd.conf \
  && echo 'Include conf/extra/site-test.conf' >> conf/httpd.conf \
  && openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj '/CN=onestepfixit.ae' \
+      -addext 'subjectAltName=DNS:onestepfixit.ae,DNS:www.onestepfixit.ae,DNS:onestepfixit.com,DNS:www.onestepfixit.com' \
       -keyout conf/test.key -out conf/test.crt 2>/dev/null
 
 COPY site-test.conf conf/extra/site-test.conf

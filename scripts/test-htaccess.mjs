@@ -73,7 +73,7 @@ function request(url, { method = 'GET', headers = {} } = {}) {
     opts.port = isHttps ? target.httpsPort : target.httpPort;
     opts.headers.Host = u.host;
     opts.servername = u.hostname;
-    opts.rejectUnauthorized = false; // self-signed test certificate
+    opts.ca = target.ca; // the test container's own self-signed certificate (verified, not ignored)
   }
   return new Promise((resolvePromise, reject) => {
     const req = (isHttps ? https : http).request(opts, (res) => {
@@ -224,11 +224,11 @@ async function securityChecks() {
   check(/script-src 'self';/.test(strictCsp) && !/unsafe-inline|elfsight/.test(strictCsp),
     `normal page CSP must be strict (no unsafe-inline, no Elfsight): ${strictCsp}`);
   const homeCsp = home.headers['content-security-policy'] || '';
-  check(/static\.elfsight\.com/.test(homeCsp), `homepage CSP must allow the Elfsight widget: ${homeCsp}`);
+  check(homeCsp.includes('https://static.elfsight.com '), `homepage CSP must allow the Elfsight widget: ${homeCsp}`);
   check((home.headers['content-security-policy'] || '').split(',').length === 1, 'homepage has more than one CSP header');
   if (!target.live || existsSync(pathToDistFile('/reviews', DIST))) {
     const reviews = await request(`${ORIGIN}/reviews`);
-    if (reviews.status === 200) check(/static\.elfsight\.com/.test(reviews.headers['content-security-policy'] || ''), '/reviews CSP must allow Elfsight');
+    if (reviews.status === 200) check((reviews.headers['content-security-policy'] || '').includes('https://static.elfsight.com '), '/reviews CSP must allow Elfsight');
   }
   headerChecks(await request(`${ORIGIN}/does-not-exist`), '404 response');
   headerChecks(await request(`http://www.${HOST}/${target.live ? 'about-us' : '__fx-page'}`), '301 response');
@@ -287,6 +287,8 @@ export function stageSite(extraFiles = FIXTURES) {
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, content);
   }
+  // mkdtemp is 0700; Apache in the container runs as another user and must read it.
+  if (process.platform !== 'win32') execFileSync('chmod', ['-R', 'a+rX', dir]);
   return dir;
 }
 
@@ -300,7 +302,7 @@ export async function startApache(dir, name = CONTAINER) {
   docker(['run', '-d', '--rm', '--name', name, '-p', '127.0.0.1::80', '-p', '127.0.0.1::443',
     '-v', `${dir}:/usr/local/apache2/htdocs:ro`, IMAGE_TAG]);
   const port = (p) => Number(docker(['port', name, `${p}/tcp`]).split('\n')[0].split(':').pop());
-  const t = { httpPort: port(80), httpsPort: port(443) };
+  const t = { httpPort: port(80), httpsPort: port(443), ca: docker(['exec', name, 'cat', '/usr/local/apache2/conf/test.crt']) };
   for (let i = 0; i < 50; i++) {
     try {
       await new Promise((ok, bad) => http.get({ host: '127.0.0.1', port: t.httpPort, path: '/robots.txt', timeout: 1000 }, (res) => { res.resume(); ok(); }).on('error', bad));

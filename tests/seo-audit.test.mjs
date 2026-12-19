@@ -111,7 +111,7 @@ test('JSON-LD parses and contains no self-serving AggregateRating/Review', () =>
       let data;
       try { data = JSON.parse(s.body); } catch (e) { p.add(`${page.path}: JSON-LD #${i + 1} does not parse: ${e.message}`); continue; }
       walkLd(data, '$', page.path);
-      if (/onestepfixit\.com/i.test(s.body.replace(/[\w.+-]+@onestepfixit\.com/gi, ''))) p.add(`${page.path}: JSON-LD #${i + 1} references onestepfixit.com`);
+      if (s.body.replace(/[\w.+-]+@onestepfixit\.com/gi, '').toLowerCase().includes('onestepfixit.com')) p.add(`${page.path}: JSON-LD #${i + 1} references onestepfixit.com`);
     }
   }
   assert.equal(p.list.length, 0, p.message('Structured data problems'));

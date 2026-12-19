@@ -10,7 +10,7 @@
 // and they never load in this offline check anyway.
 
 import { createServer } from 'node:http';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
@@ -24,6 +24,9 @@ const TYPES = {
   '.xml': 'application/xml',
 };
 
+// One read, no exists/stat-then-read race; directories and missing files → null.
+const readOrNull = (file) => { try { return readFileSync(file); } catch { return null; } };
+
 export function serveDist(port = 0) {
   const server = createServer((req, res) => {
     const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
@@ -31,13 +34,15 @@ export function serveDist(port = 0) {
     const candidates = path === '/' ? ['index.html'] : [safe, `${safe}.html`];
     for (const c of candidates) {
       const file = join(DIST, c);
-      if (resolve(file).startsWith(resolve(DIST) + sep) && existsSync(file) && statSync(file).isFile()) {
+      if (!resolve(file).startsWith(resolve(DIST) + sep)) continue;
+      const body = readOrNull(file);
+      if (body) {
         res.writeHead(200, { 'Content-Type': TYPES[extname(file)] || 'application/octet-stream' });
-        return res.end(readFileSync(file));
+        return res.end(body);
       }
     }
     res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-    res.end(existsSync(join(DIST, '404.html')) ? readFileSync(join(DIST, '404.html')) : 'not found');
+    res.end(readOrNull(join(DIST, '404.html')) ?? 'not found');
   });
   return new Promise((ok) => server.listen(port, '127.0.0.1', () => ok(server)));
 }

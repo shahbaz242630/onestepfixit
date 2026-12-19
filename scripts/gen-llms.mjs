@@ -9,7 +9,7 @@
 //   node scripts/gen-llms.mjs           write public/llms.txt
 //   node scripts/gen-llms.mjs --check   exit 1 if public/llms.txt is stale
 
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ORIGIN, readJson } from './url-rules.mjs';
@@ -58,7 +58,8 @@ export function generateLlms(site = readJson('src/data/site.json'), services = r
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const next = generateLlms();
-  const current = existsSync(LLMS) ? readFileSync(LLMS, 'utf8') : '';
+  let current = '';
+  try { current = readFileSync(LLMS, 'utf8'); } catch { /* first run */ }
   if (process.argv.includes('--check')) {
     if (next !== current) {
       console.error(`${LLMS} is stale: run \`npm run gen:llms\` and commit.`);

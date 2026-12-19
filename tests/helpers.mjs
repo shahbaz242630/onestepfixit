@@ -23,15 +23,11 @@ export function pages() {
     .map((file) => ({ file, rel: rel(file), path: distFileToPath(rel(file)), html: readFileSync(file, 'utf8') }));
 }
 
+// Single pass, so "&amp;lt;" decodes to "&lt;" (never double-decoded).
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
 export const decode = (s) =>
-  s
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#0?39;|&apos;/g, "'")
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
+  s.replace(/&(?:#(\d+)|#x([0-9a-f]+)|(amp|lt|gt|quot|apos));/gi, (m, dec, hex, name) =>
+    dec ? String.fromCodePoint(Number(dec)) : hex ? String.fromCodePoint(parseInt(hex, 16)) : ENTITIES[name.toLowerCase()]);
 
 /** Attributes of an HTML tag string → { name: value } (lower-case names). */
 export function attrs(tag) {
@@ -49,13 +45,21 @@ export function tags(html, name) {
   return [...src.matchAll(new RegExp(`<${name}\\b[^>]*>`, 'gi'))].map((m) => ({ tag: m[0], attrs: attrs(m[0]) }));
 }
 
+// Test-only reader of our own build output (not a sanitizer): drop script/style
+// bodies so markup-looking text inside them is not counted as elements.
 export function stripScriptsAndStyles(html) {
-  return html.replace(/<script\b[\s\S]*?<\/script>/gi, '').replace(/<style\b[\s\S]*?<\/style>/gi, '');
+  let prev;
+  let out = html;
+  do {
+    prev = out;
+    out = out.replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, '');
+  } while (out !== prev);
+  return out;
 }
 
 /** <script> elements with their attributes and inline body. */
 export function scripts(html) {
-  return [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].map((m) => ({
+  return [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)].map((m) => ({
     attrs: attrs(`<script${m[1]}>`),
     body: m[2],
   }));
