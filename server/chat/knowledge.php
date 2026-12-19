@@ -88,10 +88,10 @@ Signs you may need this:
 - Old wallpaper is peeling or you want to change it
 - You are renovating and want rooms painted to match a new look
 How it works:
-- Tell us about the job: Book online, call or WhatsApp us with the rooms or walls you want painted. Photos help us understand the size and condition of the surfaces.
+- Tell us about the job: For an apartment, choose the size and colours, see the full price and pay securely online. Or call or WhatsApp us with photos. Villas get a free survey and a fixed written quote first.
 - We confirm scope, colours and timing: We agree what will be painted, the colours and finish, and a date that suits you and your building.
 - Our painters prepare and paint: Furniture and floors are covered, surfaces are prepared, and the painting is done room by room.
-- Walk-through and payment: We check the finished walls with you before we leave, then you pay for the agreed work. VAT at 5% applies.
+- Walk-through together: We check the finished walls with you before we leave. Online bookings are paid when you book, with VAT at 5% shown separately; anything extra is agreed with you first.
 FAQs:
 - Q: Do you paint both apartments and villas?
   A: Yes. We paint apartments and villas in Dubai, including interior walls, ceilings and villa exteriors.
@@ -102,7 +102,7 @@ FAQs:
 - Q: Do you remove wallpaper as well as install it?
   A: Yes. We can hang new wallpaper, or take old wallpaper down and paint the wall underneath instead.
 - Q: How is the price worked out?
-  A: It depends on the number and size of rooms, the condition of the walls and whether exterior work is included. Send us details or photos by WhatsApp or book online and we will confirm the price before work starts. VAT at 5% applies.
+  A: Apartment prices are fixed and listed on this page: they depend on the number of bedrooms and whether the walls are one colour or several, and you pay online when you book. Villas and exterior work get a free survey and a fixed written quote. VAT at 5% applies.
 
 ## AC Cleaning
 - Booking link: /ac-cleaning/checkout/1
@@ -128,10 +128,10 @@ Signs you may need this:
 - Visible dust or dark spots around vents and grilles
 - It has been months since the filters were last cleaned
 How it works:
-- Book your AC clean: Book online, call or WhatsApp us. Tell us how many units you have and whether they are split units or a ducted system.
-- We confirm the service and time: We match you with the right clean (regular, coil, duct or full) and confirm a time that works for you.
+- Book your AC clean: Choose the number of units and any duct cleaning, see the full price and pay securely online. Or call or WhatsApp us if you are not sure what you need.
+- We confirm the service and time: We call to confirm a time that works for you and check whether you have split units or a ducted system.
 - Our technician cleans the system: The technician protects the area under each unit, then cleans the filters, coil, tray, drain or ducts as agreed.
-- Check and pay: We switch the AC back on and check it with you, then you pay for the completed service. VAT at 5% applies.
+- Check it together: We switch the AC back on and check it with you before we leave. The service was paid online when you booked, with VAT at 5% shown separately.
 FAQs:
 - Q: How often should I have my AC cleaned in Dubai?
   A: Because ACs here run for much of the year in dusty conditions, filters need regular cleaning and a deeper coil or duct clean is worth doing periodically. The right interval depends on dust, pets and how much you use the AC; we can suggest a schedule after looking at your system.
@@ -171,10 +171,10 @@ Signs you may need this:
 - A circuit breaker that trips repeatedly
 - Lights flickering, sockets not working or a burning smell near a switch
 How it works:
-- Tell us what is wrong: Book online, call or WhatsApp us. A short description, photo or video of the problem helps us send the right technician.
+- Tell us what is wrong: Book online and pay for the first hour, or call or WhatsApp us. A short description, photo or video of the problem helps us send the right technician.
 - We confirm the job and time: We confirm whether you need a plumber, an electrician or both, and agree a time for the visit.
 - Our technician fixes it: The technician checks the problem on site, explains what needs doing and carries out the agreed repair or installation.
-- Test and pay: We test the water flow or power with you before leaving, then you pay for the completed work. VAT at 5% applies.
+- Test it together: We test the water flow or power with you before leaving. The first hour was paid when you booked; extra time and parts are agreed with you first and paid on site against a receipt.
 FAQs:
 - Q: Can I book a plumber and an electrician in the same visit?
   A: Yes. Tell us about both jobs when you book and we will arrange the right technicians for the visit.
@@ -185,7 +185,7 @@ FAQs:
 - Q: Can you find a hidden leak?
   A: Leak detection is part of our plumbing service. We trace where the water is coming from, explain what we find and repair it once you agree.
 - Q: How much will the repair cost?
-  A: It depends on the problem and any parts needed. Our technician confirms the work and price with you before carrying it out. VAT at 5% applies.
+  A: You pay for the first hour online when you book. If the job needs more time or parts, the technician explains and agrees the cost with you before doing it, and you pay the extra on site against a receipt. VAT at 5% applies.
 
 ## Carpenter & Handyman
 - Booking link: /carpenter-and-handyman/checkout/1
@@ -213,10 +213,10 @@ Signs you may need this:
 - You want a pergola or deck to make better use of a garden or terrace
 - An old door or cabinet needs replacing as part of a refresh
 How it works:
-- Share your idea: Book online, call or WhatsApp us with what you want built or fitted. Photos of the space and rough measurements help.
-- We agree design and scope: We confirm sizes, layout, materials and finish with you, along with the price and timing.
+- Share your idea: Book online and pay for the first hour, or call or WhatsApp us with what you want built or fitted. Photos of the space and rough measurements help.
+- We agree design and scope: We confirm sizes, layout, materials, finish and timing with you. If the job needs more than the first hour, we agree the extra cost before we start.
 - Our carpenter builds and fits: The work is made and installed as agreed, with the area cleaned up after fitting.
-- Check and pay: We go over the finished work with you, checking doors, drawers and fittings, then you pay for the agreed job. VAT at 5% applies.
+- Check it together: We go over the finished work with you, checking doors, drawers and fittings. The first hour was paid when you booked; extra time and materials are paid on site against a receipt, as agreed.
 FAQs:
 - Q: Can you build a wardrobe to fit an unusual space?
   A: Yes. Our wardrobes and cabinets are made to measure, so they can be built to fit alcoves, sloping ceilings or awkward corners.
@@ -227,7 +227,7 @@ FAQs:
 - Q: Can you make a cabinet around my washing machine?
   A: Yes. We build washing machine and utility cabinets to fit your specific appliance and space.
 - Q: How is the price decided?
-  A: It depends on the size of the piece, the materials and the finish. Send us photos and measurements by WhatsApp or book online, and we will confirm the price before work starts. VAT at 5% applies.
+  A: You book and pay for the first hour online. Bigger pieces depend on size, materials and finish: we agree the full price with you before work starts, and extra time and materials are paid on site against a receipt. VAT at 5% applies.
 
 ## Kitchen Works
 - Booking link: /kitchen-works/checkout/1
@@ -292,10 +292,10 @@ Signs you may need this:
 - Cracks or worn areas in the existing roof surface or coating
 - A musty smell or mould in rooms below the roof
 How it works:
-- Tell us about your roof: Book online, call or WhatsApp us. Photos of the roof and any leaks or stains inside help us understand the problem.
-- We confirm the method and scope: We recommend membrane sheet, EPDM or cementitious waterproofing for your roof and confirm the area, price and timing.
+- Tell us about your roof: Book the fixed-price package online for a clear villa roof, or call or WhatsApp us. Roofs with stones or an existing membrane, and apartment roofs, get a free survey first.
+- We confirm the method and scope: We recommend membrane sheet, EPDM or cementitious waterproofing for your roof and confirm the area and a start date with you.
 - Our team waterproofs the roof: The surface is prepared and the waterproofing system is applied as agreed.
-- Inspect and pay: We go over the finished roof with you, then you pay for the completed work. VAT at 5% applies.
+- Inspect it together: We go over the finished roof with you before we leave. Package bookings are paid online when you book; surveyed roofs are paid as agreed in the written quote. VAT at 5% applies.
 FAQs:
 - Q: Does a Dubai roof really need waterproofing if it rarely rains?
   A: Yes. Rain is infrequent but can be heavy, and flat roofs are prone to pooling. Without waterproofing, water can soak into the concrete and show up as leaks, stains and damp in the rooms below.
@@ -306,7 +306,7 @@ FAQs:
 - Q: Can you waterproof over an existing roof?
   A: EPDM membranes are suitable for re-roofing as well as new roofs. Whether we can go over the existing surface depends on its condition, which we check before recommending a method.
 - Q: How is the price worked out?
-  A: It depends on the roof area, its condition and the method chosen. Share photos by WhatsApp or book online and we will confirm the price before work starts. VAT at 5% applies.
+  A: A clear villa roof within the size shown in the price table has a fixed package price, paid online when you book. Roofs with stones, an existing membrane or a larger area get a free survey and a fixed written quote. VAT at 5% applies.
 
 ## Insulation Work
 - Booking link: /insulation-work/checkout/1
@@ -515,10 +515,10 @@ Signs you may need this:
 - Hot water looks rusty or discoloured
 - The unit is old and you are considering a replacement
 How it works:
-- Book or contact us: Book online, call or WhatsApp us and describe the problem or the unit you need installed.
+- Book or contact us: Choose the heater size, see the full price and pay securely online. Or call or WhatsApp us and describe the problem.
 - Confirm the visit: We confirm the appointment time and any details we need, such as the type of heater and where it is installed.
 - Diagnosis and work: Our technician inspects the heater, explains what is needed and carries out the repair, servicing or installation.
-- Test and pay: We test that hot water is working properly with you, then settle payment. VAT at 5% applies.
+- Test it together: We test that hot water is working properly with you before we leave. Online bookings are paid when you book; anything extra is agreed with you first. VAT at 5% applies.
 FAQs:
 - Q: Why is my water heater not producing hot water?
   A: Common causes include a tripped breaker, a faulty heating element or thermostat, or a fault in the wiring. A technician needs to inspect the unit safely to find the cause.
@@ -529,7 +529,7 @@ FAQs:
 - Q: Does hard water damage water heaters?
   A: Hard water leaves scale and sediment in the tank and on heating elements, which can reduce efficiency and shorten the unit\'s life. Regular maintenance helps limit this.
 - Q: How do I book a water heater technician?
-  A: Book online, call or WhatsApp us and describe the problem. We confirm a time and our technician comes to inspect and fix the heater. VAT at 5% applies.
+  A: To replace a heater, choose the size and book and pay online: the price covers the new heater and installation. For a repair, call or WhatsApp us and describe the problem, and we confirm a time for a technician to inspect it. VAT at 5% applies.
 
 ## Corporate Clients
 - Booking link: /corporate-clients/checkout/1
