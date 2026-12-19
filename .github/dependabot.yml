@@ -27,3 +27,17 @@ updates:
     groups:
       actions:
         patterns: ['*']
+
+  - package-ecosystem: composer
+    directory: /server
+    schedule:
+      interval: weekly
+      day: monday
+      time: '05:00'
+      timezone: Asia/Dubai
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    groups:
+      composer-minor-and-patch:
+        update-types: [minor, patch]

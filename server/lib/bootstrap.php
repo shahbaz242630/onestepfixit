@@ -29,6 +29,7 @@ require_once __DIR__ . '/Stripe.php';
 require_once __DIR__ . '/Mailer.php';
 require_once __DIR__ . '/Booking.php';
 require_once __DIR__ . '/Api.php';
+require_once __DIR__ . '/Chat.php';
 
 final class Config
 {

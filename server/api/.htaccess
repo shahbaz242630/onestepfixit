@@ -1,9 +1,9 @@
-# /api — only the four endpoint scripts may be requested. Everything else
+# /api — only the endpoint scripts may be requested. Everything else
 # (dotfiles, backups, stray files) is refused. Apache 2.4 / LiteSpeed.
 Options -Indexes -MultiViews
 
 Require all denied
-<FilesMatch "^(checkout|quote|contact|stripe-webhook)\.php$">
+<FilesMatch "^(checkout|quote|contact|stripe-webhook|chat)\.php$">
     Require all granted
 </FilesMatch>
 

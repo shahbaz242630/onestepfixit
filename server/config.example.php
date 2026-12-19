@@ -36,6 +36,15 @@ return [
     // processed webhook markers). Created 0700 on first use.
     'DATA_DIR' => '/home/CHANGE-ME/domains/onestepfixit.ae/private-data',
 
+    // Website chat assistant (Claude Haiku 5.5). Optional: the other endpoints
+    // work without these. The chat stays off (and the widget hides itself)
+    // until CHAT_ENABLED is true AND a real key is set.
+    // Key: Claude Console → API keys (sk-ant-…). Give it its own workspace
+    // with a monthly spend limit.
+    'ANTHROPIC_API_KEY' => 'change-me',
+    'CHAT_ENABLED' => false,
+    'CHAT_DAILY_LIMIT' => 1500,            // chat requests per day for all visitors together
+
     // Optional overrides.
     // 'PRICING_JSON' => __DIR__ . '/pricing.json',        // default; deploy copies src/data/pricing.json here
     // 'QUOTE_SUCCESS_PATH' => '/checkout/success?request=quote',
