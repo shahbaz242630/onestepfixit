@@ -205,7 +205,7 @@ function metaTitle(post) {
 }
 
 function metaDescription(post, md) {
-  const shared = metaDescCount.get(clean(post.meta_description)) > 1;
+  const shared = Boolean(clean(post.meta_description)) && metaDescCount.get(clean(post.meta_description)) > 1;
   const own = shared ? '' : clean(fixEncoding(post.meta_description || ''));
   if (own && own.length <= 160) return own;
   const text = (own || md.replace(/^#.*$/gm, '').replace(/[*_\\[\]#>]|\(\/[^)]*\)|\(https?:[^)]*\)/g, ' '))
