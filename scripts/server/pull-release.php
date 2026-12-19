@@ -1,0 +1,187 @@
+<?php
+/**
+ * Pull-based deploy, run by Hostinger cron on the server (GitHub cannot SSH in).
+ *
+ *   php pull-release.php staging      newest CI release (pre-releases included)
+ *   php pull-release.php production   the release marked "Latest" (promoted by the owner)
+ *   add --force to re-install the current tag, --dry-run to only report
+ *
+ * Safety: only releases created by github-actions[bot] with a "release-" tag; SHA-256
+ * checked against the published checksum; atomic symlink switch; health check with
+ * automatic rollback; a tag that failed is never retried automatically; lock file.
+ * Secrets never come from GitHub: server/config.php -> <base>/shared/config.php.
+ */
+declare(strict_types=1);
+
+const REPO = 'shahbaz242630/onestepfixit';
+const KEEP = 5;
+
+$args = array_slice($argv, 1);
+$target = $args[0] ?? '';
+$force = in_array('--force', $args, true);
+$dryRun = in_array('--dry-run', $args, true);
+$targets = [
+    'staging'    => ['base' => '_staging', 'link' => 'public_html/staging', 'domain' => 'staging.onestepfixit.ae'],
+    'production' => ['base' => '_prod',    'link' => 'public_html',         'domain' => 'onestepfixit.ae'],
+];
+if (!isset($targets[$target])) {
+    fwrite(STDERR, "usage: php pull-release.php staging|production [--force] [--dry-run]\n");
+    exit(2);
+}
+$t = $targets[$target];
+$root = (getenv('HOME') ?: '/home/' . get_current_user()) . '/domains/onestepfixit.ae';
+$base = "$root/{$t['base']}";
+$link = "$root/{$t['link']}";
+$shared = "$base/shared";
+@mkdir("$base/releases", 0755, true);
+@mkdir("$shared/data", 0700, true);
+
+function logline(string $msg): void
+{
+    global $shared;
+    $line = gmdate('Y-m-d\TH:i:s\Z') . " $msg\n";
+    file_put_contents("$shared/deploy.log", $line, FILE_APPEND);
+    echo $line;
+}
+
+function http(string $url, ?string $saveTo = null): string
+{
+    $ch = curl_init($url);
+    $opts = [
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_MAXREDIRS => 5,
+        CURLOPT_CONNECTTIMEOUT => 10,
+        CURLOPT_TIMEOUT => 300,
+        CURLOPT_USERAGENT => 'onestepfixit-deploy',
+        CURLOPT_HTTPHEADER => ['Accept: application/vnd.github+json'],
+        CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
+        CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTPS,
+    ];
+    $fh = null;
+    if ($saveTo !== null) {
+        $fh = fopen($saveTo, 'wb');
+        $opts[CURLOPT_FILE] = $fh;
+        $opts[CURLOPT_HTTPHEADER] = ['Accept: application/octet-stream'];
+    } else {
+        $opts[CURLOPT_RETURNTRANSFER] = true;
+    }
+    curl_setopt_array($ch, $opts);
+    $body = curl_exec($ch);
+    $code = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    $err = curl_error($ch);
+    curl_close($ch);
+    if ($fh) fclose($fh);
+    if ($body === false || $code !== 200) {
+        throw new RuntimeException("GET $url failed ($code $err)");
+    }
+    return $saveTo === null ? (string) $body : '';
+}
+
+function healthy(string $domain): bool
+{
+    for ($i = 0; $i < 3; $i++) {
+        $ch = curl_init("https://$domain/");
+        curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20, CURLOPT_USERAGENT => 'onestepfixit-deploy-health']);
+        $body = curl_exec($ch);
+        $code = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+        curl_close($ch);
+        if ($code === 200 && is_string($body) && str_contains($body, 'One Step Fix It')) return true;
+        sleep(3);
+    }
+    return false;
+}
+
+function switchLink(string $link, string $targetDir): void
+{
+    $tmp = $link . '.new';
+    @unlink($tmp);
+    if (!symlink($targetDir, $tmp) || !rename($tmp, $link)) {
+        throw new RuntimeException("could not switch $link");
+    }
+}
+
+function rrmdir(string $dir): void
+{
+    if (!is_dir($dir) || is_link($dir)) { @unlink($dir); return; }
+    $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
+    foreach ($it as $f) { $f->isDir() && !$f->isLink() ? rmdir($f->getPathname()) : unlink($f->getPathname()); }
+    rmdir($dir);
+}
+
+$lock = fopen("$shared/pull.lock", 'c');
+if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) { exit(0); }
+
+try {
+    // 1. Find the release to run.
+    $api = 'https://api.github.com/repos/' . REPO;
+    if ($target === 'production') {
+        $rel = json_decode(http("$api/releases/latest"), true, 64, JSON_THROW_ON_ERROR);
+    } else {
+        $list = json_decode(http("$api/releases?per_page=10"), true, 64, JSON_THROW_ON_ERROR);
+        $rel = null;
+        foreach ($list as $r) { if (empty($r['draft'])) { $rel = $r; break; } }
+        if (!$rel) { exit(0); }
+    }
+    $tag = (string) ($rel['tag_name'] ?? '');
+    if (!preg_match('/^release-[0-9]+-[0-9a-f]{7,40}$/D', $tag) || ($rel['author']['login'] ?? '') !== 'github-actions[bot]') {
+        throw new RuntimeException("refusing release '$tag' (not a CI release)");
+    }
+    $current = is_file("$shared/current-tag") ? trim((string) file_get_contents("$shared/current-tag")) : '';
+    $failed = is_file("$shared/failed-tags") ? file("$shared/failed-tags", FILE_IGNORE_NEW_LINES) : [];
+    if (!$force && ($tag === $current || in_array($tag, $failed, true))) { exit(0); }
+    if ($dryRun) { logline("[$target] would deploy $tag (current: " . ($current ?: 'none') . ')'); exit(0); }
+
+    // 2. Download + verify.
+    $assets = [];
+    foreach ($rel['assets'] ?? [] as $a) { $assets[$a['name']] = $a['browser_download_url']; }
+    if (!isset($assets['site.tar.gz'], $assets['site.tar.gz.sha256'])) throw new RuntimeException("$tag has no bundle");
+    $dl = "$shared/download";
+    @mkdir($dl, 0700);
+    $tgz = "$dl/site.tar.gz";
+    http($assets['site.tar.gz'], $tgz);
+    $want = strtolower(trim(explode(' ', trim(http($assets['site.tar.gz.sha256'])))[0]));
+    $have = hash_file('sha256', $tgz);
+    if (!preg_match('/^[0-9a-f]{64}$/D', $want) || !hash_equals($want, $have)) throw new RuntimeException("$tag checksum mismatch");
+
+    // 3. Unpack into a fresh release dir.
+    $rel_dir = "$base/releases/$tag";
+    if (is_dir($rel_dir)) rrmdir($rel_dir);
+    mkdir("$rel_dir.tmp", 0755, true);
+    exec('tar -xzf ' . escapeshellarg($tgz) . ' -C ' . escapeshellarg("$rel_dir.tmp") . ' 2>&1', $out, $rc);
+    if ($rc !== 0) throw new RuntimeException("$tag unpack failed: " . implode(' ', $out));
+    rename("$rel_dir.tmp", $rel_dir);
+    @unlink($tgz);
+    if (!is_file("$rel_dir/public/index.html") || !is_file("$rel_dir/server/lib/bootstrap.php")) throw new RuntimeException("$tag bundle incomplete");
+
+    if ($target === 'staging') {
+        $ht = "$rel_dir/public/.htaccess";
+        $h = str_replace('https://onestepfixit.ae', 'https://staging.onestepfixit.ae', (string) file_get_contents($ht));
+        $h .= "\n<IfModule mod_headers.c>\n  Header always set X-Robots-Tag \"noindex, nofollow\"\n</IfModule>\n";
+        file_put_contents($ht, $h);
+        file_put_contents("$rel_dir/public/robots.txt", "User-agent: *\nDisallow: /\n");
+    }
+    if (is_file("$shared/config.php")) symlink("$shared/config.php", "$rel_dir/server/config.php");
+    exec('find ' . escapeshellarg($rel_dir) . ' -type d -exec chmod 755 {} + && find ' . escapeshellarg($rel_dir) . ' -type f -exec chmod 644 {} +');
+
+    // 4. Switch, health-check, roll back on failure.
+    if (file_exists($link) && !is_link($link)) throw new RuntimeException("$link is a real directory (old site): move it aside at launch");
+    $prev = is_link($link) ? (string) readlink($link) : '';
+    switchLink($link, "$rel_dir/public");
+    if (!healthy($t['domain'])) {
+        if ($prev !== '') switchLink($link, $prev);
+        file_put_contents("$shared/failed-tags", "$tag\n", FILE_APPEND);
+        throw new RuntimeException("$tag failed health check; rolled back to " . ($prev ?: 'nothing'));
+    }
+    file_put_contents("$shared/current-tag", "$tag\n");
+    logline("[$target] deployed $tag (previous: " . ($prev ? basename(dirname($prev)) : 'none') . ')');
+
+    // 5. Keep the newest KEEP releases (never the live one).
+    $dirs = glob("$base/releases/release-*", GLOB_ONLYDIR) ?: [];
+    usort($dirs, static fn($a, $b) => filemtime($b) <=> filemtime($a));
+    foreach (array_slice($dirs, KEEP) as $d) { if ($d !== $rel_dir) rrmdir($d); }
+} catch (Throwable $e) {
+    logline("[$target] ERROR " . $e->getMessage());
+    exit(1);
+} finally {
+    flock($lock, LOCK_UN);
+}
