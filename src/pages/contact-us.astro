@@ -62,7 +62,7 @@ const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
           <div class="form__grid">
             <div class="field">
               <label for="cf-name">Name</label>
-              <input class="input" id="cf-name" name="name" type="text" autocomplete="name" required maxlength="100" />
+              <input class="input" id="cf-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" />
             </div>
             <div class="field">
               <label for="cf-phone">Phone</label>
@@ -74,13 +74,15 @@ const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
                 autocomplete="tel"
                 inputmode="tel"
                 required
-                maxlength="30"
+                maxlength="20"
                 placeholder="05x xxx xxxx"
+                aria-describedby="cf-phone-hint"
               />
+              <p class="hint" id="cf-phone-hint">A UAE number, so we can call or WhatsApp you back.</p>
             </div>
             <div class="field">
-              <label for="cf-email">Email <span class="optional">(optional)</span></label>
-              <input class="input" id="cf-email" name="email" type="email" autocomplete="email" maxlength="150" />
+              <label for="cf-email">Email</label>
+              <input class="input" id="cf-email" name="email" type="email" autocomplete="email" required maxlength="254" />
             </div>
             <div class="field">
               <label for="cf-service">Service</label>
@@ -97,6 +99,7 @@ const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
                 id="cf-message"
                 name="message"
                 required
+                minlength="2"
                 maxlength="2000"
                 rows="5"
                 placeholder="E.g. the AC in the bedroom drips water, 2-bed apartment in a tower"></textarea>
@@ -120,30 +123,78 @@ const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
 </BaseLayout>
 
 <script>
-  // Progressive enhancement: submit with fetch and show the result inline.
-  // Without JS the form posts normally to /api/contact.php.
+  // Progressive enhancement: submit with fetch (Accept: application/json) and show the result inline.
+  // /api/contact.php answers {ok:true, ref} or {ok:false, error, message, fields?}.
+  // Without JS the form posts normally and the server redirects (303) back to
+  // /contact-us?sent=1, or to /contact-us?error=<code>&fields=<a,b> on a problem.
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
   const status = document.querySelector<HTMLElement>('[data-form-status]');
+
+  const SENT = 'Thanks, your message has been sent. We’ll get back to you during working hours.';
+  const FAILED = 'Sorry, the message could not be sent. Please call or WhatsApp us instead.';
+  const ERRORS: Record<string, string> = {
+    validation: 'Please check the highlighted fields and try again.',
+    rate_limited: 'Too many messages in a short time. Please wait a few minutes, or call or WhatsApp us.',
+  };
+
+  function show(state: 'ok' | 'error' | '', text: string): void {
+    if (!status) return;
+    status.dataset.state = state;
+    status.textContent = text;
+  }
+
+  function markInvalid(names: string[]): void {
+    if (!form) return;
+    for (const el of Array.from(form.querySelectorAll('[aria-invalid]'))) el.removeAttribute('aria-invalid');
+    let first: HTMLElement | null = null;
+    for (const name of names) {
+      if (!/^[a-z]+$/.test(name)) continue;
+      const input = form.querySelector<HTMLElement>(`[name="${name}"]`);
+      if (!input) continue;
+      input.setAttribute('aria-invalid', 'true');
+      first ??= input;
+    }
+    first?.focus();
+  }
+
   if (form && status) {
+    // Result of a plain (no-fetch) form post, passed back in the URL.
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('sent') === '1') {
+      show('ok', SENT);
+    } else if (params.get('error')) {
+      show('error', ERRORS[params.get('error') ?? ''] ?? FAILED);
+      markInvalid((params.get('fields') ?? '').split(','));
+    }
+    if (params.has('sent') || params.has('error')) status.scrollIntoView({ block: 'center' });
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
       if (btn) btn.disabled = true;
-      status.dataset.state = '';
-      status.textContent = 'Sending…';
+      show('', 'Sending…');
       try {
         const res = await fetch(form.action, {
           method: 'POST',
           body: new FormData(form),
           headers: { Accept: 'application/json' },
         });
-        if (!res.ok) throw new Error(String(res.status));
-        form.reset();
-        status.dataset.state = 'ok';
-        status.textContent = 'Thanks, your message has been sent. We’ll get back to you soon.';
+        let data: { ok?: boolean; ref?: string; error?: string; message?: string; fields?: Record<string, string> } = {};
+        try {
+          data = await res.json();
+        } catch {
+          // not JSON (e.g. a proxy error page): treat as a failure below
+        }
+        if (res.ok && data.ok) {
+          form.reset();
+          markInvalid([]);
+          show('ok', data.ref ? `${SENT} Your reference: ${data.ref}.` : SENT);
+          return;
+        }
+        markInvalid(Object.keys(data.fields ?? {}));
+        show('error', data.error === 'validation' ? ERRORS.validation : (data.message ?? FAILED));
       } catch {
-        status.dataset.state = 'error';
-        status.textContent = 'Sorry, the message could not be sent. Please call or WhatsApp us instead.';
+        show('error', FAILED);
       } finally {
         if (btn) btn.disabled = false;
       }
@@ -200,9 +251,8 @@ const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
     display: grid;
     gap: var(--s-5);
   }
-  .optional {
-    font-weight: 400;
-    color: var(--ink-2);
+  .form :global([aria-invalid='true']) {
+    border-color: var(--error);
   }
   .hp {
     position: absolute;

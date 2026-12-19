@@ -1,7 +1,8 @@
 <?php
 /**
  * PHP test runner: php server/tests/run.php
- * No network, no secrets, no Composer. Runs every tests/test_*.php file.
+ * No network, no secrets. Runs every tests/test_*.php file. Composer is optional:
+ * test_chat_sdk.php runs only when server/vendor is installed (CI installs it).
  * Exit code 0 = all passed.
  */
 declare(strict_types=1);

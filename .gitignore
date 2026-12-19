@@ -39,6 +39,7 @@
 
 # ── never, even inside allowed folders ──────────────────────────────────────────
 node_modules/
+/server/vendor/
 dist/
 .astro/
 .env
