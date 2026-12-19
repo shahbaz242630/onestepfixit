@@ -1,0 +1,57 @@
+{
+  "slug": "corporate-clients",
+  "title": "Office Renovation & Maintenance in Dubai | One Step Fix It",
+  "description": "Office renovation, fit-out and building maintenance for businesses in Dubai: partitions, lighting, HVAC, plumbing and repairs. Request a corporate quote.",
+  "h1": "Office Renovation & Maintenance for Businesses in Dubai",
+  "lede": "We renovate and maintain offices and commercial spaces for businesses in Dubai, from layout changes and partitions to ongoing HVAC, plumbing and electrical maintenance.",
+  "intro": [
+    "Businesses need their premises to work without disruption. We handle office renovations that create practical, attractive workspaces, and regular maintenance that keeps systems running and small problems from becoming bigger ones.",
+    "You can use us for a one-off project, such as reconfiguring an office layout, or for ongoing upkeep of your premises. We agree the scope, schedule and reporting with you so the work fits around your operations."
+  ],
+  "included": [
+    { "title": "Office layout and design", "text": "Planning office layouts that make better use of space and suit how your team works." },
+    { "title": "Partitioning and space planning", "text": "Installing partitions to create offices, meeting rooms and work areas." },
+    { "title": "Electrical and lighting installation", "text": "Electrical work and lighting installation for new or reconfigured spaces." },
+    { "title": "HVAC upgrades and maintenance", "text": "Upgrading and maintaining air conditioning and ventilation systems." },
+    { "title": "Custom furniture and fixtures", "text": "Built-in furniture, fixtures and joinery made to fit your space." },
+    { "title": "Plumbing and electrical maintenance", "text": "Regular checks and maintenance of plumbing and electrical systems." },
+    { "title": "General repairs and upkeep", "text": "Day-to-day repairs and upkeep of your premises, plus pest control." },
+    { "title": "Emergency repairs", "text": "Call-outs for urgent faults that affect your business operations." }
+  ],
+  "signs": [],
+  "process": [
+    { "title": "Tell us about your premises", "text": "Call, WhatsApp or request a quote online with details of your premises and whether you need a project, ongoing maintenance or both." },
+    { "title": "Site visit and proposal", "text": "We visit, agree the scope and schedule with you, and send a written quote. VAT at 5% applies." },
+    { "title": "Work carried out", "text": "Our team carries out the work as agreed, planning around your business hours and building rules where needed." },
+    { "title": "Review and sign-off", "text": "We review the completed work with your team, close out any snags and invoice as agreed." }
+  ],
+  "dubai": {
+    "heading": "Working in Dubai commercial buildings",
+    "paragraphs": [
+      "Office towers and business parks in Dubai usually require approval from building or facilities management before fit-out or renovation work, and many restrict noisy work to set hours or out-of-office times. We plan the schedule around these rules and your operations.",
+      "Air conditioning runs for much of the year in Dubai, so HVAC systems in offices work hard. Regular maintenance of AC, ventilation, plumbing and electrical systems helps keep the workplace comfortable and reduces unplanned breakdowns."
+    ]
+  },
+  "faq": [
+    { "q": "Do you work with businesses on one-off projects as well as ongoing maintenance?", "a": "Yes. We handle office renovation projects such as layout changes and partitions, and ongoing maintenance of HVAC, plumbing, electrical systems and general repairs." },
+    { "q": "Can work be scheduled around our business hours?", "a": "Yes, we plan work schedules with you to limit disruption, taking into account your operations and any working-hour rules set by building management." },
+    { "q": "Do you handle emergency repairs for businesses?", "a": "Yes, emergency repair services are part of our corporate offering. Contact us by phone or WhatsApp and describe the issue." },
+    { "q": "Do you need building management approval for office works?", "a": "Most commercial buildings in Dubai require approval from building or facilities management before fit-out or renovation work. We can tell you what details about the work they are likely to need." },
+    { "q": "How do we get a corporate quote?", "a": "Request a quote online, call or WhatsApp us with details of your premises and the work needed. We arrange a site visit and send a written quote, with VAT at 5% applied." }
+  ],
+  "related": ["annual-maintenance-contract", "home-renovations", "ac-cleaning"],
+  "imageAlt": "Business people shaking hands outside office towers in Dubai",
+  "legacy": {
+    "title": "Corporate Renovation Dubai | One Step Fix It",
+    "description": "Tailored renovation for corporate clients in Dubai. One Step Fix It delivers quality. Contact us at 050 369 9774 for quotes!"
+  },
+  "ownerConfirm": [
+    "Old copy lists 'Emergency Repair Services' for corporate clients - kept in visible copy; confirm it is offered (and whether 24/7).",
+    "Old copy lists 'Pest Control' - kept in visible copy; confirm it is offered (in-house or via a licensed partner).",
+    "Old copy lists 'HVAC System Upgrades' and 'Office Layout and Design' - confirm these are offered."
+  ],
+  "todoOwner": [
+    "TODO(owner): Confirm whether corporate maintenance is offered on a contract basis (monthly/annual) and how it is invoiced.",
+    "TODO(owner): Confirm the types of premises served (offices, retail, warehouses, residential buildings) to add to the copy."
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "slug": "plumbing-and-electrician",
+  "title": "Plumber & Electrician in Dubai | One Step Fix It",
+  "description": "Plumbers and electricians in Dubai for leaks, blocked drains, water heaters, wiring, lights and breakers. Book online, call or WhatsApp to arrange a visit.",
+  "h1": "Plumbing and Electrician Services in Dubai",
+  "lede": "We send plumbers and electricians to Dubai homes for repairs, installations and maintenance, from leaking pipes and blocked drains to wiring, lighting and circuit breakers.",
+  "intro": [
+    "Plumbing and electrical problems are rarely convenient. A dripping pipe, a drain that won't clear, a light that keeps flickering or a breaker that trips again and again all need fixing properly rather than patching.",
+    "You can book one visit for both trades. Our plumbers handle leaks, pipes, drains, water heaters and fixtures; our electricians handle wiring, breakers, lighting and electrical panels. Tell us what is happening and we will send the right person."
+  ],
+  "included": [
+    {
+      "title": "Leak detection and repair",
+      "text": "Finding where water is escaping, from pipes, joints or fittings, and repairing it."
+    },
+    {
+      "title": "Pipe installation and replacement",
+      "text": "Fitting new pipework or replacing damaged and corroded pipes."
+    },
+    {
+      "title": "Drain cleaning",
+      "text": "Clearing blocked or slow sinks, showers, floor drains and toilets."
+    },
+    {
+      "title": "Water heater installation and repair",
+      "text": "Installing new water heaters and repairing ones that have stopped heating or are leaking."
+    },
+    {
+      "title": "Fixture installation",
+      "text": "Fitting sinks, taps and toilets, including replacing old fixtures."
+    },
+    {
+      "title": "Electrical wiring and rewiring",
+      "text": "New wiring for added points or rewiring where existing cables are damaged or unsafe."
+    },
+    {
+      "title": "Circuit breakers and electrical panels",
+      "text": "Installing and repairing circuit breakers, and upgrading electrical panels."
+    },
+    {
+      "title": "Lighting installation and repair",
+      "text": "Fitting new lights and fixing ones that flicker, buzz or have stopped working."
+    }
+  ],
+  "signs": [
+    "A pipe, tap or toilet that keeps dripping or leaking",
+    "Sinks, showers or floor drains that drain slowly or smell",
+    "No hot water, or water around the water heater",
+    "A circuit breaker that trips repeatedly",
+    "Lights flickering, sockets not working or a burning smell near a switch"
+  ],
+  "process": [
+    {
+      "title": "Tell us what is wrong",
+      "text": "Book online, call or WhatsApp us. A short description, photo or video of the problem helps us send the right technician."
+    },
+    {
+      "title": "We confirm the job and time",
+      "text": "We confirm whether you need a plumber, an electrician or both, and agree a time for the visit."
+    },
+    {
+      "title": "Our technician fixes it",
+      "text": "The technician checks the problem on site, explains what needs doing and carries out the agreed repair or installation."
+    },
+    {
+      "title": "Test and pay",
+      "text": "We test the water flow or power with you before leaving, then you pay for the completed work. VAT at 5% applies."
+    }
+  ],
+  "dubai": {
+    "heading": "Plumbing and electrics in Dubai homes",
+    "paragraphs": [
+      "Scale build-up is common in Dubai homes, gradually narrowing taps, shower heads and water heaters. Summer heat also puts heavy, constant load on electrical circuits while ACs run day and night, which can show up as tripping breakers or tired wiring in older properties.",
+      "In apartment buildings, some jobs depend on the building as well as your unit. Water may need to be isolated by building maintenance, and many buildings ask residents to notify management or get approval before contractors carry out larger plumbing or electrical work. It is worth checking this before booking bigger jobs."
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can I book a plumber and an electrician in the same visit?",
+      "a": "Yes. Tell us about both jobs when you book and we will arrange the right technicians for the visit."
+    },
+    {
+      "q": "My circuit breaker keeps tripping. What should I do?",
+      "a": "Switch off and unplug the appliance you suspect, and don't keep resetting a breaker that trips straight away. Then call or WhatsApp us so an electrician can find the cause, which may be a faulty appliance, an overloaded circuit or damaged wiring."
+    },
+    {
+      "q": "Do you repair water heaters?",
+      "a": "Yes. We install new water heaters and repair existing ones that have stopped heating, are leaking or are tripping the power. We also have a dedicated electric water heater service."
+    },
+    {
+      "q": "Can you find a hidden leak?",
+      "a": "Leak detection is part of our plumbing service. We trace where the water is coming from, explain what we find and repair it once you agree."
+    },
+    {
+      "q": "How much will the repair cost?",
+      "a": "It depends on the problem and any parts needed. Our technician confirms the work and price with you before carrying it out. VAT at 5% applies."
+    }
+  ],
+  "related": ["electric-water-heater", "ac-cleaning", "annual-maintenance-contract"],
+  "imageAlt": "Plumber fixing the pipework under a sink",
+  "legacy": {
+    "title": "Plumbing & Electrician Dubai | One Step Fix It",
+    "description": "Expert plumbing & electrician services in Dubai. One Step Fix It ensures quality repairs. Call 050 369 9774 for fast service!"
+  },
+  "ownerConfirm": [
+    "Old page said 'certified electricians' — not used in visible copy; confirm what certification/licence applies before we state it",
+    "Old page listed 'Emergency Electrical Services' — not used in visible copy; confirm whether you offer emergency/out-of-hours call-outs and on what terms",
+    "Electrical panel upgrades are offered (old page)",
+    "Technician confirms price on site before doing work — confirm this matches how you work (or whether there is a visit/inspection charge)"
+  ],
+  "todoOwner": [
+    "TODO(owner): Is there a call-out or inspection fee? If so, state it.",
+    "TODO(owner): Do you supply parts (taps, pipes, breakers, lights) or does the customer buy them? Any warranty on repairs?",
+    "TODO(owner): Do you use leak-detection equipment (e.g. thermal camera, moisture meter) that we can mention?"
+  ]
+}

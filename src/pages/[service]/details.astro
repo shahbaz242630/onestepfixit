@@ -1,0 +1,452 @@
+---
+import type { GetStaticPaths, ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ContactRoute from '../../components/ContactRoute.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import PriceTable from '../../components/PriceTable.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import summaries from '../../data/service-summaries.json';
+import { breadcrumbSchema, serviceSchema } from '../../lib/schema';
+import {
+  checkoutPath,
+  detailServices,
+  detailsPath,
+  hoursLabel,
+  serviceBySlug,
+  serviceWaText,
+  site,
+  type Service,
+} from '../../lib/site';
+
+export interface ServiceContent {
+  slug: string;
+  title: string;
+  description: string;
+  h1: string;
+  lede: string;
+  intro: string[];
+  included: { title: string; text: string }[];
+  signs: string[];
+  process: { title: string; text: string }[];
+  dubai: { heading: string; paragraphs: string[] };
+  faq: { q: string; a: string }[];
+  related: string[];
+  imageAlt: string;
+}
+
+const contentFiles = import.meta.glob<ServiceContent>('../../data/service-content/*.json', {
+  eager: true,
+  import: 'default',
+});
+const banners = import.meta.glob<ImageMetadata>('../../assets/banners/*.jpg', { eager: true, import: 'default' });
+const thumbs = import.meta.glob<ImageMetadata>('../../assets/services/*.jpg', { eager: true, import: 'default' });
+
+const contentFor = (slug: string) => contentFiles[`../../data/service-content/${slug}.json`];
+
+export const getStaticPaths = (() =>
+  detailServices.map((s) => ({ params: { service: s.slug }, props: { service: s } }))) satisfies GetStaticPaths;
+
+interface Props {
+  service: Service;
+}
+const { service } = Astro.props;
+const c = contentFor(service.slug);
+if (!c) throw new Error(`Missing src/data/service-content/${service.slug}.json`);
+
+const path = detailsPath(service.slug);
+const isQuote = service.mode === 'quote';
+const ctaLabel = isQuote ? 'Get a quote' : 'Book now';
+const ctaNote = isQuote ? 'Tell us about the job' : 'Choose a time online';
+const banner = banners[`../../assets/banners/${service.slug}.jpg`];
+const thumb = (s: Service) => thumbs[`../../assets/services/${s.legacyImage}`];
+const related = c.related.map((slug) => serviceBySlug(slug)).filter((s): s is Service => Boolean(s?.hasDetailsPage));
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: service.name, path },
+];
+const schema = [
+  serviceSchema({ name: service.name, description: c.description, path }),
+  breadcrumbSchema(crumbs),
+];
+const waText = serviceWaText(service.name, service.mode);
+const blurb = (slug: string) => (summaries as Record<string, string>)[slug];
+---
+
+<BaseLayout title={c.title} description={c.description} path={path} schema={schema}>
+  <section class="shero on-plum">
+    <div class="wrap shero__grid">
+      <div class="shero__copy">
+        <Breadcrumbs crumbs={crumbs} />
+        <h1>{c.h1}</h1>
+        <p class="lede">{c.lede}</p>
+        <p class="shero__meta">
+          <span class:list={['tag', isQuote ? 'tag--quote' : 'tag--book']}>{isQuote ? 'Quote first' : 'Book online'}</span>
+          <span>{hoursLabel}</span>
+        </p>
+      </div>
+      <div class="shero__route">
+        <ContactRoute bookHref={checkoutPath(service.slug)} bookLabel={ctaLabel} bookNote={ctaNote} waText={waText} extend />
+      </div>
+    </div>
+  </section>
+
+  {
+    banner && (
+      <div class="strip">
+        <Image
+          src={banner}
+          alt={c.imageAlt}
+          widths={[640, 1024, 1400]}
+          sizes="100vw"
+          loading="eager"
+          class="strip__img"
+        />
+      </div>
+    )
+  }
+
+  <div class="wrap layout">
+    <article class="main">
+      <section class="block prose" aria-label="About this service">
+        {c.intro.map((p) => <p>{p}</p>)}
+      </section>
+
+      <section class="block" aria-labelledby="inc-h">
+        <h2 id="inc-h">What’s included</h2>
+        <ul class="included">
+          {
+            c.included.map((i) => (
+              <li>
+                <Icon name="check" class="included__icon" />
+                <div>
+                  <h3>{i.title}</h3>
+                  <p>{i.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <PriceTable slug={service.slug} />
+
+      {
+        c.signs.length > 0 && (
+          <section class="block signs" aria-labelledby="signs-h">
+            <h2 id="signs-h">When to call us</h2>
+            <ul>
+              {c.signs.map((s) => (
+                <li>{s}</li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      <section class="block" aria-labelledby="how-h">
+        <h2 id="how-h">How it works</h2>
+        <ol class="route route--plum process">
+          {
+            c.process.map((p) => (
+              <li>
+                <span class="route__title">{p.title}</span>
+                <span class="route__text">{p.text}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section class="block dubai" aria-labelledby="dubai-h">
+        <h2 id="dubai-h">{c.dubai.heading}</h2>
+        <div class="prose">
+          {c.dubai.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="faq-h">
+        <h2 id="faq-h">{service.name}: common questions</h2>
+        <Faq items={c.faq} />
+      </section>
+    </article>
+
+    <aside class="side" aria-label={`${ctaLabel}: ${service.name}`}>
+      <div class="side__card">
+        <p class="side__title">{isQuote ? `Get a quote for ${service.name}` : `Book ${service.name}`}</p>
+        <p class="side__text">
+          {
+            isQuote
+              ? 'Tell us about the job and we’ll come back with the next steps and a quote.'
+              : 'Pick a time online, or call or WhatsApp us if you have a question first.'
+          }
+        </p>
+        <a class="btn btn--line side__btn" href={checkoutPath(service.slug)}><Icon name={isQuote ? 'quote' : 'calendar'} />{ctaLabel}</a>
+        <p class="side__small">Prices in {site.currency}. VAT {Math.round(site.vatRate * 100)}% applies.</p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="band on-plum" aria-labelledby="band-h">
+    <div class="wrap band__grid">
+      <div>
+        <h2 id="band-h">{isQuote ? `Planning ${service.name.toLowerCase()}?` : `Need ${service.name.toLowerCase()}?`}</h2>
+        <p class="lede">Send us a photo on WhatsApp or call, or go straight to {isQuote ? 'the quote form' : 'online booking'}.</p>
+      </div>
+      <ContactRoute bookHref={checkoutPath(service.slug)} bookLabel={ctaLabel} bookNote={ctaNote} waText={waText} />
+    </div>
+  </section>
+
+  {
+    related.length > 0 && (
+      <section class="section" aria-labelledby="rel-h">
+        <div class="wrap">
+          <h2 id="rel-h" class="rel-h">Related services</h2>
+          <ul class="related">
+            {related.map((r) => (
+              <li>
+                <ServiceCard
+                  slug={r.slug}
+                  name={r.name}
+                  mode={r.mode}
+                  blurb={blurb(r.slug)}
+                  image={thumb(r)}
+                  alt=""
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .shero {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--s-6) var(--s-7);
+  }
+  .shero__grid {
+    display: grid;
+    gap: var(--s-6);
+    align-items: end;
+  }
+  .shero__copy {
+    display: grid;
+    gap: var(--s-4);
+    justify-items: start;
+  }
+  .shero h1 {
+    font-size: clamp(2.375rem, 1.7rem + 3.4vw, 4.5rem);
+    line-height: 1.02;
+    max-width: 16ch;
+  }
+  .shero .lede {
+    max-width: 50ch;
+  }
+  .shero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3);
+    color: var(--ink-on-plum-2);
+    font-weight: 600;
+    font-size: var(--step--1);
+  }
+  @media (min-width: 60rem) {
+    .shero__grid {
+      grid-template-columns: 1.4fr 1fr;
+      gap: var(--s-8);
+    }
+    .shero__route {
+      justify-self: end;
+      width: 100%;
+      max-width: 24rem;
+    }
+  }
+
+  .strip {
+    border-top: var(--line-w) solid var(--line);
+    background: var(--plum-100);
+  }
+  .strip__img {
+    width: 100%;
+    height: clamp(9rem, 4rem + 14vw, 19rem);
+    object-fit: cover;
+  }
+
+  .layout {
+    display: grid;
+    gap: var(--s-7);
+    padding-block: var(--section);
+  }
+  .main {
+    display: grid;
+    gap: var(--s-8);
+    min-width: 0;
+  }
+  .block > h2 {
+    font-size: var(--step-3);
+    margin-bottom: var(--s-5);
+  }
+  .main > .prose p:first-child {
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+
+  .included {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-4) var(--s-6);
+  }
+  .included li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--s-3);
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--rule);
+  }
+  .included :global(.included__icon) {
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0.25rem;
+    border-radius: 50%;
+    background: var(--line);
+    color: var(--line-ink);
+    stroke-width: 3;
+  }
+  .included h3 {
+    font-size: var(--step-1);
+    color: var(--plum-800);
+  }
+  .included p {
+    margin-top: var(--s-1);
+    color: var(--ink-2);
+  }
+  @media (min-width: 40rem) {
+    .included {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .signs ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+  .signs li {
+    padding: 0.55rem 1rem;
+    border-radius: var(--radius-pill);
+    background: var(--plum-50);
+    border: 1.5px solid var(--plum-200);
+    font-weight: 600;
+    color: var(--plum-800);
+    line-height: 1.35;
+  }
+
+  .process {
+    max-width: 44rem;
+  }
+  .process :global(.route__title) {
+    color: var(--plum-800);
+  }
+  .process :global(.route__text) {
+    max-width: 56ch;
+  }
+
+  .dubai {
+    padding: var(--s-6);
+    border-radius: 0 0 var(--radius) var(--radius);
+    background: var(--plum-50);
+    border-top: var(--line-w) solid var(--plum-800);
+  }
+
+  .side {
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr) 20rem;
+      gap: var(--s-8);
+    }
+    .side {
+      display: block;
+    }
+    .side__card {
+      position: sticky;
+      top: calc(var(--header-h) + var(--s-5));
+      display: grid;
+      gap: var(--s-3);
+      padding: var(--s-5);
+      border-radius: 0 0 var(--radius) var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow-2);
+      border-top: var(--line-w) solid var(--line);
+    }
+  }
+  .side__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-2);
+    line-height: 1.1;
+    color: var(--plum-800);
+  }
+  .side__text {
+    color: var(--ink-2);
+  }
+  .side__btn {
+    width: 100%;
+  }
+  .side__small {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+
+  .band {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--section);
+    border-top: var(--line-w) solid var(--line);
+  }
+  .band__grid {
+    display: grid;
+    gap: var(--s-6);
+    align-items: center;
+  }
+  .band h2 {
+    font-size: var(--step-4);
+  }
+  .band .lede {
+    margin-top: var(--s-4);
+  }
+  @media (min-width: 60rem) {
+    .band__grid {
+      grid-template-columns: 1.3fr 1fr;
+      gap: var(--s-8);
+    }
+  }
+
+  .rel-h {
+    font-size: var(--step-3);
+    margin-bottom: var(--s-6);
+  }
+  .related {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-5);
+  }
+  @media (min-width: 48rem) {
+    .related {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

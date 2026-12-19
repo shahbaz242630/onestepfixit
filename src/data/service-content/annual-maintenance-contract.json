@@ -1,0 +1,61 @@
+{
+  "slug": "annual-maintenance-contract",
+  "title": "Annual Maintenance Contract in Dubai | One Step Fix It",
+  "description": "Annual maintenance contracts for Dubai apartments and villas: Silver, Gold and Platinum packages with preventive maintenance and repair call-outs. Get a quote.",
+  "h1": "Annual Maintenance Contract (AMC) in Dubai",
+  "lede": "Our annual maintenance contracts cover preventive maintenance and repair call-outs for apartments and villas in Dubai, with Silver, Gold and Platinum packages to suit different homes.",
+  "intro": [
+    "An annual maintenance contract means you have one team looking after your home through the year. Regular preventive maintenance catches small problems early, and when something does go wrong you have repair call-outs included in your package.",
+    "We offer Silver, Gold and Platinum packages for apartments and villas, so you can choose the level of cover that fits your property. Package holders also get discounts on additional services."
+  ],
+  "included": [
+    { "title": "Preventive maintenance", "text": "Scheduled maintenance visits to keep your home's systems in good working order." },
+    { "title": "Repair call-outs", "text": "Call-outs for repairs during the contract period, according to your package." },
+    { "title": "Packages for apartments and villas", "text": "Silver, Gold and Platinum packages tailored to the needs of apartments and villas." },
+    { "title": "Discounts on additional services", "text": "Discounts for package holders on services that fall outside the package." }
+  ],
+  "signs": [
+    "You want routine maintenance handled without arranging each job yourself",
+    "Your home has had repeated issues with AC, plumbing or electrics",
+    "You own a rental property and want one contact for repairs",
+    "You want predictable maintenance costs over the year"
+  ],
+  "process": [
+    { "title": "Tell us about your property", "text": "Call, WhatsApp or request a quote online with your property type, size and location." },
+    { "title": "Choose a package", "text": "We explain the Silver, Gold and Platinum options, confirm what each covers for your property and send a written quote. VAT at 5% applies." },
+    { "title": "Scheduled maintenance", "text": "We carry out preventive maintenance visits through the year and handle repair call-outs as covered by your package." },
+    { "title": "Ongoing support and renewal", "text": "We stay your point of contact for the contract period and review the package with you at renewal." }
+  ],
+  "dubai": {
+    "heading": "Why regular maintenance matters in Dubai",
+    "paragraphs": [
+      "Air conditioning runs for most of the year in Dubai, so AC units, filters and drain lines need regular attention. Summer heat, humidity, dust and hard water also put strain on plumbing, water heaters and other fittings.",
+      "Preventive maintenance helps spot these problems before they turn into breakdowns at inconvenient times, such as an AC failure in the middle of summer. For apartments, keep in mind that many buildings set access and working-hour rules for contractors."
+    ]
+  },
+  "faq": [
+    { "q": "What is an annual maintenance contract?", "a": "It is a yearly agreement where we provide preventive maintenance and repair call-outs for your home. You choose a package level and we look after the maintenance covered by it through the year." },
+    { "q": "What is the difference between Silver, Gold and Platinum?", "a": "The packages offer different levels of cover for preventive maintenance and repair call-outs. Contact us and we will explain exactly what each package includes for your property." },
+    { "q": "Is the AMC available for both apartments and villas?", "a": "Yes. Our packages are tailored to the needs of both apartments and villas in Dubai." },
+    { "q": "Do AMC customers get discounts on other services?", "a": "Yes, package holders get discounts on additional services outside the contract. The discount depends on the package." },
+    { "q": "How do I sign up?", "a": "Request a quote online, call or WhatsApp us with your property details. We confirm the right package and send a written quote, with VAT at 5% applied." }
+  ],
+  "related": ["ac-cleaning", "plumbing-and-electrician", "corporate-clients"],
+  "imageAlt": "Illustration of a person signing a maintenance contract",
+  "legacy": {
+    "title": "Annual Maintenance Contract Dubai | One Step Fix It",
+    "description": "Hassle-free annual maintenance contracts in Dubai. One Step Fix It keeps your home perfect. Contact us at 050 369 9774!"
+  },
+  "ownerConfirm": [
+    "Silver, Gold and Platinum packages (from old copy) are named in title/description/copy - confirm these package names are current.",
+    "Old copy promises 'exclusive discounts on additional services' for package holders - confirm still offered.",
+    "Confirm repair call-outs are included in all packages (copy says 'according to your package')."
+  ],
+  "todoOwner": [
+    "TODO(owner): Provide what each package includes (number of preventive visits per year, number of call-outs, systems covered: AC, plumbing, electrical, etc.) so it can be shown as a comparison table.",
+    "TODO(owner): Provide package prices (or 'from' prices) by property type if you want them shown.",
+    "TODO(owner): Provide the discount percentage on additional services per package.",
+    "TODO(owner): Confirm whether materials/spare parts are included or charged separately.",
+    "TODO(owner): Confirm whether emergency call-outs are covered and any response-time commitment."
+  ]
+}
