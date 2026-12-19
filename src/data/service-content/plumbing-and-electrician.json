@@ -52,7 +52,7 @@
   "process": [
     {
       "title": "Tell us what is wrong",
-      "text": "Book online, call or WhatsApp us. A short description, photo or video of the problem helps us send the right technician."
+      "text": "Book online and pay for the first hour, or call or WhatsApp us. A short description, photo or video of the problem helps us send the right technician."
     },
     {
       "title": "We confirm the job and time",
@@ -63,8 +63,8 @@
       "text": "The technician checks the problem on site, explains what needs doing and carries out the agreed repair or installation."
     },
     {
-      "title": "Test and pay",
-      "text": "We test the water flow or power with you before leaving, then you pay for the completed work. VAT at 5% applies."
+      "title": "Test it together",
+      "text": "We test the water flow or power with you before leaving. The first hour was paid when you booked; extra time and parts are agreed with you first and paid on site against a receipt."
     }
   ],
   "dubai": {
@@ -93,7 +93,7 @@
     },
     {
       "q": "How much will the repair cost?",
-      "a": "It depends on the problem and any parts needed. Our technician confirms the work and price with you before carrying it out. VAT at 5% applies."
+      "a": "You pay for the first hour online when you book. If the job needs more time or parts, the technician explains and agrees the cost with you before doing it, and you pay the extra on site against a receipt. VAT at 5% applies."
     }
   ],
   "related": ["electric-water-heater", "ac-cleaning", "annual-maintenance-contract"],
