@@ -1,0 +1,353 @@
+---
+/**
+ * Booking / survey-request form for one service.
+ *   <BookingForm service="ac-cleaning" />
+ *
+ * Works without JavaScript (plain form post; the server prices it). With JS
+ * (booking-form.ts) it shows the live price, hides options that don't apply,
+ * and switches between "pay online" and "free survey" for options like villas.
+ * Posts to /api/checkout.php (→ Stripe Checkout) or /api/quote.php.
+ */
+import { PRICING, quote, formatAed, type FieldDef } from '../../lib/pricing';
+import site from '../../data/site.json';
+
+interface Props {
+  service: string;
+}
+
+const { service: slug } = Astro.props;
+const svc = PRICING.services[slug];
+if (!svc) throw new Error(`BookingForm: unknown service "${slug}"`);
+
+const initial = quote(slug, {});
+const isQuote = initial.mode === 'quote';
+const hours = svc.hours ?? PRICING.bookingWindow.defaultHours;
+const id = (name: string) => `bk-${slug}-${name}`;
+const applies = new Set(Object.keys(initial.selections));
+const range = (f: FieldDef) => Array.from({ length: (f.max ?? 1) - (f.min ?? 1) + 1 }, (_, i) => (f.min ?? 1) + i);
+---
+
+<form
+  class="osf-booking"
+  id="booking"
+  method="post"
+  action={isQuote ? '/api/quote.php' : '/api/checkout.php'}
+  data-osf-booking
+  data-service={slug}
+>
+  <input type="hidden" name="service" value={slug} />
+
+  <p class="osf-status" data-status role="status" aria-live="polite"></p>
+
+  {svc.note && <p class="osf-note">{svc.note}</p>}
+
+  {svc.fields.length > 0 && (
+    <section class="osf-section" aria-labelledby={id('options-h')}>
+      <h2 class="osf-h" id={id('options-h')}>Your service</h2>
+      {svc.fields.map((f) => (
+        <div class="osf-field" data-field={f.name} hidden={!applies.has(f.name)}>
+          {f.type === 'choice' && (
+            <fieldset class="osf-choice">
+              <legend>{f.label}</legend>
+              <div class="osf-choice__opts">
+                {f.options!.map((o) => (
+                  <label class="osf-pill">
+                    <input
+                      type="radio"
+                      name={`opt[${f.name}]`}
+                      value={o.value}
+                      checked={o.value === f.default}
+                      disabled={!applies.has(f.name)}
+                    />
+                    <span>{o.label}</span>
+                  </label>
+                ))}
+              </div>
+              {f.options!.filter((o) => o.hint).map((o) => (
+                <p class="osf-hint"><strong>{o.label}:</strong> {o.hint}</p>
+              ))}
+            </fieldset>
+          )}
+          {f.type === 'int' && (
+            <>
+              <label class="osf-label" for={id(f.name)}>{f.label}</label>
+              <select class="osf-input osf-input--short" id={id(f.name)} name={`opt[${f.name}]`} disabled={!applies.has(f.name)}>
+                {range(f).map((n) => <option value={String(n)} selected={n === f.default}>{n}</option>)}
+              </select>
+            </>
+          )}
+          {f.type === 'bool' && (
+            <label class="osf-check">
+              <input type="checkbox" name={`opt[${f.name}]`} value="1" checked={f.default === true} disabled={!applies.has(f.name)} />
+              <span>{f.label}</span>
+            </label>
+          )}
+        </div>
+      ))}
+    </section>
+  )}
+
+  <section class="osf-section" aria-labelledby={id('when-h')}>
+    <h2 class="osf-h" id={id('when-h')}>{isQuote ? 'Preferred survey time' : 'When should we come?'}</h2>
+    <div class="osf-row">
+      <div>
+        <label class="osf-label" for={id('date')}>Date</label>
+        <input class="osf-input" id={id('date')} type="date" name="date" required />
+      </div>
+      <div>
+        <label class="osf-label" for={id('time')}>Time</label>
+        <input class="osf-input" id={id('time')} type="time" name="time" required min={hours.from} max={hours.to} step="900" value="10:00" />
+      </div>
+    </div>
+    <p class="osf-hint">Visits between {hours.from} and {hours.to}, Dubai time. We call to confirm.</p>
+  </section>
+
+  <section class="osf-section" aria-labelledby={id('you-h')}>
+    <h2 class="osf-h" id={id('you-h')}>Your details</h2>
+    <label class="osf-label" for={id('name')}>Full name</label>
+    <input class="osf-input" id={id('name')} name="name" type="text" required minlength="2" maxlength="80" autocomplete="name" />
+
+    <label class="osf-label" for={id('phone')}>Mobile number (UAE)</label>
+    <input class="osf-input" id={id('phone')} name="phone" type="tel" required maxlength="20" autocomplete="tel" inputmode="tel" placeholder="05X XXX XXXX" aria-describedby={id('phone-hint')} />
+    <p class="osf-hint" id={id('phone-hint')}>We call or WhatsApp you on this number to confirm.</p>
+
+    <label class="osf-label" for={id('email')}>Email</label>
+    <input class="osf-input" id={id('email')} name="email" type="email" required maxlength="254" autocomplete="email" />
+
+    <label class="osf-label" for={id('address')}>Address in Dubai</label>
+    <input class="osf-input" id={id('address')} name="address" type="text" required minlength="5" maxlength="300" autocomplete="street-address" placeholder="Building / villa, street, area" />
+
+    <label class="osf-label" for={id('notes')}>{svc.notesLabel ?? 'Anything we should know? (optional)'}</label>
+    <textarea class="osf-input" id={id('notes')} name="notes" rows="3" maxlength="500" required={svc.notesRequired === true} minlength={svc.notesRequired ? 5 : undefined}></textarea>
+
+    <div class="osf-hp" aria-hidden="true">
+      <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+    </div>
+  </section>
+
+  <section class="osf-section osf-summary" aria-labelledby={id('sum-h')}>
+    <h2 class="osf-h" id={id('sum-h')}>{isQuote ? 'Your request' : 'Price'}</h2>
+    <div data-summary aria-live="polite">
+      {isQuote ? (
+        <p class="osf-summary__free">Free survey. We visit, then send you a fixed written quote. Nothing to pay now.</p>
+      ) : (
+        <table class="osf-summary__table">
+          <caption class="osf-visually-hidden">Price summary</caption>
+          <tbody>
+            {initial.lines.map((l) => (
+              <tr><th scope="row">{l.label}</th><td>AED {formatAed(l.amountFils)}</td></tr>
+            ))}
+            <tr class="osf-summary__sub"><th scope="row">Subtotal</th><td>AED {formatAed(initial.subtotalFils)}</td></tr>
+            <tr><th scope="row">{PRICING.vatLabel}</th><td>AED {formatAed(initial.vatFils)}</td></tr>
+            <tr class="osf-summary__total"><th scope="row">Total</th><td>AED {formatAed(initial.totalFils)}</td></tr>
+          </tbody>
+        </table>
+      )}
+    </div>
+    <noscript><p class="osf-hint">The final price for your options is shown on the secure payment page before you pay.</p></noscript>
+  </section>
+
+  <button class="osf-submit" type="submit">{isQuote ? 'Request a free survey' : 'Continue to secure payment'}</button>
+  <p class="osf-hint" data-pay-note hidden={isQuote}>
+    You pay on Stripe's secure page: cards, Apple Pay and Google Pay. VAT 5% is shown separately.
+  </p>
+  <p class="osf-hint" data-survey-note hidden={!isQuote}>
+    Prefer to talk? Call or WhatsApp <a href={site.whatsapp}>{site.phoneDisplay}</a>.
+  </p>
+</form>
+
+<script>
+  import './booking-form';
+</script>
+
+<style>
+  .osf-booking {
+    --_primary: var(--color-primary, #3b1360);
+    --_on-primary: var(--color-on-primary, #ffffff);
+    --_text: var(--color-text, #1d1b20);
+    --_muted: var(--color-text-muted, #5a5560);
+    --_surface: var(--color-surface, #ffffff);
+    --_border: var(--color-border, #cfc8d6);
+    --_danger: var(--color-danger, #b3261e);
+    --_radius: var(--radius, 0.75rem);
+    --_gap: var(--space, 1rem);
+    display: grid;
+    gap: var(--_gap);
+    max-inline-size: 40rem;
+    color: var(--_text);
+  }
+  .osf-section {
+    display: grid;
+    gap: 0.5rem;
+    padding: var(--_gap);
+    border: 1px solid var(--_border);
+    border-radius: var(--_radius);
+    background: var(--_surface);
+  }
+  .osf-h {
+    margin: 0 0 0.25rem;
+    font-size: 1.125rem;
+  }
+  .osf-field[hidden],
+  [data-pay-note][hidden],
+  [data-survey-note][hidden] {
+    display: none;
+  }
+  .osf-choice {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .osf-choice legend,
+  .osf-label {
+    display: block;
+    font-weight: 600;
+    margin-block: 0.5rem 0.25rem;
+  }
+  .osf-choice__opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .osf-pill {
+    position: relative;
+    display: inline-flex;
+  }
+  .osf-pill input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .osf-pill span {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: 2.75rem; /* 44px touch target */
+    padding: 0.25rem 1rem;
+    border: 1px solid var(--_border);
+    border-radius: 999px;
+    line-height: 1.5;
+  }
+  .osf-pill input:checked + span {
+    background: var(--_primary);
+    border-color: var(--_primary);
+    color: var(--_on-primary);
+  }
+  .osf-pill input:focus-visible + span,
+  .osf-check input:focus-visible,
+  .osf-input:focus-visible,
+  .osf-submit:focus-visible {
+    outline: 3px solid var(--_primary);
+    outline-offset: 2px;
+  }
+  .osf-check {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-block-size: 2.75rem;
+  }
+  .osf-check input {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    accent-color: var(--_primary);
+  }
+  .osf-input {
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--_border);
+    border-radius: calc(var(--_radius) / 2);
+    font: inherit;
+    color: inherit;
+    background: var(--_surface);
+    box-sizing: border-box;
+  }
+  .osf-input--short {
+    inline-size: auto;
+    min-inline-size: 6rem;
+  }
+  .osf-input[aria-invalid='true'] {
+    border-color: var(--_danger);
+    border-width: 2px;
+  }
+  .osf-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--_gap);
+  }
+  .osf-hint,
+  .osf-note {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--_muted);
+  }
+  .osf-status:empty {
+    display: none;
+  }
+  .osf-status {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--_danger);
+    background: color-mix(in srgb, var(--_danger) 8%, transparent);
+  }
+  .osf-booking :global(.osf-summary__table) {
+    inline-size: 100%;
+    border-collapse: collapse;
+  }
+  .osf-booking :global(.osf-summary__table th) {
+    text-align: start;
+    font-weight: 400;
+    padding: 0.3rem 0.5rem 0.3rem 0;
+  }
+  .osf-booking :global(.osf-summary__table td) {
+    text-align: end;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .osf-booking :global(.osf-summary__sub th),
+  .osf-booking :global(.osf-summary__sub td) {
+    border-top: 1px solid var(--_border);
+  }
+  .osf-booking :global(.osf-summary__total th),
+  .osf-booking :global(.osf-summary__total td) {
+    font-weight: 700;
+    font-size: 1.125rem;
+    border-top: 2px solid var(--_text);
+  }
+  .osf-booking :global(.osf-summary__free) {
+    margin: 0;
+  }
+  .osf-submit {
+    min-block-size: 3rem;
+    padding: 0.75rem 1.5rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--_primary);
+    color: var(--_on-primary);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .osf-submit:disabled {
+    opacity: 0.7;
+    cursor: progress;
+  }
+  .osf-hp {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .osf-booking :global(.osf-visually-hidden) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

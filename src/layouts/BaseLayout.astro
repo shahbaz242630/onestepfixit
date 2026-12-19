@@ -1,0 +1,101 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileCtaBar from '../components/MobileCtaBar.astro';
+import { organizationSchema, websiteSchema } from '../lib/schema';
+import { absUrl, checkoutPath, serviceBySlug, serviceWaText, site, SITE_URL } from '../lib/site';
+
+// Props contract shared with other agents — do not change without telling them.
+export interface Props {
+  title: string;
+  description: string;
+  /** site path, e.g. '/about-us' or '/' */
+  path: string;
+  /** absolute URL or root-relative path of the social image */
+  image?: string;
+  /** extra JSON-LD objects for this page */
+  schema?: object[];
+  noindex?: boolean;
+}
+
+const { title, description, path, image, schema = [], noindex = false } = Astro.props;
+
+const canonical = absUrl(path);
+const ogImage = image ? (image.startsWith('http') ? image : `${SITE_URL}${image.startsWith('/') ? '' : '/'}${image}`) : `${SITE_URL}/og-default.jpg`;
+
+// Service context (from /{slug}/details or /{slug}/checkout/...) drives the
+// WhatsApp prefill and the sticky "Book" button.
+const slug = path.split('/').filter(Boolean)[0] ?? '';
+const service = serviceBySlug(slug);
+const waText = service ? serviceWaText(service.name, service.mode) : undefined;
+const bookHref = service ? checkoutPath(service.slug) : '/#services';
+const bookLabel = service?.mode === 'quote' ? 'Get a quote' : 'Book online';
+
+const jsonLd = [organizationSchema(), websiteSchema(), ...schema];
+// Escape '<' so JSON-LD can never close the script element.
+const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
+
+const contract = `<!--
+THESIS: One Step Fix It is one line from problem to fixed: Call, WhatsApp or Book are stations on a single route. Refuses the stock handyman page (worker photo hero, icon-card trio, invented stats).
+OWN-WORLD: City wayfinding. Deep plum fields (#390050), white platforms, one amber line (#ffb81c) with round white stations; Barlow Semi Condensed signage headings, Barlow body; pill buttons; service index as a line map.
+STORY: A Dubai resident with a broken AC or leak sees what we fix, how it happens, and reaches a person in one tap.
+FIRST VIEWPORT: Plum field, H1 left, lede, then the amber route with three stations: Call, WhatsApp, Book online. Sticky bottom bar repeats them on phones.
+FORM: Transit line diagram, grounded candidate 4 of 7, seed aa25505b.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->`;
+---
+
+<!doctype html>
+<html lang="en-AE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#390050" />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <link rel="preload" href="/fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_AE" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {jsonLd.map((o) => <script type="application/ld+json" set:html={ld(o)} />)}
+    <slot name="head" />
+  </head>
+  <body>
+    <Fragment set:html={contract} />
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header path={path} waText={waText} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer waText={waText} />
+    <MobileCtaBar bookHref={bookHref} bookLabel={bookLabel} waText={waText} />
+  </body>
+</html>
+
+<style is:global>
+  /* keep the sticky CTA bar from covering the end of the page on phones */
+  @media (max-width: 63.99rem) {
+    body {
+      padding-bottom: calc(var(--cta-bar-h) + env(safe-area-inset-bottom));
+    }
+  }
+</style>

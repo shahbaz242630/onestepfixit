@@ -1,0 +1,68 @@
+---
+// DRAFT — owner review required before launch (TODO(owner)): confirm data uses,
+// retention, processors (Stripe, hosting, email, Elfsight) and the legal entity name/licence.
+import LegalPage from '../components/LegalPage.astro';
+import { mailHref, site, telHref } from '../lib/site';
+---
+
+<LegalPage
+  title="Privacy Policy | One Step Fix It"
+  description="How One Step Fix It collects, uses and protects your personal data when you contact us, book a service or pay online."
+  path="/privacy-policy"
+  heading="Privacy policy"
+  updated="19 December 2026"
+>
+  <h2>Who we are</h2>
+  <p>
+    {site.name} provides home maintenance, repair and renovation services in {site.areaServed}, United Arab Emirates.
+    This policy explains what personal data we collect through this website and when you contact us, and how we use it.
+    We aim to handle personal data in line with UAE law, including Federal Decree-Law No. 45 of 2021 on the Protection of
+    Personal Data.
+  </p>
+
+  <h2>What we collect</h2>
+  <ul>
+    <li><strong>Contact details</strong>: your name, phone number and email address when you call, WhatsApp, use the contact form or book.</li>
+    <li><strong>Job details</strong>: the service you need, your address or building and community, access notes, and any photos you send us.</li>
+    <li><strong>Payment details</strong>: online payments are processed by Stripe. We do not see or store your full card number.</li>
+    <li><strong>Technical data</strong>: basic information your browser sends (such as IP address and device type) in server logs, used to keep the site secure.</li>
+  </ul>
+
+  <h2>How we use it</h2>
+  <ul>
+    <li>To reply to you, quote, schedule and carry out the work you ask for.</li>
+    <li>To take payment and issue invoices, including VAT records we must keep by law.</li>
+    <li>To follow up on a job, handle complaints and improve our service.</li>
+  </ul>
+  <p>We do not sell your personal data, and we do not send marketing messages unless you ask us to.</p>
+
+  <h2>Who we share it with</h2>
+  <p>
+    Only with the people and services needed to do the job: our technicians, our payment processor (Stripe), our website
+    and email hosting providers, and authorities where the law requires it. Building management may need a technician’s
+    details for a work permit; they do not receive more of your data than the permit requires.
+  </p>
+
+  <h2>Third-party content</h2>
+  <p>
+    Our home and reviews pages show Google reviews through a widget provided by Elfsight, which loads content from
+    their servers. WhatsApp links open WhatsApp, which is run by Meta under its own privacy policy.
+  </p>
+
+  <h2>How long we keep it</h2>
+  <p>
+    We keep job and invoice records for as long as UAE tax and commercial law requires, and contact-form messages for as
+    long as needed to deal with your enquiry.
+  </p>
+
+  <h2>Your rights</h2>
+  <p>
+    You can ask us for a copy of the personal data we hold about you, ask us to correct it, or ask us to delete it where we
+    are not required to keep it. Contact us using the details below.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Email <a href={mailHref}>{site.email}</a> or call <a href={telHref}>{site.phoneDisplay}</a>.
+  </p>
+</LegalPage>

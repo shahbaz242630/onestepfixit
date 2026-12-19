@@ -1,0 +1,115 @@
+{
+  "slug": "carpenter-and-handyman",
+  "title": "Carpenter & Handyman in Dubai | One Step Fix It",
+  "description": "Carpenters in Dubai for custom wardrobes, cabinets, doors, shelving and outdoor woodwork like pergolas. Book online, call or WhatsApp to discuss your job.",
+  "h1": "Carpenter and Handyman Services in Dubai",
+  "lede": "Our carpenters build and fit custom wardrobes, cabinets, doors and shelving for Dubai homes, and take on outdoor woodwork such as decks and pergolas.",
+  "intro": [
+    "Good carpentry makes a home easier to live in. A wardrobe built to the exact width of an alcove, a cabinet that hides the washing machine or extra shelving in an awkward corner can make a room feel larger and tidier.",
+    "Tell us what you need and where it will go. If you already have a design, we will work to it; if not, we can help you work out sizes, layout and finish before anything is built."
+  ],
+  "included": [
+    {
+      "title": "Custom wardrobes",
+      "text": "Wardrobes made to fit your bedroom's space and your storage needs."
+    },
+    {
+      "title": "Kitchen cabinets",
+      "text": "Made-to-measure kitchen cabinets that use the space well and keep things organised."
+    },
+    {
+      "title": "Bathroom sink cabinets",
+      "text": "Vanity and sink cabinets sized for your bathroom, including small spaces."
+    },
+    {
+      "title": "Doors",
+      "text": "Front and interior doors made and fitted to suit your home."
+    },
+    {
+      "title": "Living room units and shelving",
+      "text": "TV and entertainment units, bookcases, display cabinets and custom shelving."
+    },
+    {
+      "title": "Utility and washing machine cabinets",
+      "text": "Space-saving cabinets for hallways, utility areas and around washing machines, built to fit your appliance."
+    },
+    {
+      "title": "Decorative woodwork",
+      "text": "Details such as crown moulding and wall panelling (wainscoting)."
+    },
+    {
+      "title": "Outdoor carpentry",
+      "text": "Deck building, pergola installation and repairs to exterior timber cladding."
+    }
+  ],
+  "signs": [
+    "You need more storage than your built-in wardrobes or cabinets give you",
+    "There is an awkward space or alcove that standard furniture won't fit",
+    "Your washing machine or utility area looks cluttered and exposed",
+    "You want a pergola or deck to make better use of a garden or terrace",
+    "An old door or cabinet needs replacing as part of a refresh"
+  ],
+  "process": [
+    {
+      "title": "Share your idea",
+      "text": "Book online, call or WhatsApp us with what you want built or fitted. Photos of the space and rough measurements help."
+    },
+    {
+      "title": "We agree design and scope",
+      "text": "We confirm sizes, layout, materials and finish with you, along with the price and timing."
+    },
+    {
+      "title": "Our carpenter builds and fits",
+      "text": "The work is made and installed as agreed, with the area cleaned up after fitting."
+    },
+    {
+      "title": "Check and pay",
+      "text": "We go over the finished work with you, checking doors, drawers and fittings, then you pay for the agreed job. VAT at 5% applies."
+    }
+  ],
+  "dubai": {
+    "heading": "Carpentry for Dubai homes",
+    "paragraphs": [
+      "Many Dubai apartments and villas come with standard built-in wardrobes and kitchens that don't always match how people actually live. Custom carpentry lets you add storage where it is missing, from a full-height wardrobe to a cabinet around the washing machine.",
+      "Outdoor timber has a hard time here: strong sun, heat and dust dry out and weather wood quickly, so decks and pergolas need materials and finishes chosen for those conditions. In apartments and communities, building management often controls working hours and access for deliveries, so larger fit-outs are best planned with them in mind."
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can you build a wardrobe to fit an unusual space?",
+      "a": "Yes. Our wardrobes and cabinets are made to measure, so they can be built to fit alcoves, sloping ceilings or awkward corners."
+    },
+    {
+      "q": "Do you work from my own design?",
+      "a": "Yes. If you have a sketch, photo or drawing, we will work from it. If not, we can help you decide on sizes, layout and finish."
+    },
+    {
+      "q": "Do you do outdoor woodwork like pergolas and decks?",
+      "a": "Yes. We build decks, install pergolas and repair exterior timber cladding."
+    },
+    {
+      "q": "Can you make a cabinet around my washing machine?",
+      "a": "Yes. We build washing machine and utility cabinets to fit your specific appliance and space."
+    },
+    {
+      "q": "How is the price decided?",
+      "a": "It depends on the size of the piece, the materials and the finish. Send us photos and measurements by WhatsApp or book online, and we will confirm the price before work starts. VAT at 5% applies."
+    }
+  ],
+  "related": ["kitchen-works", "wooden-flooring", "home-renovations"],
+  "imageAlt": "Carpenter wearing a tool belt with hammer, wrenches and screwdrivers",
+  "legacy": {
+    "title": "Carpentry Dubai | One Step Fix It",
+    "description": "Custom carpentry in Dubai for your home renovation. One Step Fix It delivers quality craftsmanship. Call 050 369 9774 now!"
+  },
+  "ownerConfirm": [
+    "Outdoor carpentry (deck construction, pergola installation, siding/cladding repair) and crown moulding/wainscoting — taken from the older 'carpenter' page; confirm still offered",
+    "Old carpenter page mentioned commercial properties as well as homes — not used in visible copy; confirm if you want it",
+    "Doors are 'made and fitted' — confirm whether you build doors or supply and fit ready-made doors"
+  ],
+  "todoOwner": [
+    "TODO(owner): The service is called 'Carpenter & Handyman' but the old page only describes carpentry. List the handyman jobs you take on (e.g. furniture assembly, curtain/TV mounting, door and hinge repairs) so we can add them.",
+    "TODO(owner): Which materials do you usually use for wardrobes and cabinets (e.g. MDF, plywood, solid wood)?",
+    "TODO(owner): Typical lead time for custom wardrobes/cabinets, and any warranty on carpentry work."
+  ]
+}

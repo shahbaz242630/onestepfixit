@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactRoute from '../components/ContactRoute.astro';
+import { breadcrumbSchema } from '../lib/schema';
+import { hoursLabel, site } from '../lib/site';
+
+// One helpful hub page — no per-area pages and no keyword-stuffed list of
+// community names (SEO_GEO_HANDOFF §5 #1-2). Individual area pages only later,
+// with real local proof (jobs, photos). See src/data/areas.json for owner TODOs.
+const path = '/areas';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Areas we cover', path },
+];
+const title = 'Areas We Cover in Dubai | One Step Fix It';
+const description =
+  'We work across Dubai in apartments, villas, townhouses and offices. How visits, building permits and community rules work with us.';
+---
+
+<BaseLayout title={title} description={description} path={path} schema={[breadcrumbSchema(crumbs)]}>
+  <PageHero
+    crumbs={crumbs}
+    title="Areas we cover in Dubai"
+    lede={`We come to you anywhere in ${site.areaServed}: apartment towers, villas, townhouses, offices and shops.`}
+  />
+
+  <section class="section">
+    <div class="wrap areas">
+      <div class="prose">
+        <h2>Apartments and towers</h2>
+        <p>
+          Most apartment buildings ask contractors to have a work permit or access approval from building management
+          before a job starts, and many limit noisy work to set hours. When you book, tell us the building name. If a
+          permit is needed, we’ll tell you what the management usually asks for so the visit isn’t held up at the
+          gate.
+        </p>
+        <p>
+          Parking for vans can be tight, so it helps to let us know about visitor parking or the service entrance.
+        </p>
+
+        <h2>Villas and townhouses</h2>
+        <p>
+          Villa communities have their own rules for contractors: approved working hours, gate passes and sometimes
+          approval for bigger changes such as extensions or outdoor works. For jobs like roof waterproofing, garden
+          works or exterior painting, we plan the work around the heat and the community’s rules.
+        </p>
+
+        <h2>Offices and shops</h2>
+        <p>
+          For businesses we can work outside trading hours where the building allows it. See
+          <a href="/corporate-clients/details">corporate clients</a> and
+          <a href="/annual-maintenance-contract/details">annual maintenance contracts</a>.
+        </p>
+
+        <h2>Not sure if we cover you?</h2>
+        <p>
+          Send us your location on WhatsApp and we’ll confirm straight away. {hoursLabel}.
+        </p>
+      </div>
+      <aside class="areas__aside on-plum" aria-label="Contact">
+        <p class="areas__title">Tell us where you are</p>
+        <ContactRoute bookHref="/#services" bookLabel="Book online" bookNote="Choose a service" waText="Hi One Step Fix It, do you cover my area? I'm in " />
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .areas {
+    display: grid;
+    gap: var(--s-7);
+  }
+  .areas .prose h2:first-child {
+    margin-top: 0;
+  }
+  .areas__aside {
+    display: grid;
+    gap: var(--s-5);
+    align-content: start;
+    padding: var(--s-6);
+    border-radius: 0 0 var(--radius) var(--radius);
+    border-top: var(--line-w) solid var(--line);
+  }
+  .areas__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-3);
+    line-height: 1.05;
+  }
+  @media (min-width: 60rem) {
+    .areas {
+      grid-template-columns: minmax(0, 1fr) 24rem;
+      gap: var(--s-8);
+    }
+    .areas__aside {
+      position: sticky;
+      top: calc(var(--header-h) + var(--s-5));
+    }
+  }
+</style>

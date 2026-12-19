@@ -1,0 +1,160 @@
+---
+// The signature element: three ways to reach us drawn as stations on one amber line.
+// Vertical on phones, horizontal on wide screens.
+import Icon from './Icon.astro';
+import { site, telHref, waHref } from '../lib/site';
+
+interface Props {
+  bookHref: string;
+  bookLabel?: string;
+  bookNote?: string;
+  waText?: string;
+  tone?: 'plum' | 'light';
+  /** run the line past the last station (parent clips it into its amber bottom border) */
+  extend?: boolean;
+}
+const { bookHref, bookLabel = 'Book online', bookNote = 'Pick a service and a time slot', waText, tone = 'plum', extend = false } = Astro.props;
+---
+
+<ol class:list={['croute', `croute--${tone}`, { 'croute--extend': extend }]} aria-label="Ways to reach us">
+  <li>
+    <a class="croute__btn croute__btn--call" href={telHref}>
+      <Icon name="phone" />
+      <span><strong>Call</strong><small>{site.phoneDisplay}</small></span>
+    </a>
+  </li>
+  <li>
+    <a class="croute__btn croute__btn--wa" href={waHref(waText)} target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+      <Icon name="whatsapp" />
+      <span><strong>WhatsApp</strong><small>Send a photo of the problem</small></span>
+    </a>
+  </li>
+  <li>
+    <a class="croute__btn croute__btn--book" href={bookHref}>
+      <Icon name="calendar" />
+      <span><strong>{bookLabel}</strong><small>{bookNote}</small></span>
+    </a>
+  </li>
+</ol>
+
+<style>
+  .croute {
+    --gap: 0.875rem;
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--gap);
+    max-width: 28rem;
+  }
+  .croute li {
+    position: relative;
+    padding-left: 2.5rem;
+  }
+  /* line */
+  .croute li::before {
+    content: '';
+    position: absolute;
+    left: calc(11px - var(--line-w) / 2);
+    top: 50%;
+    height: calc(100% + var(--gap));
+    width: var(--line-w);
+    background: var(--line);
+  }
+  .croute li:last-child::before {
+    display: none;
+  }
+  .croute--extend li:last-child::before {
+    display: block;
+    height: 100vh;
+  }
+  /* station */
+  .croute li::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc(50% - 11px);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    border: 5px solid var(--line);
+    box-sizing: border-box;
+  }
+  .croute__btn {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 3.75rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 14px;
+    text-decoration: none;
+    line-height: 1.2;
+    transition:
+      transform 0.25s var(--ease-out),
+      box-shadow 0.25s var(--ease-out),
+      background-color 0.2s var(--ease-out);
+  }
+  .croute__btn:hover {
+    transform: translateX(3px);
+    box-shadow: var(--shadow-2);
+  }
+  .croute__btn svg {
+    width: 1.6rem;
+    height: 1.6rem;
+    flex: none;
+  }
+  .croute__btn span {
+    display: grid;
+  }
+  .croute__btn strong {
+    font-family: var(--font-display);
+    font-size: 1.3125rem;
+    font-weight: 700;
+  }
+  .croute__btn small {
+    font-size: 0.9375rem;
+    opacity: 0.85;
+  }
+  .croute__btn--call {
+    background: var(--line);
+    color: var(--line-ink);
+  }
+  .croute__btn--call:hover {
+    background: #ffc847;
+    color: var(--line-ink);
+  }
+  .croute__btn--wa {
+    background: #fff;
+    color: var(--plum-800);
+  }
+  .croute__btn--wa:hover {
+    color: var(--plum-800);
+  }
+  .croute__btn--book {
+    background: transparent;
+    color: #fff;
+    box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.6);
+  }
+  .croute__btn--book:hover {
+    color: #fff;
+    background: rgb(255 255 255 / 0.08);
+    box-shadow: inset 0 0 0 2px #fff;
+  }
+  .croute--light .croute__btn--wa {
+    background: var(--plum-800);
+    color: #fff;
+  }
+  .croute--light .croute__btn--book {
+    color: var(--plum-800);
+    box-shadow: inset 0 0 0 2px var(--plum-800);
+  }
+  .croute--light .croute__btn--book:hover {
+    background: var(--plum-50);
+  }
+
+  @media (min-width: 60rem) {
+    .croute--wide {
+      max-width: none;
+    }
+  }
+</style>
