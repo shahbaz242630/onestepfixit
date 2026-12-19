@@ -1,0 +1,74 @@
+---
+// Sticky bottom bar on phones: Call / WhatsApp / Book.
+// BaseLayout pads <body> by the bar height so it never covers content.
+import Icon from './Icon.astro';
+import { telHref, waHref } from '../lib/site';
+
+interface Props {
+  bookHref: string;
+  bookLabel: string;
+  waText?: string;
+}
+const { bookHref, bookLabel, waText } = Astro.props;
+---
+
+<nav class="cta-bar" aria-label="Quick contact">
+  <a href={telHref} class="cta-bar__item"><Icon name="phone" /><span>Call</span></a>
+  <a href={waHref(waText)} class="cta-bar__item cta-bar__item--wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+    ><Icon name="whatsapp" /><span>WhatsApp</span></a
+  >
+  <a href={bookHref} class="cta-bar__item cta-bar__item--book"><Icon name="calendar" /><span>{bookLabel}</span></a>
+</nav>
+
+<style>
+  .cta-bar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1.25fr;
+    gap: 6px;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    background: var(--plum-900);
+    border-top: 4px solid var(--line);
+  }
+  .cta-bar__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 3rem;
+    border-radius: var(--radius);
+    color: #fff;
+    background: rgb(255 255 255 / 0.1);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    text-decoration: none;
+  }
+  .cta-bar__item:hover {
+    color: #fff;
+    background: rgb(255 255 255 / 0.18);
+  }
+  .cta-bar__item--wa {
+    background: #fff;
+    color: var(--plum-800);
+  }
+  .cta-bar__item--wa:hover {
+    color: var(--plum-800);
+    background: var(--plum-50);
+  }
+  .cta-bar__item--book {
+    background: var(--line);
+    color: var(--line-ink);
+  }
+  .cta-bar__item--book:hover {
+    background: #ffc847;
+    color: var(--line-ink);
+  }
+  @media (min-width: 64rem) {
+    .cta-bar {
+      display: none;
+    }
+  }
+</style>
