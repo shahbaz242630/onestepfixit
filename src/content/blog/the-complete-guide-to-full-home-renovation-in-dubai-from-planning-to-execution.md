@@ -1,6 +1,6 @@
 ---
 title: "The Complete Guide to Full Home Renovation in Dubai: From Planning to Execution"
-metaTitle: "The Complete Guide to Full Home Renovation in Dubai: From Planning"
+metaTitle: "Full Home Renovation in Dubai: From Planning to Execution"
 description: "Living in Dubai means embracing luxury, modernity, and constant evolution. Whether you're residing in a villa in Palm Jumeirah or an apartment in JVC, upgrading…"
 pubDate: 2025-03-22T10:39:30.000Z
 image: "../../assets/blog/the-complete-guide-to-full-home-renovation-in-dubai-from-planning-to-execution.webp"

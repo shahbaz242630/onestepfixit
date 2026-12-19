@@ -1,0 +1,136 @@
+---
+// One blog post as a card: photo, date, title (the link), short description,
+// related-service chips. Used on /blogs and under each post.
+import { Image } from 'astro:assets';
+import { clip, formatDate, isoDate, postPath, relatedServicesOf, type Post } from '../lib/blog';
+
+interface Props {
+  post: Post;
+  /** heading level for the title (h2 on the index, h3 under a post) */
+  level?: 2 | 3;
+  eager?: boolean;
+}
+const { post, level = 2, eager = false } = Astro.props;
+const { title, description, pubDate, image, imageAlt } = post.data;
+const services = relatedServicesOf(post);
+const Heading = level === 2 ? 'h2' : 'h3';
+const widths = image ? [360, 560, 720].filter((w) => w <= image.width) : [];
+---
+
+<article class="bcard">
+  <div class="bcard__media">
+    {
+      image && (
+        <Image
+          src={image}
+          alt={imageAlt ?? ''}
+          widths={widths.length ? widths : [image.width]}
+          sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 100vw"
+          loading={eager ? 'eager' : 'lazy'}
+          class="bcard__img"
+        />
+      )
+    }
+  </div>
+  <div class="bcard__body">
+    <time class="bcard__date" datetime={isoDate(pubDate)}>{formatDate(pubDate)}</time>
+    <Heading class="bcard__title"><a href={postPath(post)}>{title}</a></Heading>
+    <p class="bcard__desc">{clip(description, 140, '…')}</p>
+    {
+      services.length > 0 && (
+        <ul class="bcard__chips" aria-label="Related services">
+          {services.map((s) => (
+            <li>{s.name}</li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .bcard {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    background: #fff;
+    border-radius: 0 0 var(--radius) var(--radius);
+    border-top: var(--line-w) solid var(--plum-800);
+    box-shadow: inset 0 0 0 1px var(--rule);
+    transition:
+      box-shadow 0.25s var(--ease-out),
+      transform 0.25s var(--ease-out);
+  }
+  .bcard:hover {
+    box-shadow: var(--shadow-2);
+    transform: translateY(-1px);
+  }
+  .bcard__media {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: var(--plum-100);
+  }
+  .bcard :global(.bcard__img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .bcard__body {
+    display: grid;
+    align-content: start;
+    gap: var(--s-2);
+    padding: var(--s-4) var(--s-5) var(--s-5);
+  }
+  .bcard__date {
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .bcard__title {
+    font-size: var(--step-1);
+    line-height: 1.2;
+    color: var(--plum-800);
+  }
+  .bcard__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+  /* whole card is clickable through the title link */
+  .bcard__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .bcard__title a:hover {
+    text-decoration: underline;
+  }
+  .bcard__title a:focus-visible {
+    outline: none;
+  }
+  .bcard:has(.bcard__title a:focus-visible) {
+    outline: 3px solid var(--plum-600);
+    outline-offset: 3px;
+  }
+  .bcard__desc {
+    color: var(--ink-2);
+  }
+  .bcard__chips {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    margin-top: var(--s-2);
+  }
+  .bcard__chips li {
+    padding: 0.2rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background: var(--plum-50);
+    border: 1.5px solid var(--plum-200);
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--plum-800);
+    line-height: 1.5;
+  }
+</style>

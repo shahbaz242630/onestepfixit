@@ -1,7 +1,7 @@
 ---
 title: "Top 4 Home Maintenance Trends for 2024"
 metaTitle: "Top 4 Home Maintenance Trends for 2024"
-description: "Top 4 Home Maintenance Trends for 2024"
+description: "Four home maintenance trends for Dubai homes in 2024: smart home systems, eco-friendly upgrades, maintenance contracts and durable finishes."
 pubDate: 2024-11-13T09:37:11.000Z
 image: "../../assets/blog/top-4-home-maintenance-trends-for-2024.webp"
 imageAlt: "Top 4 Home Maintenance Trends for 2024"

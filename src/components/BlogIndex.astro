@@ -1,0 +1,194 @@
+---
+// The blog listing, shared by /blogs (page 1) and /blogs/{n}.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import BlogCard from './BlogCard.astro';
+import Icon from './Icon.astro';
+import { breadcrumbSchema } from '../lib/schema';
+import { absUrl, WEBSITE_ID } from '../lib/site';
+import { BLOG_PATH, pagePath, postPath, POSTS_PER_PAGE, type Post } from '../lib/blog';
+
+interface Props {
+  posts: Post[];
+  page: number;
+  totalPages: number;
+}
+const { posts, page, totalPages } = Astro.props;
+
+const path = pagePath(page);
+const first = page === 1;
+const title = first ? 'Home Maintenance Blog for Dubai | One Step Fix It' : `Home Maintenance Blog, Page ${page} | One Step Fix It`;
+const description = first
+  ? 'Practical guides on AC care, plumbing, painting, waterproofing, renovations and maintenance contracts for Dubai apartments and villas.'
+  : `Page ${page} of ${totalPages}: practical home maintenance, repair and renovation guides for Dubai apartments and villas.`;
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Blog', path: BLOG_PATH },
+  ...(first ? [] : [{ name: `Page ${page}`, path }]),
+];
+const prev = page > 1 ? pagePath(page - 1) : null;
+const next = page < totalPages ? pagePath(page + 1) : null;
+
+const schema = [
+  breadcrumbSchema(crumbs),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: first ? 'Home maintenance blog' : `Home maintenance blog, page ${page}`,
+    url: absUrl(path),
+    isPartOf: { '@id': WEBSITE_ID },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: posts.map((p, i) => ({
+        '@type': 'ListItem',
+        position: (page - 1) * POSTS_PER_PAGE + i + 1,
+        url: absUrl(postPath(p)),
+        name: p.data.title,
+      })),
+    },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path={path} schema={schema}>
+  <Fragment slot="head">
+    {prev && <link rel="prev" href={absUrl(prev)} />}
+    {next && <link rel="next" href={absUrl(next)} />}
+  </Fragment>
+
+  <PageHero
+    crumbs={crumbs}
+    title={first ? 'Home maintenance blog' : `Home maintenance blog, page ${page}`}
+    lede="Plain advice from the jobs we do every day: keeping ACs, plumbing, paintwork and roofs in shape in Dubai’s heat, and planning bigger renovations."
+  />
+
+  <section class="section" aria-label={`Blog posts, page ${page} of ${totalPages}`}>
+    <div class="wrap">
+      <ul class="grid">
+        {
+          posts.map((p, i) => (
+            <li>
+              <BlogCard post={p} eager={i < 3} />
+            </li>
+          ))
+        }
+      </ul>
+
+      {
+        totalPages > 1 && (
+          <nav class="pager" aria-label="Blog pages">
+            {prev ? (
+              <a class="btn btn--ghost btn--sm pager__step" href={prev} rel="prev">
+                <Icon name="arrow" class="pager__back" />
+                Newer posts
+              </a>
+            ) : (
+              <span />
+            )}
+            <ol class="pager__list">
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+                <li>
+                  {n === page ? (
+                    <span class="pager__num" aria-current="page">
+                      {n}
+                    </span>
+                  ) : (
+                    <a class="pager__num" href={pagePath(n)} aria-label={`Page ${n}`}>
+                      {n}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ol>
+            {next ? (
+              <a class="btn btn--ghost btn--sm pager__step" href={next} rel="next">
+                Older posts
+                <Icon name="arrow" />
+              </a>
+            ) : (
+              <span />
+            )}
+          </nav>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-6) var(--s-5);
+  }
+  .grid > li {
+    display: grid;
+  }
+  @media (min-width: 40rem) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: var(--s-4);
+    margin-top: var(--s-8);
+  }
+  .pager__step:last-child {
+    justify-self: end;
+  }
+  .pager :global(.pager__back) {
+    transform: scaleX(-1);
+  }
+  .pager__list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--s-1);
+  }
+  .pager__num {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--plum-800);
+  }
+  a.pager__num:hover {
+    background: var(--plum-50);
+  }
+  .pager__num[aria-current] {
+    background: var(--plum-800);
+    color: #fff;
+  }
+  @media (max-width: 39.99rem) {
+    .pager {
+      grid-template-columns: 1fr 1fr;
+    }
+    .pager__list {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+    .pager > span {
+      display: none;
+    }
+    .pager__step {
+      grid-row: 2;
+    }
+  }
+</style>
