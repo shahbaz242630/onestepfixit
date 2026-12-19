@@ -1,0 +1,110 @@
+{
+  "slug": "kitchen-works",
+  "title": "Kitchen Renovation & Fit-Out in Dubai | One Step Fix It",
+  "description": "Kitchen renovation in Dubai: cabinets, countertops, backsplash tiling, plumbing and electrical upgrades, islands and appliance fitting. Request a quote.",
+  "h1": "Kitchen Works and Renovation in Dubai",
+  "lede": "We renovate and upgrade kitchens in Dubai homes, from new cabinets, countertops and tiling to kitchen islands and built-in appliance installation.",
+  "intro": [
+    "A kitchen renovation can be a full remodel or a few targeted changes: new worktops, a fresh backsplash, more storage or better lighting. We handle the different trades involved, so you are not coordinating separate carpenters, tilers, plumbers and electricians yourself.",
+    "Because every kitchen is different, this service is quoted rather than booked at a fixed rate. Tell us what you want to change and we will put together a quote for the work."
+  ],
+  "included": [
+    {
+      "title": "Custom cabinetry and storage",
+      "text": "New or replacement kitchen cabinets and storage built around your space and how you cook."
+    },
+    {
+      "title": "Countertop installation and replacement",
+      "text": "Fitting new worktops or replacing worn and damaged ones."
+    },
+    {
+      "title": "Backsplash and tile work",
+      "text": "Tiling the backsplash and other kitchen surfaces."
+    },
+    {
+      "title": "Plumbing and electrical upgrades",
+      "text": "Moving or adding water points, sockets and lighting to suit a new layout."
+    },
+    {
+      "title": "Kitchen island installation",
+      "text": "Adding an island for extra worktop space, storage or seating where the room allows."
+    },
+    {
+      "title": "Built-in appliance installation",
+      "text": "Installing ovens, hobs and stoves, dishwashers and integrated fridges or freezers."
+    },
+    {
+      "title": "Range hoods and ventilation",
+      "text": "Fitting cooker hoods and ventilation to clear heat, steam and cooking smells."
+    }
+  ],
+  "signs": [
+    "Cabinet doors are swollen, sagging or no longer close properly",
+    "Worktops are chipped, stained or damaged",
+    "There isn't enough storage or worktop space for how you use the kitchen",
+    "You want to fit new built-in appliances or a proper cooker hood",
+    "The kitchen layout or lighting no longer works for you"
+  ],
+  "process": [
+    {
+      "title": "Request a quote",
+      "text": "Use the quote form, call or WhatsApp us with what you want to change. Photos and rough measurements of the kitchen help."
+    },
+    {
+      "title": "We agree the scope",
+      "text": "We go through the work with you — cabinets, worktops, tiling, plumbing, electrics and appliances — and send you a quote."
+    },
+    {
+      "title": "We carry out the work",
+      "text": "Once you approve the quote, we schedule the trades and complete the agreed work."
+    },
+    {
+      "title": "Final check and payment",
+      "text": "We walk through the finished kitchen with you, checking doors, drawers, water and power, then settle payment as agreed. VAT at 5% applies."
+    }
+  ],
+  "dubai": {
+    "heading": "Kitchen works in Dubai homes",
+    "paragraphs": [
+      "Kitchens in Dubai work hard: cooking steam and humidity can swell cabinet edges over time, and ventilation matters in apartments where kitchens are often enclosed or open onto the living area. A properly fitted hood and moisture-resistant finishes help a renovated kitchen last.",
+      "If you live in an apartment or a managed community, many buildings ask residents to get approval from building management before renovation work, and they often limit noisy work to set hours. Checking this early helps the project start on time."
+    ]
+  },
+  "faq": [
+    {
+      "q": "Do you do full kitchen renovations or just small jobs?",
+      "a": "Both. We can replace a worktop or add cabinets, or take on a wider renovation covering cabinets, countertops, tiling, plumbing, electrics and appliances."
+    },
+    {
+      "q": "Why do I need a quote instead of booking online?",
+      "a": "Kitchen works vary too much in size and materials for a fixed price. Request a quote with photos and details, and we will price the work for your kitchen. VAT at 5% applies."
+    },
+    {
+      "q": "Can you install my built-in appliances?",
+      "a": "Yes. We install ovens, stoves, dishwashers, cooker hoods and integrated fridges or freezers as part of kitchen works."
+    },
+    {
+      "q": "Can you move the sink or add sockets?",
+      "a": "Plumbing and electrical upgrades are part of our kitchen service, so water points, sockets and lighting can be moved or added where the layout allows."
+    },
+    {
+      "q": "Do I need building approval for a kitchen renovation?",
+      "a": "Many apartment buildings and communities require approval from building management before renovation work starts, and set working hours. Please check with your building management early."
+    }
+  ],
+  "related": ["carpenter-and-handyman", "tiles-and-marbles", "home-renovations"],
+  "imageAlt": "Light wooden kitchen worktop with fruit bowl, plants and jars",
+  "legacy": {
+    "title": "Kitchen Renovation Dubai | One Step Fix It",
+    "description": "Transform your kitchen with One Step Fix It’s renovation services in Dubai. Stylish designs, quality work. Call 050 369 9774!"
+  },
+  "ownerConfirm": [
+    "Old page said 'our team handles everything from design to installation' — visible copy only says we coordinate the trades; confirm if you also offer kitchen design",
+    "Appliance installation list (ovens/stoves, fridge/freezer integration, dishwashers, range hoods and ventilation) from old page — confirm still offered"
+  ],
+  "todoOwner": [
+    "TODO(owner): Do you visit the site to measure before quoting? Is that visit free?",
+    "TODO(owner): Countertop materials you work with (e.g. quartz, granite, laminate) and whether you supply them.",
+    "TODO(owner): Payment terms for quoted projects (deposit, stages) and any warranty on kitchen works."
+  ]
+}

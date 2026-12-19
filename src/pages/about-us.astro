@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ServiceLineMap from '../components/ServiceLineMap.astro';
+import ContactRoute from '../components/ContactRoute.astro';
+import { breadcrumbSchema } from '../lib/schema';
+import { detailServices, hoursLabel, site } from '../lib/site';
+
+// TODO(owner): trade licence (DED) number, insurance, year founded, owner/team names and photos.
+// Add them here only once confirmed — never invent them. (SEO_GEO_HANDOFF P1 #13)
+// TODO(owner): old About page promised damage cover "up to AED 1000*" — confirm terms before showing it.
+
+const path = '/about-us';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'About us', path },
+];
+const title = 'About One Step Fix It | Home Maintenance in Dubai';
+const description =
+  'One Step Fix It is a Dubai home-maintenance company: one contact for AC, plumbing, electrical, painting, carpentry and renovations.';
+---
+
+<BaseLayout title={title} description={description} path={path} schema={[breadcrumbSchema(crumbs)]}>
+  <PageHero
+    crumbs={crumbs}
+    title="One call for everything your home needs"
+    lede={`${site.name} looks after homes and offices in ${site.areaServed}: routine maintenance, repairs and full renovations, from one team you can reach directly.`}
+  />
+
+  <section class="section">
+    <div class="wrap about">
+      <div class="prose">
+        <h2>Why we started</h2>
+        <p>
+          Finding someone reliable for a home job in Dubai often means calling several companies, waiting for call-backs
+          and hoping they turn up. We set up {site.name} to make that one step: one number, one WhatsApp, one team
+          that handles the job from the first message to the finished work.
+        </p>
+        <h2>What we do</h2>
+        <p>
+          We cover {detailServices.length} services, from scheduled maintenance and urgent water heater repairs to painting,
+          waterproofing, flooring and complete renovations. Small, well-defined jobs can be booked online. Bigger projects
+          start with a look at the space and a written quote.
+        </p>
+        <h2>How we work</h2>
+        <ul>
+          <li>We tell you what the job involves before we start.</li>
+          <li>We plan around your building’s or community’s rules for contractors.</li>
+          <li>We leave the space clean and show you what was done.</li>
+          <li>Prices are in {site.currency} and VAT at {Math.round(site.vatRate * 100)}% is shown separately.</li>
+        </ul>
+        <h2>Our mission</h2>
+        <p>
+          Make home maintenance straightforward. Looking after the small things keeps a home comfortable for years, and
+          we would rather be the team you call every time than a one-off job.
+        </p>
+      </div>
+      <aside class="about__aside on-plum" aria-label="Contact">
+        <p class="about__tagline">{site.tagline}.</p>
+        <p class="about__hours">{hoursLabel}</p>
+        <ContactRoute bookHref="/#services" bookLabel="Book online" bookNote="Choose a service" />
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="svc-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="svc-h">Our services</h2>
+      </div>
+      <ServiceLineMap />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about {
+    display: grid;
+    gap: var(--s-7);
+  }
+  .about .prose h2:first-child {
+    margin-top: 0;
+  }
+  .about__aside {
+    display: grid;
+    gap: var(--s-4);
+    align-content: start;
+    padding: var(--s-6);
+    border-radius: 0 0 var(--radius) var(--radius);
+    border-top: var(--line-w) solid var(--line);
+  }
+  .about__tagline {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-3);
+    line-height: 1.05;
+  }
+  .about__hours {
+    color: var(--ink-on-plum-2);
+    font-weight: 600;
+  }
+  @media (min-width: 60rem) {
+    .about {
+      grid-template-columns: minmax(0, 1fr) 24rem;
+      gap: var(--s-8);
+    }
+    .about__aside {
+      position: sticky;
+      top: calc(var(--header-h) + var(--s-5));
+    }
+  }
+</style>

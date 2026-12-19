@@ -1,0 +1,61 @@
+{
+  "slug": "tiles-and-marbles",
+  "title": "Tile & Marble Installation in Dubai | One Step Fix It",
+  "description": "Tile and marble installation, repair and polishing in Dubai for floors, walls, bathrooms and countertops. Tell us about your project and request a quote.",
+  "h1": "Tile & Marble Installation in Dubai",
+  "lede": "We install, repair and restore tiles and marble for homes and businesses in Dubai, covering floors, walls, bathrooms, kitchens and outdoor areas.",
+  "intro": [
+    "Whether you are retiling a bathroom, replacing a few cracked floor tiles or fitting a marble countertop, our team handles the preparation, laying and finishing so the result looks right and lasts.",
+    "We work on both tile and natural marble. That includes new installations, mosaic and backsplash work, and polishing or repairing marble that has become dull, stained or chipped."
+  ],
+  "included": [
+    { "title": "Floor and wall tiling", "text": "Installation of floor and wall tiles in living areas, kitchens, corridors and commercial spaces." },
+    { "title": "Bathroom and shower tiling", "text": "Tiling for bathrooms and shower areas, including walls, floors and wet zones." },
+    { "title": "Backsplash and mosaic work", "text": "Kitchen backsplashes and detailed mosaic tile work for feature walls and smaller areas." },
+    { "title": "Outdoor and patio tiling", "text": "Tiling for patios, terraces and other outdoor areas around villas and townhouses." },
+    { "title": "Tile repair and replacement", "text": "Replacing cracked, loose or damaged tiles and making good the surrounding area." },
+    { "title": "Marble flooring and wall cladding", "text": "Installation of marble floors and marble cladding on walls." },
+    { "title": "Marble countertops", "text": "Fitting marble countertops in kitchens, bathrooms and other spaces, including custom designs." },
+    { "title": "Marble polishing, restoration and repair", "text": "Polishing dull marble, restoring its finish and repairing chips and other damage." }
+  ],
+  "signs": [
+    "Tiles are cracked, loose or sound hollow when you walk on them",
+    "Grout lines are stained, crumbling or letting water through in the shower",
+    "Marble floors or countertops look dull, scratched or etched",
+    "You are renovating a kitchen or bathroom and want new tiles or marble"
+  ],
+  "process": [
+    { "title": "Tell us about the project", "text": "Call, WhatsApp or request a quote online with the area, the surfaces involved and photos if you have them." },
+    { "title": "Site visit and quote", "text": "We confirm the scope, check the surface and measurements, and send you a written quote. VAT at 5% applies." },
+    { "title": "Preparation and installation", "text": "We prepare the surface, then lay, cut and finish the tiles or marble as agreed in the quote." },
+    { "title": "Final check together", "text": "We walk through the finished work with you, clean up the area and settle payment." }
+  ],
+  "dubai": {
+    "heading": "Tiling and marble work in Dubai homes",
+    "paragraphs": [
+      "Outdoor tiles in Dubai face strong sun and high summer temperatures, so materials expand and contract more than in milder climates. Correct adhesive and proper movement joints help prevent tiles lifting or cracking on patios and terraces.",
+      "Dust and sand get into grout lines and can dull marble over time, which is why regular cleaning and occasional polishing matter here. If you live in an apartment or a gated community, many buildings require approval from building management before works start and set fixed working hours for noisy jobs such as tile removal, so it helps to check this early."
+    ]
+  },
+  "faq": [
+    { "q": "Do you supply the tiles and marble or should I buy them?", "a": "Tell us your preference when you request a quote. We will confirm in the quote whether materials are included or whether we are installing materials you have chosen." },
+    { "q": "Can you replace just a few broken tiles?", "a": "Yes, tile repair and replacement is part of our service. Matching older tiles can be tricky, so it helps if you have spare tiles from the original installation." },
+    { "q": "Can dull or scratched marble be restored?", "a": "In many cases, yes. Marble polishing and restoration can bring back the finish on floors and countertops, and we can repair chips. We will assess the condition before quoting." },
+    { "q": "Do you tile bathrooms and showers?", "a": "Yes. We install floor and wall tiles in bathrooms and shower areas. We will discuss the condition of the existing surfaces and any waterproofing needs during the site visit." },
+    { "q": "Do I need building permission for tiling in my apartment?", "a": "Many buildings and communities in Dubai require approval from building management before works start, and some limit working hours. Check with your building management; we can tell you what information about the work they are likely to need." }
+  ],
+  "related": ["home-renovations", "kitchen-works", "wooden-flooring"],
+  "imageAlt": "Polished marble floor with patterned stone tiles in a large hall",
+  "legacy": {
+    "title": "Tiles & Marbles Dubai | One Step Fix It",
+    "description": "Premium tiles & marbles in Dubai for your renovation. One Step Fix It ensures stunning floors. Call 050 369 9774 today!"
+  },
+  "ownerConfirm": [
+    "Confirm whether we supply tiles/marble or only install customer-supplied materials (FAQ answer is written to cover both)."
+  ],
+  "todoOwner": [
+    "TODO(owner): Add whether a workmanship warranty is offered on tiling and marble work, and for how long.",
+    "TODO(owner): Add typical timeframes (e.g. bathroom retile) if you want them shown.",
+    "TODO(owner): Confirm whether waterproofing under bathroom/shower tiles is part of this service."
+  ]
+}
