@@ -44,6 +44,10 @@ jobs:
       - name: Install
         run: npm ci --no-audit --no-fund
 
+      # Must run before Build: `prebuild` regenerates the file, which would hide drift.
+      - name: Chat knowledge is up to date
+        run: node scripts/gen-chat-knowledge.mjs --check
+
       - name: Build
         env:
           PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
@@ -77,12 +81,20 @@ jobs:
           php-version: '8.2' # Hostinger runtime; keep the code 8.2-compatible
           extensions: curl, json
           coverage: none
-          tools: none
+          tools: composer:v2
 
       - name: Lint every server PHP file
-        run: find server -name '*.php' -print0 | xargs -0 -n1 php -l
+        run: find server -name '*.php' -not -path 'server/vendor/*' -print0 | xargs -0 -n1 php -l
 
-      - name: PHP tests (pricing parity, webhook signatures, validation)
+      # Anthropic SDK for the chat assistant. Production deploys ship server/vendor
+      # built the same way (composer install --no-dev --optimize-autoloader).
+      - name: Composer install (server)
+        run: composer install --no-dev --no-interaction --prefer-dist --no-progress --optimize-autoloader --working-dir=server
+
+      - name: Composer audit (fail on advisories)
+        run: composer audit --no-interaction --working-dir=server
+
+      - name: PHP tests (pricing parity, webhook signatures, validation, chat)
         run: php server/tests/run.php
 
   semgrep:

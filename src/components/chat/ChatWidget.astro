@@ -1,0 +1,333 @@
+---
+/**
+ * Floating "Chat with us" button for the AI assistant (POST /api/chat.php).
+ *
+ * Only this button and a few lines of JS load with the page. The chat panel
+ * (chat-widget.ts) is fetched on the first click. If the server says the chat
+ * is switched off, the button hides itself for the rest of the session.
+ *
+ * Position: bottom-right, above the sticky mobile CTA bar. Override with
+ *   --osf-chat-right, --osf-chat-bottom (desktop), --osf-chat-bottom-mobile.
+ * Colours follow the design tokens (--plum-800, --line) with fallbacks, so the
+ * component also works on its own.
+ */
+export interface Props {
+  /** API endpoint, same origin only. */
+  endpoint?: string;
+}
+const { endpoint = '/api/chat.php' } = Astro.props;
+---
+
+<button type="button" class="osf-chat-launcher" data-osf-chat-launcher data-endpoint={endpoint} aria-haspopup="dialog" aria-expanded="false">
+  <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path>
+  </svg>
+  <span>Chat with us</span>
+</button>
+
+<script>
+  const WA = 'https://wa.me/971503699774';
+  const launcher = document.querySelector<HTMLButtonElement>('[data-osf-chat-launcher]');
+  if (launcher) {
+    let disabled = false;
+    try {
+      disabled = sessionStorage.getItem('osf-chat-disabled') === '1';
+    } catch {
+      /* storage blocked: keep the button */
+    }
+    if (disabled) {
+      launcher.hidden = true;
+    } else {
+      let mod: typeof import('./chat-widget') | undefined;
+      launcher.addEventListener('click', async () => {
+        if (launcher.getAttribute('aria-busy') === 'true') return;
+        launcher.setAttribute('aria-busy', 'true');
+        try {
+          mod ??= await import('./chat-widget');
+          mod.openChat(launcher, launcher.dataset.endpoint || '/api/chat.php');
+        } catch {
+          window.open(WA, '_blank', 'noopener'); // panel failed to load: WhatsApp still works
+        } finally {
+          launcher.removeAttribute('aria-busy');
+        }
+      });
+    }
+  }
+</script>
+
+<style is:global>
+  .osf-chat-launcher {
+    position: fixed;
+    right: var(--osf-chat-right, 20px);
+    bottom: calc(var(--osf-chat-bottom, 24px) + env(safe-area-inset-bottom, 0px));
+    z-index: 70;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.7rem 1.1rem;
+    border: 2px solid var(--line, #ffb81c);
+    border-radius: 999px;
+    background: var(--plum-800, #390050);
+    color: #fff;
+    font: 600 1rem/1.1 var(--font-body, 'Barlow', 'Barlow Fallback', system-ui, sans-serif);
+    box-shadow: 0 6px 20px rgb(28 0 41 / 0.28);
+    cursor: pointer;
+  }
+  .osf-chat-launcher:hover {
+    background: var(--plum-700, #4c1667);
+  }
+  .osf-chat-launcher:focus-visible {
+    outline: 3px solid var(--line, #ffb81c);
+    outline-offset: 3px;
+  }
+  .osf-chat-launcher[hidden] {
+    display: none;
+  }
+  .osf-chat-launcher[aria-busy='true'] {
+    cursor: progress;
+    opacity: 0.85;
+  }
+  @media (max-width: 63.99rem) {
+    .osf-chat-launcher {
+      right: var(--osf-chat-right, 12px);
+      bottom: calc(var(--osf-chat-bottom-mobile, calc(var(--cta-bar-h, 72px) + 12px)) + env(safe-area-inset-bottom, 0px));
+      padding: 0.6rem 0.9rem;
+    }
+  }
+  @media (max-width: 22rem) {
+    .osf-chat-launcher span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  /* ---------- panel (built by chat-widget.ts) ---------- */
+  .osf-chat-launcher,
+  .osf-chat,
+  .osf-chat * {
+    box-sizing: border-box;
+  }
+  .osf-chat {
+    position: fixed;
+    right: var(--osf-chat-right, 20px);
+    bottom: calc(var(--osf-chat-bottom, 24px) + env(safe-area-inset-bottom, 0px));
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    width: 380px;
+    max-width: calc(100vw - 24px);
+    height: min(600px, calc(100vh - 48px));
+    border-radius: 16px;
+    background: #fff;
+    color: var(--ink, #1c0029);
+    font: 400 1rem/1.45 var(--font-body, 'Barlow', 'Barlow Fallback', system-ui, sans-serif);
+    box-shadow: 0 18px 48px rgb(28 0 41 / 0.32);
+    overflow: hidden;
+  }
+  .osf-chat[hidden] {
+    display: none;
+  }
+  @media (max-width: 40rem) {
+    .osf-chat {
+      inset: 0;
+      width: auto;
+      max-width: none;
+      height: 100%;
+      height: 100dvh;
+      border-radius: 0;
+    }
+  }
+  .osf-chat__head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    background: var(--plum-800, #390050);
+    color: #fff;
+    border-bottom: 3px solid var(--line, #ffb81c);
+  }
+  .osf-chat__title {
+    flex: 1;
+    margin: 0;
+    font: 700 1.15rem/1.2 var(--font-display, 'Barlow Semi Condensed', 'Barlow SC Fallback', system-ui, sans-serif);
+  }
+  .osf-chat__close {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #fff;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .osf-chat__close:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+  .osf-chat :focus-visible {
+    outline: 3px solid var(--line, #ffb81c);
+    outline-offset: 2px;
+  }
+  .osf-chat__log {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    background: var(--plum-50, #f8f4fa);
+    overscroll-behavior: contain;
+  }
+  .osf-chat__msg {
+    max-width: 88%;
+    padding: 0.6rem 0.85rem;
+    border-radius: 14px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .osf-chat__msg--assistant {
+    align-self: flex-start;
+    background: #fff;
+    border: 1px solid var(--plum-200, #d9cbe3);
+    border-bottom-left-radius: 4px;
+  }
+  .osf-chat__msg--user {
+    align-self: flex-end;
+    background: var(--plum-800, #390050);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+  }
+  .osf-chat__msg--note {
+    align-self: stretch;
+    max-width: none;
+    background: #fff7e6;
+    border: 1px solid var(--line, #ffb81c);
+  }
+  .osf-chat__msg a {
+    color: var(--plum-700, #4c1667);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+  .osf-chat__msg--user a {
+    color: #fff;
+  }
+  .osf-chat__typing {
+    align-self: flex-start;
+    display: inline-flex;
+    gap: 4px;
+    padding: 0.75rem 0.9rem;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid var(--plum-200, #d9cbe3);
+  }
+  .osf-chat__typing span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--plum-600, #62307f);
+    animation: osf-chat-dot 1.2s infinite ease-in-out;
+  }
+  .osf-chat__typing span:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .osf-chat__typing span:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  @keyframes osf-chat-dot {
+    0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+    40% { opacity: 1; transform: translateY(-3px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .osf-chat__typing span {
+      animation: none;
+    }
+  }
+  .osf-chat__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0 1rem 0.6rem;
+    background: var(--plum-50, #f8f4fa);
+  }
+  .osf-chat__chips[hidden] {
+    display: none;
+  }
+  .osf-chat__chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0.35rem 0.8rem;
+    border: 1.5px solid var(--plum-800, #390050);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--plum-800, #390050);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .osf-chat__chip:hover {
+    background: var(--plum-100, #eee6f3);
+  }
+  .osf-chat__form {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-end;
+    padding: 0.6rem 0.75rem 0.4rem;
+    border-top: 1px solid var(--plum-200, #d9cbe3);
+    background: #fff;
+  }
+  .osf-chat__input {
+    flex: 1;
+    min-height: 44px;
+    max-height: 120px;
+    padding: 0.6rem 0.75rem;
+    border: 1.5px solid var(--plum-300, #b9a2c9);
+    border-radius: 12px;
+    font: inherit;
+    resize: none;
+  }
+  .osf-chat__send {
+    min-width: 64px;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--line, #ffb81c);
+    color: var(--line-ink, #2a1a00);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .osf-chat__send:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .osf-chat__privacy {
+    margin: 0;
+    padding: 0 0.9rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
+    background: #fff;
+    color: var(--ink-muted, #5b4a66);
+    font-size: 0.78rem;
+  }
+  .osf-chat-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

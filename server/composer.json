@@ -1,0 +1,19 @@
+{
+    "name": "onestepfixit/server",
+    "description": "Server-side endpoints for onestepfixit.ae (Hostinger, PHP 8.2).",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.2",
+        "anthropic-ai/sdk": "^1.23",
+        "guzzlehttp/guzzle": "^8.8"
+    },
+    "config": {
+        "platform": {
+            "php": "8.2.0"
+        },
+        "optimize-autoloader": true,
+        "sort-packages": true,
+        "allow-plugins": {}
+    }
+}
