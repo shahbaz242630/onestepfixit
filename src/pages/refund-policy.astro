@@ -1,0 +1,48 @@
+---
+// DRAFT — owner review required before launch (TODO(owner)): confirm the notice
+// period (24 h used below), any call-out fee on late cancellation, and refund timings.
+import LegalPage from '../components/LegalPage.astro';
+import { mailHref, site, telHref, waHref } from '../lib/site';
+---
+
+<LegalPage
+  title="Refund & Cancellation Policy | One Step Fix It"
+  description="How to reschedule or cancel a One Step Fix It booking in Dubai, and how refunds for online payments work."
+  path="/refund-policy"
+  heading="Refunds and cancellations"
+  updated="19 December 2026"
+>
+  <h2>Rescheduling</h2>
+  <p>
+    Need a different time? Call <a href={telHref}>{site.phoneDisplay}</a> or
+    <a href={waHref('Hi One Step Fix It, I need to reschedule my booking.')} target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp us</a>
+    as early as you can and we’ll find a new slot.
+  </p>
+
+  <h2>Cancelling a booking</h2>
+  <ul>
+    <li>Cancel at least 24 hours before the visit and we refund an online payment in full.</li>
+    <li>For later cancellations, or if we cannot get access at the agreed time, we may keep part of the payment to cover the visit. We’ll always tell you the amount first.</li>
+    <li>If we have to cancel or cannot do the work, you get a full refund.</li>
+  </ul>
+
+  <h2>Quoted works</h2>
+  <p>
+    For larger quoted jobs, the cancellation and refund terms, including any deposit, are written into the quote you accept.
+  </p>
+
+  <h2>If you are not happy with the work</h2>
+  <p>
+    Tell us as soon as possible, with photos if you can. We’ll inspect it and put it right. Where that isn’t possible, we’ll
+    agree a fair partial or full refund with you.
+  </p>
+
+  <h2>How refunds are paid</h2>
+  <p>
+    Refunds go back to the card used for payment through Stripe. Banks usually take 5 to 10 working days to show the
+    refund on your statement.
+  </p>
+
+  <h2>Contact</h2>
+  <p>Email <a href={mailHref}>{site.email}</a> or call <a href={telHref}>{site.phoneDisplay}</a>.</p>
+</LegalPage>

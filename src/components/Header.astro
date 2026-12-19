@@ -1,0 +1,398 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo-color.png';
+import Icon from './Icon.astro';
+import { detailServices, detailsPath, site, telHref, waHref } from '../lib/site';
+
+interface Props {
+  path: string;
+  waText?: string;
+}
+const { path, waText } = Astro.props;
+
+const nav = [
+  { href: '/about-us', label: 'About' },
+  { href: '/blogs', label: 'Blog' },
+  { href: '/reviews', label: 'Reviews' },
+  { href: '/contact-us', label: 'Contact' },
+];
+const isCurrent = (href: string) => (path === href || path.startsWith(`${href}/`) ? 'page' : undefined);
+const inServices = path.endsWith('/details') || path.includes('/checkout/');
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label={`${site.name} home`}>
+      <Image src={logo} alt="" width={168} densities={[1, 2]} loading="eager" class="brand__logo" />
+    </a>
+
+    <nav class="nav-desktop" aria-label="Main">
+      <ul>
+        <li>
+          <details class="dd" data-dd>
+            <summary class:list={['nav-link', { 'is-current': inServices }]}>
+              Services <Icon name="chevron" size={18} />
+            </summary>
+            <div class="dd__panel">
+              <ul class="dd__list">
+                {
+                  detailServices.map((s) => (
+                    <li>
+                      <a href={detailsPath(s.slug)} aria-current={isCurrent(detailsPath(s.slug))}>
+                        {s.name}
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+              <a class="dd__foot" href="/areas">Areas we cover in Dubai <Icon name="arrow" size={18} /></a>
+            </div>
+          </details>
+        </li>
+        {
+          nav.map((n) => (
+            <li>
+              <a class="nav-link" href={n.href} aria-current={isCurrent(n.href)}>
+                {n.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="bar__ctas">
+      <a class="btn btn--ghost btn--sm call" href={telHref}>
+        <Icon name="phone" /><span class="call__num">{site.phoneDisplay}</span><span class="call__short">Call</span>
+      </a>
+      <a class="btn btn--sm wa" href={waHref(waText)} target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+        <Icon name="whatsapp" /><span>WhatsApp</span>
+      </a>
+    </div>
+
+    <details class="menu" data-dd>
+      <summary class="menu__toggle" aria-label="Menu">
+        <Icon name="menu" class="i-open" /><Icon name="close" class="i-close" /><span>Menu</span>
+      </summary>
+      <nav class="menu__panel" aria-label="Mobile">
+        <p class="menu__label">Services</p>
+        <ul class="menu__services">
+          {
+            detailServices.map((s) => (
+              <li>
+                <a href={detailsPath(s.slug)} aria-current={isCurrent(detailsPath(s.slug))}>
+                  {s.name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <ul class="menu__main">
+          {
+            nav.map((n) => (
+              <li>
+                <a href={n.href} aria-current={isCurrent(n.href)}>
+                  {n.label}
+                </a>
+              </li>
+            ))
+          }
+          <li><a href="/areas" aria-current={isCurrent('/areas')}>Areas we cover</a></li>
+        </ul>
+        <div class="menu__ctas">
+          <a class="btn btn--line" href={telHref}><Icon name="phone" />Call {site.phoneDisplay}</a>
+          <a class="btn" href={waHref(waText)} target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+            ><Icon name="whatsapp" />WhatsApp</a
+          >
+        </div>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  // Progressive enhancement only: menus work as plain <details> without JS.
+  // This closes an open menu on outside click / Escape and keeps one open at a time.
+  const menus = Array.from(document.querySelectorAll<HTMLDetailsElement>('details[data-dd]'));
+  menus.forEach((d) => {
+    d.addEventListener('toggle', () => {
+      if (d.open) menus.forEach((o) => o !== d && (o.open = false));
+    });
+  });
+  document.addEventListener('click', (e) => {
+    menus.forEach((d) => {
+      if (d.open && !d.contains(e.target as Node)) d.open = false;
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    menus.forEach((d) => {
+      if (d.open) {
+        d.open = false;
+        d.querySelector('summary')?.focus();
+      }
+    });
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #fff;
+    border-bottom: 4px solid var(--plum-800);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--s-4);
+    min-height: var(--header-h);
+  }
+  .brand {
+    flex: none;
+    display: block;
+    padding-block: var(--s-2);
+  }
+  .brand__logo {
+    width: clamp(132px, 30vw, 168px);
+    height: auto;
+  }
+  .nav-desktop {
+    display: none;
+  }
+  .bar__ctas {
+    margin-left: auto;
+    display: flex;
+    gap: var(--s-2);
+  }
+  .call__num {
+    display: none;
+  }
+  .wa span {
+    display: none;
+  }
+
+  /* desktop nav */
+  .nav-desktop > ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--s-1);
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2em;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-pill);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.125rem;
+    text-decoration: none;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 0.2s var(--ease-out);
+  }
+  .nav-link::-webkit-details-marker {
+    display: none;
+  }
+  .nav-link:hover {
+    background: var(--plum-50);
+    color: var(--plum-800);
+  }
+  .nav-link[aria-current='page'],
+  .nav-link.is-current {
+    color: var(--plum-800);
+    box-shadow: inset 0 -3px 0 var(--line);
+    border-radius: 0;
+  }
+  .dd {
+    position: relative;
+  }
+  .dd[open] .nav-link svg {
+    transform: rotate(180deg);
+  }
+  .nav-link svg {
+    transition: transform 0.2s var(--ease-out);
+  }
+  .dd__panel {
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    left: -1rem;
+    width: min(34rem, 80vw);
+    padding: var(--s-5);
+    background: #fff;
+    border-radius: 0 0 var(--radius) var(--radius);
+    box-shadow: var(--shadow-2);
+    border-top: 4px solid var(--line);
+  }
+  .dd__list {
+    list-style: none;
+    padding: 0;
+    columns: 2;
+    column-gap: var(--s-5);
+  }
+  .dd__list a {
+    display: block;
+    padding: 0.4rem 0.5rem;
+    border-radius: 6px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    break-inside: avoid;
+  }
+  .dd__list a:hover,
+  .dd__list a[aria-current='page'] {
+    background: var(--plum-50);
+    color: var(--plum-800);
+  }
+  .dd__foot {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    margin-top: var(--s-4);
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--rule);
+    width: 100%;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  /* mobile menu */
+  .menu {
+    flex: none;
+  }
+  .menu__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border-radius: var(--radius-pill);
+    background: var(--plum-50);
+    color: var(--plum-800);
+    font-family: var(--font-display);
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  .menu__toggle::-webkit-details-marker {
+    display: none;
+  }
+  .menu__toggle span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .menu :global(.i-close),
+  .menu[open] :global(.i-open) {
+    display: none;
+  }
+  .menu[open] :global(.i-close) {
+    display: block;
+  }
+  .menu__panel {
+    position: fixed;
+    inset: calc(var(--header-h) + 4px) 0 0 0;
+    overflow-y: auto;
+    padding: var(--s-5) var(--gutter) calc(var(--cta-bar-h) + var(--s-7));
+    background: var(--plum-800);
+    color: #fff;
+    animation: drop 0.28s var(--ease-out);
+  }
+  @keyframes drop {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  .menu__label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: #fff;
+    font-size: var(--step-2);
+  }
+  .menu__services,
+  .menu__main {
+    list-style: none;
+    padding: 0;
+  }
+  .menu__services {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 var(--s-4);
+    margin-top: var(--s-2);
+    padding-bottom: var(--s-5);
+    border-bottom: 1px solid rgb(255 255 255 / 0.18);
+  }
+  .menu__services a {
+    display: block;
+    padding: 0.55rem 0;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .menu__main {
+    margin-top: var(--s-4);
+  }
+  .menu__main a {
+    display: block;
+    padding: 0.5rem 0;
+    color: #fff;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 700;
+  }
+  .menu__panel a[aria-current='page'] {
+    color: var(--line);
+  }
+  .menu__ctas {
+    display: grid;
+    gap: var(--s-3);
+    margin-top: var(--s-6);
+  }
+  .menu__ctas .btn:not(.btn--line) {
+    --btn-bg: #fff;
+    --btn-fg: var(--plum-800);
+    --btn-bd: #fff;
+  }
+
+  /* phones: call / WhatsApp live in the sticky bottom bar instead */
+  @media (max-width: 39.99rem) {
+    .bar__ctas {
+      display: none;
+    }
+    .menu {
+      margin-left: auto;
+    }
+  }
+  @media (min-width: 40rem) {
+    .wa span {
+      display: inline;
+    }
+  }
+  @media (min-width: 64rem) {
+    .nav-desktop {
+      display: block;
+      margin-left: var(--s-4);
+    }
+    .menu {
+      display: none;
+    }
+    .call__num {
+      display: inline;
+    }
+    .call__short {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,63 @@
+{
+  "slug": "home-renovations",
+  "title": "Full Home Renovation in Dubai | One Step Fix It",
+  "description": "Full home renovations in Dubai: kitchens, bathrooms, living rooms, bedrooms, flooring, wardrobes and gardens, planned and built by one team. Book a survey.",
+  "h1": "Full Home Renovation in Dubai",
+  "lede": "We plan and carry out full and partial home renovations in Dubai, from a single room upgrade to renovating an entire apartment or villa.",
+  "intro": [
+    "A renovation goes more smoothly when one team handles it from start to finish. We begin with a survey to understand your space, your ideas and your budget, then plan the work and carry it out room by room, from structural changes to interior finishes.",
+    "You can renovate the whole home or focus on the areas that matter most, such as the kitchen, bathrooms, living room or bedrooms. We also handle related work like tiling, built-in wardrobes, TV units, garden upgrades and water features, so you do not need to coordinate several contractors."
+  ],
+  "included": [
+    { "title": "Living room and lounge upgrades", "text": "Updating sitting areas and lounges, from minor improvements to a complete makeover." },
+    { "title": "Kitchen upgrades", "text": "New countertops, custom cabinets, backsplashes and appliance fitting to improve how your kitchen looks and works." },
+    { "title": "Bedroom and room upgrades", "text": "Refreshing outdated rooms and improving layouts, whether for a bedroom, an entertainment area or a home office." },
+    { "title": "Bathroom upgrades", "text": "Bathroom renovations from modern minimalist to more classic styles, designed around how you use the space." },
+    { "title": "Tiles and marble", "text": "Tile and marble installation on floors, walls and countertops as part of the renovation." },
+    { "title": "Wardrobes and TV cabinets", "text": "Built-in or freestanding wardrobes with customised storage, and wall-mounted or freestanding TV units." },
+    { "title": "Garden upgrades and water features", "text": "Turning outdoor areas into usable spaces, including landscaping and indoor or outdoor water features such as ponds and fountains." }
+  ],
+  "signs": [
+    "Your home feels dated or no longer suits how you live",
+    "The kitchen or bathrooms are worn and need more than small repairs",
+    "You have bought or are moving into a property and want to update it first",
+    "You want to change layouts or improve storage across the home"
+  ],
+  "process": [
+    { "title": "Request a survey", "text": "Call, WhatsApp or request a quote online and tell us which rooms you want to renovate and what you have in mind." },
+    { "title": "Survey, plan and quote", "text": "We visit to assess the space, discuss your ideas and budget, and send a written quote with the agreed scope. VAT at 5% applies." },
+    { "title": "Renovation works", "text": "Our team carries out the agreed work and keeps you updated as each stage is completed." },
+    { "title": "Final walk-through", "text": "We go through the finished home with you, deal with any snags and settle payment." }
+  ],
+  "dubai": {
+    "heading": "Renovating a home in Dubai",
+    "paragraphs": [
+      "Most apartment buildings and many villa communities in Dubai require approval from building or community management before renovation work starts, and they often set working hours for noisy work and rules for moving materials and removing debris. Planning around these early helps avoid delays.",
+      "Material choices matter in Dubai's heat, humidity and dust. Finishes that cope with temperature changes, good ventilation in kitchens and bathrooms, and surfaces that are easy to clean all help a renovation hold up well over time."
+    ]
+  },
+  "faq": [
+    { "q": "Can you renovate just one room instead of the whole home?", "a": "Yes. We handle everything from a single kitchen, bathroom or room upgrade to a full renovation of an apartment or villa." },
+    { "q": "How does the renovation process start?", "a": "It starts with a survey. We visit, look at the space, discuss your ideas and budget, and then send a written quote for the agreed scope." },
+    { "q": "Do I need approval from my building or community?", "a": "Most apartment buildings and many communities require approval before renovation works and may limit working hours. Check with your building or community management; we can tell you what details about the work they are likely to ask for." },
+    { "q": "Can I stay in my home during the renovation?", "a": "It depends on the size of the job. For a single room it is often possible; for a full renovation, especially kitchens and bathrooms, it may be easier to stay elsewhere. We discuss this when planning the work." },
+    { "q": "Do you handle wardrobes, TV units and gardens as part of a renovation?", "a": "Yes. Built-in wardrobes, TV cabinets, tiles and marble, garden upgrades and water features can all be included, so one team covers the whole project." }
+  ],
+  "related": ["kitchen-works", "tiles-and-marbles", "home-painting"],
+  "imageAlt": "Site supervisor in a hard hat looking at a villa during renovation",
+  "legacy": {
+    "title": "Full Home Renovation Dubai | One Step Fix It",
+    "description": "Expert full home renovation in Dubai. One Step Fix It transforms your space with quality. Call 050 369 9774 for a free quote!"
+  },
+  "ownerConfirm": [
+    "Old copy stated 'Satisfaction guaranteed' (not used in new copy) - confirm whether a satisfaction guarantee is offered and what it covers.",
+    "Old meta description promised a 'free quote' (not used in new copy) - confirm if surveys/quotes are free.",
+    "Old copy mentioned 'designers and craftsmen' and 'structural enhancements' - confirm design and structural work is in-house or via partners; new copy says 'from structural changes to interior finishes'.",
+    "Confirm water features (ponds, fountains) are still offered - included in scope from old copy."
+  ],
+  "todoOwner": [
+    "TODO(owner): Add typical project durations for common renovations if you want them shown.",
+    "TODO(owner): Add any workmanship warranty on renovation works.",
+    "TODO(owner): Confirm whether we handle building/community approval paperwork on the customer's behalf (copy currently says customer checks)."
+  ]
+}

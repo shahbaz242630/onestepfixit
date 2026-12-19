@@ -1,0 +1,224 @@
+---
+import { Image } from 'astro:assets';
+import logoWhite from '../assets/brand/logo-white.png';
+import Icon from './Icon.astro';
+import { detailServices, detailsPath, hoursLabel, mailHref, site, telHref, waHref } from '../lib/site';
+
+interface Props {
+  waText?: string;
+}
+const { waText } = Astro.props;
+const year = new Date().getFullYear();
+const socialLabel = (url: string) =>
+  url.includes('facebook') ? 'Facebook' : url.includes('instagram') ? 'Instagram' : url.includes('linkedin') ? 'LinkedIn' : 'Profile';
+---
+
+<footer class="site-footer on-plum">
+  <div class="wrap footer-cta">
+    <p class="footer-cta__title">Something needs fixing?</p>
+    <div class="footer-cta__actions">
+      <a class="btn btn--line" href={telHref}><Icon name="phone" />Call {site.phoneDisplay}</a>
+      <a class="btn btn--white" href={waHref(waText)} target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+        ><Icon name="whatsapp" />WhatsApp us</a
+      >
+    </div>
+  </div>
+
+  <div class="wrap footer-grid">
+    <div class="col col--brand">
+      <a href="/" aria-label={`${site.name} home`}>
+        <Image src={logoWhite} alt="" width={180} densities={[1, 2]} class="footer-logo" />
+      </a>
+      <p class="tagline">{site.tagline}.</p>
+      <p class="muted">Home maintenance, repairs and renovations across {site.areaServed}.</p>
+      <ul class="socials" aria-label="Social media">
+        {
+          site.sameAs.map((u) => (
+            <li>
+              <a href={u} target="_blank" rel="noopener">
+                {socialLabel(u)}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <nav class="col" aria-label="Services">
+      <h2 class="col__title">Services</h2>
+      <ul class="links links--services">
+        {
+          detailServices.map((s) => (
+            <li>
+              <a href={detailsPath(s.slug)}>{s.name}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <nav class="col" aria-label="Company">
+      <h2 class="col__title">Company</h2>
+      <ul class="links">
+        <li><a href="/about-us">About us</a></li>
+        <li><a href="/areas">Areas we cover</a></li>
+        <li><a href="/reviews">Reviews</a></li>
+        <li><a href="/blogs">Blog</a></li>
+        <li><a href="/contact-us">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="col">
+      <h2 class="col__title">Contact</h2>
+      <ul class="links contact">
+        <li><Icon name="phone" size={18} /><a href={telHref}>{site.phoneDisplay}</a></li>
+        <li>
+          <Icon name="whatsapp" size={18} /><a href={waHref(waText)} target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+            >WhatsApp</a
+          >
+        </li>
+        <li><Icon name="mail" size={18} /><a href={mailHref}>{site.email}</a></li>
+        <li><Icon name="clock" size={18} /><span>{hoursLabel}</span></li>
+        <li><Icon name="pin" size={18} /><span>We come to you, anywhere in {site.areaServed}</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap footer-legal">
+    <p>© {year} {site.name}. Prices in {site.currency}; VAT {Math.round(site.vatRate * 100)}% applies.</p>
+    <ul>
+      <li><a href="/privacy-policy">Privacy</a></li>
+      <li><a href="/terms">Terms</a></li>
+      <li><a href="/refund-policy">Refunds &amp; cancellations</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--plum-900);
+    padding-top: var(--s-8);
+    padding-bottom: var(--s-6);
+  }
+  .footer-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-5);
+    padding-bottom: var(--s-7);
+    border-bottom: var(--line-w) solid var(--line);
+  }
+  .footer-cta__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-3);
+    line-height: 1.05;
+  }
+  .footer-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+  }
+  .footer-grid {
+    display: grid;
+    gap: var(--s-7) var(--s-6);
+    padding-block: var(--s-7);
+  }
+  .footer-logo {
+    width: 180px;
+    height: auto;
+  }
+  .tagline {
+    margin-top: var(--s-4);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step-1);
+  }
+  .muted {
+    color: var(--ink-on-plum-2);
+    margin-top: var(--s-2);
+    max-width: 30ch;
+  }
+  .col__title {
+    font-size: var(--step-1);
+    color: #fff;
+    margin-bottom: var(--s-3);
+  }
+  .links {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .links--services {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--s-4);
+  }
+  .links a {
+    color: #fff;
+    text-decoration: none;
+  }
+  .links a:hover {
+    text-decoration: underline;
+    color: #fff;
+  }
+  .contact li {
+    display: flex;
+    gap: var(--s-3);
+    align-items: flex-start;
+    color: var(--ink-on-plum-2);
+  }
+  .contact svg {
+    margin-top: 0.25em;
+    flex: none;
+    color: var(--line);
+  }
+  .socials {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    margin-top: var(--s-5);
+  }
+  .socials a {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border: 1.5px solid rgb(255 255 255 / 0.35);
+    border-radius: var(--radius-pill);
+    font-size: var(--step--1);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .socials a:hover {
+    border-color: #fff;
+  }
+  .footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s-3);
+    padding-top: var(--s-5);
+    border-top: 1px solid rgb(255 255 255 / 0.15);
+    font-size: var(--step--1);
+    color: var(--ink-on-plum-2);
+  }
+  .footer-legal ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-4);
+  }
+  @media (min-width: 48rem) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 68rem) {
+    .footer-grid {
+      grid-template-columns: 1.1fr 1.5fr 0.8fr 1.2fr;
+    }
+  }
+</style>

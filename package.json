@@ -15,5 +15,9 @@
   },
   "dependencies": {
     "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "turndown": "^7.2.5"
   }
 }

@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ReviewsWidget from '../components/ReviewsWidget.astro';
+import Icon from '../components/Icon.astro';
+import { breadcrumbSchema } from '../lib/schema';
+import { googleReviewsHref, site, waHref } from '../lib/site';
+
+// No Review/AggregateRating JSON-LD here: Google treats ratings a business marks up
+// about itself as self-serving (SEO_GEO_HANDOFF §5 #5). The widget shows real Google reviews.
+const path = '/reviews';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Reviews', path },
+];
+const title = 'One Step Fix It Reviews | Customer Reviews, Dubai';
+const description =
+  'Read what customers say about One Step Fix It on Google, and find out how to leave your own review after a job in Dubai.';
+---
+
+<BaseLayout title={title} description={description} path={path} schema={[breadcrumbSchema(crumbs)]}>
+  <PageHero
+    crumbs={crumbs}
+    title="Customer reviews"
+    lede="These reviews come from our Google Business Profile, written by our customers."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <ReviewsWidget appId="e71bbd65-28dc-46a5-9658-189380bd1550" />
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="leave-h">
+    <div class="wrap leave">
+      <div>
+        <h2 id="leave-h">Had a job done with us?</h2>
+        <p class="lede">An honest review helps other people in {site.areaServed} decide, and tells us what to improve.</p>
+      </div>
+      <ol class="route route--plum">
+        <li>
+          <span class="route__title">Open our Google profile</span>
+          <span class="route__text"><a href={googleReviewsHref} target="_blank" rel="noopener">Find {site.name} on Google Maps</a>.</span>
+        </li>
+        <li>
+          <span class="route__title">Tap “Write a review”</span>
+          <span class="route__text">You’ll need to be signed in to a Google account.</span>
+        </li>
+        <li>
+          <span class="route__title">Say how it went</span>
+          <span class="route__text">Pick a star rating and describe the job in your own words, good or bad.</span>
+        </li>
+      </ol>
+      <p class="leave__note">
+        <Icon name="whatsapp" size={20} />
+        Not happy with something? <a href={waHref('Hi One Step Fix It, I want to give feedback about a job.')} target="_blank" rel="noopener" aria-label="Chat on WhatsApp">Tell us on WhatsApp</a> so we can put it right.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .leave {
+    display: grid;
+    gap: var(--s-7);
+  }
+  .leave h2 {
+    font-size: var(--step-4);
+  }
+  .leave .lede {
+    margin-top: var(--s-4);
+  }
+  .leave__note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2);
+    font-weight: 600;
+  }
+  .leave__note :global(svg) {
+    color: var(--plum-700);
+  }
+  @media (min-width: 56rem) {
+    .leave {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s-6) var(--s-8);
+    }
+    .leave__note {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

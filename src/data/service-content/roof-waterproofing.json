@@ -1,0 +1,104 @@
+{
+  "slug": "roof-waterproofing",
+  "title": "Roof Waterproofing in Dubai | One Step Fix It",
+  "description": "Roof waterproofing in Dubai with membrane sheets, EPDM rubber membranes or cementitious coatings, for villa and building roofs. Book online, call or WhatsApp.",
+  "h1": "Roof Waterproofing Services in Dubai",
+  "lede": "We waterproof roofs in Dubai using membrane sheets, EPDM rubber membranes and cementitious coatings, to keep water out and protect the structure underneath.",
+  "intro": [
+    "Rain may be rare in Dubai, but when it comes it can be heavy, and a roof without sound waterproofing lets water into ceilings and walls. Moisture that gets into concrete weakens it over time, stains interiors, damages furniture and can lead to damp and mould.",
+    "Fixing waterproofing early usually costs less than repairing the damage later. We help you choose the system that suits your roof's surface and condition, then apply it as a continuous barrier."
+  ],
+  "included": [
+    {
+      "title": "Membrane sheet waterproofing",
+      "text": "Sheets laid over the roof surface to form a continuous barrier. They are flexible, so they cope with the roof's movement and expansion."
+    },
+    {
+      "title": "EPDM membrane waterproofing",
+      "text": "Synthetic rubber sheets with strong resistance to UV, ozone and high temperatures. Suitable for new roofs and re-roofing."
+    },
+    {
+      "title": "Cementitious waterproofing",
+      "text": "A cement-based coating that bonds well to concrete and masonry and lets trapped moisture escape while keeping water out. A cost-effective option for many roofs."
+    },
+    {
+      "title": "Choosing the right system",
+      "text": "We look at the roof surface and condition and recommend which of the three methods suits it."
+    },
+    {
+      "title": "Waterproofing for new roofs and re-roofing",
+      "text": "Waterproofing applied on new roofs or as part of redoing an older roof."
+    }
+  ],
+  "signs": [
+    "Water stains or damp patches on top-floor ceilings after rain",
+    "Peeling paint or bubbling plaster under the roof",
+    "Water pooling on a flat roof that is slow to drain",
+    "Cracks or worn areas in the existing roof surface or coating",
+    "A musty smell or mould in rooms below the roof"
+  ],
+  "process": [
+    {
+      "title": "Tell us about your roof",
+      "text": "Book online, call or WhatsApp us. Photos of the roof and any leaks or stains inside help us understand the problem."
+    },
+    {
+      "title": "We confirm the method and scope",
+      "text": "We recommend membrane sheet, EPDM or cementitious waterproofing for your roof and confirm the area, price and timing."
+    },
+    {
+      "title": "Our team waterproofs the roof",
+      "text": "The surface is prepared and the waterproofing system is applied as agreed."
+    },
+    {
+      "title": "Inspect and pay",
+      "text": "We go over the finished roof with you, then you pay for the completed work. VAT at 5% applies."
+    }
+  ],
+  "dubai": {
+    "heading": "Roof waterproofing in Dubai's climate",
+    "paragraphs": [
+      "Many villas in Dubai have flat concrete roofs. Intense sun and big swings between day and night temperatures make roof surfaces expand and contract, which opens small cracks over time, and strong UV breaks down exposed coatings. When heavy rain does arrive, water that pools on a flat roof finds those weak points.",
+      "Homes near the coast also face humid, salty air, and dust and sand collect in roof drains, slowing run-off. Choosing a UV-resistant system and keeping drains clear helps the waterproofing last. In communities and apartment buildings, roof access and work often need to be arranged with building or community management first."
+    ]
+  },
+  "faq": [
+    {
+      "q": "Does a Dubai roof really need waterproofing if it rarely rains?",
+      "a": "Yes. Rain is infrequent but can be heavy, and flat roofs are prone to pooling. Without waterproofing, water can soak into the concrete and show up as leaks, stains and damp in the rooms below."
+    },
+    {
+      "q": "Which waterproofing method is best for my roof?",
+      "a": "It depends on the surface and condition. Membrane sheets are flexible and quick to apply, EPDM rubber handles UV and heat well, and cementitious coatings bond strongly to concrete and are cost-effective. We recommend one after looking at your roof."
+    },
+    {
+      "q": "My ceiling has a water stain. Is it the roof?",
+      "a": "Often it is, especially on top floors after rain, but leaks can also come from pipes or AC drains. Send us photos and we will help work out the likely cause."
+    },
+    {
+      "q": "Can you waterproof over an existing roof?",
+      "a": "EPDM membranes are suitable for re-roofing as well as new roofs. Whether we can go over the existing surface depends on its condition, which we check before recommending a method."
+    },
+    {
+      "q": "How is the price worked out?",
+      "a": "It depends on the roof area, its condition and the method chosen. Share photos by WhatsApp or book online and we will confirm the price before work starts. VAT at 5% applies."
+    }
+  ],
+  "related": ["insulation-work", "home-painting", "home-renovations"],
+  "imageAlt": "Roofer in a hard hat checking plans on a dark metal roof",
+  "legacy": {
+    "title": "Roof Waterproofing Dubai | One Step Fix It",
+    "description": "Expert roof waterproofing in Dubai by One Step Fix It. Protect your home today. Call 050 369 9774 for a free quote!"
+  },
+  "ownerConfirm": [
+    "Old page claimed EPDM has a 'lifespan of up to 50 years with proper maintenance' — removed from visible copy (product claim, not ours to promise); confirm with your supplier if you want it back",
+    "Old page claimed waterproofing 'saves significantly on electricity bills' — removed; waterproofing alone is not an insulation product",
+    "Old meta description offered a 'free quote' — confirm whether roof inspections/quotes are free",
+    "Old page claimed 'trained professionals with extensive experience' and 'latest technology' — not used in visible copy"
+  ],
+  "todoOwner": [
+    "TODO(owner): Warranty you give on each waterproofing method (membrane, EPDM, cementitious), if any.",
+    "TODO(owner): Do you do a water/flood test after applying waterproofing? If yes, we can add it to the process.",
+    "TODO(owner): Do you also waterproof bathrooms, balconies or water tanks? The old page only covers roofs."
+  ]
+}

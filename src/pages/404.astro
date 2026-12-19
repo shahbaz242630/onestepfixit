@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactRoute from '../components/ContactRoute.astro';
+import ServiceLineMap from '../components/ServiceLineMap.astro';
+---
+
+<BaseLayout
+  title="Page not found | One Step Fix It"
+  description="This page doesn't exist. Find a service, or call or WhatsApp One Step Fix It in Dubai."
+  path="/404"
+  noindex
+>
+  <section class="nf on-plum">
+    <div class="wrap nf__grid">
+      <div>
+        <p class="nf__code" aria-hidden="true">404</p>
+        <h1>This stop isn’t on the line.</h1>
+        <p class="lede">The page you’re looking for has moved or never existed. Pick a service below, or just get in touch.</p>
+      </div>
+      <ContactRoute bookHref="#services" bookLabel="See services" bookNote="All 14 services below" />
+    </div>
+  </section>
+  <section class="section" id="services" aria-labelledby="svc-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="svc-h">Our services</h2></div>
+      <ServiceLineMap />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    padding-block: var(--s-8);
+    border-bottom: var(--line-w) solid var(--line);
+  }
+  .nf__grid {
+    display: grid;
+    gap: var(--s-7);
+    align-items: center;
+  }
+  .nf__code {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-3);
+    color: var(--line);
+  }
+  .nf h1 {
+    max-width: 14ch;
+  }
+  .nf .lede {
+    margin-top: var(--s-4);
+  }
+  @media (min-width: 60rem) {
+    .nf__grid {
+      grid-template-columns: 1.3fr 1fr;
+    }
+  }
+</style>

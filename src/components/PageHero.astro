@@ -1,0 +1,43 @@
+---
+// Plum page header for inner pages: breadcrumbs, the page's single H1, lede.
+import Breadcrumbs from './Breadcrumbs.astro';
+import type { Crumb } from '../lib/schema';
+
+interface Props {
+  crumbs: Crumb[];
+  title: string;
+  lede?: string;
+}
+const { crumbs, title, lede } = Astro.props;
+---
+
+<section class="phero on-plum">
+  <div class="wrap phero__inner">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1>{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .phero {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--s-7) var(--s-8);
+    border-bottom: var(--line-w) solid var(--line);
+  }
+  .phero__inner {
+    position: relative;
+    display: grid;
+    gap: var(--s-4);
+    justify-items: start;
+  }
+  .phero h1 {
+    font-size: var(--step-5);
+    max-width: 18ch;
+  }
+  .phero .lede {
+    max-width: 52ch;
+  }
+</style>
