@@ -10,6 +10,7 @@
  */
 import { PRICING, quote, formatAed, type FieldDef } from '../../lib/pricing';
 import site from '../../data/site.json';
+import { waHref, telHref } from '../../lib/site';
 
 interface Props {
   service: string;
@@ -152,7 +153,7 @@ const range = (f: FieldDef) => Array.from({ length: (f.max ?? 1) - (f.min ?? 1) 
     You pay on Stripe's secure page: cards, Apple Pay and Google Pay. VAT 5% is shown separately.
   </p>
   <p class="osf-hint" data-survey-note hidden={!isQuote}>
-    Prefer to talk? Call or WhatsApp <a href={site.whatsapp}>{site.phoneDisplay}</a>.
+    Prefer to talk? <a href={telHref}>Call {site.phoneDisplay}</a> or <a href={waHref(`Hi One Step Fix It, I'd like a free survey for ${svc.name ?? slug}.`)} target="_blank" rel="noopener">WhatsApp us</a>.
   </p>
 </form>
 
