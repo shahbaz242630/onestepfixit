@@ -1,0 +1,103 @@
+// Page-level SEO + content guards for the pages owned by the design/pages work.
+// Run after `npm run build`.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const DIST = 'dist';
+const ORIGIN = 'https://onestepfixit.ae';
+const services = JSON.parse(readFileSync('src/data/services.json', 'utf8'));
+const site = JSON.parse(readFileSync('src/data/site.json', 'utf8'));
+
+const pages = [
+  ['/', 'index.html'],
+  ['/about-us', 'about-us.html'],
+  ['/contact-us', 'contact-us.html'],
+  ['/reviews', 'reviews.html'],
+  ['/areas', 'areas.html'],
+  ['/privacy-policy', 'privacy-policy.html'],
+  ['/terms', 'terms.html'],
+  ['/refund-policy', 'refund-policy.html'],
+  ...services.filter((s) => s.hasDetailsPage).map((s) => [`/${s.slug}/details`, `${s.slug}/details.html`]),
+];
+
+const read = (f) => readFileSync(join(DIST, f), 'utf8');
+const decode = (s) =>
+  s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+const titles = new Set();
+
+for (const [path, file] of pages) {
+  test(`${path}: built, one h1, title/description/canonical correct`, () => {
+    assert.ok(existsSync(join(DIST, file)), `${file} missing`);
+    const html = read(file);
+    assert.match(html, /<html lang="en-AE"/);
+    assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, 'exactly one <h1>');
+
+    const title = decode(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
+    assert.ok(title.length > 10 && title.length <= 60, `title length ${title.length}: ${title}`);
+    assert.ok(!titles.has(title), `duplicate title: ${title}`);
+    titles.add(title);
+
+    const desc = decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
+    assert.ok(desc.length >= 50 && desc.length <= 160, `description length ${desc.length}`);
+
+    const canonical = html.match(/<link rel="canonical" href="([^"]*)"/)?.[1];
+    assert.equal(canonical, path === '/' ? `${ORIGIN}/` : `${ORIGIN}${path}`);
+
+    assert.doesNotMatch(html, /name="robots" content="[^"]*(noindex|nosnippet|noarchive)/i, 'money page must be indexable');
+  });
+}
+
+test('JSON-LD: Organization + WebSite everywhere, no self-serving ratings', () => {
+  for (const [path, file] of pages) {
+    const html = read(file);
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) =>
+      JSON.parse(m[1]),
+    );
+    const types = blocks.map((b) => b['@type']);
+    assert.ok(types.includes('Organization') && types.includes('WebSite'), `${path}: ${types}`);
+    assert.doesNotMatch(html, /AggregateRating|"@type":"Review"/, `${path}: no Review/AggregateRating schema`);
+  }
+});
+
+test('JSON-LD: business on home + contact, Service + BreadcrumbList on service pages', () => {
+  for (const f of ['index.html', 'contact-us.html']) {
+    const html = read(f);
+    assert.match(html, /"@type":"HomeAndConstructionBusiness","@id":"https:\/\/onestepfixit\.ae\/#business"/);
+    assert.doesNotMatch(html, /streetAddress/, 'service-area business: no street address');
+  }
+  for (const s of services.filter((x) => x.hasDetailsPage)) {
+    const html = read(`${s.slug}/details.html`);
+    assert.match(html, /"@type":"Service"/);
+    assert.match(html, /"@type":"BreadcrumbList"/);
+    assert.match(html, /"provider":\{"@type":"HomeAndConstructionBusiness","@id":"https:\/\/onestepfixit\.ae\/#business"/);
+    assert.ok(html.includes(`href="/${s.slug}/checkout/1"`), `${s.slug}: CTA to checkout`);
+  }
+});
+
+test('WhatsApp + call links on every page, built from site.json (wa.me digits only)', () => {
+  const digits = site.whatsapp.replace(/\D/g, '');
+  for (const [path, file] of pages) {
+    const html = read(file);
+    assert.ok(html.includes(`href="https://wa.me/${digits}?text=`), `${path}: WhatsApp link`);
+    assert.ok(html.includes(`href="tel:${site.phone}"`), `${path}: tel link`);
+    assert.doesNotMatch(html, /wa\.me\/\+/, `${path}: wa.me must not contain '+'`);
+    assert.match(html, /aria-label="Chat on WhatsApp"/);
+  }
+});
+
+test('contact form posts to /api/contact.php with honeypot + required fields', () => {
+  const html = read('contact-us.html');
+  assert.match(html, /<form[^>]+action="\/api\/contact\.php"/);
+  for (const name of ['name', 'phone', 'email', 'service', 'message', 'website']) {
+    assert.match(html, new RegExp(`name="${name}"`), `field ${name}`);
+  }
+});
+
+test('reviews widget only on home + reviews pages', () => {
+  for (const [path, file] of pages) {
+    const has = read(file).includes('static.elfsight.com/platform/platform.js');
+    assert.equal(has, path === '/' || path === '/reviews', `${path}: elfsight script`);
+  }
+});
