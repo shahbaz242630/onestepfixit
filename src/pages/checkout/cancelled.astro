@@ -1,0 +1,20 @@
+---
+// Fallback cancel page (Stripe cancel_url normally returns to the booking form with ?cancelled=1).
+import ResultPage from '../../components/ResultPage.astro';
+import { site } from '../../lib/site';
+---
+
+<ResultPage
+  title="Payment Cancelled | One Step Fix It"
+  description="No payment was taken. Go back and change your booking, or call or WhatsApp One Step Fix It and we'll book it for you."
+  path="/checkout/cancelled"
+  bookHref="/#services"
+  bookLabel="Book again"
+  bookNote="Choose a service"
+>
+  <h1>Payment cancelled</h1>
+  <p class="lede">
+    No payment was taken. You can go back and change your booking, or call or WhatsApp us on {site.phoneDisplay} and
+    we’ll book it for you.
+  </p>
+</ResultPage>

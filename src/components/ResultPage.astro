@@ -1,0 +1,59 @@
+---
+// Plum result screen for /checkout/success and /checkout/cancelled (noindex):
+// one H1, the message, and the three contact stations.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactRoute from './ContactRoute.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  bookHref?: string;
+  bookLabel?: string;
+  bookNote?: string;
+}
+const { title, description, path, bookHref = '/#services', bookLabel = 'See all services', bookNote = 'Book another job' } =
+  Astro.props;
+---
+
+<BaseLayout title={title} description={description} path={path} noindex>
+  <section class="result on-plum">
+    <div class="wrap result__grid">
+      <div class="result__copy">
+        <slot />
+      </div>
+      <ContactRoute bookHref={bookHref} bookLabel={bookLabel} bookNote={bookNote} />
+    </div>
+  </section>
+  <slot name="after" />
+</BaseLayout>
+
+<style>
+  .result {
+    padding-block: var(--s-8);
+    border-bottom: var(--line-w) solid var(--line);
+  }
+  .result__grid {
+    display: grid;
+    gap: var(--s-7);
+    align-items: center;
+  }
+  .result__copy {
+    display: grid;
+    gap: var(--s-4);
+    justify-items: start;
+  }
+  .result__copy :global(h1) {
+    font-size: var(--step-4);
+    max-width: 18ch;
+  }
+  .result__copy :global(.lede) {
+    max-width: 52ch;
+  }
+  @media (min-width: 60rem) {
+    .result__grid {
+      grid-template-columns: 1.3fr 1fr;
+      gap: var(--s-8);
+    }
+  }
+</style>
