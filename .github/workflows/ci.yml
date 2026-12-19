@@ -223,3 +223,105 @@ jobs:
           include-hidden-files: true
           retention-days: 7
           if-no-files-found: ignore
+
+  # ── Deploy ────────────────────────────────────────────────────────────────────
+  # Push to main (after every gate passes) → atomic SSH release on Hostinger.
+  # Target comes from repo variable DEPLOY_TARGET (GitHub Environment "staging"
+  # or "production"; default staging). Each Environment holds its own secrets and
+  # DEPLOY_DOMAIN. Until repo variable DEPLOY_ENABLED=true every run is a dry run
+  # (release assembled + checked, nothing uploaded).
+  deploy:
+    name: Deploy
+    needs: [build, php, semgrep, secrets, workflow-security, apache]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: ${{ vars.DEPLOY_TARGET || 'staging' }}
+      url: https://${{ vars.DEPLOY_DOMAIN || 'staging.onestepfixit.ae' }}
+    concurrency:
+      group: deploy-${{ vars.DEPLOY_TARGET || 'staging' }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.2'
+          tools: composer:v2
+          coverage: none
+
+      # No install scripts or plugins in a job that holds secrets.
+      - name: Composer install (server, production deps only)
+        run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-scripts --no-plugins --working-dir=server
+
+      - name: SSH key and pinned host key
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d "$RUNNER_TEMP/ssh"
+          if [ -n "$SSH_PRIVATE_KEY" ]; then
+            printf '%s\n' "$SSH_PRIVATE_KEY" > "$RUNNER_TEMP/ssh/key"
+            printf '%s\n' "$SSH_KNOWN_HOSTS" > "$RUNNER_TEMP/ssh/known_hosts"
+            chmod 600 "$RUNNER_TEMP/ssh/key" "$RUNNER_TEMP/ssh/known_hosts"
+          else
+            echo "::notice::No SSH_PRIVATE_KEY in this environment yet: dry run only."
+          fi
+
+      - name: Release (dry run unless DEPLOY_ENABLED=true)
+        env:
+          DRY_RUN: ${{ vars.DEPLOY_ENABLED == 'true' && '0' || '1' }}
+          DOMAIN: ${{ vars.DEPLOY_DOMAIN || 'staging.onestepfixit.ae' }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_KEY_FILE: ${{ runner.temp }}/ssh/key
+          SSH_KNOWN_HOSTS_FILE: ${{ runner.temp }}/ssh/known_hosts
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MAIL_TO: ${{ vars.MAIL_TO }}
+          MAIL_TO_BOOKINGS: ${{ vars.MAIL_TO_BOOKINGS }}
+          MAIL_FROM: ${{ vars.MAIL_FROM }}
+          CHAT_ENABLED: ${{ vars.CHAT_ENABLED }}
+          CHAT_DAILY_LIMIT: ${{ vars.CHAT_DAILY_LIMIT }}
+        run: |
+          if [ "$DRY_RUN" = "1" ]; then SSH_HOST=x SSH_PORT=1 SSH_USER=x; fi
+          SSH_HOST="${SSH_HOST:-x}" SSH_PORT="${SSH_PORT:-1}" SSH_USER="${SSH_USER:-x}" bash scripts/deploy-ssh.sh
+
+      - name: Check live rules (read-only, production)
+        if: vars.DEPLOY_ENABLED == 'true' && vars.DEPLOY_TARGET == 'production'
+        run: node scripts/test-htaccess.mjs --live || echo "::warning::live .htaccess check reported problems"
+
+      - name: Restore IndexNow state
+        if: vars.DEPLOY_ENABLED == 'true' && vars.DEPLOY_TARGET == 'production'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .indexnow-state.json
+          key: indexnow-${{ github.run_id }}
+          restore-keys: indexnow-
+
+      - name: Ping IndexNow (changed pages only; never fails the deploy)
+        if: vars.DEPLOY_ENABLED == 'true' && vars.DEPLOY_TARGET == 'production'
+        run: node scripts/indexnow.mjs --changed --state .indexnow-state.json
+
+      - name: Save IndexNow state
+        if: vars.DEPLOY_ENABLED == 'true' && vars.DEPLOY_TARGET == 'production'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .indexnow-state.json
+          key: indexnow-${{ github.run_id }}
