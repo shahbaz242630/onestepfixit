@@ -105,8 +105,8 @@ const vat = data && data.mode === 'book' ? `+ ${data.vatPercent}% VAT` : '';
         <div class="pt__free">
           <p class="pt__free-title">Free survey, then a fixed written quote</p>
           <p>
-            Every {name.toLowerCase()} job is different, so we don’t publish a price list. We visit, measure and agree
-            the scope with you, then send a fixed written quote. There’s nothing to pay for the survey.
+            Every job is different, so we don’t publish a price list for {name}. We visit, measure and agree the scope
+            with you, then send a fixed written quote. There’s nothing to pay for the survey.
           </p>
           {data?.note && <p>{data.note}</p>}
         </div>
@@ -123,7 +123,10 @@ const vat = data && data.mode === 'book' ? `+ ${data.vatPercent}% VAT` : '';
   .price-region {
     display: grid;
     gap: var(--s-4);
-    justify-items: start;
+    min-width: 0;
+  }
+  .price-region > * {
+    min-width: 0;
   }
   .price-region > h2 {
     font-size: var(--step-3);
@@ -217,6 +220,20 @@ const vat = data && data.mode === 'book' ? `+ ${data.vatPercent}% VAT` : '';
     color: var(--plum-800);
   }
   .pt__btn {
+    justify-self: start;
     margin-top: var(--s-2);
+  }
+  @media (max-width: 39.99rem) {
+    .pt th,
+    .pt td {
+      padding-block: 0.6rem;
+    }
+    .pt td,
+    .pt thead th:not(:first-child) {
+      padding-left: 0.5rem;
+    }
+    .pt thead th {
+      font-size: var(--step--1);
+    }
   }
 </style>

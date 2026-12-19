@@ -186,7 +186,7 @@ const bookNote = primary ? primary.name : 'Choose a service';
   <section class="band on-plum" aria-labelledby="band-h">
     <div class="wrap band__grid">
       <div>
-        <h2 id="band-h">{primary ? `Need ${primary.name.toLowerCase()} in Dubai?` : 'Need something fixed at home?'}</h2>
+        <h2 id="band-h">{primary ? `Need ${primary.name} in Dubai?` : 'Need something fixed at home?'}</h2>
         <p class="lede">Call, send a WhatsApp with a photo, or {primary?.mode === 'quote' ? 'request a free survey' : 'book online'}. We come to you anywhere in {site.areaServed}.</p>
       </div>
       <ContactRoute bookHref={bookHref} bookLabel={bookLabel} bookNote={bookNote} waText={waText} />

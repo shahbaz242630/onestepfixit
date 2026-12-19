@@ -36,10 +36,7 @@ const pricing = PRICING.services[service.slug];
 const isQuote = pricing.mode === 'quote';
 const isEmergency = service.slug === 'emergency';
 const name = service.name;
-const lower = name.toLowerCase();
 const vat = `${PRICING.vatBasisPoints / 100}%`;
-// some bookable services switch to a free survey for certain options (e.g. villa painting)
-const hasSurveyOptions = !isQuote && pricing.fields.some((f) => f.options?.some((o) => o.quote));
 
 const h1 = isEmergency
   ? 'Book an emergency call-out in Dubai'
@@ -58,8 +55,8 @@ const description = clip(
   isEmergency
     ? `Book an emergency plumber, electrician or handyman in Dubai online, ${site.emergency.hours.replace('-', ' to ')}. Response ${site.emergency.responseTime}. Or call or WhatsApp now.`
     : isQuote
-      ? `Request a free survey for ${lower} in Dubai. We visit, measure and send you a fixed written quote. There’s nothing to pay now.`
-      : `Book ${lower} in Dubai online: choose your options, see the full price with ${vat} VAT, pick a time and pay securely. Or call or WhatsApp us.`,
+      ? `Request a free survey for ${name} in Dubai. We visit, measure and send you a fixed written quote. There’s nothing to pay now.`
+      : `Book ${name} in Dubai online: choose your options, see the full price with ${vat} VAT, pick a time and pay securely. Or call or WhatsApp us.`,
   160,
 );
 const lede = isEmergency
@@ -111,14 +108,6 @@ const waText = serviceWaText(name, service.mode);
 
   <div class="wrap layout">
     <div class="main booking">
-      {
-        hasSurveyOptions && (
-          <p class="booking__survey">
-            Some options need a free survey first (see the notes under each question). Choose one and the form
-            becomes a survey request, with nothing to pay.
-          </p>
-        )
-      }
       <BookingForm service={service.slug} />
     </div>
 
@@ -146,7 +135,7 @@ const waText = serviceWaText(name, service.mode);
         {
           service.hasDetailsPage && (
             <a class="side__back" href={detailsPath(service.slug)}>
-              What’s included in {lower}
+              What’s included in {name}
               <Icon name="arrow" size={20} />
             </a>
           )
@@ -191,14 +180,6 @@ const waText = serviceWaText(name, service.mode);
   }
   .main {
     min-width: 0;
-  }
-  .booking__survey {
-    margin-bottom: var(--s-4);
-    padding: var(--s-3) var(--s-4);
-    border-radius: var(--radius);
-    background: var(--plum-50);
-    color: var(--ink-2);
-    max-width: 68ch;
   }
 
   /* BookingForm in the design system (it reads these custom properties) */
