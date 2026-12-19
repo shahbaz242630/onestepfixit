@@ -112,23 +112,33 @@ $lock = fopen("$shared/pull.lock", 'c');
 if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) { exit(0); }
 
 try {
-    // 1. Find the release to run.
-    $api = 'https://api.github.com/repos/' . REPO;
+    // 1. Find the release to run. The cheap, non-rate-limited web endpoints are
+    //    checked every run; the GitHub API (60/h per IP, shared on Hostinger) is
+    //    only called when a new tag appears.
+    $web = 'https://github.com/' . REPO . '/releases';
     if ($target === 'production') {
-        $rel = json_decode(http("$api/releases/latest"), true, 64, JSON_THROW_ON_ERROR);
+        $ch = curl_init("$web/latest");
+        curl_setopt_array($ch, [CURLOPT_NOBODY => true, CURLOPT_FOLLOWLOCATION => false, CURLOPT_TIMEOUT => 20, CURLOPT_USERAGENT => 'onestepfixit-deploy', CURLOPT_RETURNTRANSFER => true]);
+        curl_exec($ch);
+        $loc = (string) curl_getinfo($ch, CURLINFO_REDIRECT_URL);
+        curl_close($ch);
+        $tag = preg_match('#/releases/tag/([^/?#]+)$#', $loc, $m) ? rawurldecode($m[1]) : '';
     } else {
-        $list = json_decode(http("$api/releases?per_page=10"), true, 64, JSON_THROW_ON_ERROR);
-        $rel = null;
-        foreach ($list as $r) { if (empty($r['draft'])) { $rel = $r; break; } }
-        if (!$rel) { exit(0); }
+        $atom = http("$web.atom");
+        $tag = preg_match('#/releases/tag/(release-[0-9]+-[0-9a-f]+)"#', $atom, $m) ? $m[1] : '';
     }
-    $tag = (string) ($rel['tag_name'] ?? '');
-    if (!preg_match('/^release-[0-9]+-[0-9a-f]{7,40}$/D', $tag) || ($rel['author']['login'] ?? '') !== 'github-actions[bot]') {
-        throw new RuntimeException("refusing release '$tag' (not a CI release)");
-    }
+    if ($tag === '') { exit(0); }
     $current = is_file("$shared/current-tag") ? trim((string) file_get_contents("$shared/current-tag")) : '';
     $failed = is_file("$shared/failed-tags") ? file("$shared/failed-tags", FILE_IGNORE_NEW_LINES) : [];
     if (!$force && ($tag === $current || in_array($tag, $failed, true))) { exit(0); }
+
+    // New tag: verify it through the API before trusting it.
+    $rel = json_decode(http('https://api.github.com/repos/' . REPO . '/releases/tags/' . rawurlencode($tag)), true, 64, JSON_THROW_ON_ERROR);
+    if (!preg_match('/^release-[0-9]+-[0-9a-f]{7,40}$/D', $tag) || ($rel['tag_name'] ?? '') !== $tag
+        || ($rel['author']['login'] ?? '') !== 'github-actions[bot]' || !empty($rel['draft'])
+        || ($target === 'production' && !empty($rel['prerelease']))) {
+        throw new RuntimeException("refusing release '$tag' (not a published CI release)");
+    }
     if ($dryRun) { logline("[$target] would deploy $tag (current: " . ($current ?: 'none') . ')'); exit(0); }
 
     // 2. Download + verify.
