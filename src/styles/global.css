@@ -11,28 +11,28 @@
   src: url('/fonts/barlow-latin-400-normal.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: optional; /* preloaded in BaseLayout; never swaps late, so no layout shift */
 }
 @font-face {
   font-family: 'Barlow';
   src: url('/fonts/barlow-latin-600-normal.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
-  font-display: swap;
+  font-display: optional; /* preloaded in BaseLayout; never swaps late, so no layout shift */
 }
 @font-face {
   font-family: 'Barlow Semi Condensed';
   src: url('/fonts/barlow-semi-condensed-latin-600-normal.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
-  font-display: swap;
+  font-display: optional; /* preloaded in BaseLayout; never swaps late, so no layout shift */
 }
 @font-face {
   font-family: 'Barlow Semi Condensed';
   src: url('/fonts/barlow-semi-condensed-latin-700-normal.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
-  font-display: swap;
+  font-display: optional; /* preloaded in BaseLayout; never swaps late, so no layout shift */
 }
 /* metric-adjusted fallbacks keep layout shift low while fonts load */
 @font-face {
