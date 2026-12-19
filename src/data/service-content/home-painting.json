@@ -44,7 +44,7 @@
   "process": [
     {
       "title": "Tell us about the job",
-      "text": "Book online, call or WhatsApp us with the rooms or walls you want painted. Photos help us understand the size and condition of the surfaces."
+      "text": "For an apartment, choose the size and colours, see the full price and pay securely online. Or call or WhatsApp us with photos. Villas get a free survey and a fixed written quote first."
     },
     {
       "title": "We confirm scope, colours and timing",
@@ -55,8 +55,8 @@
       "text": "Furniture and floors are covered, surfaces are prepared, and the painting is done room by room."
     },
     {
-      "title": "Walk-through and payment",
-      "text": "We check the finished walls with you before we leave, then you pay for the agreed work. VAT at 5% applies."
+      "title": "Walk-through together",
+      "text": "We check the finished walls with you before we leave. Online bookings are paid when you book, with VAT at 5% shown separately; anything extra is agreed with you first."
     }
   ],
   "dubai": {
@@ -85,7 +85,7 @@
     },
     {
       "q": "How is the price worked out?",
-      "a": "It depends on the number and size of rooms, the condition of the walls and whether exterior work is included. Send us details or photos by WhatsApp or book online and we will confirm the price before work starts. VAT at 5% applies."
+      "a": "Apartment prices are fixed and listed on this page: they depend on the number of bedrooms and whether the walls are one colour or several, and you pay online when you book. Villas and exterior work get a free survey and a fixed written quote. VAT at 5% applies."
     }
   ],
   "related": ["home-renovations", "carpenter-and-handyman", "roof-waterproofing"],

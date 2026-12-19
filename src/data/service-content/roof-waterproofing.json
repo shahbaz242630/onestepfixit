@@ -40,19 +40,19 @@
   "process": [
     {
       "title": "Tell us about your roof",
-      "text": "Book online, call or WhatsApp us. Photos of the roof and any leaks or stains inside help us understand the problem."
+      "text": "Book the fixed-price package online for a clear villa roof, or call or WhatsApp us. Roofs with stones or an existing membrane, and apartment roofs, get a free survey first."
     },
     {
       "title": "We confirm the method and scope",
-      "text": "We recommend membrane sheet, EPDM or cementitious waterproofing for your roof and confirm the area, price and timing."
+      "text": "We recommend membrane sheet, EPDM or cementitious waterproofing for your roof and confirm the area and a start date with you."
     },
     {
       "title": "Our team waterproofs the roof",
       "text": "The surface is prepared and the waterproofing system is applied as agreed."
     },
     {
-      "title": "Inspect and pay",
-      "text": "We go over the finished roof with you, then you pay for the completed work. VAT at 5% applies."
+      "title": "Inspect it together",
+      "text": "We go over the finished roof with you before we leave. Package bookings are paid online when you book; surveyed roofs are paid as agreed in the written quote. VAT at 5% applies."
     }
   ],
   "dubai": {
@@ -81,7 +81,7 @@
     },
     {
       "q": "How is the price worked out?",
-      "a": "It depends on the roof area, its condition and the method chosen. Share photos by WhatsApp or book online and we will confirm the price before work starts. VAT at 5% applies."
+      "a": "A clear villa roof within the size shown in the price table has a fixed package price, paid online when you book. Roofs with stones, an existing membrane or a larger area get a free survey and a fixed written quote. VAT at 5% applies."
     }
   ],
   "related": ["insulation-work", "home-painting", "home-renovations"],
