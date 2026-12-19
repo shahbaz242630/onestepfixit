@@ -1,0 +1,35 @@
+# One Step Fix It
+
+> One Step Fix It is a home maintenance, repair and renovation company serving Dubai, United Arab Emirates only. Customers book a service or request a quote online, by phone or on WhatsApp.
+
+- Website: https://onestepfixit.ae/
+- Service area: Dubai, UAE (no other emirates or countries)
+- Phone: +971 50 369 9774
+- WhatsApp: https://wa.me/971503699774
+- Email: admin@onestepfixit.com
+- Prices are in AED; 5% UAE VAT applies.
+
+## Services
+
+- [Home Painting](https://onestepfixit.ae/home-painting/details): book online
+- [AC Cleaning](https://onestepfixit.ae/ac-cleaning/details): book online
+- [Plumbing & Electrician](https://onestepfixit.ae/plumbing-and-electrician/details): book online
+- [Carpenter & Handyman](https://onestepfixit.ae/carpenter-and-handyman/details): book online
+- [Kitchen Works](https://onestepfixit.ae/kitchen-works/details): request a quote
+- [Roof Waterproofing](https://onestepfixit.ae/roof-waterproofing/details): book online
+- [Insulation Work](https://onestepfixit.ae/insulation-work/details): request a quote
+- [Tiles & Marbles](https://onestepfixit.ae/tiles-and-marbles/details): request a quote
+- [Wooden Flooring](https://onestepfixit.ae/wooden-flooring/details): request a quote
+- [Garden Works](https://onestepfixit.ae/garden-works/details): request a quote
+- [Full Home Renovations](https://onestepfixit.ae/home-renovations/details): request a quote
+- [Electric Water Heater](https://onestepfixit.ae/electric-water-heater/details): book online
+- [Corporate Clients](https://onestepfixit.ae/corporate-clients/details): request a quote
+- [Annual Maintenance Contract](https://onestepfixit.ae/annual-maintenance-contract/details): request a quote
+- [Emergency](https://onestepfixit.ae/emergency/checkout/1): book online
+
+## Key pages
+
+- [About us](https://onestepfixit.ae/about-us)
+- [Contact us](https://onestepfixit.ae/contact-us)
+- [Customer reviews](https://onestepfixit.ae/reviews)
+- [Blog: home maintenance guides for Dubai](https://onestepfixit.ae/blogs)

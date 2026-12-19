@@ -47,3 +47,10 @@ condition = "AND"
 paths = ['''^\.env\.example$''']
 regexTarget = "match"
 regexes = ['''=(?:change-me|your-[a-z-]+)$''']
+
+# IndexNow key: public by design (served at https://onestepfixit.ae/<key>-indexnow.txt
+# so search engines can verify ownership). Exact value only.
+[[allowlists]]
+description = "IndexNow public verification key"
+regexTarget = "secret"
+regexes = ['''^c622c41de78db78aa1aa331db3daf9ff$''']

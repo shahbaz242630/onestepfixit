@@ -1,0 +1,119 @@
+// Real "last modified" dates for sitemap <lastmod>. Never the build time.
+//
+// Google only uses lastmod when it is "consistently and verifiably accurate";
+// a build-time date on every URL is fake freshness (SEO_GEO_HANDOFF §5 #9).
+// So for each URL we use, in order:
+//   1. Blog posts (src/content/blog/**): frontmatter updatedDate → pubDate.
+//   2. Other content entries (src/content/<collection>/<slug>.md[x]): frontmatter
+//      updatedDate, else the git date of the last commit that touched the file.
+//   3. Static route files (src/pages/<path>.astro|.md|.mdx|/index.*): the git
+//      date of the last commit that touched that file.
+//   4. Anything else: no lastmod at all (omitting is honest; faking is not).
+//
+// Git dates need full history. In a shallow clone every file would look like it
+// was edited in the latest commit, so git dates are skipped entirely there
+// (CI must check out with fetch-depth: 0 for git-based dates to appear).
+
+import { execFileSync } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, relative, sep } from 'node:path';
+
+const ROOT = process.cwd();
+const toPosix = (p) => p.split(sep).join('/');
+
+function walk(dir) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).flatMap((name) => {
+    const p = join(dir, name);
+    return statSync(p).isDirectory() ? walk(p) : [p];
+  });
+}
+
+function git(args) {
+  try {
+    return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  } catch {
+    return null;
+  }
+}
+
+/** Map of repo-relative posix path → ISO date of the last commit touching it. */
+export function gitDates() {
+  const shallow = git(['rev-parse', '--is-shallow-repository']);
+  if (shallow === null || shallow.trim() !== 'false') {
+    if (shallow !== null) console.warn('[lastmod] shallow git clone: git-based lastmod dates omitted (use fetch-depth: 0)');
+    return new Map();
+  }
+  const out = git(['log', '--format=@@%cI', '--name-only', '--no-renames', '--', 'src']);
+  const dates = new Map();
+  if (!out) return dates;
+  let current = null;
+  for (const line of out.split('\n')) {
+    if (line.startsWith('@@')) current = line.slice(2).trim();
+    else if (line.trim() && current && !dates.has(line.trim())) dates.set(line.trim(), current); // newest first
+  }
+  // Files with uncommitted changes have no trustworthy commit date yet.
+  const dirty = git(['status', '--porcelain', '--', 'src']) || '';
+  for (const line of dirty.split('\n')) {
+    const file = line.slice(3).trim();
+    if (file) dates.delete(file);
+  }
+  return dates;
+}
+
+/** Minimal frontmatter reader: top-level `key: value` lines only. */
+export function frontmatter(text) {
+  const m = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text);
+  const data = {};
+  if (!m) return data;
+  for (const line of m[1].split(/\r?\n/)) {
+    const kv = /^([A-Za-z_][\w-]*):\s*(.*)$/.exec(line);
+    if (kv) data[kv[1]] = kv[2].replace(/^['"]|['"]$/g, '').trim();
+  }
+  return data;
+}
+
+function validDate(value) {
+  if (!value) return null;
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime()) || d.getTime() > Date.now() + 86_400_000) return null;
+  return d;
+}
+
+const UPDATED_KEYS = ['updatedDate', 'updated', 'modifiedDate', 'lastModified', 'dateModified'];
+const PUBLISHED_KEYS = ['pubDate', 'publishDate', 'date', 'datePublished'];
+
+/** Build Map(urlPath → Date). urlPath has no trailing slash; homepage is "/". */
+export function buildLastmodIndex() {
+  const dates = gitDates();
+  const gitDate = (abs) => validDate(dates.get(toPosix(relative(ROOT, abs))));
+  const index = new Map();
+
+  // 1 + 2: content collections. Blog posts live at the site root: /{slug}.
+  const contentDir = join(ROOT, 'src', 'content');
+  for (const file of walk(contentDir).filter((f) => /\.(md|mdx)$/.test(f))) {
+    const rel = toPosix(relative(contentDir, file));
+    const [collection] = rel.split('/');
+    const fm = frontmatter(readFileSync(file, 'utf8'));
+    if (fm.draft === 'true') continue;
+    const slug = fm.slug || rel.slice(collection.length + 1).replace(/\.(md|mdx)$/, '').replace(/\/index$/, '');
+    const updated = UPDATED_KEYS.map((k) => validDate(fm[k])).find(Boolean);
+    const published = PUBLISHED_KEYS.map((k) => validDate(fm[k])).find(Boolean);
+    const date = collection === 'blog' ? updated || published : updated || gitDate(file);
+    if (!date) continue;
+    // Blog → /{slug}; services collection (if any) → /{slug}/details.
+    const url = collection === 'blog' ? `/${slug}` : collection === 'services' ? `/${slug}/details` : null;
+    if (url) index.set(url, date);
+  }
+
+  // 3: static route files (dynamic [param] routes are covered by content above).
+  const pagesDir = join(ROOT, 'src', 'pages');
+  for (const file of walk(pagesDir).filter((f) => /\.(astro|md|mdx)$/.test(f))) {
+    const rel = toPosix(relative(pagesDir, file)).replace(/\.(astro|md|mdx)$/, '');
+    if (rel.includes('[')) continue;
+    const url = rel === 'index' ? '/' : '/' + rel.replace(/\/index$/, '');
+    const date = gitDate(file);
+    if (date && !index.has(url)) index.set(url, date);
+  }
+  return index;
+}
