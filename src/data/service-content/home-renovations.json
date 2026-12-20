@@ -37,13 +37,38 @@
     ]
   },
   "faq": [
-    { "q": "Can you renovate just one room instead of the whole home?", "a": "Yes. We handle everything from a single kitchen, bathroom or room upgrade to a full renovation of an apartment or villa." },
-    { "q": "How does the renovation process start?", "a": "It starts with a free survey. We visit, look at the space, discuss your ideas and budget, and then send a fixed written quote for the agreed scope." },
-    { "q": "Will the price go up during the renovation?", "a": "No hidden costs. The written quote is fixed for the agreed scope; the price only changes if you decide to add or change work." },
-    { "q": "How will I know how the renovation is going?", "a": "We hold a meeting with you on site every week while the work is under way. We show you what has been done, agree the next steps and deal with any concern straight away, so problems are fixed during the project instead of being found at handover." },
-    { "q": "Do I need approval from my building or community?", "a": "Yes, most apartment buildings and many communities need an NOC before renovation works start, and many limit working hours. One Step Fix It arranges the NOC and any permits for you through approval consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added. We introduce you to the consultant from day one." },
-    { "q": "Can I stay in my home during the renovation?", "a": "Yes, it’s your choice. Some days are noisy and dusty, which can be hard with young children or pets, so some clients stay elsewhere during the heaviest work. We cordon off the work area, and only our team goes in during working hours." },
-    { "q": "Do you handle wardrobes, TV units and gardens as part of a renovation?", "a": "Yes. Built-in wardrobes, TV cabinets, tiles and marble, garden upgrades and water features can all be included, so one team covers the whole project." }
+    {
+      "q": "Can you renovate just one room instead of the whole home?",
+      "a": "Yes. One Step Fix It takes on anything from a single kitchen, bathroom or bedroom upgrade to a full renovation of an apartment or villa. You can also do it in stages, room by room. Related work like tiling, built-in wardrobes, TV units, garden upgrades and water features can go into the same project, so one team covers it all."
+    },
+    {
+      "q": "How does a renovation start, and is the price fixed?",
+      "a": "It starts with a free site survey. One Step Fix It visits, looks at the space and talks through your ideas and budget, then sends a fixed written quote for the agreed scope before any work starts. There are no hidden costs: the price only changes if you decide to add or change work. VAT at 5% applies."
+    },
+    {
+      "q": "Do I need a permit to renovate my home in Dubai?",
+      "a": "Often, yes. Dubai Municipality requires a permit for decoration works such as false ceilings, flooring and internal partitions in units over 100 m², and most buildings and communities also need their own NOC before works start. Homes in DDA or Trakhees areas follow those authorities’ rules. One Step Fix It arranges the permits and NOCs for you through approval consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added."
+    },
+    {
+      "q": "I’m renting. Can I renovate?",
+      "a": "Only with your landlord’s permission. Under Dubai’s tenancy law a tenant can’t make changes to a property without the landlord’s consent and any approvals the authorities require, so get the landlord’s agreement in writing first. One Step Fix It can then survey the home, quote the work and arrange the building approvals, whether you or your landlord is paying."
+    },
+    {
+      "q": "Can you remove a wall or open up my kitchen?",
+      "a": "Often, yes, but it depends on the wall and the building. A structural wall can’t simply be taken out, and even a non-structural partition usually needs a permit and the building’s or community’s approval. One Step Fix It checks the walls and layout at the free survey, tells you what is possible and arranges the approvals before any work starts."
+    },
+    {
+      "q": "What happens if you find hidden problems once walls or floors are opened?",
+      "a": "We show you before anything is done about it. In older homes, opening up walls and floors can reveal things like worn pipes, old wiring or damp that nobody could see at the survey. One Step Fix It explains what we found and what fixing it involves. Nothing is added to the work or the price unless you agree to it."
+    },
+    {
+      "q": "Can you renovate in summer?",
+      "a": "Yes, indoor renovation carries on all year. Outdoor work stops for the government’s midday break each summer, 12:30 to 3:00 pm from 15 June to 15 September in recent years, which mainly affects villa exteriors and gardens. Most buildings and communities also set their own hours for noisy work. One Step Fix It plans the schedule around those rules so the job keeps moving without trouble with your building."
+    },
+    {
+      "q": "How will I know how the renovation is going?",
+      "a": "We meet you on site every week while the work is under way. One Step Fix It shows you what has been done, agrees the next steps with you and deals with any concern straight away, so problems are fixed during the project rather than found at handover. At the end we walk through the finished home with you and sort out any snags."
+    }
   ],
   "related": ["kitchen-works", "tiles-and-marbles", "home-painting"],
   "imageAlt": "Site supervisor in a hard hat looking at a villa during renovation",
@@ -52,7 +77,6 @@
     "description": "Expert full home renovation in Dubai. One Step Fix It transforms your space with quality. Call 050 369 9774 for a free quote!"
   },
   "todoOwner": [
-    "TODO(owner): Add typical project durations for common renovations if you want them shown.",
-    "TODO(owner): Confirm whether we handle building/community approval paperwork on the customer's behalf (copy currently says customer checks)."
+    "TODO(owner): Add typical project durations for common renovations if you want them shown."
   ]
 }

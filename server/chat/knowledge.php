@@ -91,19 +91,21 @@ How it works:
 - Final walk-through: We go through the finished home with you, deal with any snags and settle payment.
 FAQs:
 - Q: Can you renovate just one room instead of the whole home?
-  A: Yes. We handle everything from a single kitchen, bathroom or room upgrade to a full renovation of an apartment or villa.
-- Q: How does the renovation process start?
-  A: It starts with a free survey. We visit, look at the space, discuss your ideas and budget, and then send a fixed written quote for the agreed scope.
-- Q: Will the price go up during the renovation?
-  A: No hidden costs. The written quote is fixed for the agreed scope; the price only changes if you decide to add or change work.
+  A: Yes. One Step Fix It takes on anything from a single kitchen, bathroom or bedroom upgrade to a full renovation of an apartment or villa. You can also do it in stages, room by room. Related work like tiling, built-in wardrobes, TV units, garden upgrades and water features can go into the same project, so one team covers it all.
+- Q: How does a renovation start, and is the price fixed?
+  A: It starts with a free site survey. One Step Fix It visits, looks at the space and talks through your ideas and budget, then sends a fixed written quote for the agreed scope before any work starts. There are no hidden costs: the price only changes if you decide to add or change work. VAT at 5% applies.
+- Q: Do I need a permit to renovate my home in Dubai?
+  A: Often, yes. Dubai Municipality requires a permit for decoration works such as false ceilings, flooring and internal partitions in units over 100 m², and most buildings and communities also need their own NOC before works start. Homes in DDA or Trakhees areas follow those authorities’ rules. One Step Fix It arranges the permits and NOCs for you through approval consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added.
+- Q: I’m renting. Can I renovate?
+  A: Only with your landlord’s permission. Under Dubai’s tenancy law a tenant can’t make changes to a property without the landlord’s consent and any approvals the authorities require, so get the landlord’s agreement in writing first. One Step Fix It can then survey the home, quote the work and arrange the building approvals, whether you or your landlord is paying.
+- Q: Can you remove a wall or open up my kitchen?
+  A: Often, yes, but it depends on the wall and the building. A structural wall can’t simply be taken out, and even a non-structural partition usually needs a permit and the building’s or community’s approval. One Step Fix It checks the walls and layout at the free survey, tells you what is possible and arranges the approvals before any work starts.
+- Q: What happens if you find hidden problems once walls or floors are opened?
+  A: We show you before anything is done about it. In older homes, opening up walls and floors can reveal things like worn pipes, old wiring or damp that nobody could see at the survey. One Step Fix It explains what we found and what fixing it involves. Nothing is added to the work or the price unless you agree to it.
+- Q: Can you renovate in summer?
+  A: Yes, indoor renovation carries on all year. Outdoor work stops for the government’s midday break each summer, 12:30 to 3:00 pm from 15 June to 15 September in recent years, which mainly affects villa exteriors and gardens. Most buildings and communities also set their own hours for noisy work. One Step Fix It plans the schedule around those rules so the job keeps moving without trouble with your building.
 - Q: How will I know how the renovation is going?
-  A: We hold a meeting with you on site every week while the work is under way. We show you what has been done, agree the next steps and deal with any concern straight away, so problems are fixed during the project instead of being found at handover.
-- Q: Do I need approval from my building or community?
-  A: Yes, most apartment buildings and many communities need an NOC before renovation works start, and many limit working hours. One Step Fix It arranges the NOC and any permits for you through approval consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added. We introduce you to the consultant from day one.
-- Q: Can I stay in my home during the renovation?
-  A: Yes, it’s your choice. Some days are noisy and dusty, which can be hard with young children or pets, so some clients stay elsewhere during the heaviest work. We cordon off the work area, and only our team goes in during working hours.
-- Q: Do you handle wardrobes, TV units and gardens as part of a renovation?
-  A: Yes. Built-in wardrobes, TV cabinets, tiles and marble, garden upgrades and water features can all be included, so one team covers the whole project.
+  A: We meet you on site every week while the work is under way. One Step Fix It shows you what has been done, agrees the next steps with you and deals with any concern straight away, so problems are fixed during the project rather than found at handover. At the end we walk through the finished home with you and sort out any snags.
 
 ## Home Painting
 - Booking link: /home-painting/checkout/1
@@ -146,16 +148,22 @@ How it works:
 - Our painters prepare and paint: Furniture and floors are covered, surfaces are prepared, and the painting is done room by room.
 - Walk-through together: We check the finished walls with you before we leave. Online bookings are paid when you book, with VAT at 5% shown separately; anything extra is agreed with you first.
 FAQs:
-- Q: Do you paint both apartments and villas?
-  A: Yes. We paint apartments and villas in Dubai, including interior walls, ceilings and villa exteriors.
+- Q: What does the fixed apartment price include?
+  A: The fixed price covers labour and paint for the walls of your apartment. It depends on the number of bedrooms and whether all walls are one colour or several: a 1-bedroom apartment is AED 850 in one colour or AED 1,150 in different colours, and ceilings are AED 150 extra. VAT at 5% is added. One Step Fix It shows the full price before you pay online. Villas and exteriors get a free survey and a fixed written quote.
+- Q: I’m moving out. Do I have to repaint, and can you match the original colour?
+  A: It depends on your tenancy contract. Dubai’s tenancy law says you hand the home back in the condition you received it, apart from ordinary wear and tear, and many contracts add a repainting clause. Check yours, and agree with your landlord what’s needed before you move out. One Step Fix It can repaint to the original colour, and apartments can be booked online at the fixed price.
+- Q: Do I need permission from my building or landlord before painting?
+  A: Usually you need to tell building management, and tenants need the landlord’s agreement. Dubai Municipality doesn’t require a permit for repainting, but many buildings ask for notice or a contractor access permit and set working hours. If you rent, get your landlord’s written OK before changing colours. Tell One Step Fix It your building when you book and we’ll plan the date around its rules.
+- Q: Can I change the outside colour of my villa?
+  A: Only within your community’s rules. Most master developers and community managements require approval before exterior painting and often expect the existing approved colour, and shared walls may need your neighbour’s agreement. One Step Fix It can arrange the approval, then use exterior paint made for strong sun. Villa exteriors get a free survey and a fixed written quote.
+- Q: Will new paint fix damp patches, peeling or cracks?
+  A: Not on its own. Peeling and bubbling paint usually come from moisture in the wall, so new paint will fail again unless the cause is fixed first, such as a leaking pipe, an AC drain or water coming in from outside. Send One Step Fix It photos first: our plumbers can fix leaks, and our roof waterproofing team handles water coming in from the roof, before the wall is repainted.
+- Q: Will the paint smell, and is it safe with children and pets at home?
+  A: Fresh paint has some smell, which fades as it dries. Low-VOC paints, which Dubai Municipality certifies under its green-building rules, give off less of the chemicals behind most of that smell. Keep windows open or fans running where you can, and keep children and pets out of freshly painted rooms until they’re dry. One Step Fix It paints room by room, so you can still use the rest of your home.
 - Q: Can you help me choose colours?
-  A: Yes. Tell us how you use each room and the look you want, and we will suggest colours and finishes before work starts. The final choice is always yours.
-- Q: Do I need permission from my building before painting?
-  A: Many buildings and communities require tenants or owners to notify building management or get approval before contractors start, and some set fixed working hours. Tell us your building when you book and One Step Fix It can arrange the approval for you.
-- Q: Do you remove wallpaper as well as install it?
-  A: Yes. We can hang new wallpaper, or take old wallpaper down and paint the wall underneath instead.
-- Q: How is the price worked out?
-  A: Apartment prices are fixed and listed on this page: they depend on the number of bedrooms and whether the walls are one colour or several, and you pay online when you book. Villas and exterior work get a free survey and a fixed written quote. VAT at 5% applies.
+  A: Yes. Tell One Step Fix It how you use each room and the look you want, and we’ll suggest colours and finishes before work starts, including paint types for exterior walls that take the most sun. The final choice is always yours.
+- Q: Do you remove wallpaper as well as hang it?
+  A: Yes. One Step Fix It hangs new wallpaper, with the wall prepared so the paper sits flat, and takes old wallpaper down and paints the wall underneath if you’d rather have a painted finish.
 
 ## AC Cleaning
 - Booking link: /ac-cleaning/checkout/1
@@ -186,16 +194,22 @@ How it works:
 - Our technician cleans the system: The technician protects the area under each unit, then cleans the filters, coil, tray, drain or ducts as agreed.
 - Check it together: We switch the AC back on and check it with you before we leave. The service was paid online when you booked, with VAT at 5% shown separately.
 FAQs:
-- Q: How often should I have my AC cleaned in Dubai?
-  A: Because ACs here run for much of the year in dusty conditions, filters need regular cleaning and a deeper coil or duct clean is worth doing periodically. The right interval depends on dust, pets and how much you use the AC; we can suggest a schedule after looking at your system.
-- Q: What is the difference between a regular clean and a deep clean?
-  A: A regular split AC clean covers filters, vents and the water tray, plus drain flushing and basic checks. A deep clean goes further into the coil or the ducts, and a full clean covers coil, duct and filter together.
-- Q: Do you clean AC ducts?
-  A: Yes. We offer AC duct cleaning for ducted systems, on its own or as part of a full coil, duct and filter clean.
+- Q: How often should I get my AC cleaned in Dubai?
+  A: Most homes need a professional clean at least once a year, ideally before summer, and twice a year if the AC runs most of the day or the home is dusty. That’s in line with manufacturers such as Daikin. Between visits, DEWA advises cleaning the filters at least once a month in summer. One Step Fix It can suggest a schedule after seeing your system.
+- Q: What’s the difference between the regular clean and the duct and deep clean?
+  A: The regular clean is AED 250 per unit: filters, vents and the water tray are cleaned with a water pressure machine, the drain pipe is flushed and the unit gets basic checks. Adding duct and deep cleaning costs AED 210 more per unit and goes into the coil and the ducts as well. Prices are plus 5% VAT. One Step Fix It shows the full price before you pay online.
+- Q: Do I really need duct cleaning?
+  A: Not every time. The US Environmental Protection Agency advises cleaning ducts when there is a reason, such as visible mould, pests, or dust blowing out of the vents, rather than as routine. Filters, coils and drain trays need cleaning far more often. If you’re not sure, send One Step Fix It photos of your vents on WhatsApp before you book.
+- Q: How do I know my AC needs cleaning?
+  A: Common signs are weaker cooling, a musty smell when the AC starts, dust coming out of the vents, water dripping from the indoor unit, or a DEWA bill that’s higher than usual for the season. Dubai’s dust and long cooling season make these signs show up faster than in milder climates. Book One Step Fix It online, or call or WhatsApp if you’re not sure.
+- Q: Will cleaning my AC lower my DEWA bill?
+  A: It can help. DEWA says dirty filters block airflow and make your AC work less efficiently, and the US Department of Energy estimates that cleaning or replacing dirty filters can cut an AC’s energy use by 5 to 15%. How much you save depends on how dirty the system was. One Step Fix It cleans the filters, coil and drain so the unit can cool the way it should.
 - Q: My AC is leaking water. Will cleaning fix it?
-  A: Leaks are often caused by a blocked drain pipe or a full, dirty tray, which our split AC cleaning includes flushing. If the cause is something else, our AC maintenance service covers repairs.
+  A: Often, yes. Leaks from the indoor unit are usually caused by a blocked drain pipe or a full, dirty water tray, and One Step Fix It’s split AC cleaning includes cleaning the tray and flushing the drain. If the cause is something else, such as a damaged part, our AC maintenance service covers the repair.
+- Q: I rent my home. Who pays for AC cleaning, me or my landlord?
+  A: Check your tenancy contract. Dubai’s tenancy law puts maintenance on the landlord unless the contract says otherwise, and many contracts set out who handles routine AC servicing and filter cleaning. If it’s your responsibility, or you simply want it done sooner, you can book One Step Fix It online yourself.
 - Q: Does AC maintenance include cleaning?
-  A: No. AC maintenance covers installation, repair and regular servicing, while AC and duct cleaning are booked as their own services. You can book both if your system needs it.
+  A: No, they’re separate. AC cleaning, including the regular split AC clean, is booked and paid online. Installation and repairs come under AC maintenance, which you arrange by calling or sending a WhatsApp message. If you’re not sure which you need, ask One Step Fix It and we’ll point you to the right one.
 
 ## Plumbing & Electrician
 - Booking link: /plumbing-and-electrician/checkout/1
@@ -229,16 +243,22 @@ How it works:
 - Our technician fixes it: The technician checks the problem on site, explains what needs doing and carries out the agreed repair or installation.
 - Test it together: We test the water flow or power with you before leaving. The first hour was paid when you booked; extra time and parts are agreed with you first and paid on site against a receipt.
 FAQs:
-- Q: Can I book a plumber and an electrician in the same visit?
-  A: Yes. Tell us about both jobs when you book and we will arrange the right technicians for the visit.
+- Q: How much does a plumber or electrician cost?
+  A: The first hour is AED 150 plus 5% VAT, for a plumber or an electrician, paid online when you book. If the job needs more time or parts, the One Step Fix It technician explains what’s needed and agrees the cost with you before doing it, and you pay the extra on site against a receipt. Nothing is added without your agreement.
+- Q: Are parts included in the price?
+  A: No, the first-hour price covers the technician’s time. If a repair needs parts, such as a new tap, valve, breaker or light fitting, the One Step Fix It technician tells you what’s needed and what it costs before fitting it. You only pay for parts you agree to, on site against a receipt.
 - Q: My circuit breaker keeps tripping. What should I do?
-  A: Switch off and unplug the appliance you suspect, and don\'t keep resetting a breaker that trips straight away. Then call or WhatsApp us so an electrician can find the cause, which may be a faulty appliance, an overloaded circuit or damaged wiring.
+  A: Switch off and unplug the appliance you suspect, then try the breaker once. Don’t keep resetting a breaker that trips straight away. A breaker that trips is protecting you from a fault, often a faulty appliance, an overloaded circuit, damp in a water heater or damaged wiring. Call or WhatsApp One Step Fix It so an electrician can find and fix the cause.
+- Q: Should I call DEWA, my building or a private technician?
+  A: It depends where the fault is. DEWA looks after the supply up to your meter, so call DEWA on 991 if the whole area has no power or water. If only your home is affected, check your distribution board first. Faults inside your home are the customer’s responsibility (the owner’s or the tenant’s, depending on the lease), and One Step Fix It can fix them. In apartments, problems in shared areas go to building management.
+- Q: How can I tell if I have a hidden water leak?
+  A: Try DEWA’s meter test: turn off every tap and water appliance, then watch your water meter. If it still moves, water is escaping somewhere. Other signs are damp stains on walls or ceilings, a musty smell or a bill that jumps for no reason. Leak detection is part of One Step Fix It’s plumbing service: we trace the source, explain it and repair it once you agree.
+- Q: I’m renting. Do I pay for repairs, or does my landlord?
+  A: Check your tenancy contract. Dubai’s tenancy law makes the landlord responsible for maintenance unless the contract says otherwise, and many contracts make tenants pay for small repairs up to a set amount. Report bigger problems to your landlord in writing. For a quick fix you’re paying for yourself, you can book One Step Fix It online.
+- Q: Can I book a plumber and an electrician in the same visit?
+  A: Yes. Call or WhatsApp One Step Fix It about both jobs and we’ll send the right technicians for the visit, so you don’t have to arrange two appointments. Each trade is charged the same way: the first hour, then any extra time or parts agreed with you first.
 - Q: Do you repair water heaters?
-  A: Yes. We install new water heaters and repair existing ones that have stopped heating, are leaking or are tripping the power. We also have a dedicated electric water heater service.
-- Q: Can you find a hidden leak?
-  A: Leak detection is part of our plumbing service. We trace where the water is coming from, explain what we find and repair it once you agree.
-- Q: How much will the repair cost?
-  A: You pay for the first hour online when you book. If the job needs more time or parts, the technician explains and agrees the cost with you before doing it, and you pay the extra on site against a receipt. VAT at 5% applies.
+  A: Yes. One Step Fix It installs new water heaters and repairs ones that have stopped heating, are leaking or keep tripping the power. A heater that trips the power should be switched off until it’s checked. We also have a dedicated electric water heater service.
 
 ## Carpenter & Handyman
 - Booking link: /carpenter-and-handyman/checkout/1
@@ -271,16 +291,22 @@ How it works:
 - Our carpenter builds and fits: The work is made and installed as agreed, with the area cleaned up after fitting.
 - Check it together: We go over the finished work with you, checking doors, drawers and fittings. The first hour was paid when you booked; extra time and materials are paid on site against a receipt, as agreed.
 FAQs:
+- Q: How is the price worked out?
+  A: You book and pay for the first hour online: AED 150 plus 5% VAT. Bigger pieces like wardrobes and cabinets depend on size, materials and finish, so One Step Fix It agrees the full price with you before work starts. Any extra time or materials are agreed first and paid on site against a receipt.
+- Q: Which material is best for wardrobes and cabinets in Dubai’s humidity?
+  A: It depends on where the piece goes. Standard MDF can swell at the edges if it gets damp, so near sinks, washing machines and bathrooms a moisture-resistant board or plywood with sealed edges holds up better. Moisture-resistant boards resist damp but aren’t waterproof. One Step Fix It talks you through the material options for each piece before we agree the price.
+- Q: Can you build a cabinet around my washing machine?
+  A: Yes. One Step Fix It builds washing machine and utility cabinets to fit your appliance and space. Because these cabinets sit close to water and heat, we talk through moisture-resistant materials for them, so the cabinet lasts.
+- Q: I’m renting. Can I have shelves, a TV unit or built-in wardrobes fitted?
+  A: Yes, with your landlord’s permission. Under Dubai’s tenancy law a tenant needs the landlord’s consent before making changes to the property, and that includes drilling for shelves or fixing built-ins. Get the agreement in writing, so holes don’t become a deposit dispute when you move out. Freestanding furniture needs no permission. One Step Fix It can build either kind.
+- Q: Do I need approval for a pergola or deck at my villa?
+  A: Usually, yes. Master developers such as Emaar and Nakheel require their approval, an NOC, before alterations like pergolas, and many communities have design rules for size and look. One Step Fix It builds decks and installs pergolas, and can arrange the approval with your community before work starts.
+- Q: Wood or composite: which decking lasts better in the UAE sun?
+  A: Both can work. Natural timber looks warm but cracks and fades in strong sun unless it’s oiled regularly. Composite boards need less upkeep, but they get hot in direct sun, especially darker colours, so a lighter shade is better for areas you walk on barefoot. One Step Fix It helps you choose based on where the deck goes and how much shade it gets.
 - Q: Can you build a wardrobe to fit an unusual space?
-  A: Yes. Our wardrobes and cabinets are made to measure, so they can be built to fit alcoves, sloping ceilings or awkward corners.
+  A: Yes. One Step Fix It makes wardrobes and cabinets to measure, so they can be built to fit alcoves, sloping ceilings or awkward corners, and we confirm the sizes with you before anything is made.
 - Q: Do you work from my own design?
-  A: Yes. If you have a sketch, photo or drawing, we will work from it. If not, we can help you decide on sizes, layout and finish.
-- Q: Do you do outdoor woodwork like pergolas and decks?
-  A: Yes. We build decks, install pergolas and repair exterior timber cladding.
-- Q: Can you make a cabinet around my washing machine?
-  A: Yes. We build washing machine and utility cabinets to fit your specific appliance and space.
-- Q: How is the price decided?
-  A: You book and pay for the first hour online. Bigger pieces depend on size, materials and finish: we agree the full price with you before work starts, and extra time and materials are paid on site against a receipt. VAT at 5% applies.
+  A: Yes. If you have a sketch, photo or drawing, One Step Fix It will work from it. If not, we can help you decide on sizes, layout and finish, and we confirm everything with you before anything is made.
 
 ## Kitchen Works
 - Booking link: /kitchen-works/checkout/1
@@ -310,15 +336,21 @@ How it works:
 - Final check and payment: We walk through the finished kitchen with you, checking doors, drawers, water and power, then settle payment as agreed. VAT at 5% applies.
 FAQs:
 - Q: Do you do full kitchen renovations or just small jobs?
-  A: Both. We can replace a worktop or add cabinets, or take on a wider renovation covering cabinets, countertops, tiling, plumbing, electrics and appliances.
-- Q: Why do I need a quote instead of booking online?
-  A: Kitchen works vary too much in size and materials for a fixed price. Request a quote with photos and details, and we will price the work for your kitchen. VAT at 5% applies.
-- Q: Can you install my built-in appliances?
-  A: Yes. We install ovens, stoves, dishwashers, cooker hoods and integrated fridges or freezers as part of kitchen works.
+  A: Both. One Step Fix It can replace a worktop or add cabinets, or take on a full kitchen renovation covering cabinets, countertops, tiling, plumbing, electrics and built-in appliances. If your cabinets are sound, a new worktop alone can change the look for much less work than replacing everything.
+- Q: How is a kitchen priced?
+  A: Kitchens vary too much in size and materials for one online price, so it starts with a free site survey. One Step Fix It looks at the space, talks through what you want and sends a fixed written quote for the agreed scope. There are no hidden costs: the price only changes if you decide to add or change work. VAT at 5% applies.
+- Q: Do I need a permit or building approval for a kitchen renovation?
+  A: It depends on the work. A new worktop, new doors or paint usually needs no authority permit, though most buildings want to know when contractors are coming. Moving plumbing, adding electrical circuits or changing walls usually needs a permit, depending on the home and the authority (Dubai Municipality, DDA or Trakhees), plus the building’s or community’s approval, and tenants also need the landlord’s written consent. One Step Fix It arranges approvals through consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added.
 - Q: Can you move the sink or add sockets?
-  A: Plumbing and electrical upgrades are part of our kitchen service, so water points, sockets and lighting can be moved or added where the layout allows.
-- Q: Do I need building approval for a kitchen renovation?
-  A: Usually yes: many apartment buildings and communities need approval from building management before renovation work starts, and set working hours. One Step Fix It arranges the approval for you through approval consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added.
+  A: Yes, where the layout allows. Plumbing and electrical changes are part of One Step Fix It’s kitchen service, so water points, sockets and lighting can be moved or added. Gas is different: in Dubai, gas work must be done by a gas company approved by Civil Defence, and many buildings have central gas with their own rules. Switching to an induction hob means no new gas pipework.
+- Q: Will my cabinets swell near the sink in Dubai’s humidity?
+  A: Not if the right board is used and the edges are sealed. Standard MDF and chipboard can swell where water gets in, so under the sink and near the dishwasher a moisture-resistant board or plywood holds up better. Board makers point out that moisture-resistant isn’t waterproof, so leaks still need fixing quickly. One Step Fix It talks you through the cabinet materials before you approve the quote.
+- Q: Will a quartz worktop crack or stain?
+  A: Quartz is hard-wearing, but a very hot pan put straight on it can crack or mark it, so manufacturers such as Caesarstone advise using trivets. Standard indoor quartz can also fade in direct sunlight, so it isn’t the right choice for an outdoor kitchen. One Step Fix It helps you compare worktop materials for how you cook and where the kitchen sits.
+- Q: Can you install my built-in appliances?
+  A: Yes. One Step Fix It installs ovens, hobs, dishwashers, cooker hoods and integrated fridges or freezers as part of kitchen works, and adds or moves the sockets and water points they need.
+- Q: How long will I be without a kitchen?
+  A: It depends on the scope and on how long cabinets, worktops and appliances take to arrive. A new worktop is a short job; a full renovation takes longer. One Step Fix It gives you an estimated timeline after the free survey, so you can plan meals and deliveries around it.
 
 ## Roof Waterproofing
 - Booking link: /roof-waterproofing/checkout/1
@@ -351,15 +383,21 @@ How it works:
 - Inspect it together: We go over the finished roof with you before we leave. Package bookings are paid online when you book; surveyed roofs are paid as agreed in the written quote. VAT at 5% applies.
 FAQs:
 - Q: Does a Dubai roof really need waterproofing if it rarely rains?
-  A: Yes. Rain is infrequent but can be heavy, and flat roofs are prone to pooling. Without waterproofing, water can soak into the concrete and show up as leaks, stains and damp in the rooms below.
-- Q: Which waterproofing method is best for my roof?
-  A: It depends on the surface and condition. Membrane sheets are flexible and quick to apply, EPDM rubber handles UV and heat well, and cementitious coatings bond strongly to concrete and are cost-effective. We recommend one after looking at your roof.
-- Q: My ceiling has a water stain. Is it the roof?
-  A: Often it is, especially on top floors after rain, but leaks can also come from pipes or AC drains. Send us photos and we will help work out the likely cause.
-- Q: Can you waterproof over an existing roof?
-  A: EPDM membranes are suitable for re-roofing as well as new roofs. Whether we can go over the existing surface depends on its condition, which we check before recommending a method.
-- Q: How is the price worked out?
-  A: A clear villa roof within the size shown in the price table has a fixed package price, paid online when you book. Roofs with stones, an existing membrane or a larger area get a free survey and a fixed written quote. VAT at 5% applies.
+  A: Yes. Rain in Dubai is rare but can be very heavy: in April 2024 the UAE recorded its largest rainfall since records began in 1949. Months of strong sun and heat open small cracks in an unprotected flat roof, and when a storm comes, the water that pools there finds them. One Step Fix It waterproofs the whole roof surface to keep water from soaking into the concrete and show up as leaks, stains and damp in the rooms below.
+- Q: My roof was fine all summer. Why does it leak after rain?
+  A: Summer damage usually only shows when it rains. Heat and UV make roof coatings brittle, and the roof expands and contracts every day, so joints open up, especially around drains, pipes, AC units and the edges of the roof. Dust and sand can also block drains, so water sits on the roof. One Step Fix It looks at these weak points when we survey and prepare the roof.
+- Q: Is the water stain on my ceiling from the roof or from my AC?
+  A: A stain that appears or grows during or just after rain usually points to the roof, especially on a top floor. A stain that appears in hot, humid weather without any rain is more often a blocked AC drain or a leaking pipe. Send One Step Fix It photos on WhatsApp and we’ll help work out the likely cause. Our AC cleaning clears blocked AC drains, and our plumbers fix pipe leaks.
+- Q: Which is best for my roof: membrane sheets, EPDM or a cementitious coating?
+  A: It depends on the roof’s surface and condition, so One Step Fix It recommends one after looking at it. Membrane sheets are flexible and cope with the roof’s movement. EPDM rubber membranes resist UV, ozone and high temperatures, and suit new roofs and re-roofing. Cementitious coatings bond strongly to concrete and are a cost-effective choice for many roofs.
+- Q: My roof has stones or an old membrane on it. Do they have to come off?
+  A: Not always. Whether the new waterproofing can go over the existing layer depends on its condition, and stones or an old membrane can hide damage underneath. That’s why roofs like these get a free survey first: One Step Fix It checks the roof, tells you what has to be removed and sends a fixed written quote for the agreed work.
+- Q: What’s included in the fixed-price roof package?
+  A: The package covers roof waterproofing and pipe insulation for a clear villa roof up to 425 m², for AED 12,700 plus 5% VAT, booked and paid online. Clear means no stones or existing membrane on top. If your roof is bigger, has either of those or is an apartment roof, One Step Fix It visits for a free survey and sends a fixed written quote instead.
+- Q: I rent my villa. Should my landlord pay for roof waterproofing?
+  A: Usually, yes. Under Dubai’s tenancy law the landlord is responsible for maintenance and repairs unless your tenancy contract says otherwise, and roof leaks normally fall under that. Report the leak to your landlord in writing with photos. One Step Fix It can survey the roof and send the quote to whoever is paying, owner or tenant.
+- Q: When is the best time to waterproof, and how do I keep the roof in good shape?
+  A: The best time is before the rain, which in Dubai falls mostly in the cooler months. After the work, keep roof drains clear of dust and sand, and look around AC units, pipes and anything else fixed to the roof once a year and after big storms, because that’s where problems start. If you spot pooling water or damage, send One Step Fix It a photo.
 
 ## Insulation Work
 - Booking link: /insulation-work/checkout/1
