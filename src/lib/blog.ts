@@ -72,15 +72,25 @@ export async function getPostTitles(): Promise<Map<string, string>> {
   return map;
 }
 
+/** Remove HTML tags, repeating until stable so no tag can be rebuilt from fragments. */
+function stripTags(s: string): string {
+  let prev: string;
+  do {
+    prev = s;
+    s = s.replace(/<[^>]*>/g, '');
+  } while (s !== prev);
+  return s.replace(/[<>]/g, '');
+}
+
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 /** Markdown → plain text, for the opening paragraph of a post. */
 const plain = (md: string) =>
-  md
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, '') // images
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // links → their text
-    .replace(/<[^>]+>/g, '')
-    .replace(/[<>]/g, '') // leftover angle brackets: never let a tag fragment through
+  stripTags(
+    md
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, '') // images
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1'), // links → their text
+  )
     .replace(/\\([\\`*_{}[\]()#+\-.!])/g, '$1') // markdown escapes
     .replace(/[*_`]+/g, '')
     .replace(/\s+/g, ' ')

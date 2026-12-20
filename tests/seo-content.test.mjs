@@ -13,8 +13,18 @@ const all = pages();
 const norm = (s) => decode(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const metaName = (html, name) => tags(html, 'meta').find((t) => t.attrs.name === name)?.attrs.content;
 const metaProp = (html, prop) => tags(html, 'meta').find((t) => t.attrs.property === prop)?.attrs.content;
+/** Remove comments + tags, repeating until stable (no tag rebuilt from fragments). */
+function stripTags(s, sep = '') {
+  let prev;
+  do {
+    prev = s;
+    s = s.replace(/<!--[\s\S]*?-->/g, sep).replace(/<[^>]*>/g, sep);
+  } while (s !== prev);
+  return s.replace(/[<>]/g, sep);
+}
+
 const titleOf = (html) => decode(html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? '');
-const h1Of = (html) => decode((html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '').replace(/<[^>]+>/g, '').replace(/[<>]/g, ''));
+const h1Of = (html) => decode(stripTags(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? ''));
 
 // Exact duplicate post (legacy id 65 = id 64). Both legacy URLs are kept until the
 // planned 301 65 → 64 after launch (SEO_GEO_HANDOFF §8). Remove this entry then.
@@ -76,7 +86,7 @@ test('no unverified service claims (warranty, guarantee, certified, licensed, in
   const p = problems();
   for (const page of all) {
     if (isBlogPost(page.html)) continue;
-    const text = decode(stripScriptsAndStyles(page.html).replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ').replace(/[<>]/g, ' ')).replace(/\s+/g, ' ');
+    const text = decode(stripTags(stripScriptsAndStyles(page.html), ' ')).replace(/\s+/g, ' ');
     const m = text.match(new RegExp(`.{0,60}${CLAIMS.source}.{0,30}`, 'i'));
     if (m) p.add(`${page.path}: "${m[0].trim()}"`);
   }
