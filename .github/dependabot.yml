@@ -53,3 +53,18 @@ updates:
     open-pull-requests-limit: 2
     cooldown:
       default-days: 7
+
+  # Chat assistant SDK (anthropic-ai/sdk + guzzle) shipped in server/vendor.
+  - package-ecosystem: composer
+    directory: /server
+    schedule:
+      interval: weekly
+      day: monday
+      time: '05:00'
+      timezone: Asia/Dubai
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
