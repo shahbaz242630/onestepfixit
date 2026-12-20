@@ -51,11 +51,6 @@ export function businessSchema() {
       addressLocality: site.locality,
       addressCountry: site.country,
     },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: site.geo.lat,
-      longitude: site.geo.lng,
-    },
     areaServed: { '@type': 'City', name: site.areaServed },
     openingHoursSpecification: [
       {
@@ -70,7 +65,19 @@ export function businessSchema() {
   };
 }
 
-export function serviceSchema(opts: { name: string; description: string; path: string; image?: string }) {
+/**
+ * Offer for a bookable service: the lowest price shown in the page's price table
+ * (same pricing.json the checkout charges), excl. VAT, with the booking URL.
+ */
+export type ServiceOffer = { minFils: number; url: string };
+
+export function serviceSchema(opts: {
+  name: string;
+  description: string;
+  path: string;
+  image?: string;
+  offer?: ServiceOffer;
+}) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -82,6 +89,23 @@ export function serviceSchema(opts: { name: string; description: string; path: s
     ...(opts.image ? { image: opts.image } : {}),
     provider: { '@type': 'HomeAndConstructionBusiness', '@id': BUSINESS_ID, name: site.name },
     areaServed: { '@type': 'City', name: site.areaServed },
+    ...(opts.offer
+      ? {
+          offers: {
+            '@type': 'Offer',
+            url: absUrl(opts.offer.url),
+            priceCurrency: site.currency,
+            availability: 'https://schema.org/InStock',
+            areaServed: { '@type': 'City', name: site.areaServed },
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              minPrice: opts.offer.minFils / 100,
+              priceCurrency: site.currency,
+              valueAddedTaxIncluded: false,
+            },
+          },
+        }
+      : {}),
   };
 }
 

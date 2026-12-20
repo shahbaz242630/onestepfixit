@@ -242,3 +242,13 @@ export function aed(fils: number): string {
     .replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   return fils % 100 === 0 ? whole : `${whole}.${String(fils % 100).padStart(2, '0')}`;
 }
+
+/** Lowest price shown in the public table (fils, excl. VAT), or null for quote-first services. */
+export function minPriceFils(slug: string): number | null {
+  const t = priceTable(slug);
+  if (!t || t.mode !== 'book') return null;
+  const all = [...t.rows.map((r) => r.fils), ...(t.matrix?.rows.flatMap((r) => r.fils) ?? [])].filter(
+    (f): f is number => typeof f === 'number' && f > 0,
+  );
+  return all.length ? Math.min(...all) : null;
+}

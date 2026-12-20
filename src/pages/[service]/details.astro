@@ -9,6 +9,7 @@ import Icon from '../../components/Icon.astro';
 import PriceTable from '../../components/PriceTable.astro';
 import ServiceLineMap from '../../components/ServiceLineMap.astro';
 import { breadcrumbSchema, serviceSchema } from '../../lib/schema';
+import { minPriceFils } from '../../lib/price-table';
 import {
   checkoutPath,
   detailServices,
@@ -65,8 +66,14 @@ const crumbs = [
   { name: 'Home', path: '/' },
   { name: service.name, path },
 ];
+const minFils = isQuote ? null : minPriceFils(service.slug);
 const schema = [
-  serviceSchema({ name: service.name, description: c.description, path }),
+  serviceSchema({
+    name: service.name,
+    description: c.description,
+    path,
+    offer: minFils === null ? undefined : { minFils, url: checkoutPath(service.slug) },
+  }),
   breadcrumbSchema(crumbs),
 ];
 const waText = serviceWaText(service.name, service.mode);
