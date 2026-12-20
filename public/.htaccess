@@ -108,7 +108,13 @@ ErrorDocument 410 /404.html
   Header always set X-Frame-Options "DENY"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Cross-Origin-Opener-Policy "same-origin"
-  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(self \"https://checkout.stripe.com\")"
+  # No nested quotes here: LiteSpeed (Hostinger) sends \" literally, which makes
+  # browsers drop the whole header. Stripe Checkout is a top-level redirect, so
+  # our own pages never need the Payment Request API.
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  # PHP adds X-Powered-By: PHP/x.y.z to /api responses; do not advertise it.
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
 
   # CSP. Strict everywhere: no inline script/style (astro.config.mjs keeps all
   # JS/CSS in files; tests/csp.test.mjs enforces it on the build). Stripe

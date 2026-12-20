@@ -201,7 +201,7 @@ const REQUIRED_HEADERS = {
   'x-frame-options': /^DENY$/,
   'referrer-policy': /^strict-origin-when-cross-origin$/,
   'cross-origin-opener-policy': /^same-origin$/,
-  'permissions-policy': /camera=\(\).*microphone=\(\).*geolocation=\(\)/,
+  'permissions-policy': /^camera=\(\), microphone=\(\), geolocation=\(\)[^\\"]*$/,
   'content-security-policy': /default-src 'self'.*object-src 'none'.*base-uri 'self'.*form-action 'self' https:\/\/checkout\.stripe\.com.*frame-ancestors 'none'/,
 };
 
@@ -212,7 +212,7 @@ function headerChecks(r, label) {
   const csp = r.headers['content-security-policy'] || '';
   check(!/preload/.test(r.headers['strict-transport-security'] || ''), `${label}: HSTS must not use preload yet`);
   check(!/unsafe-eval/.test(csp), `${label}: CSP must not allow unsafe-eval`);
-  check(!/server/i.test(r.headers['x-powered-by'] || ''), `${label}: X-Powered-By leaks`);
+  check(!/server|php/i.test(r.headers['x-powered-by'] || ''), `${label}: X-Powered-By leaks`);
 }
 
 async function securityChecks() {
