@@ -85,6 +85,14 @@ $other = ['id' => 'evt_x', 'type' => 'payment_intent.succeeded', 'data' => ['obj
 $n = count($outbox());
 check('event: unrelated type → 200, nothing sent', Api::processEvent($other, $cfg, $pricing, $mailer) === 200 && count($outbox()) === $n);
 
+$foreign = $event;
+$foreign['data']['object']['id'] = 'cs_test_payment_link';
+unset($foreign['data']['object']['metadata']['booking_ref']);
+$n = count($outbox());
+check('event: session not created by this site (e.g. Payment Link) → 200, nothing sent', Api::processEvent($foreign, $cfg, $pricing, $mailer) === 200 && count($outbox()) === $n);
+$foreign['data']['object']['metadata'] = 'x';
+check('event: malformed metadata → 200, nothing sent', Api::processEvent($foreign, $cfg, $pricing, $mailer) === 200 && count($outbox()) === $n);
+
 $failCfg = $cfg;
 $failCfg['MAIL_TRANSPORT'] = 'smtp';
 $failCfg['SMTP_HOST'] = '127.0.0.1';

@@ -12,12 +12,20 @@ declare(strict_types=1);
 final class Api
 {
     private const RATE_WINDOW = 900; // 15 minutes
-    private const RATE_CHECKOUT = 10;
-    private const RATE_REQUEST = 5;
+    public const RATE_CHECKOUT = 10;
+    public const RATE_REQUEST = 5;
+    /**
+     * Every POST that passes the origin/honeypot checks, valid or not, per IP.
+     * Per-IP only, so it can never lock out other visitors; it just caps junk.
+     */
+    public const RATE_ATTEMPTS = 30;
     /**
      * Site-wide ceilings per window (all visitors together). Far above real
      * traffic for a single local business; they stop a bot that rotates IPs
      * from flooding the inbox (each request/checkout can send an e-mail).
+     * Only requests that passed validation (= would really send an e-mail or
+     * open a Stripe session) count, so junk posts and customers fixing typos
+     * never use up the shared budget.
      */
     public const GLOBAL_CHECKOUT = 60;
     public const GLOBAL_REQUEST = 30;
@@ -28,6 +36,7 @@ final class Api
     private bool $json;
     /** @var list<string> */
     private array $origins;
+    private string $ip = '0.0.0.0';
 
     private function __construct()
     {
@@ -40,7 +49,7 @@ final class Api
     public static function checkout(): void
     {
         $api = self::boot();
-        $in = $api?->guard('checkout', self::RATE_CHECKOUT, self::GLOBAL_CHECKOUT);
+        $in = $api?->guard('checkout');
         if ($api === null || $in === null) {
             return;
         }
@@ -53,7 +62,7 @@ final class Api
             return;
         }
         if ($quote['mode'] === 'quote') {
-            // e.g. painting for a villa: no online price, it is a free survey request
+            // e.g. painting for a villa: no online price, it is a free survey request (an e-mail, like /api/quote.php)
             $api->handleRequest('quote', $in, $pricing, $quote, $fallback);
             return;
         }
@@ -69,6 +78,9 @@ final class Api
         ], self::now());
         if ($errors !== []) {
             $api->fail(422, 'validation', $fallback, $errors);
+            return;
+        }
+        if (!$api->throttle('checkout', self::RATE_CHECKOUT, self::GLOBAL_CHECKOUT)) {
             return;
         }
 
@@ -106,7 +118,7 @@ final class Api
     public static function request(string $kind): void
     {
         $api = self::boot();
-        $in = $api?->guard('request', self::RATE_REQUEST, self::GLOBAL_REQUEST);
+        $in = $api?->guard('request');
         if ($api === null || $in === null) {
             return;
         }
@@ -174,6 +186,13 @@ final class Api
         if ($c['action'] === 'ignore' || !isset($c['session'])) {
             return 200;
         }
+        // Webhooks are account-wide: Payment Links, invoices or other tools on the
+        // same Stripe account also fire checkout.session.* events. Only sessions this
+        // site created (metadata.booking_ref = Booking::ref()) are ours to e-mail about.
+        $ourRef = $c['session']['metadata']['booking_ref'] ?? null;
+        if (!is_string($ourRef) || !str_starts_with($ourRef, 'OSF-')) {
+            return 200;
+        }
         $b = Booking::fromSession($c['session'], $pricing);
         if ($b['sessionId'] === '') {
             return 200;
@@ -217,10 +236,12 @@ final class Api
     }
 
     /**
-     * Method, origin, body, honeypot and rate-limit checks.
+     * Method, origin, body, honeypot and the per-IP attempt cap.
+     * The real (per-IP + site-wide) limits are applied later by throttle(),
+     * once the request has passed validation.
      * @return array<string,mixed>|null the request fields, or null if a response was already sent
      */
-    private function guard(string $bucket, int $limit, int $globalLimit): ?array
+    private function guard(string $bucket): ?array
     {
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
             Http::methodNotAllowed();
@@ -241,18 +262,40 @@ final class Api
             $this->done('/checkout/success?request=quote', ['ok' => true]);
             return null;
         }
-        $ip = Http::clientIp($_SERVER, Http::trustedProxies($this->cfg));
-        if (!self::allowed(Config::dataDir($this->cfg, 'ratelimit'), $bucket, $ip, $limit, $globalLimit, self::RATE_WINDOW)) {
-            header('Retry-After: ' . self::RATE_WINDOW);
-            $this->fail(429, 'rate_limited', '/');
+        $this->ip = Http::clientIp($_SERVER, Http::trustedProxies($this->cfg));
+        if (!RateLimit::hit(Config::dataDir($this->cfg, 'ratelimit'), $bucket . '-attempt', $this->ip, self::RATE_ATTEMPTS, self::RATE_WINDOW)) {
+            $this->rateLimited();
             return null;
         }
         return $in;
     }
 
+    /** Per-IP and site-wide limits for a validated request. False = a 429 was already sent. */
+    private function throttle(string $bucket, int $perIp, int $global): bool
+    {
+        $dir = Config::dataDir($this->cfg, 'ratelimit');
+        if (!RateLimit::hit($dir, $bucket, $this->ip, $perIp, self::RATE_WINDOW)) {
+            $this->rateLimited();
+            return false;
+        }
+        if (!RateLimit::hit($dir, $bucket . '-global', 'all', $global, self::RATE_WINDOW)) {
+            // Real customers are being turned away: leave a trace for the owner/host logs.
+            error_log('[osf] site-wide ' . $bucket . ' ceiling reached (' . $global . ' per ' . self::RATE_WINDOW . 's)');
+            $this->rateLimited();
+            return false;
+        }
+        return true;
+    }
+
+    private function rateLimited(): void
+    {
+        header('Retry-After: ' . self::RATE_WINDOW);
+        $this->fail(429, 'rate_limited', '/');
+    }
+
     /**
      * Per-IP limit first (so one noisy client never uses up the shared budget),
-     * then the site-wide ceiling for the bucket.
+     * then the site-wide ceiling for the bucket. (Same order as throttle(); kept for tests.)
      */
     public static function allowed(string $dir, string $bucket, string $ip, int $perIp, int $global, int $windowSec, ?int $now = null): bool
     {
@@ -300,6 +343,9 @@ final class Api
             self::now());
         if ($errors !== []) {
             $this->fail(422, 'validation', $fallback, $errors);
+            return;
+        }
+        if (!$this->throttle('request', self::RATE_REQUEST, self::GLOBAL_REQUEST)) {
             return;
         }
         $ref = Booking::ref();
