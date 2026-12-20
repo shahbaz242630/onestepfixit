@@ -87,7 +87,9 @@ export function serviceSchema(opts: {
     description: opts.description,
     url: absUrl(opts.path),
     ...(opts.image ? { image: opts.image } : {}),
-    provider: { '@type': 'HomeAndConstructionBusiness', '@id': BUSINESS_ID, name: site.name },
+    // Reference only: the full business node is on the same page (businessSchema()),
+    // so Google sees ONE complete local business, not a name-only stub.
+    provider: { '@id': BUSINESS_ID },
     areaServed: { '@type': 'City', name: site.areaServed },
     ...(opts.offer
       ? {

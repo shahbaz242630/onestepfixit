@@ -71,7 +71,9 @@ test('JSON-LD: business on home + contact, Service + BreadcrumbList on service p
     const html = read(`${s.slug}/details.html`);
     assert.match(html, /"@type":"Service"/);
     assert.match(html, /"@type":"BreadcrumbList"/);
-    assert.match(html, /"provider":\{"@type":"HomeAndConstructionBusiness","@id":"https:\/\/onestepfixit\.ae\/#business"/);
+    // provider references the full business node that is on the same page
+    assert.match(html, /"provider":\{"@id":"https:\/\/onestepfixit\.ae\/#business"\}/);
+    assert.match(html, /"@type":"HomeAndConstructionBusiness","@id":"https:\/\/onestepfixit\.ae\/#business"/);
     assert.ok(html.includes(`href="/${s.slug}/checkout/1"`), `${s.slug}: CTA to checkout`);
   }
 });

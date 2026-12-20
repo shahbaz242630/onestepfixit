@@ -8,7 +8,7 @@ import Faq from '../../components/Faq.astro';
 import Icon from '../../components/Icon.astro';
 import PriceTable from '../../components/PriceTable.astro';
 import ServiceLineMap from '../../components/ServiceLineMap.astro';
-import { breadcrumbSchema, serviceSchema } from '../../lib/schema';
+import { breadcrumbSchema, businessSchema, serviceSchema } from '../../lib/schema';
 import { minPriceFils } from '../../lib/price-table';
 import {
   checkoutPath,
@@ -68,6 +68,7 @@ const crumbs = [
 ];
 const minFils = isQuote ? null : minPriceFils(service.slug);
 const schema = [
+  businessSchema(),
   serviceSchema({
     name: service.name,
     description: c.description,
