@@ -10,6 +10,7 @@ final class Http
     /** Common headers for every API response. */
     public static function baseHeaders(): void
     {
+        header_remove('X-Powered-By'); // do not advertise the exact PHP version
         header('X-Content-Type-Options: nosniff');
         header('Cache-Control: no-store');
         header('Referrer-Policy: strict-origin-when-cross-origin');
@@ -117,11 +118,90 @@ final class Http
         return $fallback;
     }
 
-    /** Client IP. REMOTE_ADDR only: forwarded headers are client-controlled. */
-    public static function clientIp(array $server): string
+    /**
+     * Client IP for rate limiting.
+     *
+     * By default REMOTE_ADDR only: forwarded headers are client-controlled. If
+     * the site sits behind a reverse proxy/CDN that does NOT already restore the
+     * visitor address into REMOTE_ADDR, list the proxy ranges in config
+     * TRUSTED_PROXIES. X-Forwarded-For is then honoured ONLY when the direct peer
+     * is one of them, and is read right-to-left, skipping trusted hops, so a
+     * visitor cannot pick their own rate-limit key by sending a fake header.
+     *
+     * @param list<string> $trustedProxies CIDRs or single IPs
+     */
+    public static function clientIp(array $server, array $trustedProxies = []): string
     {
         $ip = (string) ($server['REMOTE_ADDR'] ?? '');
-        return filter_var($ip, FILTER_VALIDATE_IP) !== false ? $ip : '0.0.0.0';
+        if (filter_var($ip, FILTER_VALIDATE_IP) === false) {
+            return '0.0.0.0';
+        }
+        if ($trustedProxies === [] || !self::ipInAny($ip, $trustedProxies)) {
+            return $ip;
+        }
+        $xff = $server['HTTP_X_FORWARDED_FOR'] ?? '';
+        if (!is_string($xff) || $xff === '' || strlen($xff) > 2048) {
+            return $ip;
+        }
+        foreach (array_reverse(array_map('trim', explode(',', $xff))) as $hop) {
+            if (filter_var($hop, FILTER_VALIDATE_IP) === false) {
+                return $ip; // malformed chain: fall back to the proxy address
+            }
+            if (!self::ipInAny($hop, $trustedProxies)) {
+                return $hop;
+            }
+        }
+        return $ip;
+    }
+
+    /** @param array<string,mixed> $cfg @return list<string> */
+    public static function trustedProxies(array $cfg): array
+    {
+        $list = $cfg['TRUSTED_PROXIES'] ?? [];
+        return is_array($list) ? array_values(array_filter($list, 'is_string')) : [];
+    }
+
+    /** @param list<string> $cidrs */
+    public static function ipInAny(string $ip, array $cidrs): bool
+    {
+        foreach ($cidrs as $cidr) {
+            if (self::ipInCidr($ip, $cidr)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** True if $ip is inside $cidr ("203.0.113.0/24", "2001:db8::/32" or a single address). */
+    public static function ipInCidr(string $ip, string $cidr): bool
+    {
+        [$net, $bits] = array_pad(explode('/', trim($cidr), 2), 2, null);
+        if (filter_var($ip, FILTER_VALIDATE_IP) === false || filter_var((string) $net, FILTER_VALIDATE_IP) === false) {
+            return false;
+        }
+        $ipBin = inet_pton($ip);
+        $netBin = inet_pton((string) $net);
+        if ($ipBin === false || $netBin === false || strlen($ipBin) !== strlen($netBin)) {
+            return false;
+        }
+        $max = strlen($ipBin) * 8;
+        if ($bits === null) {
+            $bits = $max;
+        } elseif (preg_match('/^\d{1,3}$/D', $bits) === 1 && (int) $bits <= $max) {
+            $bits = (int) $bits;
+        } else {
+            return false;
+        }
+        $bytes = intdiv($bits, 8);
+        if (substr($ipBin, 0, $bytes) !== substr($netBin, 0, $bytes)) {
+            return false;
+        }
+        $rest = $bits % 8;
+        if ($rest === 0) {
+            return true;
+        }
+        $mask = (0xFF << (8 - $rest)) & 0xFF;
+        return (ord($ipBin[$bytes]) & $mask) === (ord($netBin[$bytes]) & $mask);
     }
 
     /** @param array<string,mixed> $cfg @return list<string> */

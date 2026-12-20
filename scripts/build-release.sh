@@ -28,6 +28,10 @@ BAD="$(find "$STAGE" \( -name '.env*' -o -name 'config.php' -o -name '*.pem' -o 
   -not -path '*/vendor/*' -print)"
 if [ -n "$BAD" ]; then echo "Refusing to package forbidden files:" >&2; echo "$BAD" >&2; exit 1; fi
 
+# The server refuses bundles with links (scripts/server/pull-release.php): fail here first.
+LINKS="$(find "$STAGE" ! -type f ! -type d -print)"
+if [ -n "$LINKS" ]; then echo "Refusing to package links/special files:" >&2; echo "$LINKS" >&2; exit 1; fi
+
 tar -C "$STAGE" -czf "$OUT/site.tar.gz" .
 ( cd "$OUT" && sha256sum site.tar.gz > site.tar.gz.sha256 )
 echo "Packaged $(find "$STAGE" -type f | wc -l) files → $OUT/site.tar.gz ($(du -h "$OUT/site.tar.gz" | cut -f1))"
