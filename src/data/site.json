@@ -10,10 +10,6 @@
   "areaServed": "Dubai",
   "country": "AE",
   "locality": "Dubai",
-  "geo": {
-    "lat": 25.276987,
-    "lng": 55.296249
-  },
   "hours": {
     "days": [
       "Monday",
