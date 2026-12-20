@@ -262,14 +262,6 @@
       ],
       "lines": []
     },
-    "insulation-work": {
-      "name": "Insulation Work",
-      "mode": "quote",
-      "fields": [
-        { "name": "homeType", "type": "choice", "label": "Property type", "default": "apartment", "options": [ { "value": "apartment", "label": "Apartment" }, { "value": "villa", "label": "Villa" } ] }
-      ],
-      "lines": []
-    },
     "tiles-and-marbles": {
       "name": "Tiles & Marbles",
       "mode": "quote",

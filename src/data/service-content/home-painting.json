@@ -72,6 +72,10 @@
       "a": "The fixed price covers labour and paint for the walls of your apartment. It depends on the number of bedrooms and whether all walls are one colour or several: a 1-bedroom apartment is AED 850 in one colour or AED 1,150 in different colours, and ceilings are AED 150 extra. VAT at 5% is added. One Step Fix It shows the full price before you pay online. Villas and exteriors get a free survey and a fixed written quote."
     },
     {
+      "q": "Which paint do you use?",
+      "a": "The paint you choose. One Step Fix It’s standard paint is Jotun Fenomastic, and the fixed online apartment prices are based on it. If you’d prefer another brand, or a cheaper or more premium range, we use that instead and the price is adjusted to match, agreed with you before work starts."
+    },
+    {
       "q": "I’m moving out. Do I have to repaint, and can you match the original colour?",
       "a": "It depends on your tenancy contract. Dubai’s tenancy law says you hand the home back in the condition you received it, apart from ordinary wear and tear, and many contracts add a repainting clause. Check yours, and agree with your landlord what’s needed before you move out. One Step Fix It can repaint to the original colour, and apartments can be booked online at the fixed price."
     },
@@ -107,7 +111,6 @@
     "description": "Professional home painting in Dubai by One Step Fix It. Quality finishes for your renovation. Call 050 369 9774 for a free quote!"
   },
   "todoOwner": [
-    "TODO(owner): Which paint brands/types do you normally use (interior and exterior)? We can mention them once confirmed.",
     "TODO(owner): Is paint included in the price or supplied separately? Is there any warranty on painting work?",
     "TODO(owner): Typical time to paint a room / a 1–2 bedroom apartment / a villa exterior, if you want to share it."
   ]

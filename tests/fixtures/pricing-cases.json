@@ -54,7 +54,6 @@
     { "name": "Emergency call-out", "service": "emergency", "selections": {}, "expect": { "mode": "book", "subtotalFils": 25000, "vatFils": 1250, "totalFils": 26250, "lines": [["Emergency call-out", 25000]] } },
 
     { "name": "Kitchen works is a survey", "service": "kitchen-works", "selections": { "homeType": "villa" }, "expect": { "mode": "quote", "subtotalFils": 0, "vatFils": 0, "totalFils": 0 } },
-    { "name": "Insulation is a survey", "service": "insulation-work", "selections": {}, "expect": { "mode": "quote", "subtotalFils": 0, "vatFils": 0, "totalFils": 0 } },
     { "name": "Tiles is a survey", "service": "tiles-and-marbles", "selections": {}, "expect": { "mode": "quote", "subtotalFils": 0, "vatFils": 0, "totalFils": 0 } },
     { "name": "Wooden flooring is a survey", "service": "wooden-flooring", "selections": {}, "expect": { "mode": "quote", "subtotalFils": 0, "vatFils": 0, "totalFils": 0 } },
     { "name": "Garden works is a survey", "service": "garden-works", "selections": {}, "expect": { "mode": "quote", "subtotalFils": 0, "vatFils": 0, "totalFils": 0 } },

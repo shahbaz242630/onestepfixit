@@ -54,15 +54,6 @@
     "order": 6
   },
   {
-    "id": 5,
-    "slug": "insulation-work",
-    "name": "Insulation Work",
-    "mode": "quote",
-    "hasDetailsPage": true,
-    "legacyImage": "insulation-work.jpg",
-    "order": 7
-  },
-  {
     "id": 10,
     "slug": "tiles-and-marbles",
     "name": "Tiles & Marbles",

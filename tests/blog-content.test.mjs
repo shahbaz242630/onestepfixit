@@ -24,15 +24,16 @@ function parse(file) {
 }
 const posts = files.map((f) => ({ file: f, slug: f.replace(/\.md$/, ''), ...parse(f) }));
 
-test('all 86 migrated posts exist', () => {
-  assert.equal(posts.length, 86);
+// 86 migrated; the insulation post was retired 2026-12-20 (service dropped by the owner) and 301s to /roof-waterproofing/details.
+test('all 85 kept migrated posts exist', () => {
+  assert.equal(posts.length, 85);
 });
 
 test('every legacy blog URL has a post with the exact same slug', () => {
   const nonBlog = new Set(['/', '/about-us', '/contact-us', '/reviews', '/blogs']);
   const isService = (p) => services.some((s) => p.startsWith(`/${s.slug}/`));
   const blogPaths = legacy.filter((u) => u.action === 'keep' && !nonBlog.has(u.path) && !isService(u.path)).map((u) => u.path);
-  assert.ok(blogPaths.length >= 86, `expected ≥ 86 legacy blog URLs, got ${blogPaths.length}`);
+  assert.ok(blogPaths.length >= 85, `expected ≥ 85 legacy blog URLs, got ${blogPaths.length}`);
   const missing = blogPaths.filter((p) => !existsSync(join(DIR, `${p.slice(1)}.md`)));
   assert.deepEqual(missing, []);
 });
