@@ -36,14 +36,7 @@ const jsonLd = [organizationSchema(), websiteSchema(), ...schema];
 // Escape '<' so JSON-LD can never close the script element.
 const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
 
-const contract = `<!--
-THESIS: One Step Fix It is one line from problem to fixed: Call, WhatsApp or Book are stations on a single route. Refuses the stock handyman page (worker photo hero, icon-card trio, invented stats).
-OWN-WORLD: City wayfinding. Deep plum fields (#390050), white platforms, one amber line (#ffb81c) with round white stations; Barlow Semi Condensed signage headings, Barlow body; pill buttons; service index as a line map.
-STORY: A Dubai resident with a broken AC or leak sees what we fix, how it happens, and reaches a person in one tap.
-FIRST VIEWPORT: Plum field, H1 left, lede, then the amber route with three stations: Call, WhatsApp, Book online. Sticky bottom bar repeats them on phones.
-FORM: Transit line diagram, grounded candidate 4 of 7, seed aa25505b.
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
--->`;
+
 ---
 
 <!doctype html>
@@ -82,7 +75,6 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     <slot name="head" />
   </head>
   <body>
-    <Fragment set:html={contract} />
     <a class="skip-link" href="#main">Skip to content</a>
     <Header path={path} waText={waText} />
     <main id="main">

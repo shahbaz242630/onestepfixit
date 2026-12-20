@@ -1,0 +1,46 @@
+// Service JSON-LD Offer must match what the visitor sees (Google: structured data
+// must describe visible content). Bookable services carry an Offer whose minPrice
+// appears in the page's price table; quote-first services carry no Offer.
+// Also: no invented GeoCoordinates for this service-area business.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readJson } from '../scripts/url-rules.mjs';
+import { pages, problems } from './helpers.mjs';
+
+const pricing = readJson('src/data/pricing.json');
+
+const jsonLd = (html) =>
+  [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap((m) => {
+    const j = JSON.parse(m[1]);
+    return j['@graph'] || (Array.isArray(j) ? j : [j]);
+  });
+
+const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+test('service Offer minPrice is a price shown on the page; quote services have none', () => {
+  const p = problems();
+  let checked = 0;
+  for (const page of pages().filter((x) => /^\/[^/]+\/details$/.test(x.path))) {
+    const slug = page.path.split('/')[1];
+    const svc = jsonLd(page.html).find((o) => o['@type'] === 'Service');
+    if (!svc) continue;
+    const mode = pricing.services[slug]?.mode;
+    if (mode === 'book') {
+      const ps = svc.offers?.priceSpecification;
+      if (!ps) { p.add(`${page.path}: bookable service without Offer`); continue; }
+      if (ps.priceCurrency !== 'AED' || ps.valueAddedTaxIncluded !== false) p.add(`${page.path}: Offer must be AED excl. VAT`);
+      if (!page.html.includes(`AED ${fmt(ps.minPrice)}`)) p.add(`${page.path}: minPrice ${ps.minPrice} not visible on the page`);
+      if (!svc.offers.url?.startsWith('https://onestepfixit.ae/')) p.add(`${page.path}: Offer url must be .ae`);
+      checked++;
+    } else if (svc.offers) {
+      p.add(`${page.path}: quote-first service must not claim a price`);
+    }
+  }
+  assert.ok(checked >= 5, `expected several bookable services, checked ${checked}`);
+  assert.equal(p.list.length, 0, p.message('Offer problems'));
+});
+
+test('no GeoCoordinates in JSON-LD (no real public location for a service-area business)', () => {
+  const bad = pages().filter((page) => /"GeoCoordinates"/.test(page.html)).map((x) => x.path);
+  assert.deepEqual(bad, []);
+});
