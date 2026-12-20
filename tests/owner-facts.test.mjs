@@ -1,0 +1,50 @@
+// Owner-confirmed facts (2026-12-20): Google Business Profile link + legal name.
+// - Review links on /reviews and / point at the business's own GBP.
+// - JSON-LD Organization/business carry legalName and list the GBP in sameAs.
+// - Unconfirmed service claims ("ownerConfirm") were declared untrue by the owner
+//   and must never come back into the data files.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { readJson } from '../scripts/url-rules.mjs';
+import { pages, tags } from './helpers.mjs';
+
+const site = readJson('src/data/site.json');
+
+test('site.json has the owner-supplied GBP URL and legal name', () => {
+  assert.match(site.googleBusinessProfile, /^https:\/\/www\.google\.com\/maps\?cid=\d+$/);
+  assert.equal(site.legalName, 'One Step Fix It Technical Services LLC');
+});
+
+test('review pages link to the Google Business Profile', () => {
+  for (const path of ['/', '/reviews']) {
+    const page = pages().find((p) => p.path === path);
+    assert.ok(page, `${path} built`);
+    const hrefs = tags(page.html, 'a').map((a) => (a.attrs.href || '').replace(/&amp;/g, '&'));
+    assert.ok(hrefs.includes(site.googleBusinessProfile), `${path}: no link to the GBP`);
+  }
+});
+
+test('home JSON-LD has legalName and GBP in sameAs', () => {
+  const page = pages().find((p) => p.path === '/');
+  const blocks = [...page.html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(
+    (m) => {
+      const j = JSON.parse(m[1]);
+      return j['@graph'] || (Array.isArray(j) ? j : [j]);
+    },
+  );
+  const biz = blocks.filter((b) => ['Organization', 'HomeAndConstructionBusiness'].includes(b['@type']));
+  assert.ok(biz.length >= 1, 'business/organization JSON-LD present');
+  for (const b of biz) {
+    assert.equal(b.legalName, site.legalName, `${b['@type']} legalName`);
+    assert.ok(b.sameAs.includes(site.googleBusinessProfile), `${b['@type']} sameAs includes GBP`);
+  }
+});
+
+test('no unconfirmed service claims in service-content data', () => {
+  const dir = 'src/data/service-content';
+  for (const f of fs.readdirSync(dir)) {
+    const j = JSON.parse(fs.readFileSync(`${dir}/${f}`, 'utf8'));
+    assert.equal(j.ownerConfirm, undefined, `${f}: ownerConfirm claims were declared untrue by the owner`);
+  }
+});
