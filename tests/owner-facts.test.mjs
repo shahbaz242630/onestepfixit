@@ -41,6 +41,17 @@ test('home JSON-LD has legalName and GBP in sameAs', () => {
   }
 });
 
+test('no AMC Silver/Gold/Platinum packages or package discounts (owner: not true)', () => {
+  const bad = /\b(silver|platinum)\b|\bgold (package|plan|option)|package holders?|discounts? (on|for) (additional|other) services/i;
+  const found = [];
+  for (const page of pages().filter((p) => !p.path.startsWith('/blog') && p.html.includes('<h1'))) {
+    const isBlogPost = /"@type":"BlogPosting"/.test(page.html);
+    if (!isBlogPost && bad.test(page.html)) found.push(page.path);
+  }
+  if (bad.test(fs.readFileSync('server/chat/knowledge.php', 'utf8'))) found.push('server/chat/knowledge.php');
+  assert.deepEqual(found, []);
+});
+
 test('no unconfirmed service claims in service-content data', () => {
   const dir = 'src/data/service-content';
   for (const f of fs.readdirSync(dir)) {
