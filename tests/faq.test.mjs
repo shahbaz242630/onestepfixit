@@ -7,7 +7,17 @@ import assert from 'node:assert/strict';
 import { decode, jsonLd, pages, problems } from './helpers.mjs';
 
 const all = pages();
-const text = (s) => decode(s.replace(/<[^>]*>/g, '')).replace(/\s+/g, ' ').trim();
+// Test-only reader of our own build output: remove tags, repeating until stable
+// (no tag rebuilt from fragments), then drop any stray angle brackets.
+function stripTags(s, sep = '') {
+  let prev;
+  do {
+    prev = s;
+    s = s.replace(/<[^>]*>/g, sep);
+  } while (s !== prev);
+  return s.replace(/[<>]/g, sep);
+}
+const text = (s) => decode(stripTags(s)).replace(/\s+/g, ' ').trim();
 
 function visibleFaq(html) {
   const qs = [...html.matchAll(/<(h3|h4)\b[^>]*class="faq__q[^"]*"[^>]*>([\s\S]*?)<\/\1>/g)].map((m) => text(m[2]));
@@ -77,7 +87,7 @@ test('every AED price in a service FAQ appears in that page’s price table', ()
   const p = problems();
   const amounts = (s) => [...s.matchAll(/AED\s*([\d,]+)/g)].map((m) => m[1].replace(/,/g, ''));
   for (const page of servicePages) {
-    const tables = [...page.html.matchAll(/<table\b[\s\S]*?<\/table>/g)].map((m) => decode(m[0].replace(/<[^>]*>/g, ' '))).join(' '); // cells apart, so 850 | 1-bedroom never reads as 8501
+    const tables = [...page.html.matchAll(/<table\b[\s\S]*?<\/table>/g)].map((m) => decode(stripTags(m[0], ' '))).join(' '); // cells apart, so 850 | 1-bedroom never reads as 8501
     const inTable = new Set(amounts(tables));
     for (const a of visibleFaq(page.html).as) {
       for (const n of amounts(a)) if (!inTable.has(n)) p.add(`${page.path}: AED ${n} is not in the price table`);
