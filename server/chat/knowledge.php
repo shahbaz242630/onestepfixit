@@ -498,7 +498,7 @@ FAQs:
   - 50 litres: AED 1,600 + 5% VAT (AED 1,680 including VAT)
   - 80 litres: AED 2,100 + 5% VAT (AED 2,205 including VAT)
   - 100 litres: AED 2,800 + 5% VAT (AED 2,940 including VAT)
-- Note: Includes removal and disposal of the old heater, installation of the new one with all materials, a 5-year warranty, and ceiling paint touch-up if the leak damaged it.
+- Note: Includes removal and disposal of the old heater, installation of the new one with all materials, and ceiling paint touch-up if the leak damaged it.
 About: We install, repair, maintain and replace electric water heaters in Dubai apartments and villas, and help you choose the right unit when it is time to upgrade.
 When the water heater stops working, it affects showers, cooking and cleaning straight away. Our technicians diagnose the problem, carry out repairs where it makes sense, and tell you clearly when replacement is the better option.
 If you are replacing an old unit or fitting a new one, we help you weigh up size, energy efficiency, space and budget. We work with storage tank, tankless and hybrid systems.
