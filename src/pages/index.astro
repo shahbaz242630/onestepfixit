@@ -6,7 +6,9 @@ import Faq from '../components/Faq.astro';
 import Icon from '../components/Icon.astro';
 import ReviewsWidget from '../components/ReviewsWidget.astro';
 import { businessSchema } from '../lib/schema';
-import { detailServices, hoursLabel, mailHref, site, telHref, waHref } from '../lib/site';
+import { checkoutPath, detailServices, hoursLabel, mailHref, prettyTime, site, telHref, waHref } from '../lib/site';
+
+const [emergencyOpens, emergencyCloses] = site.emergency.hours.split('-').map(prettyTime);
 
 const title = 'Handyman & Home Maintenance in Dubai | One Step Fix It';
 const description =
@@ -104,7 +106,8 @@ const reasons = [
         Something urgent, like a burst pipe or no power? <a href={telHref}>Call {site.phoneDisplay}</a> or
         <a href={waHref('Hi One Step Fix It, I have an urgent problem at home.')} target="_blank" rel="noopener"
           >WhatsApp us</a
-        > and tell us what’s happening.
+        > and tell us what’s happening. Or <a href={checkoutPath('emergency')}>book an emergency call-out
+        online</a> ({emergencyOpens} – {emergencyCloses}, every day).
       </p>
     </div>
   </section>

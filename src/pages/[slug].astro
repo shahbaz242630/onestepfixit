@@ -76,8 +76,10 @@ const schema = [
     datePublished: pubDate.toISOString(),
     dateModified: (updatedDate ?? pubDate).toISOString(),
     ...(shareImageUrl ? { image: shareImageUrl } : {}),
-    author: { '@id': ORG_ID },
-    publisher: { '@id': ORG_ID },
+    // Name + url inline (Google Article docs: author.name / author.url recommended);
+    // the @id still ties it to the Organization block on the page.
+    author: { '@type': 'Organization', '@id': ORG_ID, name: site.name, url: absUrl('/') },
+    publisher: { '@type': 'Organization', '@id': ORG_ID, name: site.name, url: absUrl('/') },
     isPartOf: { '@id': WEBSITE_ID },
     mainEntityOfPage: { '@type': 'WebPage', '@id': absUrl(path) },
     inLanguage: 'en-AE',

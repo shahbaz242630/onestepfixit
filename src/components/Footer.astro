@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import logoWhite from '../assets/brand/logo-white.png';
 import Icon from './Icon.astro';
-import { detailServices, detailsPath, hoursLabel, mailHref, site, telHref, waHref } from '../lib/site';
+import { checkoutPath, detailServices, detailsPath, hoursLabel, mailHref, site, telHref, waHref } from '../lib/site';
 
 interface Props {
   waText?: string;
@@ -54,6 +54,7 @@ const socialLabel = (url: string) =>
             </li>
           ))
         }
+        <li><a href={checkoutPath('emergency')}>Emergency call-out</a></li>
       </ul>
     </nav>
 
