@@ -200,7 +200,9 @@ try {
         $h = str_replace('https://onestepfixit.ae', 'https://staging.onestepfixit.ae', (string) file_get_contents($ht));
         $h .= "\n<IfModule mod_headers.c>\n  Header always set X-Robots-Tag \"noindex, nofollow\"\n</IfModule>\n";
         file_put_contents($ht, $h);
-        file_put_contents("$rel_dir/public/robots.txt", "User-agent: *\nDisallow: /\n");
+        // Allow crawling so search engines SEE the noindex header (a robots.txt block would hide it
+        // and blocked URLs can still be listed). Google: do not combine Disallow with noindex.
+        file_put_contents("$rel_dir/public/robots.txt", "User-agent: *\nAllow: /\n");
     }
     if (is_file("$shared/config.php")) symlink("$shared/config.php", "$rel_dir/server/config.php");
     exec('find ' . escapeshellarg($rel_dir) . ' -type d -exec chmod 755 {} + && find ' . escapeshellarg($rel_dir) . ' -type f -exec chmod 644 {} +');

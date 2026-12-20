@@ -71,8 +71,11 @@ ErrorDocument 410 /404.html
   # Old sitemap URL (may be saved in Search Console / Bing).
   RewriteRule ^sitemap\.xml$ https://onestepfixit.ae/sitemap-index.xml [R=301,L]
 
-  # ── The error page is not a page: /404 and /404.html answer 404 ───────────
-  RewriteCond %{THE_REQUEST} ^\S+\s/+404(\.html)?[?\s]
+  # ── The error page is not a page: /404 answers 404 ─────────────────────────
+  # /404.html is NOT matched here: it is the ErrorDocument, and LiteSpeed returns
+  # 500 if the requested URI is the error document itself. The .html rule below
+  # 301s it to /404 instead.
+  RewriteCond %{THE_REQUEST} ^\S+\s/+404[?\s]
   RewriteRule ^ - [R=404,L]
 
   # ── One URL per page: no .html, no index.html, no trailing slash ──────────

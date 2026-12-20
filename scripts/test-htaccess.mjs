@@ -164,7 +164,9 @@ async function errorPageChecks() {
     check(html(r) && r.body.length > 200, '404 response does not serve /404.html');
   } else pending.push('/404 (custom error page)');
   await expectStatus(`${ORIGIN}/404`, 404, '(error page itself answers 404)');
-  await expectStatus(`${ORIGIN}/404.html`, 404, '(error page itself answers 404)');
+  // /404.html is the ErrorDocument itself: LiteSpeed (Hostinger) answers 500 when the requested
+  // URI is the error document and the rule returns 404 → send it to /404 instead.
+  await expectRedirect(`${ORIGIN}/404.html`, `${ORIGIN}/404`, '(error page file → /404)');
 }
 
 async function legacyChecks() {
