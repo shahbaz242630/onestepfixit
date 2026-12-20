@@ -44,3 +44,19 @@ test('no GeoCoordinates in JSON-LD (no real public location for a service-area b
   const bad = pages().filter((page) => /"GeoCoordinates"/.test(page.html)).map((x) => x.path);
   assert.deepEqual(bad, []);
 });
+
+test('service pages: provider @id resolves to ONE complete business node on the page', () => {
+  const p = problems();
+  for (const page of pages().filter((x) => /^\/[^/]+\/details$/.test(x.path))) {
+    const nodes = jsonLd(page.html);
+    const svc = nodes.find((o) => o['@type'] === 'Service');
+    if (!svc) continue;
+    const biz = nodes.filter((o) => o['@type'] === 'HomeAndConstructionBusiness');
+    if (biz.length !== 1) p.add(`${page.path}: expected 1 business node, found ${biz.length}`);
+    else {
+      if (svc.provider?.['@id'] !== biz[0]['@id']) p.add(`${page.path}: provider @id does not match the business node`);
+      for (const k of ['telephone', 'image', 'address', 'name']) if (!biz[0][k]) p.add(`${page.path}: business node missing ${k}`);
+    }
+  }
+  assert.equal(p.list.length, 0, p.message('Business node problems'));
+});
