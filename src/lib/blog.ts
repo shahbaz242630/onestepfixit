@@ -80,6 +80,7 @@ const plain = (md: string) =>
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '') // images
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // links → their text
     .replace(/<[^>]+>/g, '')
+    .replace(/[<>]/g, '') // leftover angle brackets: never let a tag fragment through
     .replace(/\\([\\`*_{}[\]()#+\-.!])/g, '$1') // markdown escapes
     .replace(/[*_`]+/g, '')
     .replace(/\s+/g, ' ')
