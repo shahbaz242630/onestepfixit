@@ -13,7 +13,10 @@ export const HOST = 'onestepfixit.ae';
 //   /{service}/checkout/*      booking/quote form pages: indexable (old URLs
 //                              with history and links) but thin, so the sitemap
 //                              promotes the /{service}/details pages instead.
-export const SITEMAP_EXCLUDE = [/^\/404$/, /^\/checkout(\/|$)/, /^\/[^/]+\/checkout(\/|$)/];
+//                              Exception: /emergency/checkout/1 IS the emergency
+//                              page (no /details page; /emergency/details 301s
+//                              to it), so it stays in the sitemap.
+export const SITEMAP_EXCLUDE = [/^\/404$/, /^\/checkout(\/|$)/, /^\/(?!emergency\/checkout\/1$)[^/]+\/checkout(\/|$)/];
 
 // The only pages allowed to carry noindex/nosnippet/noarchive/nocache.
 export const NOINDEX_ALLOWED = [/^\/404$/, /^\/checkout\/(success|cancelled)$/];
