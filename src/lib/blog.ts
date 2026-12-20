@@ -72,8 +72,58 @@ export async function getPostTitles(): Promise<Map<string, string>> {
   return map;
 }
 
-/** Meta description for a post, ≤ 160 characters. */
-export const postDescription = (p: Post) => clip(p.data.description, 160, '…');
+/** Remove HTML tags, repeating until stable so no tag can be rebuilt from fragments. */
+function stripTags(s: string): string {
+  let prev: string;
+  do {
+    prev = s;
+    s = s.replace(/<[^>]*>/g, '');
+  } while (s !== prev);
+  return s.replace(/[<>]/g, '');
+}
+
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+/** Markdown → plain text, for the opening paragraph of a post. */
+const plain = (md: string) =>
+  stripTags(
+    md
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, '') // images
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1'), // links → their text
+  )
+    .replace(/\\([\\`*_{}[\]()#+\-.!])/g, '$1') // markdown escapes
+    .replace(/[*_`]+/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/** The post's own opening text: first body paragraphs (not headings/lists) until ~120 characters. */
+function opening(body = ''): string {
+  let out = '';
+  for (const block of body.split(/\r?\n\s*\r?\n/)) {
+    if (/^\s*(#|[-*+]\s|\d+[.)]\s|>|\||!\[)/.test(block)) continue;
+    const text = plain(block);
+    if (!text) continue;
+    out = out ? `${out} ${text}` : text;
+    if (out.length >= 120) break;
+  }
+  return out;
+}
+
+/**
+ * Meta description for a post, ≤ 160 characters. 24 migrated posts had their
+ * title copied into `description`; a description that only repeats the title
+ * tells searchers nothing, so those fall back to the post's own opening text.
+ */
+export function postDescription(p: Post): string {
+  const d = p.data.description;
+  const repeatsTitle = [p.data.title, p.data.metaTitle].some((t) => norm(t) === norm(d));
+  const text = repeatsTitle ? opening(p.body) : '';
+  if (!text) return clip(d, 160, '…');
+  if (text.length <= 160) return text;
+  // end on a whole sentence when one fits, otherwise cut at a word with an ellipsis
+  const sentences = text.slice(0, 161).match(/^.*[.!?](?=\s)/)?.[0] ?? '';
+  return sentences.length >= 70 ? sentences : clip(text, 160, '…');
+}
 
 export const relatedServicesOf = (p: Post): Service[] =>
   p.data.relatedServices.map((s) => serviceBySlug(s)).filter((s): s is Service => Boolean(s));
