@@ -48,10 +48,11 @@ export const checkoutPath = (slug: string) => `/${slug}/checkout/1`;
 
 export const mailHref = `mailto:${site.email}`;
 
-/** Google Maps search for the business (service-area business: no street address published). */
-export const googleReviewsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  `${site.name} ${site.locality}`,
-)}`;
+/** The business's own Google Business Profile (owner-supplied, 2026-12-20). */
+export const googleReviewsHref = site.googleBusinessProfile;
+
+/** sameAs for JSON-LD: social profiles + the Google Business Profile. */
+export const schemaSameAs = [...site.sameAs, site.googleBusinessProfile];
 
 /** "08:00" -> "8:00 am" */
 export function prettyTime(t: string): string {

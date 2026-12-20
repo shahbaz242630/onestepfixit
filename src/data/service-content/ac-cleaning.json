@@ -93,12 +93,7 @@
   "legacy": {
     "title": "A/C Servicing Dubai | One Step Fix It",
     "description": "Reliable A/C servicing in Dubai. Keep your home cool with One Step Fix It’s expert maintenance. Contact us at 050 369 9774!"
-  },
-  "ownerConfirm": [
-    "AC maintenance comes with a 30-day service guarantee (old page) — not shown in visible copy yet; confirm and we can add it",
-    "Split AC regular cleaning uses a water pressure machine and includes drain pipe flushing and general maintenance checks (old page)",
-    "AC maintenance covers installation, repair and regular servicing, and does not include AC/duct cleaning (old page)"
-  ],
+  },
   "todoOwner": [
     "TODO(owner): Do you service apartments on district cooling (fan coil units) as well as split and ducted systems?",
     "TODO(owner): Recommended cleaning interval you give customers (e.g. filters every X months, deep clean every X months), if you want it stated.",

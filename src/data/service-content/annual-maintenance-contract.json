@@ -46,11 +46,6 @@
     "title": "Annual Maintenance Contract Dubai | One Step Fix It",
     "description": "Hassle-free annual maintenance contracts in Dubai. One Step Fix It keeps your home perfect. Contact us at 050 369 9774!"
   },
-  "ownerConfirm": [
-    "Silver, Gold and Platinum packages (from old copy) are named in title/description/copy - confirm these package names are current.",
-    "Old copy promises 'exclusive discounts on additional services' for package holders - confirm still offered.",
-    "Confirm repair call-outs are included in all packages (copy says 'according to your package')."
-  ],
   "todoOwner": [
     "TODO(owner): Provide what each package includes (number of preventive visits per year, number of call-outs, systems covered: AC, plumbing, electrical, etc.) so it can be shown as a comparison table.",
     "TODO(owner): Provide package prices (or 'from' prices) by property type if you want them shown.",

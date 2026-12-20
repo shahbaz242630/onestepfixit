@@ -1,5 +1,6 @@
 {
   "name": "One Step Fix It",
+  "legalName": "One Step Fix It Technical Services LLC",
   "tagline": "Make it right in just one step",
   "url": "https://onestepfixit.ae",
   "phone": "+971503699774",
@@ -32,6 +33,7 @@
   },
   "vatRate": 0.05,
   "currency": "AED",
+  "googleBusinessProfile": "https://www.google.com/maps?cid=16294293386767175276",
   "sameAs": [
     "https://www.facebook.com/onestepfixit/",
     "https://www.instagram.com/onestepfixit/",
