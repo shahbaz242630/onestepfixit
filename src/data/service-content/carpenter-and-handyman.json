@@ -101,12 +101,7 @@
   "legacy": {
     "title": "Carpentry Dubai | One Step Fix It",
     "description": "Custom carpentry in Dubai for your home renovation. One Step Fix It delivers quality craftsmanship. Call 050 369 9774 now!"
-  },
-  "ownerConfirm": [
-    "Outdoor carpentry (deck construction, pergola installation, siding/cladding repair) and crown moulding/wainscoting — taken from the older 'carpenter' page; confirm still offered",
-    "Old carpenter page mentioned commercial properties as well as homes — not used in visible copy; confirm if you want it",
-    "Doors are 'made and fitted' — confirm whether you build doors or supply and fit ready-made doors"
-  ],
+  },
   "todoOwner": [
     "TODO(owner): The service is called 'Carpenter & Handyman' but the old page only describes carpentry. List the handyman jobs you take on (e.g. furniture assembly, curtain/TV mounting, door and hinge repairs) so we can add them.",
     "TODO(owner): Which materials do you usually use for wardrobes and cabinets (e.g. MDF, plywood, solid wood)?",

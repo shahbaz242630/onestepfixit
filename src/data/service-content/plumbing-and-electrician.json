@@ -101,13 +101,7 @@
   "legacy": {
     "title": "Plumbing & Electrician Dubai | One Step Fix It",
     "description": "Expert plumbing & electrician services in Dubai. One Step Fix It ensures quality repairs. Call 050 369 9774 for fast service!"
-  },
-  "ownerConfirm": [
-    "Old page said 'certified electricians' — not used in visible copy; confirm what certification/licence applies before we state it",
-    "Old page listed 'Emergency Electrical Services' — not used in visible copy; confirm whether you offer emergency/out-of-hours call-outs and on what terms",
-    "Electrical panel upgrades are offered (old page)",
-    "Technician confirms price on site before doing work — confirm this matches how you work (or whether there is a visit/inspection charge)"
-  ],
+  },
   "todoOwner": [
     "TODO(owner): Is there a call-out or inspection fee? If so, state it.",
     "TODO(owner): Do you supply parts (taps, pipes, breakers, lights) or does the customer buy them? Any warranty on repairs?",
