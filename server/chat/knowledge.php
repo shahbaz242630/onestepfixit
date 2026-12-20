@@ -568,14 +568,13 @@ FAQs:
 - Booking link: /annual-maintenance-contract/checkout/1
 - Details page: /annual-maintenance-contract/details
 - How it is priced: free survey, then a fixed written quote. No online price.
-About: Our annual maintenance contracts cover preventive maintenance and repair call-outs for apartments and villas in Dubai, with Silver, Gold and Platinum packages to suit different homes.
-An annual maintenance contract means you have one team looking after your home through the year. Regular preventive maintenance catches small problems early, and when something does go wrong you have repair call-outs included in your package.
-We offer Silver, Gold and Platinum packages for apartments and villas, so you can choose the level of cover that fits your property. Package holders also get discounts on additional services.
+About: Our annual maintenance contracts cover preventive maintenance and repair call-outs for apartments and villas in Dubai, with the cover agreed for your home in a written quote.
+An annual maintenance contract means you have one team looking after your home through the year. Regular preventive maintenance catches small problems early, and when something does go wrong you have one number to call for repairs.
+We look at your property first and agree with you what the contract covers, so the cover fits your apartment or villa. Everything agreed is written in your quote.
 What\'s included:
 - Preventive maintenance: Scheduled maintenance visits to keep your home\'s systems in good working order.
-- Repair call-outs: Call-outs for repairs during the contract period, according to your package.
-- Packages for apartments and villas: Silver, Gold and Platinum packages tailored to the needs of apartments and villas.
-- Discounts on additional services: Discounts for package holders on services that fall outside the package.
+- Repair call-outs: Call-outs for repairs during the contract period, as agreed in your contract.
+- For apartments and villas: Contracts for both apartments and villas, quoted for the size and systems of your property.
 Signs you may need this:
 - You want routine maintenance handled without arranging each job yourself
 - Your home has had repeated issues with AC, plumbing or electrics
@@ -583,20 +582,16 @@ Signs you may need this:
 - You want predictable maintenance costs over the year
 How it works:
 - Tell us about your property: Call, WhatsApp or request a quote online with your property type, size and location.
-- Choose a package: We explain the Silver, Gold and Platinum options, confirm what each covers for your property and send a written quote. VAT at 5% applies.
-- Scheduled maintenance: We carry out preventive maintenance visits through the year and handle repair call-outs as covered by your package.
-- Ongoing support and renewal: We stay your point of contact for the contract period and review the package with you at renewal.
+- Agree the cover: We discuss what you want covered, confirm it for your property and send a written quote. VAT at 5% applies.
+- Scheduled maintenance: We carry out preventive maintenance visits through the year and handle repair call-outs as covered by your contract.
+- Ongoing support and renewal: We stay your point of contact for the contract period and review the contract with you at renewal.
 FAQs:
 - Q: What is an annual maintenance contract?
-  A: It is a yearly agreement where we provide preventive maintenance and repair call-outs for your home. You choose a package level and we look after the maintenance covered by it through the year.
-- Q: What is the difference between Silver, Gold and Platinum?
-  A: The packages offer different levels of cover for preventive maintenance and repair call-outs. Contact us and we will explain exactly what each package includes for your property.
+  A: It is a yearly agreement where we provide preventive maintenance and repair call-outs for your home. We agree what it covers for your property and look after that maintenance through the year.
 - Q: Is the AMC available for both apartments and villas?
-  A: Yes. Our packages are tailored to the needs of both apartments and villas in Dubai.
-- Q: Do AMC customers get discounts on other services?
-  A: Yes, package holders get discounts on additional services outside the contract. The discount depends on the package.
+  A: Yes. We quote each contract for the property, whether it is an apartment or a villa in Dubai.
 - Q: How do I sign up?
-  A: Request a quote online, call or WhatsApp us with your property details. We confirm the right package and send a written quote, with VAT at 5% applied.
+  A: Request a quote online, call or WhatsApp us with your property details. We confirm what the contract covers and send a written quote, with VAT at 5% applied.
 
 ## Emergency
 - Booking link: /emergency/checkout/1
