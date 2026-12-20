@@ -98,7 +98,9 @@ check('input: form', Http::input(['CONTENT_TYPE' => 'application/x-www-form-urle
 
 // Rate limit
 $rl = tmpdir('rl');
-$t = 1_800_000_000;
+// Use the real clock: RateLimit::hit() randomly (1/200) sweeps files whose mtime is older
+// than $now - 1 day, so a fake future $now made this test fail at random.
+$t = time();
 $results = [];
 for ($i = 0; $i < 4; $i++) {
     $results[] = RateLimit::hit($rl, 'checkout', '203.0.113.9', 3, 900, $t + $i);

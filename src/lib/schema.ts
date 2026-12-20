@@ -1,6 +1,6 @@
 // JSON-LD builders. Rules (SEO_GEO_HANDOFF §4/#14, §5): no AggregateRating/Review,
 // no invisible claims, service-area business => address is locality + country only.
-import { site, SITE_URL, BUSINESS_ID, ORG_ID, WEBSITE_ID, absUrl } from './site';
+import { site, SITE_URL, BUSINESS_ID, ORG_ID, WEBSITE_ID, absUrl, schemaSameAs } from './site';
 
 const LOGO_URL = `${SITE_URL}/icon-512.png`;
 const IMAGE_URL = `${SITE_URL}/og-default.jpg`;
@@ -11,11 +11,12 @@ export function organizationSchema() {
     '@type': 'Organization',
     '@id': ORG_ID,
     name: site.name,
+    legalName: site.legalName,
     url: `${SITE_URL}/`,
     logo: LOGO_URL,
     email: site.email,
     telephone: site.phone,
-    sameAs: site.sameAs,
+    sameAs: schemaSameAs,
   };
 }
 
@@ -37,6 +38,7 @@ export function businessSchema() {
     '@type': 'HomeAndConstructionBusiness',
     '@id': BUSINESS_ID,
     name: site.name,
+    legalName: site.legalName,
     slogan: site.tagline,
     url: `${SITE_URL}/`,
     telephone: site.phone,
@@ -64,7 +66,7 @@ export function businessSchema() {
       },
     ],
     currenciesAccepted: site.currency,
-    sameAs: site.sameAs,
+    sameAs: schemaSameAs,
   };
 }
 
