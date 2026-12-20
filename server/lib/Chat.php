@@ -304,7 +304,7 @@ final class Chat
         if (is_file($autoload)) {
             require_once $autoload;
         }
-        $r = self::handle($in, $cfg, Http::clientIp($_SERVER), self::sdkCaller((string) ($cfg['ANTHROPIC_API_KEY'] ?? '')));
+        $r = self::handle($in, $cfg, Http::clientIp($_SERVER, Http::trustedProxies($cfg)), self::sdkCaller((string) ($cfg['ANTHROPIC_API_KEY'] ?? '')));
         if ($r['status'] === 429) {
             header('Retry-After: ' . self::RATE_SHORT_WINDOW);
         }

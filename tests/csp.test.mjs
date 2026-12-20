@@ -53,6 +53,12 @@ test('.htaccess keeps the required security headers and policies', () => {
     /ErrorDocument 404 \/404\.html/,
   ];
   for (const re of must) assert.match(ht, re);
+  // LiteSpeed emits \" literally inside a header value, and browsers then drop the
+  // whole Permissions-Policy. Keep every security header free of nested quotes.
+  for (const m of ht.matchAll(/^\s*Header always set (\S+) "((?:[^"\\]|\\.)*)"/gm)) {
+    assert.ok(!m[2].includes('\\'), `${m[1]} header must not contain backslash escapes: ${m[2]}`);
+  }
+  assert.match(ht, /Header always unset X-Powered-By/, 'X-Powered-By (PHP version) must be removed');
   const csps = [...ht.matchAll(/Header always set Content-Security-Policy "([^"]+)"/g)].map((m) => m[1]);
   assert.equal(csps.length, 2, 'expected exactly two CSPs (strict + Elfsight pages)');
   for (const csp of csps) {

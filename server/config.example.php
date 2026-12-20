@@ -19,6 +19,11 @@ return [
     'SITE_URL' => 'https://onestepfixit.ae',
     'ALLOWED_ORIGINS' => ['https://onestepfixit.ae', 'https://www.onestepfixit.ae'],
 
+    // Reverse proxies/CDNs (CIDRs) allowed to tell us the visitor IP via
+    // X-Forwarded-For. Leave EMPTY unless REMOTE_ADDR is proven to be the proxy
+    // (otherwise every visitor shares one rate-limit bucket). Never list 0.0.0.0/0.
+    'TRUSTED_PROXIES' => [],
+
     // Where e-mails go. MAIL_TO_BOOKINGS (paid bookings) falls back to MAIL_TO.
     'MAIL_TO' => 'change-me',
     'MAIL_TO_BOOKINGS' => '',

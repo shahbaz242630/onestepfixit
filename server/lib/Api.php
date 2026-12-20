@@ -14,6 +14,13 @@ final class Api
     private const RATE_WINDOW = 900; // 15 minutes
     private const RATE_CHECKOUT = 10;
     private const RATE_REQUEST = 5;
+    /**
+     * Site-wide ceilings per window (all visitors together). Far above real
+     * traffic for a single local business; they stop a bot that rotates IPs
+     * from flooding the inbox (each request/checkout can send an e-mail).
+     */
+    public const GLOBAL_CHECKOUT = 60;
+    public const GLOBAL_REQUEST = 30;
     private const WEBHOOK_MAX_BYTES = 1048576;
 
     /** @var array<string,mixed> */
@@ -33,7 +40,7 @@ final class Api
     public static function checkout(): void
     {
         $api = self::boot();
-        $in = $api?->guard('checkout', self::RATE_CHECKOUT);
+        $in = $api?->guard('checkout', self::RATE_CHECKOUT, self::GLOBAL_CHECKOUT);
         if ($api === null || $in === null) {
             return;
         }
@@ -99,7 +106,7 @@ final class Api
     public static function request(string $kind): void
     {
         $api = self::boot();
-        $in = $api?->guard('request', self::RATE_REQUEST);
+        $in = $api?->guard('request', self::RATE_REQUEST, self::GLOBAL_REQUEST);
         if ($api === null || $in === null) {
             return;
         }
@@ -213,7 +220,7 @@ final class Api
      * Method, origin, body, honeypot and rate-limit checks.
      * @return array<string,mixed>|null the request fields, or null if a response was already sent
      */
-    private function guard(string $bucket, int $limit): ?array
+    private function guard(string $bucket, int $limit, int $globalLimit): ?array
     {
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
             Http::methodNotAllowed();
@@ -234,12 +241,23 @@ final class Api
             $this->done('/checkout/success?request=quote', ['ok' => true]);
             return null;
         }
-        if (!RateLimit::hit(Config::dataDir($this->cfg, 'ratelimit'), $bucket, Http::clientIp($_SERVER), $limit, self::RATE_WINDOW)) {
+        $ip = Http::clientIp($_SERVER, Http::trustedProxies($this->cfg));
+        if (!self::allowed(Config::dataDir($this->cfg, 'ratelimit'), $bucket, $ip, $limit, $globalLimit, self::RATE_WINDOW)) {
             header('Retry-After: ' . self::RATE_WINDOW);
             $this->fail(429, 'rate_limited', '/');
             return null;
         }
         return $in;
+    }
+
+    /**
+     * Per-IP limit first (so one noisy client never uses up the shared budget),
+     * then the site-wide ceiling for the bucket.
+     */
+    public static function allowed(string $dir, string $bucket, string $ip, int $perIp, int $global, int $windowSec, ?int $now = null): bool
+    {
+        return RateLimit::hit($dir, $bucket, $ip, $perIp, $windowSec, $now)
+            && RateLimit::hit($dir, $bucket . '-global', 'all', $global, $windowSec, $now);
     }
 
     /**

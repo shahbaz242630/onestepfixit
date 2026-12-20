@@ -16,6 +16,34 @@ declare(strict_types=1);
 const REPO = 'shahbaz242630/onestepfixit';
 const KEEP = 5;
 
+/**
+ * Anything in an unpacked bundle that must never go live: symlinks (a link in
+ * public/ to ../../shared/config.php would publish the secrets) and entries
+ * that are neither plain files nor directories. Returns relative paths.
+ *
+ * @return list<string>
+ */
+function release_problems(string $dir): array
+{
+    $bad = [];
+    $it = new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS),
+        RecursiveIteratorIterator::SELF_FIRST
+    );
+    foreach ($it as $f) {
+        /** @var SplFileInfo $f */
+        if ($f->isLink() || (!$f->isFile() && !$f->isDir())) {
+            $bad[] = substr($f->getPathname(), strlen($dir) + 1);
+        }
+    }
+    return $bad;
+}
+
+// Tests include this file for the helpers above only.
+if (defined('OSF_PULL_RELEASE_LIB')) {
+    return;
+}
+
 $args = array_slice($argv, 1);
 $target = $args[0] ?? '';
 $force = in_array('--force', $args, true);
@@ -156,10 +184,14 @@ try {
     // 3. Unpack into a fresh release dir.
     $rel_dir = "$base/releases/$tag";
     if (is_dir($rel_dir)) rrmdir($rel_dir);
-    mkdir("$rel_dir.tmp", 0755, true);
-    exec('tar -xzf ' . escapeshellarg($tgz) . ' -C ' . escapeshellarg("$rel_dir.tmp") . ' 2>&1', $out, $rc);
-    if ($rc !== 0) throw new RuntimeException("$tag unpack failed: " . implode(' ', $out));
-    rename("$rel_dir.tmp", $rel_dir);
+    // A half-unpacked .tmp from an earlier failed run must not leak stale files into this release.
+    if (file_exists("$rel_dir.tmp") || is_link("$rel_dir.tmp")) rrmdir("$rel_dir.tmp");
+    if (!mkdir("$rel_dir.tmp", 0755, true)) throw new RuntimeException("$tag could not create release dir");
+    exec('tar --no-same-owner --no-same-permissions -xzf ' . escapeshellarg($tgz) . ' -C ' . escapeshellarg("$rel_dir.tmp") . ' 2>&1', $out, $rc);
+    if ($rc !== 0) { rrmdir("$rel_dir.tmp"); throw new RuntimeException("$tag unpack failed: " . implode(' ', $out)); }
+    $unsafe = release_problems("$rel_dir.tmp");
+    if ($unsafe !== []) { rrmdir("$rel_dir.tmp"); throw new RuntimeException("$tag refused: links/special files in bundle: " . implode(', ', array_slice($unsafe, 0, 5))); }
+    if (!rename("$rel_dir.tmp", $rel_dir)) throw new RuntimeException("$tag could not move release into place");
     @unlink($tgz);
     if (!is_file("$rel_dir/public/index.html") || !is_file("$rel_dir/server/lib/bootstrap.php")) throw new RuntimeException("$tag bundle incomplete");
 
