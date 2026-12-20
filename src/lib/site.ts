@@ -62,7 +62,15 @@ export function prettyTime(t: string): string {
   return `${h12}:${String(m).padStart(2, '0')} ${suffix}`;
 }
 
+/** Midday breaks (e.g. Friday prayers), same as the Google Business Profile. */
+export const hoursBreaks: { day: string; from: string; to: string }[] = site.hours.breaks ?? [];
+
+const breaksLabel = hoursBreaks.length
+  ? ` (${hoursBreaks.map((b) => `${b.day}: closed ${prettyTime(b.from)} – ${prettyTime(b.to)}`).join('; ')})`
+  : '';
+
 export const hoursLabel =
-  site.hours.days.length === 7
+  (site.hours.days.length === 7
     ? `Every day, ${prettyTime(site.hours.opens)} – ${prettyTime(site.hours.closes)}`
-    : `${site.hours.days[0]}–${site.hours.days[site.hours.days.length - 1]}, ${prettyTime(site.hours.opens)} – ${prettyTime(site.hours.closes)}`;
+    : `${site.hours.days[0]}–${site.hours.days[site.hours.days.length - 1]}, ${prettyTime(site.hours.opens)} – ${prettyTime(site.hours.closes)}`) +
+  breaksLabel;

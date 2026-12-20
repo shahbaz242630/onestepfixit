@@ -79,6 +79,16 @@ test('no hreflang while the site is English only (add en-AE/ar-AE/x-default with
 // Never on service, booking, company or legal pages, nor in what the chat
 // assistant is told. Migrated blog posts are not checked here: they are being
 // consolidated after launch (SEO_GEO_HANDOFF §8, "strip unverified claims").
+// Owner-confirmed exceptions (2026-12-20, documented in REVIEW_NOTES_1 / src/data/home-faq.json):
+// a 6-month warranty after handover (in the quote terms) and the DET trade licence. Only these
+// exact phrases are allowed; any other warranty/guarantee/licence wording still fails.
+const CONFIRMED = [
+  'Do you give a warranty?',
+  'gives a 6-month warranty after handover',
+  'Are you licensed?',
+  'Its licensed activities include',
+];
+const withoutConfirmed = (t) => CONFIRMED.reduce((acc, phrase) => acc.split(phrase).join(' '), t);
 const CLAIMS = /\b(warrant(y|ies|ied)|guarantee[ds]?|certified|licensed|fully insured|satisfaction guaranteed|100% satisfaction)\b/i;
 const isBlogPost = (html) => /"@type":"BlogPosting"/.test(html);
 
@@ -86,7 +96,7 @@ test('no unverified service claims (warranty, guarantee, certified, licensed, in
   const p = problems();
   for (const page of all) {
     if (isBlogPost(page.html)) continue;
-    const text = decode(stripTags(stripScriptsAndStyles(page.html), ' ')).replace(/\s+/g, ' ');
+    const text = withoutConfirmed(decode(stripTags(stripScriptsAndStyles(page.html), ' ')).replace(/\s+/g, ' '));
     const m = text.match(new RegExp(`.{0,60}${CLAIMS.source}.{0,30}`, 'i'));
     if (m) p.add(`${page.path}: "${m[0].trim()}"`);
   }
@@ -95,7 +105,7 @@ test('no unverified service claims (warranty, guarantee, certified, licensed, in
   const kb = readFileSync('server/chat/knowledge.php', 'utf8');
   const at = kb.search(/^Business knowledge$/m);
   assert.ok(at > 0, 'server/chat/knowledge.php: "Business knowledge" section not found');
-  const facts = kb.slice(at);
+  const facts = withoutConfirmed(kb.slice(at));
   const km = facts.match(new RegExp(`.{0,60}${CLAIMS.source}.{0,30}`, 'i'));
   if (km) p.add(`server/chat/knowledge.php (business knowledge): "${km[0].trim()}"`);
   assert.equal(p.list.length, 0, p.message('unverified claims in visible copy'));

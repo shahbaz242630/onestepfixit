@@ -1,46 +1,64 @@
 ---
 // Services drawn as stations on lines (a line map, not a card grid).
-// Default: two named lines — the amber "Book online" line and the plum "Quote first" line.
+// Default: two named lines — the plum "Quote first" line (renovation-first, shown first) and the amber "Book online" line.
 // With `slugs`, draws one short line of just those services (e.g. related services).
 import Icon from './Icon.astro';
 import summaries from '../data/service-summaries.json';
-import { detailServices, detailsPath, type Service } from '../lib/site';
+import { checkoutPath, detailServices, detailsPath, prettyTime, site, type Service } from '../lib/site';
+import { aed, minPriceFils } from '../lib/price-table';
 
 interface Props {
   slugs?: string[];
   /** heading level for line names; stop names use the next level down */
   headingLevel?: 'h3' | 'h4';
+  /** homepage only: the lines draw in when scrolled into view */
+  reveal?: boolean;
 }
-const { slugs, headingLevel = 'h3' } = Astro.props;
+const { slugs, headingLevel = 'h3', reveal = false } = Astro.props;
 const LineTag = headingLevel;
 const StopTag = slugs ? headingLevel : 'h4';
 const blurb = (slug: string) => (summaries as Record<string, string>)[slug] ?? '';
 
-type Line = { name?: string; note?: string; tone: 'book' | 'quote'; stops: Service[] };
+type Stop = { href: string; name: string; blurb: string; urgent?: boolean };
+type Line = { name?: string; note?: string; tone: 'book' | 'quote'; stops: Stop[] };
+const toStop = (s: Service): Stop => ({ href: detailsPath(s.slug), name: s.name, blurb: blurb(s.slug) });
+
+// Emergency has no details page; on the full map it is the terminus of the "Book online" line.
+const [emOpens, emCloses] = site.emergency.hours.split('-').map(prettyTime);
+const emFils = minPriceFils('emergency');
+const emergencyStop: Stop = {
+  href: checkoutPath('emergency'),
+  name: 'Emergency service',
+  blurb: `Burst pipe, leak or no power? Call-out from AED ${emFils ? aed(emFils) : ''} + VAT, ${emOpens} – ${emCloses} every day.`,
+  urgent: true,
+};
 const lines: Line[] = slugs
   ? [
       {
         tone: 'quote',
-        stops: slugs.map((s) => detailServices.find((d) => d.slug === s)).filter((s): s is Service => !!s),
+        stops: slugs
+          .map((s) => detailServices.find((d) => d.slug === s))
+          .filter((s): s is Service => !!s)
+          .map(toStop),
       },
     ]
   : [
       {
-        name: 'Book online',
-        note: 'Fixed jobs you can book straight away',
-        tone: 'book',
-        stops: detailServices.filter((s) => s.mode === 'book'),
-      },
-      {
         name: 'Quote first',
         note: 'Bigger works we look at and quote before starting',
         tone: 'quote',
-        stops: detailServices.filter((s) => s.mode === 'quote'),
+        stops: detailServices.filter((s) => s.mode === 'quote').map(toStop),
+      },
+      {
+        name: 'Book online',
+        note: 'Fixed jobs you can book straight away',
+        tone: 'book',
+        stops: [...detailServices.filter((s) => s.mode === 'book').map(toStop), emergencyStop],
       },
     ];
 ---
 
-<div class:list={['linemap', { 'linemap--single': !!slugs }]}>
+<div class:list={['linemap', { 'linemap--single': !!slugs }]} data-reveal={reveal ? '' : undefined}>
   {
     lines.map((line) => (
       <div class:list={['line', `line--${line.tone}`]}>
@@ -52,11 +70,14 @@ const lines: Line[] = slugs
         )}
         <ul class="line__stops">
           {line.stops.map((s) => (
-            <li>
-              <a href={detailsPath(s.slug)} class="stop">
+            <li class:list={{ 'is-urgent': s.urgent }}>
+              <a href={s.href} class:list={['stop', { 'stop--urgent': s.urgent }]}>
                 <span class="stop__body">
-                  <StopTag class="stop__name">{s.name}</StopTag>
-                  <span class="stop__blurb">{blurb(s.slug)}</span>
+                  <StopTag class="stop__name">
+                    {s.urgent && <Icon name="clock" size={18} class="stop__urgent-icon" />}
+                    {s.name}
+                  </StopTag>
+                  <span class="stop__blurb">{s.blurb}</span>
                 </span>
                 <Icon name="arrow" class="stop__arrow" />
               </a>
@@ -67,6 +88,11 @@ const lines: Line[] = slugs
     ))
   }
 </div>
+
+<script>
+  import { reveal } from '../lib/reveal';
+  reveal('.linemap[data-reveal]');
+</script>
 
 <style>
   .linemap {
@@ -195,6 +221,83 @@ const lines: Line[] = slugs
   .stop:hover :global(.stop__arrow) {
     transform: translateX(4px);
   }
+  /* Emergency terminus: amber-tinted row so it reads as the urgent option */
+  .stop--urgent {
+    background: #fff7e6;
+    border-bottom-color: transparent;
+  }
+  .stop--urgent:hover {
+    background: #ffefc9;
+  }
+  .stop--urgent .stop__name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .stop :global(.stop__urgent-icon) {
+    color: #b45309;
+  }
+
+  /* ── Scroll reveal (homepage). Same language as the hero route: each segment of the line
+     draws down, its station pops, its row slides in; 120 ms apart, both lines together.
+     Hidden state only exists while .is-waiting (set by JS), so no-JS shows everything. */
+  .linemap.is-waiting .line__stops li::before {
+    transform: scaleY(0);
+  }
+  .linemap.is-waiting .line__stops li::after,
+  .linemap.is-waiting .stop,
+  .linemap.is-waiting .line__head {
+    opacity: 0;
+  }
+  .linemap.is-in .line__head {
+    animation: lm-fade 0.6s var(--ease-out) backwards;
+  }
+  .linemap.is-in .line__stops li::before {
+    transform-origin: top;
+    animation: lm-draw 0.5s var(--ease-out) backwards;
+    animation-delay: calc(var(--d) + 0.15s);
+  }
+  .linemap.is-in .line__stops li::after {
+    animation: lm-pop 0.5s var(--ease-out) backwards;
+    animation-delay: var(--d);
+  }
+  .linemap.is-in .stop {
+    animation: lm-in 0.7s var(--ease-out) backwards;
+    animation-delay: var(--d);
+  }
+  .line__stops li { --d: 0.2s; }
+  .line__stops li:nth-child(2) { --d: 0.32s; }
+  .line__stops li:nth-child(3) { --d: 0.44s; }
+  .line__stops li:nth-child(4) { --d: 0.56s; }
+  .line__stops li:nth-child(5) { --d: 0.68s; }
+  .line__stops li:nth-child(6) { --d: 0.8s; }
+  .line__stops li:nth-child(7) { --d: 0.92s; }
+  .line__stops li:nth-child(8) { --d: 1.04s; }
+  .line__stops li:nth-child(n + 9) { --d: 1.16s; }
+  @keyframes lm-draw {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes lm-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+  @keyframes lm-in {
+    from {
+      opacity: 0;
+      transform: translateX(-14px);
+    }
+  }
+  @keyframes lm-fade {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
   @media (min-width: 48rem) {
     .linemap {
       grid-template-columns: 1fr 1fr;

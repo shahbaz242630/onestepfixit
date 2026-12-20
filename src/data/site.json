@@ -20,9 +20,11 @@
       "Saturday",
       "Sunday"
     ],
-    "opens": "08:00",
-    "closes": "17:30"
+    "opens": "07:00",
+    "closes": "19:00",
+    "breaks": [{ "day": "Friday", "from": "12:00", "to": "15:30" }]
   },
+  "tradeLicence": { "number": "1301900", "issuer": "Department of Economy and Tourism, Dubai" },
   "emergency": {
     "hours": "05:00-23:00",
     "responseTime": "1-3 hours within Dubai"

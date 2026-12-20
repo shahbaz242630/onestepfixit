@@ -5,6 +5,22 @@ import { site, SITE_URL, BUSINESS_ID, ORG_ID, WEBSITE_ID, absUrl, schemaSameAs }
 const LOGO_URL = `${SITE_URL}/icon-512.png`;
 const IMAGE_URL = `${SITE_URL}/og-default.jpg`;
 
+/** Opening hours as Google expects them: a day with a midday break gets two time ranges. */
+function openingHours() {
+  const breaks: { day: string; from: string; to: string }[] = site.hours.breaks ?? [];
+  const spec = (dayOfWeek: string[], opens: string, closes: string) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek,
+    opens,
+    closes,
+  });
+  const plain = site.hours.days.filter((d) => !breaks.some((b) => b.day === d));
+  return [
+    spec(plain, site.hours.opens, site.hours.closes),
+    ...breaks.flatMap((b) => [spec([b.day], site.hours.opens, b.from), spec([b.day], b.to, site.hours.closes)]),
+  ];
+}
+
 export function organizationSchema() {
   return {
     '@context': 'https://schema.org',
@@ -52,14 +68,7 @@ export function businessSchema() {
       addressCountry: site.country,
     },
     areaServed: { '@type': 'City', name: site.areaServed },
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: site.hours.days,
-        opens: site.hours.opens,
-        closes: site.hours.closes,
-      },
-    ],
+    openingHoursSpecification: openingHours(),
     currenciesAccepted: site.currency,
     sameAs: schemaSameAs,
   };
@@ -122,6 +131,19 @@ export function breadcrumbSchema(crumbs: Crumb[]) {
       position: i + 1,
       name: c.name,
       item: absUrl(c.path),
+    })),
+  };
+}
+
+/** FAQPage from the SAME items as the visible FAQ (word for word; Google sd-policies). Bing uses it; Google ignores it harmlessly. */
+export function faqSchema(items: { q: string; a: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
     })),
   };
 }

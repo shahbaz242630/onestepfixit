@@ -14,23 +14,13 @@ const socialLabel = (url: string) =>
 ---
 
 <footer class="site-footer on-plum">
-  <div class="wrap footer-cta">
-    <p class="footer-cta__title">Something needs fixing?</p>
-    <div class="footer-cta__actions">
-      <a class="btn btn--line" href={telHref}><Icon name="phone" />Call {site.phoneDisplay}</a>
-      <a class="btn btn--white" href={waHref(waText)} target="_blank" rel="noopener"
-        ><Icon name="whatsapp" />WhatsApp us</a
-      >
-    </div>
-  </div>
-
   <div class="wrap footer-grid">
     <div class="col col--brand">
       <a href="/" aria-label={`${site.name} home`}>
         <Image src={logoWhite} alt="" width={180} densities={[1, 2]} class="footer-logo" />
       </a>
       <p class="tagline">{site.tagline}.</p>
-      <p class="muted">Home maintenance, repairs and renovations across {site.areaServed}.</p>
+      <p class="muted">Home renovations, maintenance and repairs across {site.areaServed}.</p>
       <ul class="socials" aria-label="Social media">
         {
           site.sameAs.map((u) => (
@@ -86,7 +76,10 @@ const socialLabel = (url: string) =>
   </div>
 
   <div class="wrap footer-legal">
-    <p>© {year} {site.name}. Prices in {site.currency}; VAT {Math.round(site.vatRate * 100)}% applies.</p>
+    <p>
+      © {year} {site.legalName}, Dubai trade licence no. {site.tradeLicence.number}.{' '}
+      {`Prices in ${site.currency}; VAT ${Math.round(site.vatRate * 100)}% applies.`}
+    </p>
     <ul>
       <li><a href="/privacy-policy">Privacy</a></li>
       <li><a href="/terms">Terms</a></li>
@@ -100,26 +93,6 @@ const socialLabel = (url: string) =>
     background: var(--plum-900);
     padding-top: var(--s-8);
     padding-bottom: var(--s-6);
-  }
-  .footer-cta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s-5);
-    padding-bottom: var(--s-7);
-    border-bottom: var(--line-w) solid var(--line);
-  }
-  .footer-cta__title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--step-3);
-    line-height: 1.05;
-  }
-  .footer-cta__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-3);
   }
   .footer-grid {
     display: grid;

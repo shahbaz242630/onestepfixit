@@ -1,24 +1,49 @@
 ---
-// Visible Q&A: every answer is on the page (no accordions) so people and
-// Bing/Copilot can read it. No FAQPage markup (Google retired FAQ rich results).
+// Q&A list. Two layouts:
+// - default: every answer visible (service pages).
+// - `collapsible`: native <details>/<summary> dropdowns (homepage, owner 2026-12-20).
+//   Every answer is still in the HTML (Google indexes it; AI crawlers that skip JS read it;
+//   find-in-page opens it) and the first `open` items are expanded, because Bing/Microsoft
+//   advise not to hide key answers and Google gives collapsed text fewer "Read more" links
+//   (docs/research/faq-structure-agent-{A,B}.md). No `name` attribute: several can be open.
+// FAQPage JSON-LD, when wanted, comes from the same items (lib/schema.ts faqSchema).
+import Icon from './Icon.astro';
+
 interface Props {
   items: { q: string; a: string }[];
   headingLevel?: 'h3' | 'h4';
+  collapsible?: boolean;
+  /** collapsible only: how many of the first items start open */
+  open?: number;
 }
-const { items, headingLevel = 'h3' } = Astro.props;
+const { items, headingLevel = 'h3', collapsible = false, open = 2 } = Astro.props;
 const Tag = headingLevel;
 ---
 
-<div class="faq">
-  {
-    items.map((f) => (
-      <div class="faq__item">
-        <Tag class="faq__q">{f.q}</Tag>
-        <p class="faq__a">{f.a}</p>
-      </div>
-    ))
-  }
-</div>
+{
+  collapsible ? (
+    <div class="faq faq--dd">
+      {items.map((f, i) => (
+        <details class="faq__item" open={i < open}>
+          <summary class="faq__sum">
+            <Tag class="faq__q">{f.q}</Tag>
+            <Icon name="chevron" size={22} class="faq__chev" />
+          </summary>
+          <p class="faq__a">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  ) : (
+    <div class="faq">
+      {items.map((f) => (
+        <div class="faq__item">
+          <Tag class="faq__q">{f.q}</Tag>
+          <p class="faq__a">{f.a}</p>
+        </div>
+      ))}
+    </div>
+  )
+}
 
 <style>
   .faq {
@@ -42,9 +67,66 @@ const Tag = headingLevel;
     max-width: 68ch;
   }
   @media (min-width: 56rem) {
-    .faq__item {
+    .faq:not(.faq--dd) .faq__item {
       grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
       gap: var(--s-6);
+    }
+  }
+
+  /* ── dropdown layout ── */
+  .faq--dd .faq__item {
+    display: block;
+    padding-block: 0;
+  }
+  .faq__sum {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding-block: var(--s-4);
+    cursor: pointer;
+    list-style: none; /* our chevron replaces the default marker */
+    border-radius: 6px;
+  }
+  .faq__sum::-webkit-details-marker {
+    display: none;
+  }
+  .faq__sum:focus-visible {
+    outline: 3px solid var(--plum-800);
+    outline-offset: 2px;
+  }
+  .faq--dd .faq__q {
+    font-size: var(--step-0);
+    font-weight: 700;
+  }
+  .faq__sum :global(.faq__chev) {
+    flex: none;
+    color: var(--plum-700);
+    transition: transform 0.25s var(--ease-out);
+  }
+  .faq__item[open] .faq__sum :global(.faq__chev) {
+    transform: rotate(180deg);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .faq__sum:hover .faq__q {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+  .faq--dd .faq__a {
+    padding-bottom: var(--s-5);
+    padding-right: var(--s-6);
+  }
+  /* gentle reveal where supported (Chromium); others just open instantly */
+  @media (prefers-reduced-motion: no-preference) {
+    .faq--dd .faq__item[open] .faq__a {
+      animation: faq-in 0.3s var(--ease-out);
+    }
+  }
+  @keyframes faq-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
     }
   }
 </style>

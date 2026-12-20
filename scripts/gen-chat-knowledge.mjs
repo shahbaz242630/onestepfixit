@@ -150,6 +150,7 @@ export function buildPrompt() {
   const site = readJson(join(ROOT, 'src', 'data', 'site.json'));
   const services = readJson(join(ROOT, 'src', 'data', 'services.json')).slice().sort((a, b) => a.order - b.order);
   const pricing = readJson(join(ROOT, 'src', 'data', 'pricing.json'));
+  const homeFaq = readJson(join(ROOT, 'src', 'data', 'home-faq.json'));
   const content = loadServiceContent();
   const bp = pricing.vatBasisPoints;
   const vatPct = bp / 100;
@@ -196,12 +197,17 @@ Style
   k.push(`- Name: ${site.name} ("${site.tagline}")`);
   k.push(`- Area served: ${site.areaServed}, ${site.country === 'AE' ? 'United Arab Emirates' : site.country}`);
   k.push(`- Phone: ${site.phoneDisplay} (${tel}); WhatsApp: ${wa}; email: ${site.email}`);
-  k.push(`- Office hours: ${site.hours.opens} to ${site.hours.closes}, ${site.hours.days.length === 7 ? 'every day' : site.hours.days.join(', ')}`);
+  const breaks = (site.hours.breaks ?? []).map((b) => ` (${b.day}: closed ${b.from} to ${b.to})`).join('');
+  k.push(`- Office hours: ${site.hours.opens} to ${site.hours.closes}, ${site.hours.days.length === 7 ? 'every day' : site.hours.days.join(', ')}${breaks}`);
   k.push(`- Normal appointments can be booked between ${window.defaultHours.from} and ${window.defaultHours.to}, up to ${window.maxDaysAhead} days ahead.`);
   k.push(`- Emergency call-outs: ${site.emergency.hours.replace('-', ' to ')}, response time ${site.emergency.responseTime}.`);
   k.push(`- Currency ${site.currency}. VAT ${vatPct}% is added to every price.`);
   k.push(`- Payment for bookable services: by card online at booking (secure Stripe checkout).`);
   k.push(`- Pages: home /, about /about-us, contact /contact-us, reviews /reviews, blog /blogs.`);
+  k.push(`- Legal name ${site.legalName}; Dubai trade licence no. ${site.tradeLicence.number} (${site.tradeLicence.issuer}).`);
+  k.push('');
+  k.push('How we work (company-wide answers, confirmed by the owner; same as the homepage FAQ)');
+  for (const f of homeFaq.items) k.push(`- ${f.q} ${f.a}`);
   k.push('');
   k.push('Services (in website order)');
 

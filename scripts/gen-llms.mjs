@@ -19,13 +19,19 @@ export const LLMS = 'public/llms.txt';
 /** Main page for a service: its details page, or its booking page if it has none. */
 export const servicePath = (s) => (s.hasDetailsPage ? `/${s.slug}/details` : `/${s.slug}/checkout/1`);
 
-export function generateLlms(site = readJson('src/data/site.json'), services = readJson('src/data/services.json')) {
+export function generateLlms(
+  site = readJson('src/data/site.json'),
+  services = readJson('src/data/services.json'),
+  pricing = readJson('src/data/pricing.json'),
+  reviews = readJson('src/data/google-reviews.json'),
+  homeFaq = readJson('src/data/home-faq.json'),
+) {
   const list = [...services].sort((a, b) => a.order - b.order);
   const vat = Math.round(site.vatRate * 100);
   const lines = [
     `# ${site.name}`,
     '',
-    `> ${site.name} is a home maintenance, repair and renovation company serving ${site.areaServed}, United Arab Emirates only. Customers book a service or request a quote online, by phone or on WhatsApp.`,
+    `> ${site.name} is a home renovation company serving ${site.areaServed}, United Arab Emirates only: kitchens, bathrooms, flooring, tiling, painting and full apartment and villa renovations, starting with a free survey and a fixed written quote with no hidden costs. It also does home maintenance and repairs (AC, plumbing, electrical, carpentry). Customers request a quote or book a service online, by phone or on WhatsApp.`,
     '',
     `- Website: ${ORIGIN}/`,
     `- Service area: ${site.areaServed}, UAE (no other emirates or countries)`,
@@ -34,8 +40,29 @@ export function generateLlms(site = readJson('src/data/site.json'), services = r
     `- Email: ${site.email}`,
     `- Prices are in ${site.currency}; ${vat}% UAE VAT applies.`,
   ];
+  if (site.legalName) {
+    const licence = site.tradeLicence ? `; Dubai trade licence no. ${site.tradeLicence.number} (${site.tradeLicence.issuer})` : '';
+    lines.push(`- Legal name: ${site.legalName}${licence}`);
+  }
   if (site.hours && !site.hours._confirm) {
-    lines.push(`- Hours: ${site.hours.days.join(', ')}, ${site.hours.opens}-${site.hours.closes}`);
+    const breaks = (site.hours.breaks ?? []).map((b) => `; ${b.day} closed ${b.from}-${b.to}`).join('');
+    const days = site.hours.days.length === 7 ? 'Every day' : site.hours.days.join(', ');
+    lines.push(`- Hours: ${days} ${site.hours.opens}-${site.hours.closes}${breaks}`);
+  }
+  const emFils = pricing.services?.emergency?.lines?.find((l) => l.type === 'fixed')?.amountFils;
+  if (site.emergency && emFils) {
+    lines.push(
+      `- Emergency call-out: ${site.emergency.hours} every day, ${site.currency} ${emFils / 100} + ${vat}% VAT, book at ${ORIGIN}/emergency/checkout/1`,
+    );
+  }
+  if (reviews.reviews?.length) {
+    const n = reviews.reviews.length;
+    const avg = (reviews.reviews.reduce((t, r) => t + r.rating, 0) / n).toFixed(1);
+    lines.push(`- Google reviews: ${avg} average from ${n} reviews (${site.googleBusinessProfile})`);
+  }
+  if (homeFaq.items?.length) {
+    lines.push('', '## How we work (renovations and quoted projects)', '');
+    for (const f of homeFaq.items) lines.push(`- ${f.q} ${f.a}`);
   }
   lines.push('', '## Services', '');
   for (const s of list) {
@@ -49,7 +76,7 @@ export function generateLlms(site = readJson('src/data/site.json'), services = r
     `- [About us](${ORIGIN}/about-us)`,
     `- [Contact us](${ORIGIN}/contact-us)`,
     `- [Customer reviews](${ORIGIN}/reviews)`,
-    `- [Blog: home maintenance guides for Dubai](${ORIGIN}/blogs)`,
+    `- [Blog: renovation and home maintenance guides for Dubai](${ORIGIN}/blogs)`,
     '',
   );
   return lines.join('\n');

@@ -4,92 +4,74 @@ import ContactRoute from '../components/ContactRoute.astro';
 import ServiceLineMap from '../components/ServiceLineMap.astro';
 import Faq from '../components/Faq.astro';
 import Icon from '../components/Icon.astro';
-import ReviewsWidget from '../components/ReviewsWidget.astro';
-import { businessSchema } from '../lib/schema';
-import { checkoutPath, detailServices, hoursLabel, mailHref, prettyTime, site, telHref, waHref } from '../lib/site';
+import GoogleReviewsStrip from '../components/GoogleReviewsStrip.astro';
+import CtaEnd from '../components/CtaEnd.astro';
+import { businessSchema, faqSchema } from '../lib/schema';
+import homeFaq from '../data/home-faq.json';
+import { checkoutPath, detailServices, hoursLabel, site } from '../lib/site';
 
-const [emergencyOpens, emergencyCloses] = site.emergency.hours.split('-').map(prettyTime);
-
-const title = 'Handyman & Home Maintenance in Dubai | One Step Fix It';
+const title = 'Home Renovation Company in Dubai | One Step Fix It';
 const description =
-  'AC cleaning, plumbing, electrical, painting, carpentry and renovations for Dubai apartments and villas. Call, WhatsApp or book online.';
+  'Kitchen, bathroom, flooring and full home renovations in Dubai. Free survey, then a fixed written quote. AC, plumbing and electrical jobs too.';
 
 const steps = [
   {
-    title: 'Tell us what needs fixing',
-    text: 'Call, send a WhatsApp with a photo, or book online. A short description is enough to start.',
+    title: 'Tell us about your project',
+    text: 'Call, send photos on WhatsApp or request a quote online. Tell us which rooms and what you have in mind.',
   },
   {
-    title: 'We confirm the job and a time',
-    text: 'We check the details with you, agree what will be done and set a visit that suits you.',
+    title: 'Free site survey',
+    text: 'We visit your apartment or villa, look at the space and talk through your ideas and budget.',
   },
   {
-    title: 'A technician comes to you',
-    text: 'The right person for the trade arrives at your apartment, villa or office in Dubai and does the work.',
+    title: 'Fixed written quote',
+    text: 'You get a fixed price for the agreed scope before any work starts. No hidden costs; VAT at 5% applies.',
   },
   {
-    title: 'Check it together',
-    text: 'Before we leave, we show you what was done. If something is not right, tell us straight away.',
-  },
-];
-
-const faqs = [
-  {
-    q: 'Which parts of Dubai do you cover?',
-    a: `We work across ${site.areaServed}, in apartments, villas and offices. Tell us your community or building when you get in touch and we will confirm the visit.`,
-  },
-  {
-    q: 'How do I book a job?',
-    a: 'For fixed jobs such as AC cleaning, painting or plumbing you can book online from the service page. For larger works such as kitchens, flooring or renovations, request a quote. You can also call or WhatsApp us for anything.',
-  },
-  {
-    q: 'Can I send photos before you visit?',
-    a: 'Yes. A photo or short video on WhatsApp helps us understand the problem and send the right technician with the right parts.',
-  },
-  {
-    q: 'What are your working hours?',
-    a: `${hoursLabel}. Message us on WhatsApp at any time and we will reply during working hours.`,
-  },
-  {
-    q: 'Do your prices include VAT?',
-    a: `Prices are in ${site.currency}. VAT at ${Math.round(site.vatRate * 100)}% applies and is shown separately before you pay.`,
+    title: 'Weekly site meetings, then handover',
+    text: 'While we work, we meet you on site every week to show progress and sort out any concern straight away. At the end we walk through the finished job together.',
   },
 ];
 
 const reasons = [
   {
-    title: `${detailServices.length} trades, one contact`,
-    text: 'AC, plumbing, electrical, painting, carpentry, flooring, waterproofing and full renovations. You don’t need a different company for every job.',
+    title: 'Weekly site meetings',
+    text: 'During a renovation we meet you on site every week to show progress and agree next steps. If something concerns you, we fix it then, not at the end of the project.',
   },
   {
-    title: 'Book small jobs, quote big ones',
-    text: 'Routine work can be booked online in a few steps. Bigger projects get a proper look and a written quote first.',
+    title: 'Free survey, fixed written quote',
+    text: 'We look at the space for free and give you a fixed written price for the agreed scope before any work starts. No hidden costs: the price only changes if you change the scope.',
   },
   {
-    title: 'Talk to a person',
-    text: 'Call or WhatsApp and you reach our team directly. Send a photo and we’ll tell you what the job needs.',
+    title: 'One team, start to finish',
+    text: `Kitchens, bathrooms, flooring, tiling, painting, carpentry, plumbing and electrical: ${detailServices.length} trades under one contact, so you don’t need a different company for every part of the job.`,
   },
   {
     title: 'Built for Dubai homes',
-    text: 'Heat, dust and humidity are hard on ACs, roofs and paintwork. We plan the work around them and around your building’s rules.',
+    text: 'Heat, dust and humidity are hard on finishes, roofs and ACs. We plan the work around them and around your building’s rules.',
   },
 ];
 ---
 
-<BaseLayout title={title} description={description} path="/" schema={[businessSchema()]}>
+<BaseLayout title={title} description={description} path="/" schema={[businessSchema(), faqSchema(homeFaq.items)]}>
   <!-- Hero: the route is the first viewport -->
   <section class="hero on-plum">
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <h1>Home repairs in Dubai, sorted in one step.</h1>
+        <h1>Home renovations in Dubai, done in one step.</h1>
         <p class="lede">
-          AC cleaning, plumbing, electrical, painting, carpentry and renovations for apartments and villas. Call,
-          WhatsApp or book online, and we come to you.
+          Kitchens, bathrooms, flooring, tiling, painting and full renovations for apartments and villas, starting
+          with a free survey and a fixed written quote. We also handle AC, plumbing, electrical and everyday repairs.
         </p>
         <p class="hero__hours"><Icon name="clock" size={20} />{hoursLabel}</p>
       </div>
       <div class="hero__route">
-        <ContactRoute bookHref="#services" bookLabel="Book online" bookNote="Choose a service below" extend />
+        <ContactRoute
+          bookHref={checkoutPath('home-renovations')}
+          bookLabel="Get a free quote"
+          bookNote="Renovations, kitchens, bathrooms"
+          animate
+        />
       </div>
     </div>
   </section>
@@ -98,28 +80,21 @@ const reasons = [
   <section class="section" id="services" aria-labelledby="services-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="services-h">What we fix</h2>
+        <h2 id="services-h">Our services</h2>
         <p>Pick a service to see what’s included, how the visit works and the questions people usually ask.</p>
       </div>
-      <ServiceLineMap />
-      <p class="emergency">
-        Something urgent, like a burst pipe or no power? <a href={telHref}>Call {site.phoneDisplay}</a> or
-        <a href={waHref('Hi One Step Fix It, I have an urgent problem at home.')} target="_blank" rel="noopener"
-          >WhatsApp us</a
-        > and tell us what’s happening. Or <a href={checkoutPath('emergency')}>book an emergency call-out
-        online</a> ({emergencyOpens} – {emergencyCloses}, every day).
-      </p>
+      <ServiceLineMap reveal />
     </div>
   </section>
 
   <!-- How it works: four stations -->
-  <section class="section section--tint" aria-labelledby="how-h">
+  <section class="section section--tint how-sec" aria-labelledby="how-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="how-h">How a job works</h2>
-        <p>The same four stops for a dripping tap or a full villa repaint.</p>
+        <p>The same four stops for one bathroom or a whole villa. Small jobs like AC cleaning can be booked online straight away.</p>
       </div>
-      <ol class="route route--h route--plum how">
+      <ol class="route route--h route--plum how" data-reveal>
         {
           steps.map((s) => (
             <li>
@@ -152,92 +127,93 @@ const reasons = [
     </div>
   </section>
 
-  <!-- Real Google reviews (Elfsight widget, below the fold) -->
-  <section class="section" aria-labelledby="reviews-h">
+  <!-- Every real Google review, verbatim (src/data/google-reviews.json), as a drifting strip -->
+  <section class="section rev-sec" aria-labelledby="reviews-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="reviews-h">What customers say</h2>
-        <p>Reviews from our Google Business Profile, written by customers.</p>
+        <p>Every review from our Google Business Profile, good or bad, in the customer’s own words.</p>
       </div>
-      <ReviewsWidget appId="80129dc0-16b8-45a4-9991-b7a4521c6673" />
-    </div>
-  </section>
-
-  <!-- Areas summary in prose -->
-  <section class="section section--tint" aria-labelledby="areas-h">
-    <div class="wrap areas">
-      <h2 id="areas-h">Across Dubai, wherever you live</h2>
-      <div class="prose">
-        <p>
-          We work in apartment towers, townhouses and villas across {site.areaServed}, as well as offices and shops.
-          Apartment jobs often need a work permit or access arranged with building management, and villa communities
-          have their own rules for contractors. Tell us where you are and we’ll plan the visit around them.
-        </p>
-        <p><a href="/areas">How we cover Dubai <Icon name="arrow" size={18} class="inline-icon" /></a></p>
-      </div>
+      <GoogleReviewsStrip />
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="section" aria-labelledby="faq-h">
+  <section class="section section--tint" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="faq-h">Questions we get asked</h2>
       </div>
-      <Faq items={faqs} />
+      <Faq items={homeFaq.items} collapsible open={homeFaq.open} />
     </div>
   </section>
 
-  <!-- Contact -->
-  <section class="section section--tint" aria-labelledby="contact-h">
-    <div class="wrap contact">
-      <div>
-        <h2 id="contact-h">Get in touch</h2>
-        <p class="lede">The quickest way is WhatsApp: send a photo and a line about the problem.</p>
-        <dl class="contact__list">
-          <div><dt>Phone</dt><dd><a href={telHref}>{site.phoneDisplay}</a></dd></div>
-          <div><dt>Email</dt><dd><a href={mailHref}>{site.email}</a></dd></div>
-          <div><dt>Hours</dt><dd>{hoursLabel}</dd></div>
-          <div><dt>Area</dt><dd>All of {site.areaServed}; we come to you</dd></div>
-        </dl>
-      </div>
-      <div class="contact__route">
-        <ContactRoute tone="light" bookHref="#services" bookLabel="Book online" bookNote="Choose a service above" />
-        <p class="contact__form"><a href="/contact-us">Prefer a form? Send us a message</a></p>
-      </div>
-    </div>
-  </section>
+  <!-- Closing call to action: one button (call/WhatsApp are in the hero, header and phone bar) -->
+  <CtaEnd
+    heading="Ready to start your project?"
+    text="Free site survey, fixed written quote, no hidden costs."
+    href="/contact-us"
+    label="Get in touch"
+  />
 </BaseLayout>
+
+<script>
+  import { reveal } from '../lib/reveal';
+  reveal('.how[data-reveal]', 0.4);
+</script>
 
 <style>
   .hero {
     position: relative;
     overflow: hidden;
-    padding-block: clamp(2.25rem, 1.5rem + 4vw, 6rem) clamp(2.5rem, 2rem + 4vw, 6rem);
+    padding-block: clamp(1.5rem, 1rem + 2.5vw, 3.5rem) clamp(1.75rem, 1.25rem + 2.5vw, 3.5rem);
     border-bottom: var(--line-w) solid var(--line);
   }
   .hero__grid {
     position: relative;
     display: grid;
-    gap: var(--s-6);
+    gap: var(--s-5);
     align-items: center;
   }
   .hero h1 {
-    font-size: clamp(2.5rem, 1.6rem + 4.4vw, 5.25rem);
+    font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4.25rem);
     line-height: 1;
     letter-spacing: -0.02em;
-    max-width: 13ch;
+    max-width: 16ch;
   }
   .hero .lede {
-    margin-top: var(--s-4);
+    margin-top: var(--s-3);
   }
   .hero__hours {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    margin-top: var(--s-5);
+    margin-top: var(--s-4);
     font-weight: 600;
     color: var(--ink-on-plum-2);
+  }
+
+  /* Entrance: copy rises in, then the contact route draws itself (ContactRoute `animate`).
+     Text only moves (never faded/hidden): it paints at once for LCP and keeps full contrast. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero h1 {
+      animation: hero-rise 0.7s var(--ease-out) backwards;
+    }
+    .hero .lede,
+    .hero__hours {
+      animation: hero-rise 0.7s var(--ease-out) backwards;
+    }
+    .hero .lede {
+      animation-delay: 0.12s;
+    }
+    .hero__hours {
+      animation-delay: 0.22s;
+    }
+  }
+  @keyframes hero-rise {
+    from {
+      transform: translateY(14px);
+    }
   }
   .hero__hours :global(svg) {
     color: var(--line);
@@ -254,19 +230,94 @@ const reasons = [
     }
   }
 
-  .emergency {
-    margin-top: var(--s-6);
-    padding: var(--s-4) var(--s-5);
-    background: var(--plum-50);
-    border-radius: var(--radius);
-    max-width: 52rem;
+  /* "How a job works" + reviews: compact bands (owner: sections were too tall) */
+  .how-sec,
+  .rev-sec {
+    padding-block: clamp(2.5rem, 2rem + 2.5vw, 4rem);
   }
-  .emergency a {
-    font-weight: 600;
+  .how-sec .section-head,
+  .rev-sec .section-head {
+    margin-bottom: var(--s-5);
+  }
+  .how-sec h2,
+  .rev-sec h2 {
+    font-size: var(--step-3);
+  }
+  .how {
+    --route-gap: var(--s-4);
+  }
+  .how :global(.route__text) {
+    font-size: var(--step--1);
+    line-height: 1.5;
   }
 
-  .how {
-    margin-top: var(--s-2);
+  /* Timeline plays once when scrolled into view: station 1 pops, its text rises,
+     the line runs on to station 2, and so on (0.4 s per stop). Horizontal line on
+     wide screens draws left→right, vertical on phones top→bottom. */
+  .how.is-waiting > li::before {
+    transform: scale(0);
+  }
+  .how.is-waiting > li::after,
+  .how.is-waiting :global(.route__title),
+  .how.is-waiting :global(.route__text) {
+    opacity: 0;
+  }
+  .how.is-in > li::after {
+    animation: how-pop 0.5s var(--ease-out) backwards;
+    animation-delay: var(--d);
+  }
+  .how.is-in :global(.route__title),
+  .how.is-in :global(.route__text) {
+    animation: how-rise 0.6s var(--ease-out) backwards;
+    animation-delay: calc(var(--d) + 0.08s);
+  }
+  .how.is-in :global(.route__text) {
+    animation-delay: calc(var(--d) + 0.16s);
+  }
+  .how.is-in > li::before {
+    transform-origin: top;
+    animation: how-draw-v 0.45s var(--ease-out) backwards;
+    animation-delay: calc(var(--d) + 0.2s);
+  }
+  .how > li {
+    --d: 0.1s;
+  }
+  .how > li:nth-child(2) {
+    --d: 0.55s;
+  }
+  .how > li:nth-child(3) {
+    --d: 1s;
+  }
+  .how > li:nth-child(4) {
+    --d: 1.45s;
+  }
+  @media (min-width: 56rem) {
+    .how.is-in > li::before {
+      transform-origin: left;
+      animation-name: how-draw-h;
+    }
+  }
+  @keyframes how-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+  @keyframes how-rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  @keyframes how-draw-v {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes how-draw-h {
+    from {
+      transform: scaleX(0);
+    }
   }
   .how :global(.route__title) {
     color: var(--plum-800);
@@ -315,65 +366,4 @@ const reasons = [
     }
   }
 
-  .areas {
-    display: grid;
-    gap: var(--s-5);
-  }
-  .areas h2 {
-    font-size: var(--step-3);
-    max-width: 22ch;
-  }
-  .areas a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35em;
-    font-weight: 600;
-  }
-  @media (min-width: 56rem) {
-    .areas {
-      grid-template-columns: 0.8fr 1.2fr;
-      gap: var(--s-8);
-    }
-  }
-
-  .contact {
-    display: grid;
-    gap: var(--s-7);
-  }
-  .contact h2 {
-    font-size: var(--step-4);
-  }
-  .contact .lede {
-    margin-top: var(--s-4);
-  }
-  .contact__list {
-    display: grid;
-    gap: var(--s-3);
-    margin-top: var(--s-6);
-  }
-  .contact__list div {
-    display: grid;
-    grid-template-columns: 5rem 1fr;
-    gap: var(--s-4);
-    padding-bottom: var(--s-3);
-    border-bottom: 1px solid var(--rule);
-  }
-  .contact__list dt {
-    font-weight: 600;
-    color: var(--ink-2);
-  }
-  .contact__list dd a {
-    font-weight: 600;
-  }
-  .contact__form {
-    margin-top: var(--s-5);
-    padding-left: 2.5rem;
-  }
-  @media (min-width: 56rem) {
-    .contact {
-      grid-template-columns: 1fr 1fr;
-      gap: var(--s-8);
-      align-items: center;
-    }
-  }
 </style>

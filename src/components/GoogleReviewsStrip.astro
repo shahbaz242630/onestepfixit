@@ -1,0 +1,267 @@
+---
+// Real Google reviews, ALL of them (owner 2026-12-20: "all reviews, good or bad, full transparency"),
+// verbatim from src/data/google-reviews.json. Visible text only: no Review/AggregateRating schema
+// (Google self-serving review policy). Replaces the Elfsight widget (designer's free plan, 200 views/month).
+//
+// Without JS (and for crawlers / reduced motion) each row is a plain horizontally scrollable list,
+// every review once. With JS the rows become a slow marquee (row 1 → left, row 2 → right) that
+// pauses on hover, on keyboard focus and with the Pause button (WCAG 2.2.2).
+import Icon from './Icon.astro';
+import { googleReviewsHref } from '../lib/site';
+import { reviewAverage as average, reviewCount as total, reviews, reviewUrl, type GoogleReview } from '../lib/reviews';
+
+// average + count are calculated from the list, so adding a review updates the summary by itself
+const rows: GoogleReview[][] = [reviews.filter((_, i) => i % 2 === 0), reviews.filter((_, i) => i % 2 === 1)];
+const stars = (n: number) => `${n} out of 5 stars`;
+---
+
+<div class="gr" data-gr>
+  <div class="gr__summary">
+    <p class="gr__score">
+      <span class="gr__avg">{average.toFixed(1)}</span>
+      <span class="gr__stars" aria-hidden="true">
+        {[1, 2, 3, 4, 5].map(() => <Icon name="star" size={20} />)}
+      </span>
+      <span>from {total} Google reviews</span>
+    </p>
+    <div class="gr__actions">
+      <button type="button" class="gr__toggle" data-gr-toggle hidden aria-pressed="false">Pause reviews</button>
+      <a class="gr__all" href={googleReviewsHref} target="_blank" rel="noopener"
+        >See all reviews on Google <Icon name="arrow" size={18} /></a
+      >
+    </div>
+  </div>
+
+  {
+    rows.map((row, r) => (
+      <div class:list={['gr__row', r === 1 && 'gr__row--rev']} data-gr-row>
+        <ul class="gr__track" data-gr-track>
+          {row.map((rv) => (
+            <li class="gr__card">
+              <p class="gr__rating">
+                <span class="visually-hidden">Rated {stars(rv.rating)}</span>
+                {[1, 2, 3, 4, 5].map((i) => (
+                  <Icon name="star" size={16} class={i <= rv.rating ? 'is-on' : 'is-off'} />
+                ))}
+              </p>
+              {rv.text ? (
+                <blockquote class="gr__text">
+                  <p>{rv.text}</p>
+                </blockquote>
+              ) : (
+                <p class="gr__text gr__text--none">Rated {rv.rating} stars, no written comment.</p>
+              )}
+              <p class="gr__foot">
+                <span class="gr__name">{rv.name}</span>
+                <a href={reviewUrl(rv.id)} target="_blank" rel="noopener" class="gr__link">
+                  Read on Google<span class="visually-hidden">: review by {rv.name}</span>
+                </a>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-gr]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (root && !still) {
+    const PX_PER_SEC = 30; // slow, readable drift
+    for (const row of root.querySelectorAll<HTMLElement>('[data-gr-row]')) {
+      const track = row.querySelector<HTMLElement>('[data-gr-track]');
+      if (!track) continue;
+      // second copy for a seamless loop; hidden from screen readers and tab order
+      for (const li of [...track.children]) {
+        const copy = li.cloneNode(true) as HTMLElement;
+        copy.setAttribute('aria-hidden', 'true');
+        copy.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
+        track.append(copy);
+      }
+      // a keyboard user tabbing to an off-screen card scrolls the clipped row; undo that afterwards
+      row.addEventListener('focusout', () => {
+        row.scrollLeft = 0;
+      });
+      const loop = track.scrollWidth / 2;
+      track.style.setProperty('--gr-dur', `${Math.round(loop / PX_PER_SEC)}s`);
+      row.classList.add('is-moving');
+    }
+    const btn = root.querySelector<HTMLButtonElement>('[data-gr-toggle]');
+    if (btn) {
+      btn.hidden = false;
+      btn.addEventListener('click', () => {
+        const paused = root.classList.toggle('is-paused');
+        btn.setAttribute('aria-pressed', String(paused));
+        btn.textContent = paused ? 'Play reviews' : 'Pause reviews';
+      });
+    }
+  }
+</script>
+
+<style>
+  .gr__summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3) var(--s-5);
+    margin-bottom: var(--s-5);
+  }
+  .gr__score {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .gr__avg {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--plum-800);
+  }
+  .gr__stars {
+    display: inline-flex;
+    color: var(--line);
+  }
+  .gr__stars :global(svg),
+  .gr__rating :global(svg.is-on) {
+    fill: currentColor;
+  }
+  .gr__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-4);
+  }
+  .gr__all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-weight: 600;
+  }
+  .gr__toggle {
+    font: inherit;
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--plum-800);
+    background: transparent;
+    border: 1.5px solid var(--plum-200);
+    border-radius: var(--radius-pill);
+    padding: 0.35rem 0.9rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+    transition: border-color 0.2s var(--ease-out);
+  }
+  .gr__toggle:hover {
+    border-color: var(--plum-800);
+  }
+
+  /* rows: scrollable lists by default (no JS / reduced motion) */
+  .gr__row {
+    position: relative;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-block: 0.25rem;
+  }
+  .gr__row + .gr__row {
+    margin-top: var(--s-4);
+  }
+  .gr__track {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: var(--s-4);
+    width: max-content;
+  }
+  .gr__card {
+    position: relative; /* keeps visually-hidden labels inside the card (else they widen the page and shift fixed bars) */
+    scroll-snap-align: start;
+    width: min(20rem, 80vw);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+    padding: var(--s-4) var(--s-5);
+    background: var(--plum-50);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+  }
+  .gr__rating {
+    display: flex;
+    gap: 2px;
+    color: var(--line);
+  }
+  .gr__rating :global(svg.is-off) {
+    color: var(--plum-200);
+  }
+  .gr__text {
+    margin: 0;
+    flex: 1;
+    color: var(--ink);
+    font-size: var(--step--1);
+    line-height: 1.55;
+    white-space: pre-line;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 7;
+    line-clamp: 7;
+    overflow: hidden;
+  }
+  .gr__text p {
+    margin: 0;
+  }
+  /* long reviews: on hover/focus (row is paused) the full text scrolls inside the card, same height */
+  .gr__card:hover .gr__text,
+  .gr__card:focus-within .gr__text {
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: none;
+    max-height: calc(7 * 1.55em);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .gr__text--none {
+    color: var(--ink-2);
+    font-style: italic;
+  }
+  .gr__foot {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s-3);
+    font-size: var(--step--1);
+  }
+  .gr__name {
+    font-weight: 700;
+    color: var(--plum-800);
+  }
+  .gr__link {
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  /* marquee (JS on, motion allowed): constant linear drift, pauses on hover / focus / button */
+  .gr__row.is-moving {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  }
+  .gr__row.is-moving .gr__track {
+    animation: gr-drift var(--gr-dur, 120s) linear infinite;
+  }
+  .gr__row--rev.is-moving .gr__track {
+    animation-direction: reverse;
+  }
+  .gr__row.is-moving:hover .gr__track,
+  .gr__row.is-moving:focus-within .gr__track,
+  .gr.is-paused .gr__track {
+    animation-play-state: paused;
+  }
+  @keyframes gr-drift {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>

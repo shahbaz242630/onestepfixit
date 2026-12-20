@@ -8,7 +8,7 @@ import { pages, problems, scripts, stripScriptsAndStyles, tags } from './helpers
 
 // Pages that carry the wider Elfsight policy (see .htaccess). Inline styles are
 // still not allowed in OUR markup there; only Elfsight's own runtime styles are.
-const ELFSIGHT_PAGES = new Set(['/', '/reviews']);
+const ELFSIGHT_PAGES = new Set(['/reviews']); // homepage uses our own reviews strip since 2026-12-20
 const ELFSIGHT_SCRIPT = 'https://static.elfsight.com/platform/platform.js';
 
 test('no inline <script> (except JSON-LD), no inline <style>, no style="" or on*="" attributes', () => {

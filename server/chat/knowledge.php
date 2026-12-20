@@ -44,14 +44,66 @@ Company
 - Name: One Step Fix It ("Make it right in just one step")
 - Area served: Dubai, United Arab Emirates
 - Phone: +971 50 369 9774 (tel:+971503699774); WhatsApp: https://wa.me/971503699774; email: admin@onestepfixit.com
-- Office hours: 08:00 to 17:30, every day
+- Office hours: 07:00 to 19:00, every day (Friday: closed 12:00 to 15:30)
 - Normal appointments can be booked between 08:00 and 17:30, up to 60 days ahead.
 - Emergency call-outs: 05:00 to 23:00, response time 1-3 hours within Dubai.
 - Currency AED. VAT 5% is added to every price.
 - Payment for bookable services: by card online at booking (secure Stripe checkout).
 - Pages: home /, about /about-us, contact /contact-us, reviews /reviews, blog /blogs.
+- Legal name One Step Fix It Technical Services LLC; Dubai trade licence no. 1301900 (Department of Economy and Tourism, Dubai).
+
+How we work (company-wide answers, confirmed by the owner; same as the homepage FAQ)
+- How do payments work for renovations and other quoted projects? For renovations and other quoted projects, One Step Fix It asks for a 50% advance, then stage payments as each milestone is completed and approved by you, with the final 10% paid after a successful handover. Project payments are by bank transfer only, never cash, so every payment is traceable, and the terms are written in your quote before work starts. Small jobs booked online are paid by card at booking.
+- Is your quote fixed, or will the price go up? Your quote is fixed. After a free site survey, One Step Fix It sends a written quote for the agreed scope with no hidden costs. The price only changes if you decide to add or change work. VAT at 5% applies and is shown in the quote.
+- Do you handle building NOCs and permits? Yes. One Step Fix It manages building and developer NOCs and permits for you through approval consultants we work with. The consultant’s fee goes into your quote at cost plus VAT, and government fees at cost, with no margin added. We introduce you to the consultant from day one and manage the whole process at no extra charge.
+- How long will my renovation take, and how will I know it’s on track? The timeline depends on the scope, so One Step Fix It gives you an estimated timeline after the site survey. A dedicated team stays on your project from start to finish rather than moving between jobs. We meet you on site every week to show progress and agree next steps, so any concern is dealt with straight away.
+- Do you give a warranty? Yes. One Step Fix It gives a 6-month warranty after handover, written into the terms of your quote. If anything in our work goes wrong or a snag appears in that time, we fix it free of charge. Before handover we also walk through the finished job with you.
+- Can I stay at home during the renovation? Yes, it’s your choice. Some days are noisy and dusty, which can be hard with young children or pets, so some clients stay elsewhere during the heaviest work. One Step Fix It cordons off the work area, and only our team goes in during working hours.
+- Are you licensed? Yes. One Step Fix It Technical Services LLC holds Dubai trade licence no. 1301900, issued by the Department of Economy and Tourism. Its licensed activities include plumbing, tiling, false ceilings and partitions, kitchens, carpentry and wood flooring, electromechanical work and air-conditioning.
+- Who will I deal with during the project? You deal directly with the owner, Shahbaz, a native English speaker who explains what we are doing and why, talks through ideas with you, and handles any concern personally. Combined with the weekly site meetings, you always know where your project stands.
 
 Services (in website order)
+
+## Full Home Renovations
+- Booking link: /home-renovations/checkout/1
+- Details page: /home-renovations/details
+- How it is priced: free survey, then a fixed written quote. No online price.
+About: We plan and carry out full and partial home renovations in Dubai, from a single room upgrade to renovating an entire apartment or villa.
+A renovation goes more smoothly when one team handles it from start to finish. We begin with a survey to understand your space, your ideas and your budget, then plan the work and carry it out room by room, from structural changes to interior finishes.
+You can renovate the whole home or focus on the areas that matter most, such as the kitchen, bathrooms, living room or bedrooms. We also handle related work like tiling, built-in wardrobes, TV units, garden upgrades and water features, so you do not need to coordinate several contractors.
+What\'s included:
+- Living room and lounge upgrades: Updating sitting areas and lounges, from minor improvements to a complete makeover.
+- Kitchen upgrades: New countertops, custom cabinets, backsplashes and appliance fitting to improve how your kitchen looks and works.
+- Bedroom and room upgrades: Refreshing outdated rooms and improving layouts, whether for a bedroom, an entertainment area or a home office.
+- Bathroom upgrades: Bathroom renovations from modern minimalist to more classic styles, designed around how you use the space.
+- Tiles and marble: Tile and marble installation on floors, walls and countertops as part of the renovation.
+- Wardrobes and TV cabinets: Built-in or freestanding wardrobes with customised storage, and wall-mounted or freestanding TV units.
+- Garden upgrades and water features: Turning outdoor areas into usable spaces, including landscaping and indoor or outdoor water features such as ponds and fountains.
+Signs you may need this:
+- Your home feels dated or no longer suits how you live
+- The kitchen or bathrooms are worn and need more than small repairs
+- You have bought or are moving into a property and want to update it first
+- You want to change layouts or improve storage across the home
+How it works:
+- Request a survey: Call, WhatsApp or request a quote online and tell us which rooms you want to renovate and what you have in mind.
+- Free survey, plan and fixed quote: We visit for free to assess the space and discuss your ideas and budget, then send a fixed written quote for the agreed scope before any work starts. No hidden costs: the price only changes if you change the scope. VAT at 5% applies.
+- Works, with weekly site meetings: Our team carries out the agreed work, and we meet you on site every week to show progress and agree next steps. If something concerns you, we sort it out then, not at the end of the project.
+- Final walk-through: We go through the finished home with you, deal with any snags and settle payment.
+FAQs:
+- Q: Can you renovate just one room instead of the whole home?
+  A: Yes. We handle everything from a single kitchen, bathroom or room upgrade to a full renovation of an apartment or villa.
+- Q: How does the renovation process start?
+  A: It starts with a free survey. We visit, look at the space, discuss your ideas and budget, and then send a fixed written quote for the agreed scope.
+- Q: Will the price go up during the renovation?
+  A: No hidden costs. The written quote is fixed for the agreed scope; the price only changes if you decide to add or change work.
+- Q: How will I know how the renovation is going?
+  A: We hold a meeting with you on site every week while the work is under way. We show you what has been done, agree the next steps and deal with any concern straight away, so problems are fixed during the project instead of being found at handover.
+- Q: Do I need approval from my building or community?
+  A: Yes, most apartment buildings and many communities need an NOC before renovation works start, and many limit working hours. One Step Fix It arranges the NOC and any permits for you through approval consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added. We introduce you to the consultant from day one.
+- Q: Can I stay in my home during the renovation?
+  A: Yes, it’s your choice. Some days are noisy and dusty, which can be hard with young children or pets, so some clients stay elsewhere during the heaviest work. We cordon off the work area, and only our team goes in during working hours.
+- Q: Do you handle wardrobes, TV units and gardens as part of a renovation?
+  A: Yes. Built-in wardrobes, TV cabinets, tiles and marble, garden upgrades and water features can all be included, so one team covers the whole project.
 
 ## Home Painting
 - Booking link: /home-painting/checkout/1
@@ -99,7 +151,7 @@ FAQs:
 - Q: Can you help me choose colours?
   A: Yes. Tell us how you use each room and the look you want, and we will suggest colours and finishes before work starts. The final choice is always yours.
 - Q: Do I need permission from my building before painting?
-  A: Many buildings and communities require tenants or owners to notify building management or get approval before contractors start, and some set fixed working hours. We recommend checking with your building management before the date is booked.
+  A: Many buildings and communities require tenants or owners to notify building management or get approval before contractors start, and some set fixed working hours. Tell us your building when you book and One Step Fix It can arrange the approval for you.
 - Q: Do you remove wallpaper as well as install it?
   A: Yes. We can hang new wallpaper, or take old wallpaper down and paint the wall underneath instead.
 - Q: How is the price worked out?
@@ -266,7 +318,7 @@ FAQs:
 - Q: Can you move the sink or add sockets?
   A: Plumbing and electrical upgrades are part of our kitchen service, so water points, sockets and lighting can be moved or added where the layout allows.
 - Q: Do I need building approval for a kitchen renovation?
-  A: Many apartment buildings and communities require approval from building management before renovation work starts, and set working hours. Please check with your building management early.
+  A: Usually yes: many apartment buildings and communities need approval from building management before renovation work starts, and set working hours. One Step Fix It arranges the approval for you through approval consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added.
 
 ## Roof Waterproofing
 - Booking link: /roof-waterproofing/checkout/1
@@ -381,7 +433,7 @@ FAQs:
 - Q: Do you tile bathrooms and showers?
   A: Yes. We install floor and wall tiles in bathrooms and shower areas. We will discuss the condition of the existing surfaces and any waterproofing needs during the site visit.
 - Q: Do I need building permission for tiling in my apartment?
-  A: Many buildings and communities in Dubai require approval from building management before works start, and some limit working hours. Check with your building management; we can tell you what information about the work they are likely to need.
+  A: Often yes: many buildings and communities in Dubai require approval from building management before works start, and some limit working hours. One Step Fix It arranges the approval for you through approval consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added.
 
 ## Wooden Flooring
 - Booking link: /wooden-flooring/checkout/1
@@ -454,43 +506,6 @@ FAQs:
 - Q: How do I get a quote for my garden?
   A: Request a quote online, call or WhatsApp us with the size of the area and what you would like. We arrange a consultation and send a written quote, with VAT at 5% applied.
 
-## Full Home Renovations
-- Booking link: /home-renovations/checkout/1
-- Details page: /home-renovations/details
-- How it is priced: free survey, then a fixed written quote. No online price.
-About: We plan and carry out full and partial home renovations in Dubai, from a single room upgrade to renovating an entire apartment or villa.
-A renovation goes more smoothly when one team handles it from start to finish. We begin with a survey to understand your space, your ideas and your budget, then plan the work and carry it out room by room, from structural changes to interior finishes.
-You can renovate the whole home or focus on the areas that matter most, such as the kitchen, bathrooms, living room or bedrooms. We also handle related work like tiling, built-in wardrobes, TV units, garden upgrades and water features, so you do not need to coordinate several contractors.
-What\'s included:
-- Living room and lounge upgrades: Updating sitting areas and lounges, from minor improvements to a complete makeover.
-- Kitchen upgrades: New countertops, custom cabinets, backsplashes and appliance fitting to improve how your kitchen looks and works.
-- Bedroom and room upgrades: Refreshing outdated rooms and improving layouts, whether for a bedroom, an entertainment area or a home office.
-- Bathroom upgrades: Bathroom renovations from modern minimalist to more classic styles, designed around how you use the space.
-- Tiles and marble: Tile and marble installation on floors, walls and countertops as part of the renovation.
-- Wardrobes and TV cabinets: Built-in or freestanding wardrobes with customised storage, and wall-mounted or freestanding TV units.
-- Garden upgrades and water features: Turning outdoor areas into usable spaces, including landscaping and indoor or outdoor water features such as ponds and fountains.
-Signs you may need this:
-- Your home feels dated or no longer suits how you live
-- The kitchen or bathrooms are worn and need more than small repairs
-- You have bought or are moving into a property and want to update it first
-- You want to change layouts or improve storage across the home
-How it works:
-- Request a survey: Call, WhatsApp or request a quote online and tell us which rooms you want to renovate and what you have in mind.
-- Survey, plan and quote: We visit to assess the space, discuss your ideas and budget, and send a written quote with the agreed scope. VAT at 5% applies.
-- Renovation works: Our team carries out the agreed work and keeps you updated as each stage is completed.
-- Final walk-through: We go through the finished home with you, deal with any snags and settle payment.
-FAQs:
-- Q: Can you renovate just one room instead of the whole home?
-  A: Yes. We handle everything from a single kitchen, bathroom or room upgrade to a full renovation of an apartment or villa.
-- Q: How does the renovation process start?
-  A: It starts with a survey. We visit, look at the space, discuss your ideas and budget, and then send a written quote for the agreed scope.
-- Q: Do I need approval from my building or community?
-  A: Most apartment buildings and many communities require approval before renovation works and may limit working hours. Check with your building or community management; we can tell you what details about the work they are likely to ask for.
-- Q: Can I stay in my home during the renovation?
-  A: It depends on the size of the job. For a single room it is often possible; for a full renovation, especially kitchens and bathrooms, it may be easier to stay elsewhere. We discuss this when planning the work.
-- Q: Do you handle wardrobes, TV units and gardens as part of a renovation?
-  A: Yes. Built-in wardrobes, TV cabinets, tiles and marble, garden upgrades and water features can all be included, so one team covers the whole project.
-
 ## Electric Water Heater
 - Booking link: /electric-water-heater/checkout/1
 - Details page: /electric-water-heater/details
@@ -561,7 +576,7 @@ FAQs:
 - Q: Do you handle emergency repairs for businesses?
   A: Yes, emergency repair services are part of our corporate offering. Contact us by phone or WhatsApp and describe the issue.
 - Q: Do you need building management approval for office works?
-  A: Most commercial buildings in Dubai require approval from building or facilities management before fit-out or renovation work. We can tell you what details about the work they are likely to need.
+  A: Most commercial buildings in Dubai require approval from building or facilities management before fit-out or renovation work. One Step Fix It arranges the approvals for you through approval consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added.
 - Q: How do we get a corporate quote?
   A: Request a quote online, call or WhatsApp us with details of your premises and the work needed. We arrange a site visit and send a written quote, with VAT at 5% applied.
 

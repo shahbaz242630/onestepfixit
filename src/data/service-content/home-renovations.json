@@ -25,8 +25,8 @@
   ],
   "process": [
     { "title": "Request a survey", "text": "Call, WhatsApp or request a quote online and tell us which rooms you want to renovate and what you have in mind." },
-    { "title": "Survey, plan and quote", "text": "We visit to assess the space, discuss your ideas and budget, and send a written quote with the agreed scope. VAT at 5% applies." },
-    { "title": "Renovation works", "text": "Our team carries out the agreed work and keeps you updated as each stage is completed." },
+    { "title": "Free survey, plan and fixed quote", "text": "We visit for free to assess the space and discuss your ideas and budget, then send a fixed written quote for the agreed scope before any work starts. No hidden costs: the price only changes if you change the scope. VAT at 5% applies." },
+    { "title": "Works, with weekly site meetings", "text": "Our team carries out the agreed work, and we meet you on site every week to show progress and agree next steps. If something concerns you, we sort it out then, not at the end of the project." },
     { "title": "Final walk-through", "text": "We go through the finished home with you, deal with any snags and settle payment." }
   ],
   "dubai": {
@@ -38,9 +38,11 @@
   },
   "faq": [
     { "q": "Can you renovate just one room instead of the whole home?", "a": "Yes. We handle everything from a single kitchen, bathroom or room upgrade to a full renovation of an apartment or villa." },
-    { "q": "How does the renovation process start?", "a": "It starts with a survey. We visit, look at the space, discuss your ideas and budget, and then send a written quote for the agreed scope." },
-    { "q": "Do I need approval from my building or community?", "a": "Most apartment buildings and many communities require approval before renovation works and may limit working hours. Check with your building or community management; we can tell you what details about the work they are likely to ask for." },
-    { "q": "Can I stay in my home during the renovation?", "a": "It depends on the size of the job. For a single room it is often possible; for a full renovation, especially kitchens and bathrooms, it may be easier to stay elsewhere. We discuss this when planning the work." },
+    { "q": "How does the renovation process start?", "a": "It starts with a free survey. We visit, look at the space, discuss your ideas and budget, and then send a fixed written quote for the agreed scope." },
+    { "q": "Will the price go up during the renovation?", "a": "No hidden costs. The written quote is fixed for the agreed scope; the price only changes if you decide to add or change work." },
+    { "q": "How will I know how the renovation is going?", "a": "We hold a meeting with you on site every week while the work is under way. We show you what has been done, agree the next steps and deal with any concern straight away, so problems are fixed during the project instead of being found at handover." },
+    { "q": "Do I need approval from my building or community?", "a": "Yes, most apartment buildings and many communities need an NOC before renovation works start, and many limit working hours. One Step Fix It arranges the NOC and any permits for you through approval consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added. We introduce you to the consultant from day one." },
+    { "q": "Can I stay in my home during the renovation?", "a": "Yes, it’s your choice. Some days are noisy and dusty, which can be hard with young children or pets, so some clients stay elsewhere during the heaviest work. We cordon off the work area, and only our team goes in during working hours." },
     { "q": "Do you handle wardrobes, TV units and gardens as part of a renovation?", "a": "Yes. Built-in wardrobes, TV cabinets, tiles and marble, garden upgrades and water features can all be included, so one team covers the whole project." }
   ],
   "related": ["kitchen-works", "tiles-and-marbles", "home-painting"],
@@ -51,7 +53,6 @@
   },
   "todoOwner": [
     "TODO(owner): Add typical project durations for common renovations if you want them shown.",
-    "TODO(owner): Add any workmanship warranty on renovation works.",
     "TODO(owner): Confirm whether we handle building/community approval paperwork on the customer's behalf (copy currently says customer checks)."
   ]
 }

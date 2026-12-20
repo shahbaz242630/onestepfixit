@@ -226,7 +226,8 @@ async function securityChecks() {
   check(/script-src 'self';/.test(strictCsp) && !/unsafe-inline|elfsight/.test(strictCsp),
     `normal page CSP must be strict (no unsafe-inline, no Elfsight): ${strictCsp}`);
   const homeCsp = home.headers['content-security-policy'] || '';
-  check(homeCsp.includes('https://static.elfsight.com '), `homepage CSP must allow the Elfsight widget: ${homeCsp}`);
+  // homepage shows reviews from our own data (2026-12-20): it gets the strict CSP like every other page
+  check(/script-src 'self';/.test(homeCsp) && !/unsafe-inline|elfsight/.test(homeCsp), `homepage CSP must be strict: ${homeCsp}`);
   check((home.headers['content-security-policy'] || '').split(',').length === 1, 'homepage has more than one CSP header');
   if (!target.live || existsSync(pathToDistFile('/reviews', DIST))) {
     const reviews = await request(`${ORIGIN}/reviews`);
