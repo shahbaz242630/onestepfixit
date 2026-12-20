@@ -401,7 +401,7 @@ FAQs:
 - Q: How do you check the roof is watertight?
   A: With a water test. Once the waterproofing has dried, One Step Fix It holds water on the roof for at least 3 to 4 hours, then checks it with you. The water is only released once you’re satisfied, so you see for yourself that the roof holds water before the job is signed off.
 - Q: What’s included in the fixed-price roof package?
-  A: The package covers roof waterproofing and pipe insulation for a clear villa roof up to 425 m², for AED 12,700 plus 5% VAT, booked and paid online. Clear means no stones or existing membrane on top. If your roof is bigger, has either of those or is an apartment roof, One Step Fix It visits for a free survey and sends a fixed written quote instead.
+  A: The package covers waterproofing the roof and insulating the AC pipes that run across it, for a clear villa roof up to 425 m², for AED 12,700 plus 5% VAT, booked and paid online. Clear means no stones or existing membrane on top. If your roof is bigger, has either of those or is an apartment roof, One Step Fix It visits for a free survey and sends a fixed written quote instead.
 - Q: I rent my villa. Should my landlord pay for roof waterproofing?
   A: Usually, yes. Under Dubai’s tenancy law the landlord is responsible for maintenance and repairs unless your tenancy contract says otherwise, and roof leaks normally fall under that. Report the leak to your landlord in writing with photos. One Step Fix It can survey the roof and send the quote to whoever is paying, owner or tenant.
 - Q: When is the best time to waterproof, and how do I keep the roof in good shape?
