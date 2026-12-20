@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileCtaBar from '../components/MobileCtaBar.astro';
+import ChatWidget from '../components/chat/ChatWidget.astro';
 import { organizationSchema, websiteSchema } from '../lib/schema';
 import { absUrl, checkoutPath, serviceBySlug, serviceWaText, site, SITE_URL } from '../lib/site';
 
@@ -82,6 +83,7 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
     </main>
     <Footer waText={waText} />
     <MobileCtaBar bookHref={bookHref} bookLabel={bookLabel} waText={waText} />
+    <ChatWidget />
   </body>
 </html>
 
