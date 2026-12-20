@@ -9,7 +9,7 @@ import Faq from '../../components/Faq.astro';
 import Icon from '../../components/Icon.astro';
 import PriceTable from '../../components/PriceTable.astro';
 import ServiceLineMap from '../../components/ServiceLineMap.astro';
-import { breadcrumbSchema, businessSchema, serviceSchema } from '../../lib/schema';
+import { breadcrumbSchema, businessSchema, faqSchema, serviceSchema } from '../../lib/schema';
 import { minPriceFils } from '../../lib/price-table';
 import {
   checkoutPath,
@@ -77,6 +77,7 @@ const schema = [
     offer: minFils === null ? undefined : { minFils, url: checkoutPath(service.slug) },
   }),
   breadcrumbSchema(crumbs),
+  faqSchema(c.faq),
 ];
 const waText = serviceWaText(service.name, service.mode);
 ---
@@ -165,7 +166,7 @@ const waText = serviceWaText(service.name, service.mode);
 
       <section class="block" aria-labelledby="faq-h">
         <h2 id="faq-h">{service.name}: common questions</h2>
-        <Faq items={c.faq} />
+        <Faq items={c.faq} collapsible open={2} />
       </section>
     </article>
 

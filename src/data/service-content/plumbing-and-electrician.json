@@ -76,24 +76,36 @@
   },
   "faq": [
     {
-      "q": "Can I book a plumber and an electrician in the same visit?",
-      "a": "Yes. Tell us about both jobs when you book and we will arrange the right technicians for the visit."
+      "q": "How much does a plumber or electrician cost?",
+      "a": "The first hour is AED 150 plus 5% VAT, for a plumber or an electrician, paid online when you book. If the job needs more time or parts, the One Step Fix It technician explains what’s needed and agrees the cost with you before doing it, and you pay the extra on site against a receipt. Nothing is added without your agreement."
+    },
+    {
+      "q": "Are parts included in the price?",
+      "a": "No, the first-hour price covers the technician’s time. If a repair needs parts, such as a new tap, valve, breaker or light fitting, the One Step Fix It technician tells you what’s needed and what it costs before fitting it. You only pay for parts you agree to, on site against a receipt."
     },
     {
       "q": "My circuit breaker keeps tripping. What should I do?",
-      "a": "Switch off and unplug the appliance you suspect, and don't keep resetting a breaker that trips straight away. Then call or WhatsApp us so an electrician can find the cause, which may be a faulty appliance, an overloaded circuit or damaged wiring."
+      "a": "Switch off and unplug the appliance you suspect, then try the breaker once. Don’t keep resetting a breaker that trips straight away. A breaker that trips is protecting you from a fault, often a faulty appliance, an overloaded circuit, damp in a water heater or damaged wiring. Call or WhatsApp One Step Fix It so an electrician can find and fix the cause."
+    },
+    {
+      "q": "Should I call DEWA, my building or a private technician?",
+      "a": "It depends where the fault is. DEWA looks after the supply up to your meter, so call DEWA on 991 if the whole area has no power or water. If only your home is affected, check your distribution board first. Faults inside your home are the customer’s responsibility (the owner’s or the tenant’s, depending on the lease), and One Step Fix It can fix them. In apartments, problems in shared areas go to building management."
+    },
+    {
+      "q": "How can I tell if I have a hidden water leak?",
+      "a": "Try DEWA’s meter test: turn off every tap and water appliance, then watch your water meter. If it still moves, water is escaping somewhere. Other signs are damp stains on walls or ceilings, a musty smell or a bill that jumps for no reason. Leak detection is part of One Step Fix It’s plumbing service: we trace the source, explain it and repair it once you agree."
+    },
+    {
+      "q": "I’m renting. Do I pay for repairs, or does my landlord?",
+      "a": "Check your tenancy contract. Dubai’s tenancy law makes the landlord responsible for maintenance unless the contract says otherwise, and many contracts make tenants pay for small repairs up to a set amount. Report bigger problems to your landlord in writing. For a quick fix you’re paying for yourself, you can book One Step Fix It online."
+    },
+    {
+      "q": "Can I book a plumber and an electrician in the same visit?",
+      "a": "Yes. Call or WhatsApp One Step Fix It about both jobs and we’ll send the right technicians for the visit, so you don’t have to arrange two appointments. Each trade is charged the same way: the first hour, then any extra time or parts agreed with you first."
     },
     {
       "q": "Do you repair water heaters?",
-      "a": "Yes. We install new water heaters and repair existing ones that have stopped heating, are leaking or are tripping the power. We also have a dedicated electric water heater service."
-    },
-    {
-      "q": "Can you find a hidden leak?",
-      "a": "Leak detection is part of our plumbing service. We trace where the water is coming from, explain what we find and repair it once you agree."
-    },
-    {
-      "q": "How much will the repair cost?",
-      "a": "You pay for the first hour online when you book. If the job needs more time or parts, the technician explains and agrees the cost with you before doing it, and you pay the extra on site against a receipt. VAT at 5% applies."
+      "a": "Yes. One Step Fix It installs new water heaters and repairs ones that have stopped heating, are leaking or keep tripping the power. A heater that trips the power should be switched off until it’s checked. We also have a dedicated electric water heater service."
     }
   ],
   "related": ["electric-water-heater", "ac-cleaning", "annual-maintenance-contract"],

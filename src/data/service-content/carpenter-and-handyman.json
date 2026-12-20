@@ -76,24 +76,36 @@
   },
   "faq": [
     {
+      "q": "How is the price worked out?",
+      "a": "You book and pay for the first hour online: AED 150 plus 5% VAT. Bigger pieces like wardrobes and cabinets depend on size, materials and finish, so One Step Fix It agrees the full price with you before work starts. Any extra time or materials are agreed first and paid on site against a receipt."
+    },
+    {
+      "q": "Which material is best for wardrobes and cabinets in Dubai’s humidity?",
+      "a": "It depends on where the piece goes. Standard MDF can swell at the edges if it gets damp, so near sinks, washing machines and bathrooms a moisture-resistant board or plywood with sealed edges holds up better. Moisture-resistant boards resist damp but aren’t waterproof. One Step Fix It talks you through the material options for each piece before we agree the price."
+    },
+    {
+      "q": "Can you build a cabinet around my washing machine?",
+      "a": "Yes. One Step Fix It builds washing machine and utility cabinets to fit your appliance and space. Because these cabinets sit close to water and heat, we talk through moisture-resistant materials for them, so the cabinet lasts."
+    },
+    {
+      "q": "I’m renting. Can I have shelves, a TV unit or built-in wardrobes fitted?",
+      "a": "Yes, with your landlord’s permission. Under Dubai’s tenancy law a tenant needs the landlord’s consent before making changes to the property, and that includes drilling for shelves or fixing built-ins. Get the agreement in writing, so holes don’t become a deposit dispute when you move out. Freestanding furniture needs no permission. One Step Fix It can build either kind."
+    },
+    {
+      "q": "Do I need approval for a pergola or deck at my villa?",
+      "a": "Usually, yes. Master developers such as Emaar and Nakheel require their approval, an NOC, before alterations like pergolas, and many communities have design rules for size and look. One Step Fix It builds decks and installs pergolas, and can arrange the approval with your community before work starts."
+    },
+    {
+      "q": "Wood or composite: which decking lasts better in the UAE sun?",
+      "a": "Both can work. Natural timber looks warm but cracks and fades in strong sun unless it’s oiled regularly. Composite boards need less upkeep, but they get hot in direct sun, especially darker colours, so a lighter shade is better for areas you walk on barefoot. One Step Fix It helps you choose based on where the deck goes and how much shade it gets."
+    },
+    {
       "q": "Can you build a wardrobe to fit an unusual space?",
-      "a": "Yes. Our wardrobes and cabinets are made to measure, so they can be built to fit alcoves, sloping ceilings or awkward corners."
+      "a": "Yes. One Step Fix It makes wardrobes and cabinets to measure, so they can be built to fit alcoves, sloping ceilings or awkward corners, and we confirm the sizes with you before anything is made."
     },
     {
       "q": "Do you work from my own design?",
-      "a": "Yes. If you have a sketch, photo or drawing, we will work from it. If not, we can help you decide on sizes, layout and finish."
-    },
-    {
-      "q": "Do you do outdoor woodwork like pergolas and decks?",
-      "a": "Yes. We build decks, install pergolas and repair exterior timber cladding."
-    },
-    {
-      "q": "Can you make a cabinet around my washing machine?",
-      "a": "Yes. We build washing machine and utility cabinets to fit your specific appliance and space."
-    },
-    {
-      "q": "How is the price decided?",
-      "a": "You book and pay for the first hour online. Bigger pieces depend on size, materials and finish: we agree the full price with you before work starts, and extra time and materials are paid on site against a receipt. VAT at 5% applies."
+      "a": "Yes. If you have a sketch, photo or drawing, One Step Fix It will work from it. If not, we can help you decide on sizes, layout and finish, and we confirm everything with you before anything is made."
     }
   ],
   "related": ["kitchen-works", "wooden-flooring", "home-renovations"],

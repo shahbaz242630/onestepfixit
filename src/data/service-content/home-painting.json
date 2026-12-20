@@ -68,24 +68,36 @@
   },
   "faq": [
     {
-      "q": "Do you paint both apartments and villas?",
-      "a": "Yes. We paint apartments and villas in Dubai, including interior walls, ceilings and villa exteriors."
+      "q": "What does the fixed apartment price include?",
+      "a": "The fixed price covers labour and paint for the walls of your apartment. It depends on the number of bedrooms and whether all walls are one colour or several: a 1-bedroom apartment is AED 850 in one colour or AED 1,150 in different colours, and ceilings are AED 150 extra. VAT at 5% is added. One Step Fix It shows the full price before you pay online. Villas and exteriors get a free survey and a fixed written quote."
+    },
+    {
+      "q": "I’m moving out. Do I have to repaint, and can you match the original colour?",
+      "a": "It depends on your tenancy contract. Dubai’s tenancy law says you hand the home back in the condition you received it, apart from ordinary wear and tear, and many contracts add a repainting clause. Check yours, and agree with your landlord what’s needed before you move out. One Step Fix It can repaint to the original colour, and apartments can be booked online at the fixed price."
+    },
+    {
+      "q": "Do I need permission from my building or landlord before painting?",
+      "a": "Usually you need to tell building management, and tenants need the landlord’s agreement. Dubai Municipality doesn’t require a permit for repainting, but many buildings ask for notice or a contractor access permit and set working hours. If you rent, get your landlord’s written OK before changing colours. Tell One Step Fix It your building when you book and we’ll plan the date around its rules."
+    },
+    {
+      "q": "Can I change the outside colour of my villa?",
+      "a": "Only within your community’s rules. Most master developers and community managements require approval before exterior painting and often expect the existing approved colour, and shared walls may need your neighbour’s agreement. One Step Fix It can arrange the approval, then use exterior paint made for strong sun. Villa exteriors get a free survey and a fixed written quote."
+    },
+    {
+      "q": "Will new paint fix damp patches, peeling or cracks?",
+      "a": "Not on its own. Peeling and bubbling paint usually come from moisture in the wall, so new paint will fail again unless the cause is fixed first, such as a leaking pipe, an AC drain or water coming in from outside. Send One Step Fix It photos first: our plumbers can fix leaks, and our roof waterproofing team handles water coming in from the roof, before the wall is repainted."
+    },
+    {
+      "q": "Will the paint smell, and is it safe with children and pets at home?",
+      "a": "Fresh paint has some smell, which fades as it dries. Low-VOC paints, which Dubai Municipality certifies under its green-building rules, give off less of the chemicals behind most of that smell. Keep windows open or fans running where you can, and keep children and pets out of freshly painted rooms until they’re dry. One Step Fix It paints room by room, so you can still use the rest of your home."
     },
     {
       "q": "Can you help me choose colours?",
-      "a": "Yes. Tell us how you use each room and the look you want, and we will suggest colours and finishes before work starts. The final choice is always yours."
+      "a": "Yes. Tell One Step Fix It how you use each room and the look you want, and we’ll suggest colours and finishes before work starts, including paint types for exterior walls that take the most sun. The final choice is always yours."
     },
     {
-      "q": "Do I need permission from my building before painting?",
-      "a": "Many buildings and communities require tenants or owners to notify building management or get approval before contractors start, and some set fixed working hours. Tell us your building when you book and One Step Fix It can arrange the approval for you."
-    },
-    {
-      "q": "Do you remove wallpaper as well as install it?",
-      "a": "Yes. We can hang new wallpaper, or take old wallpaper down and paint the wall underneath instead."
-    },
-    {
-      "q": "How is the price worked out?",
-      "a": "Apartment prices are fixed and listed on this page: they depend on the number of bedrooms and whether the walls are one colour or several, and you pay online when you book. Villas and exterior work get a free survey and a fixed written quote. VAT at 5% applies."
+      "q": "Do you remove wallpaper as well as hang it?",
+      "a": "Yes. One Step Fix It hangs new wallpaper, with the wall prepared so the paper sits flat, and takes old wallpaper down and paints the wall underneath if you’d rather have a painted finish."
     }
   ],
   "related": ["home-renovations", "carpenter-and-handyman", "roof-waterproofing"],
