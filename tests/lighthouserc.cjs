@@ -18,8 +18,19 @@ module.exports = {
   ci: {
     collect: {
       staticDistDir: './dist',
-      // Auto-discovers pages from dist/; cap it so CI stays fast as pages grow.
-      maxAutodiscoverUrls: 8,
+      // Fixed list of the pages that matter most (2026-12-20: autodiscovery picked the first
+      // 8 files alphabetically — mostly blog posts — and missed a homepage CLS regression).
+      // Paths are resolved against LHCI's static server for dist/.
+      url: [
+        '/index.html',
+        '/home-renovations/details.html',
+        '/plumbing-and-electrician/details.html',
+        '/emergency/checkout/1.html',
+        '/about-us.html',
+        '/contact-us.html',
+        '/areas.html',
+        '/what-to-expect-during-a-full-home-renovation-in-dubai-a-step-by-step-experience-guide.html',
+      ],
       // The error page is noindex on purpose (SEO category would always fail).
       autodiscoverUrlBlocklist: ['/404.html'],
       numberOfRuns: 3,

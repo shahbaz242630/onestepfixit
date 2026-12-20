@@ -2,52 +2,39 @@
  * One Step Fix It — design system
  * World: city wayfinding. Deep plum fields (the brand), white platforms,
  * one amber "line" with round stations that carries every route:
- * contact -> visit -> fixed. Signage grotesk type (Barlow / Barlow Semi Condensed).
+ * contact -> visit -> fixed. Engineered grotesk type (IBM Plex Sans, owner pick 2026-12-20).
  */
 
-/* ---------- fonts (self-hosted, latin subset, OFL) ---------- */
+/* ---------- fonts (self-hosted, latin subset, OFL; IBM Plex Sans from @fontsource 5.3.1) ---------- */
 @font-face {
-  font-family: 'Barlow';
-  src: url('/fonts/barlow-latin-400-normal.woff2') format('woff2');
+  font-family: 'IBM Plex Sans';
+  src: url('/fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: optional; /* preloaded in BaseLayout; never swaps late, so no layout shift */
 }
 @font-face {
-  font-family: 'Barlow';
-  src: url('/fonts/barlow-latin-600-normal.woff2') format('woff2');
+  font-family: 'IBM Plex Sans';
+  src: url('/fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: optional; /* preloaded in BaseLayout; never swaps late, so no layout shift */
 }
 @font-face {
-  font-family: 'Barlow Semi Condensed';
-  src: url('/fonts/barlow-semi-condensed-latin-600-normal.woff2') format('woff2');
-  font-weight: 600;
-  font-style: normal;
-  font-display: optional; /* preloaded in BaseLayout; never swaps late, so no layout shift */
-}
-@font-face {
-  font-family: 'Barlow Semi Condensed';
-  src: url('/fonts/barlow-semi-condensed-latin-700-normal.woff2') format('woff2');
+  font-family: 'IBM Plex Sans';
+  src: url('/fonts/ibm-plex-sans-latin-700-normal.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: optional; /* preloaded in BaseLayout; never swaps late, so no layout shift */
 }
-/* metric-adjusted fallbacks keep layout shift low while fonts load */
+/* metric-adjusted fallback (measured vs Arial: avg width 0.4817 vs 0.4778, asc 1.025, desc 0.275) */
 @font-face {
-  font-family: 'Barlow Fallback';
+  font-family: 'Plex Fallback';
   src: local('Arial');
-  size-adjust: 93%;
-  ascent-override: 106%;
-  descent-override: 21%;
-}
-@font-face {
-  font-family: 'Barlow SC Fallback';
-  src: local('Arial Narrow'), local('Arial');
-  size-adjust: 88%;
-  ascent-override: 112%;
-  descent-override: 22%;
+  size-adjust: 101%;
+  ascent-override: 101.5%;
+  descent-override: 27.2%;
+  line-gap-override: 0%;
 }
 
 /* ---------- tokens ---------- */
@@ -78,8 +65,8 @@
   --ok: #1d7a4a;
   --error: #b3261e;
 
-  --font-body: 'Barlow', 'Barlow Fallback', system-ui, sans-serif;
-  --font-display: 'Barlow Semi Condensed', 'Barlow SC Fallback', 'Arial Narrow', sans-serif;
+  --font-body: 'IBM Plex Sans', 'Plex Fallback', system-ui, sans-serif;
+  --font-display: 'IBM Plex Sans', 'Plex Fallback', system-ui, sans-serif;
 
   --step--1: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
   --step-0: clamp(1.0625rem, 1.03rem + 0.15vw, 1.125rem);

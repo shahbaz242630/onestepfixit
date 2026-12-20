@@ -108,6 +108,7 @@ test('contact form posts to /api/contact.php with honeypot + required fields', (
 test('reviews widget only on home + reviews pages', () => {
   for (const [path, file] of pages) {
     const has = read(file).includes('static.elfsight.com/platform/platform.js');
-    assert.equal(has, path === '/' || path === '/reviews', `${path}: elfsight script`);
+    // homepage uses our own GoogleReviewsStrip (2026-12-20); only /reviews still embeds Elfsight
+    assert.equal(has, path === '/reviews', `${path}: elfsight script`);
   }
 });

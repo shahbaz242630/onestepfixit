@@ -1,0 +1,47 @@
+---
+// Closing call to action: a heading, one line and ONE button (owner 2026-12-20: no repeated
+// contact blocks; call/WhatsApp already live in the hero, header and the phone bar).
+import Icon from './Icon.astro';
+
+interface Props {
+  heading: string;
+  text: string;
+  href: string;
+  label: string;
+  id?: string;
+}
+const { heading, text, href, label, id = 'cta-end-h' } = Astro.props;
+---
+
+<section class="cta-end" aria-labelledby={id}>
+  <div class="wrap cta-end__inner">
+    <h2 id={id}>{heading}</h2>
+    <p class="lede">{text}</p>
+    <a class="btn btn--line cta-end__btn" href={href}>{label} <Icon name="arrow" size={20} /></a>
+  </div>
+</section>
+
+<style>
+  .cta-end {
+    padding-block: clamp(2.5rem, 2rem + 2.5vw, 4rem);
+    border-top: 1px solid var(--rule);
+  }
+  .cta-end__inner {
+    display: grid;
+    justify-items: center;
+    gap: var(--s-3);
+    text-align: center;
+  }
+  .cta-end h2 {
+    font-size: var(--step-3);
+  }
+  .cta-end .lede {
+    max-width: 46ch;
+  }
+  .cta-end__btn {
+    margin-top: var(--s-3);
+    min-height: 3.5rem;
+    padding-inline: 2rem;
+    font-size: var(--step-1);
+  }
+</style>

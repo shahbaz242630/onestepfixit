@@ -1,0 +1,330 @@
+{
+  "_note": "Every review from the Google Business Profile, copied verbatim (no edits, none left out), read 2026-12-20. Shown as visible text only; never put these in schema (SEO_GEO_HANDOFF §1.6, §5.5). Add a new review with: node scripts/add-review.mjs \"Name\" 5 \"Exact text\" (newest goes first). Average and count are calculated from this list.",
+  "asOf": "2026-12-20",
+  "reviews": [
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xwd1dISlpkSGxLY0ZsclFqQlVSRGx4VFc4NGEyYxAB",
+      "name": "Ben Rayner",
+      "rating": 5,
+      "text": "We couldn’t be happier with the work carried out by One Step Fixit on our home. From start to finish, they were absolutely fantastic to work with.\n\nCommunication was excellent throughout, and they were incredibly patient and accommodating while we made decisions and changed our minds along the way! They completely transformed our space, including knocking down a bathroom to open up the living room, building a new wall across the kitchen, and painting the whole house. The quality of the work was flawless.\n\nWhat really stood out, though, was how much they genuinely cared about getting everything right. They went above and beyond at every stage, were always happy to help with the little niggles and extra handyman jobs that inevitably come with renovating a house, and even came back afterwards to make sure we were completely happy with everything.\n\nThere were so many thoughtful personal touches throughout the process, and nothing ever felt like too much trouble. They were professional, reliable, friendly and clearly take a huge amount of pride in their work.\n\nWe would wholeheartedly recommend One Step Fixit to anyone looking for renovation work. They made what could have been a stressful process feel incredibly easy, and we absolutely love the finished result. Thank you so much!\n\n(A special mention to Shabaz too, who helped keep the whole process light hearted and remove the stressful feeling throughout!)"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25SSFpHZ3pVblo1VTNGTlZVSTFRM2RrTTAxMVVWRRAB",
+      "name": "Elena Antoniou",
+      "rating": 5,
+      "text": "It was a pleasure working with One\nStep fix it on one of my projects. Very honest and reliable and super cooperative.\nThey made my job as an interior designer easy and stress free. The quality of the work was to a very high standard.\nVery Highly recommended.\nLook forward to more projects in the future."
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSUNMOGNiR29nRRAB",
+      "name": "Alina",
+      "rating": 5,
+      "text": "Tried the company for both my home and salon repairs. They are quick, good quality materials, the price is unbeatable, and the staff cleaned up after they finished their work which is something not many construction teams do. I would recommended them to anyone looking for good quality work in great price. We worked on fixing the balconies after the rains, and some paint touch ups and plumbing repairs around the salon. They are trustable to leave my shop open to and hand me back the keys once they were done."
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnTUN3dTlqNHhBRRAB",
+      "name": "saad rana",
+      "rating": 5,
+      "text": "\"We, as a corporate client, are extremely pleased with the services provided by One Step Fix It. The team demonstrated a high level of professionalism, expertly managing all approvals and paperwork. Their guidance on optimal design, combined with sustainable, long-term solutions, significantly contributed to cost-effectiveness. Additionally, their efficiency ensured a swift project completion. Overall, we are very satisfied and highly recommend their services.\""
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2s4eGExbGpiM3BMWlhGNE5sZHpRVVJ2TFVNNE9IYxAB",
+      "name": "Marc Veelenturf",
+      "rating": 5,
+      "text": "Absolutely delighted with the work done on the loft apartment in the Marina. The quality was outstanding, the attention to detail was superb, and they came in right on budget with no hidden surprises. The team were professional, tidy, and a pleasure to have around. Highly recommend — will definitely use them again!"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25CSGNtTlJhSEp6T0RJemNuaHdOMFp2VUZGV2JXYxAB",
+      "name": "John A.",
+      "rating": 5,
+      "text": "We renovated our new apartment with One Step Fix It.\nAmazing service, beautiful result.\nThank you Shabaz!"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21wUlozcEdabDlxYkhGa1Myc3hXbmQ1VWtKQ2VrRRAB",
+      "name": "Rob Curry",
+      "rating": 5,
+      "text": "I had an amazing experience with One Step Fix It.  Nothing was too much for them.  They were flexible, friendly, did work of very high quality and made sure they got the job done, even when things veered from the original plan.\n\nI had a full kitchen and bathroom fitout and apartment renovation, new lights, plumbing, AC, Painting.  The team took care of anything we needed, and I'm so happy with the result.\n\nI'd recommend them wholeheartedly.\n\nThank you to Shabaz, Naim, Usman and the team."
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT214S05qSjZSemxrVWpWcGRqbG9jbVJ0VW5KVU9VRRAB",
+      "name": "Magnum Ghandour",
+      "rating": 5,
+      "text": "Did my roof water insulation, great attention to detail and communication. Great staff and service."
+    },
+    {
+      "id": "ChZDSUhNMG9nS0VJQ0FnSUNMeVpqeUhREAE",
+      "name": "Kasia Waker",
+      "rating": 5,
+      "text": "\"I received excellent service.  They were punctual with no delays, did a fantastic job with the tile installation, and maintained good communication throughout the process. It is a company that can provide you all from outdoor (garden ) to the good quality indoor construction.They keep attention to  details, putting all tapes and foils to protect furniture. I'm very satisfied with their work and glad I chose this company.\"I recommend"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pCT2FUZHJWamhrY0RsdmQxRTVVWHAyTlRaWFRHYxAB",
+      "name": "Bilal Shirazi",
+      "rating": 5,
+      "text": "I have had work done on my properties by One Step multiple times. They have done a whole range of services for me when my tenant moved out from the villa. This included painting, plumbing, electrical, ac and general maintenance. Apart from this they have also done emergency urgent calls at my request. Every time round I have found them to be extremely professional and helpful. The work was always done to my requirements and satisfaction. Best part is the response time which is excellent. I am for sure going to keep them on board for all future work and highly recommend them."
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnTUR3cUpUMWd3RRAB",
+      "name": "Ayman Rayess",
+      "rating": 5,
+      "text": "Highly recommend One Step Fix It Technical Services! They handled full house painting, complex electrical work, and minor AC repairs with impressive speed and professionalism. The quality was top-notch, the customer service was outstanding, and their pricing was incredibly fair. If you’re looking for reliable, affordable, and expert home maintenance in Dubai, this is the team to call!"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25sa1ZtNVpWM3BVV25Ga1NreElNbkk1WlY5amRuYxAB",
+      "name": "Teppeli Family",
+      "rating": 5,
+      "text": "We’d totally recommend One Step Fix It! After hearing so many contractor horror stories in Dubai, working with One Step Fix It was such a relief. The whole process was smooth and stress free from start to finish. We had weekly site meetings, so everyone stayed on the same page, and any changes we made along the way were no problem at all. It was great to work with a team that actually cares about doing a good job and making sure you’re happy with the result. Can’t thank them enough!"
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSURYeEpYMGxnRRAB",
+      "name": "Frankie Bee",
+      "rating": 5,
+      "text": "Fantastic team, Very professional, fast and accommodating. I had a previous contractor who left work unfinished and Shahbaz and his team were fast to sort out all the issues while also being very understanding about my fear of paying before the work was finished. They made me feel very calm, at ease and reassured that everything was being doing correctly. The counter top they installed looks fantastic and although the snags/small work was done to a great quality. I highly highly recommend them!  Also if you have pets they are very careful around the dogs and make sure there is nothing that could get in harms way. Thanks for doing such a brilliant job on my apartment!!!!"
+    },
+    {
+      "id": "ChZDSUhNMG9nS0VJQ0FnSURuaFB1bFNREAE",
+      "name": "Hashem Bin Yahya",
+      "rating": 5,
+      "text": "Used One Step Fix It to do waterproofing on my villa and they did an outstanding job. They were extremely professional and efficient, and loved the fact that they even cleaned up when they were done. Have worked with many companies for jobs on my villa and they are definitely better than any I have come across."
+    },
+    {
+      "id": "ChZDSUhNMG9nS0VJQ0FnSURMcHBqZWN3EAE",
+      "name": "S S",
+      "rating": 5,
+      "text": "I have used One Step Fix it Technical Services for multiple jobs, be it polishing of my landing and stairs, leaks/ pipe fixtures, water heater issues, door locks etc and now fixing my washroom. These guys know their stuff, are polite and communicate through out the job and deliver as committed. Happy with their services and definitely recommend them to anyone looking to build/fix or repair anything in their house."
+    },
+    {
+      "id": "ChZDSUhNMG9nS0VJQ0FnTURBeGNHNEJ3EAE",
+      "name": "Sammy Colas",
+      "rating": 5,
+      "text": "We renovated our villa with one step fix it recently. They assisted us in creating a walk in wardrobe, the entire re-tiling of our downstairs area as well as breaking down an existing storage room to create more area in our living. From start to completion, they have been excellent to work with. They were able to make our ideas come to life as well as assist us with suggestions in areas with which we were unclear about. We are very happy with the work that has been done and they are also very competitively priced. Thank you!"
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSURfbUlxUnhRRRAB",
+      "name": "Sadaqat Said",
+      "rating": 5,
+      "text": "One Step Fix recently completed waterproofing work at my villa. Their team performed the job professionally, demonstrating both quality workmanship with responsibility. They have a reliable and skilled technical team capable of handling various maintenance tasks."
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSUNmMllxV2pRRRAB",
+      "name": "Geeta Mathur",
+      "rating": 5,
+      "text": "We would highly recommend One Step Fix It for any home renovation needs. Their team is professional, reliable, and truly skilled. We had a unique requirement, and they handled it with creativity and expertise! Wishing them the best!"
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSUQzNElUMzNnRRAB",
+      "name": "Janice Farrell",
+      "rating": 5,
+      "text": "We were recommended One Step Fix It for roof sealing , and they’ve done a super job. Clean & efficent , they also removed and treated mould on or ceilings from water damage due to leaks. Will see how it holds up in the rain but very happy with the service. Would use again & recommend to others."
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSUNya0puTXRRRRAB",
+      "name": "Таня Теряева",
+      "rating": 5,
+      "text": "Amazing work 😍 the repaired and painted really big hole in the ceiling. No it looks like there wasn’t hole at all. I put 11 out of 10 to the work !!!"
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSUNMbmFYcDB3RRAB",
+      "name": "Honest Lady",
+      "rating": 5,
+      "text": "I have no words to praise this business as enough as it’s worth it, based on my personal experience. From the ease of communication and punctuality to professionalism and the knowledge, everything we superb.\nI did wall painting with them and the worker also fixed any uneven surfaces. The job was done with awesome attention to detail and not a single stain remained on the floor.\nThe head of business I was in touch with was as superb, easy to communicate with, very friendly yet professional, and the price was also highly competitive.\nI do recommend this business heartily.\nThank you guys!"
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSUQzNEpMQ3dnRRAB",
+      "name": "Amir Boulmona",
+      "rating": 5,
+      "text": "Excellent flooring job done by these guys! Neat, efficient, super well priced vs the market. Highly recommended maintenance company.  Also, Shahbaz from their management team is particularly responsive and supportive any time of the day !"
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnTUNROXBfVTVBRRAB",
+      "name": "Tamás Susztár",
+      "rating": 5,
+      "text": "I have assigned One Step Fix It for the renovation of my app. 15 years old 1 BR apartment. I was really happy with the work done, the timelines and the overall price for the turnkey renovation project. I appreciated especially the full replacement and renovation of the Bathroom, which helped me to increase the value of my property significantly and lease it with a premium compared to the avearge unit on market!"
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSURMai1fNzZRRRAB",
+      "name": "Huzyfa Saeed",
+      "rating": 5,
+      "text": "During the recent rains, I had water clogged in my Villa's roof in Meydan, One Step Fix It responded immediately to the issues, even through they were overwhelmed with many request during the storm, but they professionally understood the issue and properly schedule the visit and immediately addressed the issue, drained the water and implemented a permanent fix.\nShahbaz was extremely professional and communicative.\nThey are now my go-to firm for any maintenance work."
+    },
+    {
+      "id": "ChZDSUhNMG9nS0VJQ0FnSURMM195NWZBEAE",
+      "name": "Beth Garner",
+      "rating": 5,
+      "text": "Patient, honest, trustworthy, these guys have fixed every problem I have thrown their way (and there has been a lot of things throw their way). Irrespective of day or night they are ALWAYS on hand. As a big property company we have a LOT of maintenance needs and we have used these guys every time (which in our line of work we need someone reliable). They truly go over an above and can’t recommend enough! From work to person maintenance issues they do it all for us. They don’t over hash a problem, they’re direct and have always been honest about the price (which is always very reasonable). A pleasure to work with!"
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSUNMNVlETW5nRRAB",
+      "name": "Neil Ramchandran",
+      "rating": 5,
+      "text": "shahbaz really saved our bacon during the floods, he is not your average contractor but someone who truly cares. if you hire him you wont have sleepless nights. delivers on his promises. highly recommended."
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSUNMeVlTcmpRRRAB",
+      "name": "Maryam",
+      "rating": 5,
+      "text": "The name \"One Step Fix it \"truly fix all your problems.  I had AC cleaning and services done by them along with other minor maintenance Work, Great job done by the team. Highly recommended !"
+    },
+    {
+      "id": "ChZDSUhNMG9nS0VJQ0FnSURydHRlTVRBEAE",
+      "name": "Farzana Kadwani",
+      "rating": 4,
+      "text": "Honestly I haven't met anyone so professionally honest in this field. Mr Shahbaz is very attentive and discusses to details. He totally respects customers opinion and will enlighten you with his owns. I will definitely recommend him."
+    },
+    {
+      "id": "ChZDSUhNMG9nS0VJQ0FnSURuMXRmU0d3EAE",
+      "name": "Mostafa Hassan",
+      "rating": 5,
+      "text": "We Used one Step fix it for painting our house ground floor they did a very good job in very fast pace and  shahbaz was carefully listening to our comments and didn't finish the job until he got our confirmation that we are satisfied"
+    },
+    {
+      "id": "ChZDSUhNMG9nS0VJQ0FnSURMejVtNUFnEAE",
+      "name": "SHAUN NOWELL",
+      "rating": 4,
+      "text": "Waterproofed the roof with the required 2 coats of sealant, assisted with damaged electrical board due to heavy floods overall did a-great job, highly recommend."
+    },
+    {
+      "id": "ChZDSUhNMG9nS0VJQ0FnSUNMOGNyaWNREAE",
+      "name": "Monsef Seffar",
+      "rating": 5,
+      "text": "Very positive experience with OneStep, they sorted out an A/C issue that others could not fix. Professional, well equipped team and very responsive (very important these days!)."
+    },
+    {
+      "id": "ChZDSUhNMG9nS0VJQ0FnSUNMLVpYTUVnEAE",
+      "name": "Anna Sheridan",
+      "rating": 5,
+      "text": "Had tiling done after damaging from the rain, work was completed fast and efficiently. Work looks great, no issues at all with service would highly recommend to others!"
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSUNMdVpQN25BRRAB",
+      "name": "Afzal Khan",
+      "rating": 5,
+      "text": "They have a good team with knowledge and ideas on electrical, plumbing and renovation. They easily find out the root cause and give a permanent solution .. visits for small issues are complementary."
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSUNyeVk2OHZ3RRAB",
+      "name": "Youssef Fraiwat",
+      "rating": 5,
+      "text": "These guys know what they’re doing. I had them over to break tiles, cement, water proof and re-tile. All done perfectly and I’m very satisfied"
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSUNyMU5heHpnRRAB",
+      "name": "Christos Tzivinikos",
+      "rating": 5,
+      "text": "Superb service from “One step fix it “\nShabaz and his team was great !\nCan’t recommend them enough .\nPrompt , efficient and affordable service when we needed it"
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSURMcjlxQ2pRRRAB",
+      "name": "Sangeeta Suri",
+      "rating": 5,
+      "text": "Shahbaz and his team are really professional and find solutions easily and effectively.  Very happy with their quick response time and great work."
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnTUNRMXQtMTBnRRAB",
+      "name": "Anna Tw",
+      "rating": 5,
+      "text": "Always coming on time, working really fast. The best renovation company I worked with! 😊 High recommend"
+    },
+    {
+      "id": "ChZDSUhNMG9nS0VJQ0FnSUQzejZlMUp3EAE",
+      "name": "Dominique Westbrook",
+      "rating": 5,
+      "text": "Very knowledgeable guys, very trustworthy. Cleaned my water tank and I will definitely use them again 👍🏼"
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSUNMOGNMUWhRRRAB",
+      "name": "srikanth chinta",
+      "rating": 5,
+      "text": "Exceptional service quality, very timely delivery and amazing staff. Highly recommend their services we have been using them constantly since 6 months and no issues at all."
+    },
+    {
+      "id": "ChZDSUhNMG9nS0VJQ0FnSURMNklTMU1REAE",
+      "name": "Jay Godhwani",
+      "rating": 5,
+      "text": "Superb service! Professional team! Arrives on time! Does the job perfectly! Friendly staff! Great team! Very professional! Definitely recommend!"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xseGEwZDVOSE5sY2psSmQwRnlMVXhhUTFKVFdWRRAB",
+      "name": "Vicky Mckenna",
+      "rating": 5,
+      "text": "Air con cleaning and new filters excellent service"
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSURYaGJiRjZBRRAB",
+      "name": "Imad Abdullah",
+      "rating": 5,
+      "text": "Professional AC service, delivered on tim with qualty by knowledgable team. Thanks"
+    },
+    {
+      "id": "ChZDSUhNMG9nS0VJQ0FnSUNyZ282TVd3EAE",
+      "name": "Alex Espinosa",
+      "rating": 5,
+      "text": "Very quick response from the owner and team to the requested service, great end results."
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT213Mk5VWjFielZvYjFCSlpraFdjWFZtU1hKcmNGRRAB",
+      "name": "Shahnawaz Kalim",
+      "rating": 4,
+      "text": "Professional and accomodating service providers."
+    },
+    {
+      "id": "ChZDSUhNMG9nS0VJQ0FnTUR3emZMSEtBEAE",
+      "name": "Anuradha Deshmukh",
+      "rating": 5,
+      "text": "Very nice survice, recommend for ac cleaning"
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSUNyODdXam9nRRAB",
+      "name": "alia binaqeel",
+      "rating": 5,
+      "text": "Experienced and professional staff with very very good service"
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSUQzNzR1bTdnRRAB",
+      "name": "Khalid Sherwani",
+      "rating": 5,
+      "text": "Good service! Timely & quick"
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSUM3MHBQMXdBRRAB",
+      "name": "REHAN ARIF",
+      "rating": 5,
+      "text": "Excellent service by the team 👏"
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSURMeC1xMW1nRRAB",
+      "name": "Kriti Bindra",
+      "rating": 5,
+      "text": "Amazing professional team ."
+    },
+    {
+      "id": "ChZDSUhNMG9nS0VJQ0FnTUR3d0xuWElnEAE",
+      "name": "Omer Mohamed",
+      "rating": 5,
+      "text": ""
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSUMzck1pN3FBRRAB",
+      "name": "Farah A",
+      "rating": 5,
+      "text": ""
+    },
+    {
+      "id": "ChZDSUhNMG9nS0VJQ0FnSURMeDZERGNnEAE",
+      "name": "Archie's Maintenance",
+      "rating": 5,
+      "text": ""
+    },
+    {
+      "id": "ChZDSUhNMG9nS0VJQ0FnSUNMaWFyN0R3EAE",
+      "name": "Fadi Salamoun",
+      "rating": 5,
+      "text": ""
+    },
+    {
+      "id": "ChZDSUhNMG9nS0VJQ0FnSUNMaWRpN09nEAE",
+      "name": "Nouf Abdullah",
+      "rating": 5,
+      "text": ""
+    }
+  ]
+}

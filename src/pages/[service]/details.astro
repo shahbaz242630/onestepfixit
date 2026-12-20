@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ContactRoute from '../../components/ContactRoute.astro';
+import CtaEnd from '../../components/CtaEnd.astro';
 import Faq from '../../components/Faq.astro';
 import Icon from '../../components/Icon.astro';
 import PriceTable from '../../components/PriceTable.astro';
@@ -184,15 +185,13 @@ const waText = serviceWaText(service.name, service.mode);
     </aside>
   </div>
 
-  <section class="band on-plum" aria-labelledby="band-h">
-    <div class="wrap band__grid">
-      <div>
-        <h2 id="band-h">{isQuote ? `Planning ${service.name}?` : `Need ${service.name}?`}</h2>
-        <p class="lede">Send us a photo on WhatsApp or call, or go straight to {isQuote ? 'the quote form' : 'online booking'}.</p>
-      </div>
-      <ContactRoute bookHref={checkoutPath(service.slug)} bookLabel={ctaLabel} bookNote={ctaNote} waText={waText} />
-    </div>
-  </section>
+  <CtaEnd
+    id="band-h"
+    heading={isQuote ? `Planning ${service.name}?` : `Need ${service.name}?`}
+    text={isQuote ? 'Free site survey, then a fixed written quote with no hidden costs.' : 'Choose a time online in a few steps, or call or WhatsApp us.'}
+    href={checkoutPath(service.slug)}
+    label={ctaLabel}
+  />
 
   {
     related.length > 0 && (
@@ -391,30 +390,6 @@ const waText = serviceWaText(service.name, service.mode);
   .side__small {
     font-size: var(--step--1);
     color: var(--ink-2);
-  }
-
-  .band {
-    position: relative;
-    overflow: hidden;
-    padding-block: var(--section);
-    border-top: var(--line-w) solid var(--line);
-  }
-  .band__grid {
-    display: grid;
-    gap: var(--s-6);
-    align-items: center;
-  }
-  .band h2 {
-    font-size: var(--step-4);
-  }
-  .band .lede {
-    margin-top: var(--s-4);
-  }
-  @media (min-width: 60rem) {
-    .band__grid {
-      grid-template-columns: 1.3fr 1fr;
-      gap: var(--s-8);
-    }
   }
 
   .rel-h {

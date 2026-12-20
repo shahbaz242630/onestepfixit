@@ -1,6 +1,6 @@
 # One Step Fix It
 
-> One Step Fix It is a home maintenance, repair and renovation company serving Dubai, United Arab Emirates only. Customers book a service or request a quote online, by phone or on WhatsApp.
+> One Step Fix It is a home renovation company serving Dubai, United Arab Emirates only: kitchens, bathrooms, flooring, tiling, painting and full apartment and villa renovations, starting with a free survey and a fixed written quote with no hidden costs. It also does home maintenance and repairs (AC, plumbing, electrical, carpentry). Customers request a quote or book a service online, by phone or on WhatsApp.
 
 - Website: https://onestepfixit.ae/
 - Service area: Dubai, UAE (no other emirates or countries)
@@ -8,10 +8,25 @@
 - WhatsApp: https://wa.me/971503699774
 - Email: admin@onestepfixit.com
 - Prices are in AED; 5% UAE VAT applies.
-- Hours: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday, 08:00-17:30
+- Legal name: One Step Fix It Technical Services LLC; Dubai trade licence no. 1301900 (Department of Economy and Tourism, Dubai)
+- Hours: Every day 07:00-19:00; Friday closed 12:00-15:30
+- Emergency call-out: 05:00-23:00 every day, AED 250 + 5% VAT, book at https://onestepfixit.ae/emergency/checkout/1
+- Google reviews: 4.9 average from 54 reviews (https://www.google.com/maps?cid=16294293386767175276)
+
+## How we work (renovations and quoted projects)
+
+- How do payments work for renovations and other quoted projects? For renovations and other quoted projects, One Step Fix It asks for a 50% advance, then stage payments as each milestone is completed and approved by you, with the final 10% paid after a successful handover. Project payments are by bank transfer only, never cash, so every payment is traceable, and the terms are written in your quote before work starts. Small jobs booked online are paid by card at booking.
+- Is your quote fixed, or will the price go up? Your quote is fixed. After a free site survey, One Step Fix It sends a written quote for the agreed scope with no hidden costs. The price only changes if you decide to add or change work. VAT at 5% applies and is shown in the quote.
+- Do you handle building NOCs and permits? Yes. One Step Fix It manages building and developer NOCs and permits for you through approval consultants we work with. The consultant’s fee goes into your quote at cost plus VAT, and government fees at cost, with no margin added. We introduce you to the consultant from day one and manage the whole process at no extra charge.
+- How long will my renovation take, and how will I know it’s on track? The timeline depends on the scope, so One Step Fix It gives you an estimated timeline after the site survey. A dedicated team stays on your project from start to finish rather than moving between jobs. We meet you on site every week to show progress and agree next steps, so any concern is dealt with straight away.
+- Do you give a warranty? Yes. One Step Fix It gives a 6-month warranty after handover, written into the terms of your quote. If anything in our work goes wrong or a snag appears in that time, we fix it free of charge. Before handover we also walk through the finished job with you.
+- Can I stay at home during the renovation? Yes, it’s your choice. Some days are noisy and dusty, which can be hard with young children or pets, so some clients stay elsewhere during the heaviest work. One Step Fix It cordons off the work area, and only our team goes in during working hours.
+- Are you licensed? Yes. One Step Fix It Technical Services LLC holds Dubai trade licence no. 1301900, issued by the Department of Economy and Tourism. Its licensed activities include plumbing, tiling, false ceilings and partitions, kitchens, carpentry and wood flooring, electromechanical work and air-conditioning.
+- Who will I deal with during the project? You deal directly with the owner, Shahbaz, a native English speaker who explains what we are doing and why, talks through ideas with you, and handles any concern personally. Combined with the weekly site meetings, you always know where your project stands.
 
 ## Services
 
+- [Full Home Renovations](https://onestepfixit.ae/home-renovations/details): request a quote
 - [Home Painting](https://onestepfixit.ae/home-painting/details): book online
 - [AC Cleaning](https://onestepfixit.ae/ac-cleaning/details): book online
 - [Plumbing & Electrician](https://onestepfixit.ae/plumbing-and-electrician/details): book online
@@ -22,7 +37,6 @@
 - [Tiles & Marbles](https://onestepfixit.ae/tiles-and-marbles/details): request a quote
 - [Wooden Flooring](https://onestepfixit.ae/wooden-flooring/details): request a quote
 - [Garden Works](https://onestepfixit.ae/garden-works/details): request a quote
-- [Full Home Renovations](https://onestepfixit.ae/home-renovations/details): request a quote
 - [Electric Water Heater](https://onestepfixit.ae/electric-water-heater/details): book online
 - [Corporate Clients](https://onestepfixit.ae/corporate-clients/details): request a quote
 - [Annual Maintenance Contract](https://onestepfixit.ae/annual-maintenance-contract/details): request a quote
@@ -33,4 +47,4 @@
 - [About us](https://onestepfixit.ae/about-us)
 - [Contact us](https://onestepfixit.ae/contact-us)
 - [Customer reviews](https://onestepfixit.ae/reviews)
-- [Blog: home maintenance guides for Dubai](https://onestepfixit.ae/blogs)
+- [Blog: renovation and home maintenance guides for Dubai](https://onestepfixit.ae/blogs)
