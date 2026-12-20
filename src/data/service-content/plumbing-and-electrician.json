@@ -6,7 +6,7 @@
   "lede": "We send plumbers and electricians to Dubai homes for repairs, installations and maintenance, from leaking pipes and blocked drains to wiring, lighting and circuit breakers.",
   "intro": [
     "Plumbing and electrical problems are rarely convenient. A dripping pipe, a drain that won't clear, a light that keeps flickering or a breaker that trips again and again all need fixing properly rather than patching.",
-    "You can book one visit for both trades. Our plumbers handle leaks, pipes, drains, water heaters and fixtures; our electricians handle wiring, breakers, lighting and electrical panels. Tell us what is happening and we will send the right person."
+    "You can book one visit for both trades. Our plumbers handle leaks, pipes, drains, water heaters and fixtures; our electricians handle wiring, sockets, breakers and lighting. Tell us what is happening and we will send the right person."
   ],
   "included": [
     {
@@ -34,8 +34,8 @@
       "text": "New wiring for added points or rewiring where existing cables are damaged or unsafe."
     },
     {
-      "title": "Circuit breakers and electrical panels",
-      "text": "Installing and repairing circuit breakers, and upgrading electrical panels."
+      "title": "Circuit breakers",
+      "text": "Replacing and repairing circuit breakers in your existing board."
     },
     {
       "title": "Lighting installation and repair",
@@ -81,7 +81,7 @@
     },
     {
       "q": "Are parts included in the price?",
-      "a": "No, the first-hour price covers the technician’s time. If a repair needs parts, such as a new tap, valve, breaker or light fitting, the One Step Fix It technician tells you what’s needed and what it costs before fitting it. You only pay for parts you agree to, on site against a receipt."
+      "a": "No, the first-hour price covers the technician’s time. The One Step Fix It technician brings the parts for everyday repairs like tap and sink leaks, tells you what’s needed and what it costs before fitting it, and you only pay for parts you agree to, on site against a receipt."
     },
     {
       "q": "My circuit breaker keeps tripping. What should I do?",
@@ -116,7 +116,6 @@
   },
   "todoOwner": [
     "TODO(owner): Is there a call-out or inspection fee? If so, state it.",
-    "TODO(owner): Do you supply parts (taps, pipes, breakers, lights) or does the customer buy them? Any warranty on repairs?",
     "TODO(owner): Do you use leak-detection equipment (e.g. thermal camera, moisture meter) that we can mention?"
   ]
 }

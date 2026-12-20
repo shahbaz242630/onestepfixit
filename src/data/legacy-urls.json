@@ -183,7 +183,8 @@
  {
   "path": "/expert-insulation-work-in-dubai-a-key-element-of-full-home-renovation",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/roof-waterproofing/details"
  },
  {
   "path": "/expert-plumbing-and-electrician-services-in-dubai-one-step-fix-it",
@@ -308,12 +309,14 @@
  {
   "path": "/insulation-work/checkout/1",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/roof-waterproofing/details"
  },
  {
   "path": "/insulation-work/details",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/roof-waterproofing/details"
  },
  {
   "path": "/kitchen-works/checkout/1",

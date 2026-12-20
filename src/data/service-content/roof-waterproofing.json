@@ -51,8 +51,8 @@
       "text": "The surface is prepared and the waterproofing system is applied as agreed."
     },
     {
-      "title": "Inspect it together",
-      "text": "We go over the finished roof with you before we leave. Package bookings are paid online when you book; surveyed roofs are paid as agreed in the written quote. VAT at 5% applies."
+      "title": "Water test, then inspect together",
+      "text": "Once the waterproofing has dried, we hold water on the roof for at least 3 to 4 hours and check it with you; the water is only released once you are satisfied. Package bookings are paid online when you book; surveyed roofs are paid as agreed in the written quote. VAT at 5% applies."
     }
   ],
   "dubai": {
@@ -84,6 +84,10 @@
       "a": "Not always. Whether the new waterproofing can go over the existing layer depends on its condition, and stones or an old membrane can hide damage underneath. That’s why roofs like these get a free survey first: One Step Fix It checks the roof, tells you what has to be removed and sends a fixed written quote for the agreed work."
     },
     {
+      "q": "How do you check the roof is watertight?",
+      "a": "With a water test. Once the waterproofing has dried, One Step Fix It holds water on the roof for at least 3 to 4 hours, then checks it with you. The water is only released once you’re satisfied, so you see for yourself that the roof holds water before the job is signed off."
+    },
+    {
       "q": "What’s included in the fixed-price roof package?",
       "a": "The package covers roof waterproofing and pipe insulation for a clear villa roof up to 425 m², for AED 12,700 plus 5% VAT, booked and paid online. Clear means no stones or existing membrane on top. If your roof is bigger, has either of those or is an apartment roof, One Step Fix It visits for a free survey and sends a fixed written quote instead."
     },
@@ -96,7 +100,7 @@
       "a": "The best time is before the rain, which in Dubai falls mostly in the cooler months. After the work, keep roof drains clear of dust and sand, and look around AC units, pipes and anything else fixed to the roof once a year and after big storms, because that’s where problems start. If you spot pooling water or damage, send One Step Fix It a photo."
     }
   ],
-  "related": ["insulation-work", "home-painting", "home-renovations"],
+  "related": ["home-renovations", "home-painting", "plumbing-and-electrician"],
   "imageAlt": "Roofer in a hard hat checking plans on a dark metal roof",
   "legacy": {
     "title": "Roof Waterproofing Dubai | One Step Fix It",
@@ -104,7 +108,6 @@
   },
   "todoOwner": [
     "TODO(owner): Warranty you give on each waterproofing method (membrane, EPDM, cementitious), if any.",
-    "TODO(owner): Do you do a water/flood test after applying waterproofing? If yes, we can add it to the process.",
     "TODO(owner): Do you also waterproof bathrooms, balconies or water tanks? The old page only covers roofs."
   ]
 }

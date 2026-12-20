@@ -57,7 +57,7 @@ Visit our [**website**](/) to learn more about our services, or reach out to us 
 
 With **One Step Fix It**, you can have peace of mind knowing that your roof – and your home – is in expert hands. For a comprehensive solution to all your home renovation and waterproofing needs, look no further than Dubai’s trusted professionals. [**Explore our full home renovation services today**](/home-renovations/checkout/1)!
 
-For more information about services we provide, kindly visit: [Home Painting](/home-painting/details), [A/C Servicing](/ac-cleaning/details), [Plumbing & Electrician](/plumbing-and-electrician/details), [Carpentry](/carpenter-and-handyman/details), [Kitchen Works](/kitchen-works/details), [Roof Waterproofing](/roof-waterproofing/details), [Insulation Work](/insulation-work/details), [Tiles & Marbles](/tiles-and-marbles/details), [Wooden Flooring](/wooden-flooring/details), [Garden Works](/garden-works/details), [Home Renovations](/home-renovations/details), [Electric Water Heater](/electric-water-heater/details)
+For more information about services we provide, kindly visit: [Home Painting](/home-painting/details), [A/C Servicing](/ac-cleaning/details), [Plumbing & Electrician](/plumbing-and-electrician/details), [Carpentry](/carpenter-and-handyman/details), [Kitchen Works](/kitchen-works/details), [Roof Waterproofing](/roof-waterproofing/details), [Tiles & Marbles](/tiles-and-marbles/details), [Wooden Flooring](/wooden-flooring/details), [Garden Works](/garden-works/details), [Home Renovations](/home-renovations/details), [Electric Water Heater](/electric-water-heater/details)
 
 ## Watch the video
 

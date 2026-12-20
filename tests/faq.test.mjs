@@ -44,7 +44,7 @@ const faqPages = all.filter((p) => p.html.includes('class="faq'));
 const servicePages = all.filter((p) => /^\/[a-z0-9-]+\/details$/.test(p.path));
 
 test('every service page has an FAQ', () => {
-  assert.ok(servicePages.length >= 14, `expected 14 service pages, found ${servicePages.length}`);
+  assert.ok(servicePages.length >= 13, `expected 13 service pages, found ${servicePages.length}`);
   const p = problems();
   for (const page of servicePages) if (!page.html.includes('class="faq')) p.add(page.path);
   assert.equal(p.list.length, 0, p.message('service pages without an FAQ'));
