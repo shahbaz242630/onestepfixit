@@ -13,12 +13,12 @@ const all = pages();
 const norm = (s) => decode(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const metaName = (html, name) => tags(html, 'meta').find((t) => t.attrs.name === name)?.attrs.content;
 const metaProp = (html, prop) => tags(html, 'meta').find((t) => t.attrs.property === prop)?.attrs.content;
-/** Remove comments + tags, repeating until stable (no tag rebuilt from fragments). */
+/** Remove tags (and comments), repeating until stable (no tag rebuilt from fragments). */
 function stripTags(s, sep = '') {
   let prev;
   do {
     prev = s;
-    s = s.replace(/<!--[\s\S]*?-->/g, sep).replace(/<[^>]*>/g, sep);
+    s = s.replace(/<[^>]*>/g, sep);
   } while (s !== prev);
   return s.replace(/[<>]/g, sep);
 }
