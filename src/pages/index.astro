@@ -365,5 +365,25 @@ const reasons = [
       align-self: start;
     }
   }
+  /* wide screens: the four reasons as a 2 × 2 grid (one long column was ~900 px tall) */
+  @media (min-width: 64rem) {
+    .why__grid {
+      grid-template-columns: 1fr;
+      gap: var(--s-6);
+    }
+    .why__head {
+      position: static;
+    }
+    .why__list {
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--s-7);
+    }
+    .why__list li:nth-child(2) {
+      border-top-color: var(--line);
+    }
+    .why__list p {
+      max-width: 48ch;
+    }
+  }
 
 </style>
