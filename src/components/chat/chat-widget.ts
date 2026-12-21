@@ -26,7 +26,8 @@ const MAX_MESSAGES = 20;
 const MAX_TOTAL = 12000;
 
 const GREETING = "Hi! I'm the One Step Fix It assistant. Ask me about our services, prices or booking.";
-const PRIVACY = "Messages are sent to our AI assistant to answer you. Don't share card details.";
+// AI disclosure at the start of every session (Anthropic Usage Policy) + link to the privacy policy.
+const PRIVACY = "You're chatting with an AI assistant, not a person. Messages are sent to our AI provider to answer you; we don't keep transcripts. Don't share card details. ";
 const OFFLINE = 'Sorry, I could not reach the assistant. Please check your connection, or WhatsApp us at https://wa.me/971503699774.';
 const NOT_AVAILABLE = 'Chat is not available right now. Please WhatsApp us at https://wa.me/971503699774 or call +971 50 369 9774.';
 
@@ -196,6 +197,9 @@ class Panel {
     });
 
     const privacy = el('p', 'osf-chat__privacy', PRIVACY);
+    const policy = el('a', undefined, 'Privacy policy');
+    policy.href = '/privacy-policy#our-chat-assistant';
+    privacy.append(policy);
 
     this.root.append(head, this.log, this.chips, form, privacy, this.live);
     this.root.addEventListener('keydown', (e) => this.onKey(e));

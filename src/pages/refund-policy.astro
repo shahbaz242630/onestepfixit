@@ -1,48 +1,103 @@
 ---
-// DRAFT — owner review required before launch (TODO(owner)): confirm the notice
-// period (24 h used below), any call-out fee on late cancellation, and refund timings.
+// Refunds and cancellations (rewritten 2026-12-21 from docs/research/legal-agent-{A,B}-*.md).
+// Legal basis: Federal Law 15/2020 (consumer protection) + Cabinet Resolution 66/2023 Art. 34
+// (no "no refund" terms; cancellation charges only for actual cost), Stripe's refund + cancellation
+// policy requirement. Facts: HANDOFF §4 (owner-confirmed). Charges here are capped at real cost and
+// always told first; the owner can set fixed amounts later (REVIEW_NOTES_3 open questions).
 import LegalPage from '../components/LegalPage.astro';
+import { PRICING } from '../lib/pricing';
+import { aed } from '../lib/price-table';
 import { mailHref, site, telHref, waHref } from '../lib/site';
+
+const vat = Math.round(site.vatRate * 100);
+const emFils = PRICING.services.emergency.lines.find((l) => l.type === 'fixed')?.amountFils ?? 0;
 ---
 
 <LegalPage
   title="Refund & Cancellation Policy | One Step Fix It"
-  description="How to reschedule or cancel a One Step Fix It booking in Dubai, and how refunds for online payments work."
+  description="How to reschedule or cancel a One Step Fix It booking or quoted job in Dubai, what is refunded, and how refunds are paid."
   path="/refund-policy"
   heading="Refunds and cancellations"
-  updated="19 December 2026"
+  updated="21 December 2026"
 >
+  <p>
+    This policy explains how to change or cancel a booking or a quoted job with {site.legalName} ("we", "us"), and how
+    refunds work. It is part of our <a href="/terms">terms and conditions</a>. Nothing in it takes away your rights under
+    UAE consumer protection law.
+  </p>
+
   <h2>Rescheduling</h2>
   <p>
     Need a different time? Call <a href={telHref}>{site.phoneDisplay}</a> or
     <a href={waHref('Hi One Step Fix It, I need to reschedule my booking.')} target="_blank" rel="noopener">WhatsApp us</a>
-    as early as you can and we’ll find a new slot.
+    as early as you can. Moving a booking to another slot is free.
   </p>
 
-  <h2>Cancelling a booking</h2>
+  <h2>Cancelling a booking you paid for online</h2>
   <ul>
-    <li>Cancel at least 24 hours before the visit and we refund an online payment in full.</li>
-    <li>For later cancellations, or if we cannot get access at the agreed time, we may keep part of the payment to cover the visit. We’ll always tell you the amount first.</li>
-    <li>If we have to cancel or cannot do the work, you get a full refund.</li>
+    <li>
+      <strong>Before our technician sets off to you:</strong> cancel by phone, WhatsApp or email and we refund your
+      online payment in full.
+    </li>
+    <li>
+      <strong>After our technician has set off, or if we cannot get access</strong> at the agreed time (for example no
+      one at home, or no building or gate pass): we may keep a charge for the wasted visit. It covers only our real cost
+      of that visit, we tell you the amount before we keep anything, and the rest of your payment is refunded.
+    </li>
+    <li>
+      <strong>If we cancel, cannot come, or cannot do the work you booked:</strong> you get a full refund.
+    </li>
   </ul>
 
-  <h2>Quoted works</h2>
+  <h2>Emergency call-out</h2>
   <p>
-    For larger quoted jobs, the cancellation and refund terms, including any deposit, are written into the quote you accept.
+    The emergency call-out fee (AED {aed(emFils)} + {vat}% VAT) pays for a technician's visit to find out what the
+    problem is. If you cancel before the technician sets off, we refund it in full. Once the technician has visited and
+    checked the problem, the fee is not refunded, even if you decide not to go ahead with the repair. Any repair is priced
+    and agreed with you before the work starts.
   </p>
+
+  <h2>Hourly bookings (plumbing, electrical, carpentry and handyman)</h2>
+  <p>
+    You pay the first hour online. Extra hours and materials are agreed with you and charged on site, against a receipt.
+  </p>
+
+  <h2>Quoted works (renovations and other projects)</h2>
+  <ul>
+    <li>The site survey and the written quote are free, and you are under no obligation to accept the quote.</li>
+    <li>Once you accept a quote, its payment plan and any cancellation terms are written into it.</li>
+    <li>
+      If you cancel after paying an advance, we refund the advance minus the work already done and any materials already
+      bought for your job that cannot be returned. We give you an itemised list of what we deduct.
+    </li>
+    <li>
+      Fees for approval consultants and government fees already paid on your behalf are passed on at cost, as stated in
+      the quote.
+    </li>
+  </ul>
 
   <h2>If you are not happy with the work</h2>
   <p>
-    Tell us as soon as possible, with photos if you can. We’ll inspect it and put it right. Where that isn’t possible, we’ll
-    agree a fair partial or full refund with you.
+    Tell us as soon as possible, with photos if you can, by WhatsApp, phone or email. We inspect the work and, if the
+    problem is in our work, we put it right at no extra cost. If we cannot put it right, we agree a partial or full refund
+    with you. For quoted projects, {site.name} gives a 6-month warranty after handover, written into the terms of your
+    quote. You can also use our <a href="/terms#complaints">complaints process</a>.
   </p>
 
   <h2>How refunds are paid</h2>
-  <p>
-    Refunds go back to the card used for payment through Stripe. Banks usually take 5 to 10 working days to show the
-    refund on your statement.
-  </p>
+  <ul>
+    <li>Card payments are refunded to the same card through Stripe. We never refund to a different card or account.</li>
+    <li>Payments made by bank transfer are refunded by bank transfer to the account that paid.</li>
+    <li>
+      We start the refund as soon as it is agreed. Banks usually take 5 to 10 working days to show a card refund on
+      your statement.
+    </li>
+    <li>If you were charged twice for the same booking by mistake, we refund the duplicate in full.</li>
+  </ul>
 
   <h2>Contact</h2>
-  <p>Email <a href={mailHref}>{site.email}</a> or call <a href={telHref}>{site.phoneDisplay}</a>.</p>
+  <p>
+    Email <a href={mailHref}>{site.email}</a>, call <a href={telHref}>{site.phoneDisplay}</a> or
+    <a href={waHref('Hi One Step Fix It, I have a question about a refund.')} target="_blank" rel="noopener">WhatsApp us</a>.
+  </p>
 </LegalPage>

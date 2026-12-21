@@ -149,6 +149,11 @@ const range = (f: FieldDef) => Array.from({ length: (f.max ?? 1) - (f.min ?? 1) 
   </section>
 
   <button class="osf-submit" type="submit">{isQuote ? 'Request a free survey' : 'Continue to secure payment'}</button>
+  <p class="osf-hint osf-consent">
+    By {isQuote ? 'sending this request' : 'continuing to payment'} you agree to our <a href="/terms">terms</a> and
+    <a href="/refund-policy">refund and cancellation policy</a>. See how we use your details in our
+    <a href="/privacy-policy">privacy policy</a>.
+  </p>
   <p class="osf-hint" data-pay-note hidden={isQuote}>
     You pay on Stripe's secure page: cards, Apple Pay and Google Pay. VAT 5% is shown separately.
   </p>
