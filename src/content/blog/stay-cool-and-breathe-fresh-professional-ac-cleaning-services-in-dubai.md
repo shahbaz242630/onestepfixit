@@ -78,7 +78,7 @@ Schedule a consultation with our team to discuss your AC cleaning needs. We’ll
 
 Once you choose our services, we’ll set up a convenient appointment for our technicians to perform the cleaning.
 
-**Satisfaction Guarantee**
+**Follow-Up**
 
 After the cleaning is complete, we’ll follow up to ensure you are completely satisfied with the results and the air quality in your home.
 

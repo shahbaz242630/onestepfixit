@@ -16,7 +16,7 @@ Roof waterproofing is crucial to prevent water from seeping into your home, whic
 
 ## Comprehensive Roof Waterproofing Services
 
-As a leading [roof waterproofing company](/roof-waterproofing/details) in Dubai, we provide a comprehensive range of services tailored to meet your needs:
+As a [roof waterproofing company](/roof-waterproofing/details) in Dubai, we provide a comprehensive range of services tailored to meet your needs:
 
 -   **Roof Waterproofing**: We use advanced materials and techniques to create a waterproof barrier that protects your roof from water infiltration. Our team of experts ensures that every corner of your roof is sealed, providing long-lasting protection.
 -   **Roof Heat Proofing**: In addition to waterproofing, we offer roof heat proofing services that reduce heat absorption, making your home cooler and more energy-efficient. This dual protection not only safeguards your home from water damage but also enhances comfort by minimizing heat buildup.

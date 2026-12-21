@@ -40,7 +40,7 @@ Our design experts will create a detailed plan that reflects your vision for you
 
 **3\. Comprehensive Villa Renovation Services**
 
-As a leading provider of **full home renovation services in Dubai**, we offer a wide range of renovation solutions tailored to luxury villas. Our services include:
+As a provider of **full home renovation services in Dubai**, we offer a wide range of renovation solutions tailored to luxury villas. Our services include:
 
 -   **Home Painting**: Transform your villa’s interiors with high-quality paint finishes that reflect your personal style.
 -   **A/C Servicing**: Ensure your villa remains cool and comfortable with our expert air conditioning services.

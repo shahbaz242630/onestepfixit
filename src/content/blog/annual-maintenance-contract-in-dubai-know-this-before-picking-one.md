@@ -20,7 +20,7 @@ Ensure that the contract specifies regular maintenance visits, as this is key to
 
 **3\. Emergency Support**
 
-Does the provider offer 24/7 support? This is crucial for handling urgent issues that can’t wait until the next scheduled visit.
+What are the provider’s emergency call-out hours, and how quickly can they reach you? This is crucial for handling urgent issues that can’t wait until the next scheduled visit.
 
 **4\. Customization**
 

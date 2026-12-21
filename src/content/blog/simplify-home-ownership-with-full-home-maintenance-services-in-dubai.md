@@ -43,8 +43,8 @@ Experienced professionals handle every task with precision, ensuring high-qualit
 **Time Efficiency**\
 Save time and effort by leaving maintenance tasks to the experts. This is especially important in Dubai’s fast-paced lifestyle.
 
-**24/7 Support**\
-Many maintenance companies offer round-the-clock assistance, ensuring help is available when you need it most.
+**Emergency Support**\
+Many maintenance companies offer emergency call-outs, so help is available when you need it most.
 
 **Custom Packages**\
 Services can be tailored to suit your specific needs, whether you own a luxury villa or a cozy apartment.
@@ -82,13 +82,13 @@ At **One Step Fix IT**, we specialize in delivering high-quality, reliable, and 
 -   **Skilled Team**: Our technicians are trained to handle all aspects of home maintenance.
 -   **Affordable Packages**: We offer competitive pricing without compromising on quality.
 -   **Customer-Centric Approach**: We tailor our services to meet your unique needs.
--   **24/7 Support**: Emergencies don’t wait, and neither do we.
+-   **Emergency Support**: Emergencies don’t wait: our emergency call-out runs 05:00–23:00 every day, and our team gets to site within 1–3 hours in Dubai.
 
 **Case Study: Hassle-Free Maintenance for a Villa in Dubai Hills**
 
 A homeowner in Dubai Hills approached us for comprehensive maintenance services. Their villa had issues with A/C efficiency, plumbing leaks, and faded paint. Our team conducted a thorough inspection and created a tailored maintenance plan:
 
--   **A/C Servicing**: Improved cooling efficiency by 25%.
+-   **A/C Servicing**: Cleaned and serviced the units to restore cooling.
 -   **Plumbing Repairs**: Fixed leaks, saving the client from high water bills.
 -   **Painting**: Revamped interiors and exteriors, enhancing aesthetic appeal.
 

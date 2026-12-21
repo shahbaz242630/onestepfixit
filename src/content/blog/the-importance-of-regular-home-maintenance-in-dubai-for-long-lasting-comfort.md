@@ -30,7 +30,7 @@ Ignoring maintenance issues can lead to **bigger, more expensive repairs** down 
 
 ### 1\. Air Conditioning (AC) Servicing
 
-Dubai’s extreme heat means **AC systems work 24/7** to keep homes cool. Over time, dust and sand can clog filters, reducing efficiency and increasing energy bills.
+Dubai’s extreme heat means **AC systems run almost non-stop** to keep homes cool. Over time, dust and sand can clog filters, reducing efficiency and increasing energy bills.
 
 **Recommended Maintenance:**\
 ✔ Clean filters every month\

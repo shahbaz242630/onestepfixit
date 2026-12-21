@@ -52,7 +52,7 @@ During consultations, we always encourage clients to think about their daily rou
 
 Another practical reason to start your renovation project now? Dubai’s weather.
 
-Summer months, with kids off school and lighter traffic, are a perfect window to complete major projects quickly. Contractors often have more availability, and material suppliers tend to offer off-season discounts.
+Summer months, with kids off school and lighter traffic, are a perfect window to complete major projects quickly. Contractors often have more availability, and material suppliers tend to run off-season promotions.
 
 Plus, with the right planning, you can time your project around your vacation schedule. Imagine leaving for a summer break and returning to a freshly upgraded home.
 

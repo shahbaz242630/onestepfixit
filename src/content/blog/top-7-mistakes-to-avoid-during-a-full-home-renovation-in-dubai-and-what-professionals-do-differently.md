@@ -42,7 +42,7 @@ One of the biggest regrets homeowners have? Hiring based on the cheapest quote i
 
 Professional renovators vet their contractors thoroughly. They look for teams that specialize in **full home renovation in Dubai**, have strong local references, and understand Dubai’s municipality regulations and approval processes.
 
-**Tip:** Always check previous work, read reviews, and make sure your contractor is licensed and insured.
+**Tip:** Always check previous work, read reviews, and make sure your contractor holds a valid Dubai trade licence.
 
 ## 5\. Underestimating the Timeline
 

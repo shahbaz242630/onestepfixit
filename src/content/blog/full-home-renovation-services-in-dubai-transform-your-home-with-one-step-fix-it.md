@@ -52,7 +52,7 @@ Whether you want **wooden flooring**, tiles, or marble, our flooring specialists
 
 **5\. Plumbing & Electrician Services**
 
-A full renovation often involves upgrading plumbing and electrical systems to ensure safety, efficiency, and modern functionality. Our certified plumbers and electricians handle everything from fixing leaks to rewiring electrical systems.
+A full renovation often involves upgrading plumbing and electrical systems to ensure safety, efficiency, and modern functionality. Our skilled plumbers and electricians handle everything from fixing leaks to rewiring electrical systems.
 
 **6\. Carpentry Services**
 

@@ -28,7 +28,7 @@ Hiring the right contractor or renovation company is critical. You need someone 
 
 Look for:
 
-Licensed contractors with Dubai Municipality approvals
+Contractors with a valid Dubai trade licence who handle the required approvals and NOCs
 
 Experience with similar renovation projects
 

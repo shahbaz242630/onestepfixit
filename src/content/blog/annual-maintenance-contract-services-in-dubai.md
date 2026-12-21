@@ -66,9 +66,9 @@ Pests can pose health risks and damage properties. AMC services include regular 
 
 Comprehensive cleaning services, from water tank cleaning to disinfection, maintain hygiene and prevent contamination.
 
-**5\. Renovation and Repair Discounts**
+**5\. Repairs and Small Works**
 
-Some AMCs offer discounts on additional renovation or repair works, such as tiling, waterproofing, or painting.
+Some AMCs also cover minor repair works such as grouting, small plumbing fixes or touch-up painting.
 
 **6\. Emergency Call-Outs**
 
@@ -76,7 +76,7 @@ Quick response to urgent issues, such as leaks, electrical faults, or AC breakdo
 
 **Benefits of Choosing AMC Services in Dubai1\. Cost Savings**
 
-Paying for individual maintenance services can quickly add up. An AMC consolidates these services at a fraction of the cost, often with added discounts.
+Paying for individual maintenance services can quickly add up. An AMC brings these services together under one planned contract, which is usually easier to budget for.
 
 **2\. Scheduled Preventive Care**
 
@@ -118,42 +118,28 @@ Reputable providers offer clear and transparent pricing without hidden charges. 
 
 Each property is unique. The ideal AMC provider should offer flexible packages to meet your specific requirements.
 
-**Popular AMC Packages in Dubai**
+**What an AMC Can Cover**
 
-Most AMC providers offer tiered packages to suit various budgets and needs. Here’s an example of what you might find:
+The right contract depends on the size of your property and how much you want included. Typical items to discuss with a provider:
 
-**1\. Silver Package**
-
--   Basic maintenance services.
--   Limited emergency call-outs.
--   Suitable for smaller properties or tight budgets.
-
-**2\. Gold Package**
-
--   Includes preventive maintenance and deep cleaning.
--   Discounts on additional services.
--   Ideal for medium-sized properties.
-
-**3\. Platinum Package**
-
--   Comprehensive maintenance, including pest control and water tank cleaning.
--   Unlimited emergency call-outs.
--   Perfect for luxury villas and large commercial spaces.
+-   How many preventive maintenance visits per year.
+-   Which systems are covered (AC, plumbing, electrical and so on).
+-   Whether extras such as deep cleaning, pest control or water tank cleaning are included.
+-   How repair call-outs are handled.
 
 **Why One Step Fix It Stands Out**
 
-One Step Fix It is a leading AMC provider in Dubai, offering tailored maintenance solutions for apartments, villas, and offices.
+One Step Fix It offers tailored maintenance solutions for apartments, villas, and offices.
 
 **Our Features Include:**
 
 -   **Preventive Maintenance:** Routine checks and servicing for AC, plumbing, and electrical systems.
--   **Emergency Call-Outs:** 24/7 response for urgent issues.
--   **Exclusive Discounts:** Up to 15% off on renovation works.
--   **Skilled Technicians:** Certified professionals ensuring top-notch service quality.
+-   **Emergency Call-Outs:** 05:00–23:00 every day, with our team on site within 1–3 hours in Dubai.
+-   **Skilled Technicians:** Trained professionals focused on good-quality work.
 
-**Our Packages:**
+**Our Contracts:**
 
-From budget-friendly Silver plans to comprehensive Platinum options, we have something for everyone.
+We tailor each contract to your property and what you need covered, so it covers what your home actually needs.
 
 **Conclusion**
 

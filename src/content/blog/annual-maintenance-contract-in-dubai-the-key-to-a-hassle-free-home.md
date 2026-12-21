@@ -39,7 +39,7 @@ A **small plumbing leak** or an **air conditioning issue** can quickly escalate 
 
 Many homeowners think that paying for maintenance services only when needed is more cost-effective. However, **emergency repairs can be 2-3 times more expensive** than regular servicing. An **AMC offers fixed pricing**, allowing you to manage costs efficiently without unexpected financial strain.
 
-### 3\. 24/7 Emergency Support
+### 3\. Help When Something Breaks
 
 Imagine your A/C breaking down in the middle of summer or a sudden electrical fault disrupting your home. With an **Annual Maintenance Contract**, you get **priority support and quick response times** for emergencies, ensuring that your home is always functional.
 
@@ -88,7 +88,7 @@ A **comprehensive AMC in Dubai** covers essential maintenance services, includin
 
 ### 6\. Emergency Call-Out Services
 
--   24/7 response for urgent issues
+-   Fast response for urgent issues
 -   Quick solutions for A/C failures, electrical breakdowns, and leaks
 
 ## How to Choose the Right AMC Provider in Dubai?
@@ -96,9 +96,9 @@ A **comprehensive AMC in Dubai** covers essential maintenance services, includin
 With numerous **home maintenance services in Dubai**, selecting the right **Annual Maintenance Contract** provider is crucial. Here’s what to consider:
 
 ✅ **Experience & Reputation** – Look for a company with a strong track record in Dubai’s maintenance industry.\
-✅ **Licensed & Certified Technicians** – Ensure that professionals handling your home are skilled and certified.\
+✅ **Skilled, Trained Technicians** – Ensure that the professionals handling your home are qualified for the job, and that the company holds a valid Dubai trade licence.\
 ✅ **Transparent Pricing** – Avoid hidden charges; a clear pricing structure is essential.\
-✅ **Customer Support & Response Time** – Choose a provider that offers **24/7 emergency support**.\
+✅ **Customer Support & Response Time** – Choose a provider with clear emergency call-out hours and response times.\
 ✅ **Customizable AMC Plans** – Every home has unique needs, so opt for a provider that offers flexible maintenance plans.
 
 ## One Step Fix It – Your Trusted AMC Provider in Dubai
@@ -107,5 +107,5 @@ At **One Step Fix It**, we specialize in providing **full home maintenance in Du
 
 🔹 **Customized AMC plans for villas & apartments**\
 🔹 **Expert A/C, plumbing, electrical, and painting services**\
-🔹 **24/7 emergency call-out support**\
+🔹 **Emergency call-outs 05:00–23:00 every day**, on site within 1–3 hours in Dubai\
 🔹 **Transparent pricing with no hidden fees**

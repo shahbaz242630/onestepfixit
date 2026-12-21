@@ -100,8 +100,8 @@ Some homeowners **delay maintenance** to save costs, but this often leads to **h
 Finding a **trusted home maintenance service** is key to ensuring quality work. Here’s what to look for:
 
 ✔️ **Experienced Professionals** – Choose a company with a strong track record.\
-✔️ **Licensed & Insured Technicians** – This ensures safety and reliability.\
-✔️ **24/7 Emergency Support** – Quick response time is crucial for urgent issues.\
+✔️ **Trained Technicians & a Valid Trade Licence** – This ensures safety and reliability.\
+✔️ **Clear Emergency Call-Out Hours** – Quick response time is crucial for urgent issues.\
 ✔️ **Transparent Pricing** – Get clear quotes with no hidden charges.
 
 ## Get Hassle-Free Home Maintenance with One Step Fix It
