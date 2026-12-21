@@ -24,7 +24,7 @@ Malfunctioning thermostats lead to uneven temperatures and wasted energy. Ensure
 
 ## 4\. Clogged Drains
 
-Drain clogs can lead to water damage or mold growth. Flushing the drain line during regular servicing helps prevent these problems. At One Step Fix It, we inspect and clear all major drains in our maintenance packages to safeguard your home’s comfort and cleanliness.
+Drain clogs can lead to water damage or mold growth. Flushing the drain line during regular servicing helps prevent these problems. At One Step Fix It, we inspect and clear the main AC drains when we service your system to safeguard your home’s comfort and cleanliness.
 
 ## 5\. Electrical Issues
 

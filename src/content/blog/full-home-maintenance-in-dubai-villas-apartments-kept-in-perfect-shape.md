@@ -55,8 +55,8 @@ Full home maintenance refers to comprehensive upkeep services that cover all asp
 At **One Step Fix IT**, we specialize in full home maintenance services tailored to Dubai’s unique environment. Our team of professionals is committed to delivering:
 
 -   Reliable, timely service.
--   Customized plans for villas and apartments.
--   Affordable packages without compromising on quality.
+-   Work tailored to your villa or apartment.
+-   Clear written quotes before any work starts.
 
 **Tips for Homeowners in Dubai**
 

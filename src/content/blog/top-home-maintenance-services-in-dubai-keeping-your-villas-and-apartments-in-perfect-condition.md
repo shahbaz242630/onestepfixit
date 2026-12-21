@@ -78,9 +78,7 @@ Villas in Dubai often come with additional features like gardens, swimming pools
 
 ### Key Services for Villas
 
--   **Garden Maintenance**: Landscaping, irrigation system repairs, and pest control.
--   **Facade Cleaning**: Removing dirt and grime from exteriors for a polished look.
--   **Gutter Cleaning**: Ensuring proper drainage to prevent water damage.
+-   **Garden Maintenance**: Landscaping, planting and irrigation.
 
 ## Home Maintenance for Apartments
 

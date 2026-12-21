@@ -63,7 +63,7 @@ test('no unconfirmed service claims in service-content data', () => {
 // Owner 2026-12-21: "drop the AMC part, we want to move away from AMC". No annual maintenance
 // contract offer, page, link or mention anywhere on the built site, chat knowledge or llms.txt.
 test('no annual maintenance contract (AMC) anywhere (owner: dropped)', () => {
-  const bad = /annual[\s-]+maintenance[\s-]+contract|maintenance[\s-]+contracts?\b|\bAMCs?\b/i;
+  const bad = /annual[\s-]+maintenance[\s-]+contract|maintenance[\s-]+contracts?\b|\bAMCs?\b|\b(maintenance|custom(i[sz]ed|i[sz]able)?|affordable)\s+(plans?|packages?)\b/i;
   const found = pages().filter((p) => bad.test(p.html)).map((p) => p.path);
   for (const f of ['server/chat/knowledge.php', 'public/llms.txt']) if (bad.test(fs.readFileSync(f, 'utf8'))) found.push(f);
   for (const f of fs.readdirSync('src/content/blog')) {
