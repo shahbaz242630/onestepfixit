@@ -92,6 +92,10 @@
       "a": "Not if they stay dry. One Step Fix It builds cabinets from MDF, which is stable in normal kitchen conditions, but like any wood-based board it can swell if water sits on it. Most swelling starts under the sink after a slow leak goes unnoticed, so check the pipes now and then and get drips fixed quickly. Our plumbers can fix sink leaks."
     },
     {
+      "q": "Do you supply the worktop, or do I buy it?",
+      "a": "Either way, it’s your choice and depends on your budget and the look you want. One Step Fix It can show you samples and supply the worktop, or you can choose and buy the material yourself and we cut and fit it. Whichever you pick, it’s written into your quote before work starts."
+    },
+    {
       "q": "Will a quartz worktop crack or stain?",
       "a": "Quartz is hard-wearing, but a very hot pan put straight on it can crack or mark it, so manufacturers such as Caesarstone advise using trivets. Standard indoor quartz can also fade in direct sunlight, so it isn’t the right choice for an outdoor kitchen. One Step Fix It helps you compare worktop materials for how you cook and where the kitchen sits."
     },
@@ -111,7 +115,6 @@
     "description": "Transform your kitchen with One Step Fix It’s renovation services in Dubai. Stylish designs, quality work. Call 050 369 9774!"
   },
   "todoOwner": [
-    "TODO(owner): Countertop materials you work with (e.g. quartz, granite, laminate) and whether you supply them.",
-    "TODO(owner): Payment terms for quoted projects (deposit, stages) and any warranty on kitchen works."
+    "TODO(owner): Any warranty on kitchen works?"
   ]
 }

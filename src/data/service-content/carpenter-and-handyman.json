@@ -84,6 +84,10 @@
       "a": "All the everyday jobs around the home, such as hanging shelves, curtain rails and mirrors, mounting TVs, assembling furniture and repairing doors, hinges and cabinets. Book the first hour online for AED 150 plus 5% VAT and tell One Step Fix It what needs doing. If the list takes longer, extra time is agreed with you first."
     },
     {
+      "q": "How soon can a carpenter come?",
+      "a": "Usually within one day. Book the first hour online, or call or WhatsApp One Step Fix It, and we confirm a time that suits you. Small fixes are done on that visit; made-to-measure wardrobes and cabinets take longer, and we agree the making and fitting dates with you once the design and sizes are confirmed."
+    },
+    {
       "q": "What material do you use for wardrobes and cabinets?",
       "a": "MDF. One Step Fix It makes wardrobes, cabinets and units from MDF, a smooth, stable board that is easy to cut to size and takes paint and laminate finishes well. In Dubai’s humidity the main thing is keeping it away from standing water: MDF can swell at the edges if it gets wet, so leaks near sinks and washing machines need fixing quickly."
     },
@@ -119,6 +123,6 @@
     "description": "Custom carpentry in Dubai for your home renovation. One Step Fix It delivers quality craftsmanship. Call 050 369 9774 now!"
   },
   "todoOwner": [
-    "TODO(owner): Typical lead time for custom wardrobes/cabinets, and any warranty on carpentry work."
+    "TODO(owner): Any warranty on carpentry work?"
   ]
 }

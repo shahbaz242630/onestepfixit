@@ -27,7 +27,7 @@ final class Chat
     public const RATE_SHORT_WINDOW = 600;  // 10 minutes
     public const RATE_DAY_MAX = 60;        // per IP
     public const RATE_DAY_WINDOW = 86400;
-    public const DEFAULT_DAILY_LIMIT = 1500; // all visitors together
+    public const DEFAULT_DAILY_LIMIT = 200;  // all visitors together
 
     public const WHATSAPP = 'https://wa.me/971503699774';
     public const PHONE_LINK = 'tel:+971503699774';
