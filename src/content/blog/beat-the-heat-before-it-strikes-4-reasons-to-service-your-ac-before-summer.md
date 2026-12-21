@@ -12,7 +12,7 @@ Summer in Dubai is known for intense heat, making a well-functioning AC crucial 
 
 ## 1\. Avoid Overloading
 
-A well-maintained AC works more efficiently, reducing strain on the unit during the peak heat of summer. Without proper maintenance, AC systems often fail under increased demand. Pre-summer servicing, included in One Step Fix It’s _Full Home Renovation in Dubai_ packages, helps avoid these common issues.
+A well-maintained AC works more efficiently, reducing strain on the unit during the peak heat of summer. Without proper maintenance, AC systems often fail under increased demand. Pre-summer servicing helps avoid these common issues.
 
 ## 2\. Improve Energy Efficiency
 

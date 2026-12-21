@@ -16,7 +16,7 @@ Leaks reduce an AC’s cooling efficiency and can damage the compressor. Early s
 
 ## 2\. Dirty Filters
 
-Dirty filters restrict airflow and overwork the unit. A filter clogged with dust and debris will increase energy consumption and lower indoor air quality. Replace or clean filters monthly, especially during high-use months. We provide reliable filter maintenance in all our AC servicing packages to ensure your AC runs smoothly.
+Dirty filters restrict airflow and overwork the unit. A filter clogged with dust and debris will increase energy consumption and lower indoor air quality. Replace or clean filters monthly, especially during high-use months. We clean the filters every time we service your AC, so it keeps running smoothly.
 
 ## 3\. Thermostat Malfunctions
 
