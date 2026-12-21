@@ -230,8 +230,12 @@ async function securityChecks() {
   check(/script-src 'self';/.test(homeCsp) && !/unsafe-inline|elfsight/.test(homeCsp), `homepage CSP must be strict: ${homeCsp}`);
   check((home.headers['content-security-policy'] || '').split(',').length === 1, 'homepage has more than one CSP header');
   if (!target.live || existsSync(pathToDistFile('/reviews', DIST))) {
+    // Elfsight removed 2026-12-21: /reviews gets the same strict CSP as every page
     const reviews = await request(`${ORIGIN}/reviews`);
-    if (reviews.status === 200) check((reviews.headers['content-security-policy'] || '').includes('https://static.elfsight.com '), '/reviews CSP must allow Elfsight');
+    if (reviews.status === 200) {
+      const rc = reviews.headers['content-security-policy'] || '';
+      check(rc === strictCsp && !/elfsight|unsafe-inline/.test(rc), `/reviews CSP must be the strict one: ${rc}`);
+    }
   }
   headerChecks(await request(`${ORIGIN}/does-not-exist`), '404 response');
   headerChecks(await request(`http://www.${HOST}/${target.live ? 'about-us' : '__fx-page'}`), '301 response');

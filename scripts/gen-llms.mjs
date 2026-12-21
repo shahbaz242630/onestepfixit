@@ -19,6 +19,27 @@ export const LLMS = 'public/llms.txt';
 /** Main page for a service: its details page, or its booking page if it has none. */
 export const servicePath = (s) => (s.hasDetailsPage ? `/${s.slug}/details` : `/${s.slug}/checkout/1`);
 
+/**
+ * Lowest bookable price of a service in fils (excl. VAT), or null for quote-first services.
+ * Same rule as the price table's minPriceFils (src/lib/price-table.ts): base lines only,
+ * optional add-ons ("flag") ignored. tests/schema-offers.test.mjs checks it equals the
+ * Offer minPrice shown on each service page.
+ */
+export function fromPriceFils(svc) {
+  if (!svc || svc.mode !== 'book') return null;
+  const all = [];
+  for (const l of svc.lines ?? []) {
+    if (l.type === 'fixed') all.push(l.amountFils);
+    else if (l.type === 'perUnit') all.push(l.unitFils);
+    else if (l.type === 'choice') all.push(...Object.values(l.pricesFils ?? {}));
+    else if (l.type === 'match') all.push(...(l.cases ?? []).map((c) => c.amountFils));
+  }
+  const ok = all.filter((f) => typeof f === 'number' && f > 0);
+  return ok.length ? Math.min(...ok) : null;
+}
+
+const money = (fils) => (fils / 100).toLocaleString('en-US', { maximumFractionDigits: 2 });
+
 export function generateLlms(
   site = readJson('src/data/site.json'),
   services = readJson('src/data/services.json'),
@@ -52,7 +73,7 @@ export function generateLlms(
   const emFils = pricing.services?.emergency?.lines?.find((l) => l.type === 'fixed')?.amountFils;
   if (site.emergency && emFils) {
     lines.push(
-      `- Emergency call-out: ${site.emergency.hours} every day, ${site.currency} ${emFils / 100} + ${vat}% VAT, book at ${ORIGIN}/emergency/checkout/1`,
+      `- Emergency call-out: ${site.emergency.hours} every day, ${site.currency} ${emFils / 100} + ${vat}% VAT (covers ${site.emergency.callOutCovers}), book at ${ORIGIN}/emergency/checkout/1`,
     );
   }
   if (reviews.reviews?.length) {
@@ -66,7 +87,11 @@ export function generateLlms(
   }
   lines.push('', '## Services', '');
   for (const s of list) {
-    const how = s.mode === 'book' ? 'book online' : 'request a quote';
+    const from = fromPriceFils(pricing.services?.[s.slug]);
+    const how =
+      s.mode === 'book'
+        ? `book online${from ? `, from ${site.currency} ${money(from)} + ${vat}% VAT` : ''}`
+        : 'request a free survey and a fixed written quote';
     lines.push(`- [${s.name}](${ORIGIN}${servicePath(s)}): ${how}`);
   }
   lines.push(

@@ -237,7 +237,7 @@
     "emergency": {
       "name": "Emergency",
       "mode": "book",
-      "note": "Emergency calls 5 am to 11 pm. Response time 1 to 3 hours within Dubai; rain or road closures can make it longer.",
+      "note": "The call-out fee covers a technician's visit to find out what the problem is. Any repair is priced and agreed with you before the work starts. Emergency calls 5 am to 11 pm. Response time 1 to 3 hours within Dubai; rain or road closures can make it longer.",
       "notesRequired": true,
       "notesLabel": "What is the emergency?",
       "hours": { "from": "05:00", "to": "23:00" },

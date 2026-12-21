@@ -1,13 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import ReviewsWidget from '../components/ReviewsWidget.astro';
+import GoogleReviewsStrip from '../components/GoogleReviewsStrip.astro';
 import Icon from '../components/Icon.astro';
 import { breadcrumbSchema } from '../lib/schema';
 import { googleReviewsHref, site, waHref } from '../lib/site';
 
 // No Review/AggregateRating JSON-LD here: Google treats ratings a business marks up
-// about itself as self-serving (SEO_GEO_HANDOFF §5 #5). The widget shows real Google reviews.
+// about itself as self-serving (SEO_GEO_HANDOFF §5 #5). The list shows ALL our real Google reviews
+// verbatim from src/data/google-reviews.json (no third-party widget since 2026-12-21).
 const path = '/reviews';
 const crumbs = [
   { name: 'Home', path: '/' },
@@ -22,12 +23,12 @@ const description =
   <PageHero
     crumbs={crumbs}
     title="Customer reviews"
-    lede="These reviews come from our Google Business Profile, written by our customers."
+    lede="Every review from our Google Business Profile, good or bad, in our customers’ own words."
   />
 
   <section class="section">
     <div class="wrap">
-      <ReviewsWidget appId="e71bbd65-28dc-46a5-9658-189380bd1550" />
+      <GoogleReviewsStrip layout="grid" />
     </div>
   </section>
 
