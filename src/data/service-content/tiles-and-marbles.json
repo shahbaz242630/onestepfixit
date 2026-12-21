@@ -63,6 +63,10 @@
       "a": "Dark grout that stays black after cleaning usually needs raking out and regrouting, with fresh silicone around the tray and corners. If water is already getting behind the tiles, the tiles in that area have to come up so the cause can be found and fixed before retiling. One Step Fix It checks which it is at the site visit and puts the work in the quote. Good ventilation helps stop mould coming back."
     },
     {
+      "q": "Do you waterproof the bathroom before tiling?",
+      "a": "Yes. When One Step Fix It retiles a bathroom or shower, we waterproof the floor and the wet areas before the new tiles go down, so water can’t get through to the floor or the home below. It’s part of the job and listed in your quote."
+    },
+    {
       "q": "Can dull or etched marble be restored, and how should I clean it?",
       "a": "Usually, yes. One Step Fix It polishes dull, scratched or etched marble floors and countertops and repairs chips. Etch marks come from acids such as lemon juice, vinegar and soft drinks. Stone-care makers such as Mapei say sealing slows stains but doesn’t stop etching, and advise wiping spills quickly and cleaning with a pH-neutral stone cleaner rather than vinegar or harsh chemicals."
     },
@@ -78,7 +82,6 @@
     "description": "Premium tiles & marbles in Dubai for your renovation. One Step Fix It ensures stunning floors. Call 050 369 9774 today!"
   },
   "todoOwner": [
-    "TODO(owner): Is waterproofing under bathroom/shower tiles part of this service (we say wet areas are 'sealed again')?",
     "TODO(owner): Typical time for a bathroom retile, if you want it shown.",
     "TODO(owner): Do you tile over existing tiles, or always remove them?"
   ]

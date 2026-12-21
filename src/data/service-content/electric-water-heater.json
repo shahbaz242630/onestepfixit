@@ -41,6 +41,10 @@
       "a": "The new heater, supplied and installed with all materials, removal and disposal of the old one, and a paint touch-up on the ceiling if a leak damaged it. A 50-litre heater is AED 1,600, 80 litres AED 2,100 and 100 litres AED 2,800, plus 5% VAT. One Step Fix It shows the full price before you pay online."
     },
     {
+      "q": "How much does a repair cost?",
+      "a": "A repair visit is AED 150 plus 5% VAT, for a technician to come out and find the problem. The cost of the repair itself depends on what is wrong. If the heater needs replacing, One Step Fix It gives you the price of the new heater and the fitting before doing any work."
+    },
+    {
       "q": "Which size water heater do I need?",
       "a": "It depends on how many people shower one after another and how much space there is. A bigger tank holds more hot water but takes longer to heat up and needs more room. If your old heater was big enough for your household, the same size is a safe choice. Not sure? Send One Step Fix It a photo of the old heater’s label on WhatsApp."
     },
@@ -76,7 +80,6 @@
     "description": "Reliable electric water heater services in Dubai. One Step Fix It ensures comfort. Call 050 369 9774 for fast repairs!"
   },
   "todoOwner": [
-    "TODO(owner): Call-out/inspection fee or starting price for repairs, if you want it shown.",
     "TODO(owner): Typical installation time, if you want it shown."
   ]
 }

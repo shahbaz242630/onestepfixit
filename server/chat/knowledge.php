@@ -456,6 +456,8 @@ FAQs:
   A: Yes. One Step Fix It replaces cracked, chipped or loose tiles and makes good the grout around them. The hardest part is matching: if the original tile is no longer made, spare tiles from the first installation are the best match. If there are none, we look for the closest match with you.
 - Q: My shower grout is black or leaking. What can be done?
   A: Dark grout that stays black after cleaning usually needs raking out and regrouting, with fresh silicone around the tray and corners. If water is already getting behind the tiles, the tiles in that area have to come up so the cause can be found and fixed before retiling. One Step Fix It checks which it is at the site visit and puts the work in the quote. Good ventilation helps stop mould coming back.
+- Q: Do you waterproof the bathroom before tiling?
+  A: Yes. When One Step Fix It retiles a bathroom or shower, we waterproof the floor and the wet areas before the new tiles go down, so water can’t get through to the floor or the home below. It’s part of the job and listed in your quote.
 - Q: Can dull or etched marble be restored, and how should I clean it?
   A: Usually, yes. One Step Fix It polishes dull, scratched or etched marble floors and countertops and repairs chips. Etch marks come from acids such as lemon juice, vinegar and soft drinks. Stone-care makers such as Mapei say sealing slows stains but doesn’t stop etching, and advise wiping spills quickly and cleaning with a pH-neutral stone cleaner rather than vinegar or harsh chemicals.
 - Q: Will outdoor tiles crack in Dubai’s heat?
@@ -499,6 +501,8 @@ FAQs:
   A: Usually your building’s approval, and in units over 100 m² Dubai Municipality may also require a decoration permit. Most buildings set working hours for noisy work, and some have their own underlay rules; a good acoustic underlay also cuts footstep noise for neighbours below. One Step Fix It arranges approvals through consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added.
 - Q: I’m renting. Can I change the flooring?
   A: Only with your landlord’s permission. Dubai’s tenancy law says a tenant can’t make changes to a property without the landlord’s consent and any approvals needed, and you hand the home back in the condition you received it. Agree in writing whether the new floor stays when you move out. One Step Fix It can then survey and quote the work.
+- Q: How long does fitting or sanding take?
+  A: It depends on the site and the size of the area. One Step Fix It checks both at the free survey and agrees the timings with you before work starts, so you know how long each room will be out of use.
 - Q: How do I get a price?
   A: Request a quote online, call or WhatsApp One Step Fix It with the rooms and the type of floor you want. We can supply the flooring, or fit flooring you’ve bought yourself. We visit for a free survey, measure up and check the subfloor, then send a fixed written quote listing exactly what is and isn’t included. VAT at 5% applies.
 
@@ -536,10 +540,12 @@ FAQs:
   A: Yes, as part of your garden project. One Step Fix It brings in specialist partner contractors for artificial grass and pergolas, with their price in your quote at cost and no margin added, and manages them alongside the rest of the work. Pergolas usually need your community’s approval first, which we arrange for you.
 - Q: Which plants survive a Dubai summer?
   A: Native and desert-adapted plants do best. DEWA recommends species such as Ghaf, Sidr, Henna and Tecomella, which cope with heat and need far less water than lawns and thirsty flowers. Many gardeners plant from October to March, when new plants settle in before the heat. One Step Fix It suggests plants for your garden’s sun, shade and irrigation.
+- Q: What if a new plant doesn’t do well?
+  A: How new plants are looked after, and what happens if one fails, is agreed with you before the work starts. If a plant struggles, One Step Fix It asks the plant supplier to come and try to save it.
 - Q: How can my garden use less water?
   A: Water early or late, not in the heat of the day, and use drip irrigation for beds and trees. DEWA also advises grouping plants by how much water they need, adding mulch, keeping lawns smaller and adjusting irrigation timers with the seasons. In 2019 DEWA said the average owner over-waters plants by 38%. One Step Fix It can set up drip lines and timers to match.
 - Q: My water bill is suddenly high. Could the irrigation be leaking?
-  A: It could. Buried irrigation pipes can leak unnoticed. DEWA suggests a simple test: turn off every tap and the irrigation, read the meter, wait about an hour and read it again; if it has moved, water is escaping somewhere. If the leak is in the garden irrigation, One Step Fix It can repair or replace the lines.
+  A: It could. Buried irrigation pipes can leak unnoticed. DEWA suggests a simple test: turn off every tap and the irrigation, read the meter, wait about an hour and read it again; if it has moved, water is escaping somewhere. If the leak is in the garden irrigation, One Step Fix It finds and repairs it, or replaces the damaged lines.
 - Q: Do I need community approval for garden works?
   A: For many changes, yes. Master developers such as Emaar require an NOC before landscaping changes and structures like pergolas, and contractors need a community entry permit even for routine maintenance. Rules differ between communities, so check yours early. One Step Fix It arranges approvals through consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added.
 - Q: I’m renting my villa. Can I change the garden?
@@ -555,6 +561,7 @@ FAQs:
   - 50 litres: AED 1,600 + 5% VAT (AED 1,680 including VAT)
   - 80 litres: AED 2,100 + 5% VAT (AED 2,205 including VAT)
   - 100 litres: AED 2,800 + 5% VAT (AED 2,940 including VAT)
+  - Repair visit (call-out and inspection), not booked online: AED 150 + 5% VAT (AED 157.50 including VAT)
 - Note: Includes removal and disposal of the old heater, installation of the new one with all materials, and ceiling paint touch-up if the leak damaged it.
 About: We install, repair, maintain and replace electric water heaters in Dubai apartments and villas, and help you choose the right unit when it is time to upgrade.
 When the water heater stops working, it affects showers, cooking and cleaning straight away. Our technicians diagnose the problem, carry out repairs where it makes sense, and tell you clearly when replacement is the better option.
@@ -579,6 +586,8 @@ How it works:
 FAQs:
 - Q: What does the online price include?
   A: The new heater, supplied and installed with all materials, removal and disposal of the old one, and a paint touch-up on the ceiling if a leak damaged it. A 50-litre heater is AED 1,600, 80 litres AED 2,100 and 100 litres AED 2,800, plus 5% VAT. One Step Fix It shows the full price before you pay online.
+- Q: How much does a repair cost?
+  A: A repair visit is AED 150 plus 5% VAT, for a technician to come out and find the problem. The cost of the repair itself depends on what is wrong. If the heater needs replacing, One Step Fix It gives you the price of the new heater and the fitting before doing any work.
 - Q: Which size water heater do I need?
   A: It depends on how many people shower one after another and how much space there is. A bigger tank holds more hot water but takes longer to heat up and needs more room. If your old heater was big enough for your household, the same size is a safe choice. Not sure? Send One Step Fix It a photo of the old heater’s label on WhatsApp.
 - Q: My water heater keeps tripping the breaker. Can I keep resetting it?
@@ -619,6 +628,8 @@ How it works:
 FAQs:
 - Q: Do you take on one-off projects as well as repairs?
   A: Yes. One Step Fix It handles office renovation projects such as new layouts, partitions, ceilings, lighting and joinery, and repairs and maintenance of AC, plumbing and electrics whenever you need them. Each job is quoted or booked on its own, so you only pay for the work you ask for.
+- Q: What kind of premises do you work in?
+  A: Mostly offices in commercial buildings in Dubai. One Step Fix It works with your building’s management on access, working hours and approvals, and with your landlord where their consent is needed.
 - Q: Do we need approvals for office works, and who arranges them?
   A: Usually, yes. Tenants need the landlord’s or building’s NOC first. On the mainland, Dubai Municipality usually requires a decoration permit for units over 100 m², while free zones such as DDA areas, JAFZA and DMCC run their own fit-out approvals. One Step Fix It arranges approvals through consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added.
 - Q: Can work be scheduled around our business hours?

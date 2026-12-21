@@ -54,6 +54,12 @@ const vat = data && data.mode === 'book' ? `+ ${data.vatPercent}% VAT` : '';
                     </td>
                   </tr>
                 ))}
+                {data.others.map((o) => (
+                  <tr class="pt__other">
+                    <th scope="row">{o.label}</th>
+                    <td colspan={data.matrix!.columns.length}>AED {aed(o.fils)}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
@@ -77,6 +83,12 @@ const vat = data && data.mode === 'book' ? `+ ${data.vatPercent}% VAT` : '';
                 <tr class="pt__addon">
                   <th scope="row">Add {a.label.toLowerCase()}{a.perUnit && ', per unit'}</th>
                   <td>+ AED {aed(a.fils)}</td>
+                </tr>
+              ))}
+              {data.others.map((o) => (
+                <tr class="pt__other">
+                  <th scope="row">{o.label}</th>
+                  <td>AED {aed(o.fils)}</td>
                 </tr>
               ))}
             </tbody>
