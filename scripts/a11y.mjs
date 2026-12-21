@@ -50,7 +50,8 @@ const base = `http://127.0.0.1:${server.address().port}`;
 const max = Number(process.env.A11Y_MAX_PAGES) || Infinity;
 const list = pages().map((p) => p.path).sort().slice(0, max);
 const browser = await chromium.launch();
-const context = await browser.newContext();
+// Reduced motion: measure the finished page, not a fade-in half way (FAQ answers open on load fade from opacity 0 → flaky contrast).
+const context = await browser.newContext({ reducedMotion: 'reduce' });
 let failed = 0;
 try {
   for (const path of list) {
