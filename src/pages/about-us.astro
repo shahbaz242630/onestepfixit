@@ -3,57 +3,112 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import ServiceLineMap from '../components/ServiceLineMap.astro';
 import ContactRoute from '../components/ContactRoute.astro';
+import ValuesRoute from '../components/ValuesRoute.astro';
 import { breadcrumbSchema } from '../lib/schema';
-import { detailServices, hoursLabel, site } from '../lib/site';
+import { hoursLabel, site } from '../lib/site';
+import { reviewCount } from '../lib/reviews';
 
-// TODO(owner): trade licence (DED) number, insurance, year founded, owner/team names and photos.
-// Add them here only once confirmed — never invent them. (SEO_GEO_HANDOFF P1 #13)
-// TODO(owner): old About page promised damage cover "up to AED 1000*" — confirm terms before showing it.
+// Renovation-first About page (REVIEW_NOTES_3, round 3). Every fact here is owner-confirmed
+// (HANDOFF §4) or comes from src/data. Not on the page until the owner gives them: years in
+// business, team size, names/photos. Never add insurance or other claims the tests block.
 
 const path = '/about-us';
 const crumbs = [
   { name: 'Home', path: '/' },
   { name: 'About us', path },
 ];
-const title = 'About One Step Fix It | Home Maintenance in Dubai';
+const title = 'About One Step Fix It | Renovation Company in Dubai';
 const description =
-  'One Step Fix It is a Dubai home-maintenance company: one contact for AC, plumbing, electrical, painting, carpentry and renovations.';
+  'One Step Fix It is a Dubai renovation company: full home renovations, finishing works and repairs, managed by one team from site survey to handover.';
+const vat = Math.round(site.vatRate * 100);
+const a = site.address;
 ---
 
 <BaseLayout title={title} description={description} path={path} schema={[breadcrumbSchema(crumbs)]}>
   <PageHero
     crumbs={crumbs}
-    title="One call for everything your home needs"
-    lede={`${site.name} looks after homes and offices in ${site.areaServed}: routine maintenance, repairs and full renovations, from one team you can reach directly.`}
-  />
+    title="One team, from site survey to handover"
+    lede={`${site.name} is a renovation company in ${site.areaServed}. We take on your whole project in one step, and we also handle the repairs a home or office needs along the way.`}
+  >
+    <ValuesRoute slot="aside" />
+  </PageHero>
 
   <section class="section">
     <div class="wrap about">
       <div class="prose">
         <h2>Why we started</h2>
         <p>
-          Finding someone reliable for a home job in Dubai often means calling several companies, waiting for call-backs
-          and hoping they turn up. We set up {site.name} to make that one step: one number, one WhatsApp, one team
-          that handles the job from the first message to the finished work.
+          We started {site.name} after renovating our own home in Dubai. The jobs got done, but the experience was hard:
+          calls and messages went unanswered, prices and progress were unclear, and once the work started there was no one
+          to turn to when something went wrong.
         </p>
+        <p>
+          So we built the company we wished we had found: one team that takes your job from the first visit to the
+          finished work, keeps you informed all the way, and is there when you need it.
+        </p>
+
+        <h2>What we stand for</h2>
+        <h3>Clear communication</h3>
+        <ul>
+          <li>One team and one number for your whole job, by phone or WhatsApp.</li>
+          <li>On projects, we meet you on site every week to show progress and agree the next steps.</li>
+          <li>After you book, we call or WhatsApp you to confirm the visit time.</li>
+        </ul>
+        <h3>Full transparency</h3>
+        <ul>
+          <li>A fixed written quote after a free site survey. The price only changes if you change the scope.</li>
+          <li>Specialists and approval consultants are passed on at cost, with no margin, and you see their price.</li>
+          <li>Prices on this website include {vat}% VAT, so the price you see is the price you pay.</li>
+        </ul>
+        <h3>World-class service</h3>
+        <ul>
+          <li>A dedicated team on your project, and we walk through the finished work with you before handover.</li>
+          <li>If something in our work is not right, we come back and put it right.</li>
+          <li>Complaints get a reply on WhatsApp within 48 hours.</li>
+        </ul>
+
         <h2>What we do</h2>
         <p>
-          We cover {detailServices.length} services, from scheduled maintenance and urgent water heater repairs to painting,
-          waterproofing, flooring and complete renovations. Small, well-defined jobs can be booked online. Bigger projects
-          start with a look at the space and a written quote.
+          Our main work is renovation and finishing: full home renovations, kitchen works, tiles and marble, wooden
+          flooring, painting, roof waterproofing and garden works. We also do repairs, including AC cleaning, plumbing and
+          electrical, carpentry and handyman jobs and electric water heaters, and we work for offices in commercial
+          buildings. Small jobs can be booked online. Projects start with a free site survey.
         </p>
-        <h2>How we work</h2>
+
+        <h2>How a project works</h2>
         <ul>
-          <li>We tell you what the job involves before we start.</li>
-          <li>We plan around your building’s or community’s rules for contractors.</li>
-          <li>We leave the space clean and show you what was done.</li>
-          <li>Prices are in {site.currency} and include VAT at {Math.round(site.vatRate * 100)}%.</li>
+          <li>
+            We visit for a free site survey, then give you a fixed written quote. The price only changes if you change the
+            scope, so there are no hidden costs.
+          </li>
+          <li>
+            You pay an advance agreed in your quote, then a payment after you approve each stage, and the final 10% after
+            handover.
+          </li>
+          <li>A dedicated team works on your project, and we meet you on site every week. You can stay at home while we work.</li>
+          <li>Before handover we walk through the finished work with you.</li>
+          <li>{site.name} gives a 6-month warranty after handover, written into the terms of your quote.</li>
         </ul>
-        <h2>Our mission</h2>
+
+        <h2>One step, even when a job needs a specialist</h2>
         <p>
-          Make home maintenance straightforward. Looking after the small things keeps a home comfortable for years, and
-          we would rather be the team you call every time than a one-off job.
+          We do the finishing and fit-out work that our trade licence and Dubai's rules allow. We don't do structural
+          work. When a project needs a specialist, such as artificial grass, pergolas, fire systems or an approval
+          consultant for NOCs and permits, we bring them in and pass their price on at cost, with no margin, and show it to
+          you openly. For materials, we can supply them, or you can buy your own tiles, marble, flooring or worktops and
+          we fit them.
         </p>
+
+        <h2>The company</h2>
+        <ul>
+          <li>{site.legalName}, trade licence no. {site.tradeLicence.number}, issued by the {site.tradeLicence.issuer}.</li>
+          <li>VAT registered, TRN {site.trn}. Prices on this website include {vat}% VAT.</li>
+          <li>Office: {a.building}, {a.area}, {a.city} (Makani {a.makani}).</li>
+          <li>Opening hours: {hoursLabel}.</li>
+          <li>
+            Read what our customers say: <a href="/reviews">all {reviewCount} of our Google reviews</a>, word for word.
+          </li>
+        </ul>
       </div>
       <aside class="about__aside on-plum" aria-label="Contact">
         <p class="about__tagline">{site.tagline}.</p>
@@ -82,6 +137,8 @@ const description =
     margin-top: 0;
   }
   .about__aside {
+    /* end where its content ends, not at the height of the text column */
+    align-self: start;
     display: grid;
     gap: var(--s-4);
     align-content: start;
