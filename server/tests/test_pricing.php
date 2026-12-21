@@ -43,7 +43,7 @@ check('formatAed', Pricing::formatAed(1333500) === '13,335.00' && Pricing::forma
 // describe() gives readable option lines for e-mails
 $q = $pricing->quote('ac-cleaning', ['homeType' => 'villa', 'units' => '3', 'ductCleaning' => 'on']);
 check('describe options', $pricing->describe('ac-cleaning', $q['selections']) === [
-    ['Property type', 'Villa'], ['Number of AC units', '3'], ['Add duct & deep cleaning (AED 210 per unit)', 'Yes'],
+    ['Property type', 'Villa'], ['Number of AC units', '3'], ['Add duct & deep cleaning (AED 220.50 per unit incl. VAT)', 'Yes'],
 ]);
 
 // a broken table never charges 0 or a negative amount

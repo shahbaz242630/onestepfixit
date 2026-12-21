@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { stripScriptsAndStyles, stripTags } from './helpers.mjs';
 
 const DIST = 'dist';
 const ORIGIN = 'https://onestepfixit.ae';
@@ -156,7 +157,7 @@ test('prices are shown including VAT (no ex-VAT headline prices)', () => {
     if (!String(f).endsWith('.html')) continue;
     const html = readFileSync(join(DIST, String(f)), 'utf8');
     if (/"@type":"BlogPosting"/.test(html)) continue; // migrated blog posts: restarted after launch
-    const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    const text = stripTags(stripScriptsAndStyles(html), ' ').replace(/\s+/g, ' ');
     const m = text.match(bad);
     if (m) offenders.push(`${f}: "${text.slice(Math.max(0, m.index - 40), m.index + 30)}"`);
   }

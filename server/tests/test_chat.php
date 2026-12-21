@@ -102,7 +102,8 @@ check('system prompt is big enough to cache (>512 tokens)', strlen(ChatKnowledge
 check('prompt has booking links', str_contains(ChatKnowledge::SYSTEM_PROMPT, '/ac-cleaning/checkout/1') && str_contains(ChatKnowledge::SYSTEM_PROMPT, '/emergency/checkout/1'));
 check('prompt has VAT rule and WhatsApp', str_contains(ChatKnowledge::SYSTEM_PROMPT, '5% VAT') && str_contains(ChatKnowledge::SYSTEM_PROMPT, 'https://wa.me/971503699774'));
 $pricingJson = json_decode((string) file_get_contents(OSF_REPO_ROOT . '/src/data/pricing.json'), true);
-check('prompt price matches pricing.json (AC unit)', str_contains(ChatKnowledge::SYSTEM_PROMPT, 'AED ' . intdiv($pricingJson['services']['ac-cleaning']['lines'][0]['unitFils'], 100) . ' + 5% VAT'));
+// UAE law: VAT-inclusive price first, then the before-VAT breakdown "(AED 250 + VAT)"
+check('prompt price matches pricing.json (AC unit)', str_contains(ChatKnowledge::SYSTEM_PROMPT, '(AED ' . intdiv($pricingJson['services']['ac-cleaning']['lines'][0]['unitFils'], 100) . ' + VAT)'));
 
 // ── stop reasons and block extraction ────────────────────────────────────────
 check('thinking blocks skipped', Chat::extractText([(object) ['type' => 'thinking', 'thinking' => 'secret'], (object) ['type' => 'text', 'text' => 'Hello']]) === 'Hello');
