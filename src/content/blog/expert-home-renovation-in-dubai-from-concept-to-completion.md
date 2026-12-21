@@ -20,7 +20,7 @@ Home renovation is an investment that brings multiple benefits, from **enhancing
 ✅ **Increasing Property Value** – Well-maintained and upgraded homes fetch higher resale and rental prices.\
 ✅ **Improving Energy Efficiency** – Installing energy-saving solutions reduces utility bills.\
 ✅ **Enhancing Comfort & Functionality** – Optimize space usage and add features suited to your lifestyle.\
-✅ **Fixing Structural Issues** – Repair aging walls, ceilings, plumbing, and electrical systems.
+✅ **Fixing Wear and Tear** – Repair ageing wall and ceiling finishes, plumbing and electrical fittings.
 
 Whether you want a **kitchen upgrade**, **bathroom remodeling**, or **a complete home renovation**, our expert team ensures a hassle-free experience with high-quality results.
 
@@ -56,7 +56,7 @@ After finalizing the designs, we move on to the execution phase. Our **skilled c
 
 ### Renovation Services We Offer:
 
-🔹 **Structural Modifications** – Expanding spaces, adding partitions, or removing walls.\
+🔹 **Layout Changes** – Adding partitions and other non-structural changes (we don't do structural work).\
 🔹 **Electrical & Plumbing Upgrades** – Installing modern fixtures and ensuring safety compliance.\
 🔹 **Painting & Wall Treatments** – Fresh paint, wallpaper, and decorative finishes.\
 🔹 **Flooring & Tiling** – Replacing old tiles with marble, wood, or ceramic options.\
@@ -70,7 +70,7 @@ Before handing over your newly renovated space, we conduct a thorough **quality 
 
 ### Our Final Inspection Includes:
 
-✔ **Structural Stability Check**\
+✔ **Fixings and Finishes Check**\
 ✔ **Functionality Testing for Electrical & Plumbing**\
 ✔ **Paint & Finish Inspection**\
 ✔ **Deep Cleaning & Polishing**

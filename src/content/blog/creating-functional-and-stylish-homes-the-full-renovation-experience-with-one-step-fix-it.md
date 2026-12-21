@@ -49,7 +49,7 @@ As a provider of **full home renovation services in Dubai**, we offer a wide ran
 -   **Plumbing & Electrician Services**: Upgrade your home’s plumbing and electrical systems to meet the latest safety standards and improve efficiency.
 -   **Carpentry**: Custom-built furniture and storage solutions to maximize space.
 -   **Kitchen and Bathroom Remodeling**: Modernize your kitchen and bathroom with sleek fixtures, luxury tiles, and high-end appliances.
--   **Roof Waterproofing & Insulation**: Protect your home from Dubai’s extreme weather conditions with expert waterproofing and insulation solutions.
+-   **Roof Waterproofing**: Protect your home from Dubai’s extreme weather with roof waterproofing (including insulation of the AC pipes on the roof).
 -   **Flooring Installation**: Whether it’s hardwood, marble, or tile, we’ll upgrade your floors for a refined, durable finish.
 -   **Garden Works**: Create a stunning outdoor space for relaxation or entertainment.
 

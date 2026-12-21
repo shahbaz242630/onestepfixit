@@ -38,8 +38,8 @@ Full home maintenance refers to comprehensive upkeep services that cover all asp
     -   Fixing leaks, ensuring proper wiring, and maintaining the overall safety of your home.
 3.  **Painting and Aesthetic Upkeep**
     -   Revive your villa or apartment’s look with high-quality painting services.
-4.  **Roof Waterproofing and Insulation**
-    -   Protecting your property from water damage and maintaining indoor temperatures.
+4.  **Roof Waterproofing**
+    -   Protecting your property from water damage, including insulation of the AC pipes on the roof.
 5.  **Carpentry and Tile Repairs**
     -   Ensuring furniture, doors, and flooring remain in excellent condition.
 6.  **Emergency Repairs**

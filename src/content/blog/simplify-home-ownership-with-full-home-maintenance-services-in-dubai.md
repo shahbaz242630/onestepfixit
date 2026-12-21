@@ -17,7 +17,7 @@ Full home maintenance services encompass a wide range of solutions aimed at keep
 -   **A/C Servicing and Repairs**: Ensuring efficient cooling in Dubai’s hot climate.
 -   **Plumbing and Electrical Fixes**: Addressing leaks, wiring issues, and more.
 -   **Painting and Renovations**: Keeping your interiors fresh and stylish.
--   **Waterproofing and Insulation**: Protecting your home from water damage and heat.
+-   **Roof Waterproofing**: Protecting your home from water damage (including insulation of the AC pipes on the roof).
 -   **Carpentry and Minor Repairs**: Fixing furniture, doors, and other household items.
 
 These services can be tailored to meet the needs of both villas and apartments, offering a comprehensive solution for homeowners in Dubai.
