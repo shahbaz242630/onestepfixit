@@ -12,7 +12,10 @@
 // translated page is missing from the build; a built translation has no record; a record is
 // orphaned; or a page lacks its hreflang alternates.
 // --write records every page, but REFUSES a page whose English changed while the translation
-// did not (translate first, then record). Workflow: src/i18n/README.md.
+// did not (translate first, then record). If you checked that such a translation is still right
+// (e.g. the English change was a typo or a word the translation already had), accept it
+// explicitly: --write --accept=/ar/plumbing-and-electrician/details[,/other/path].
+// Workflow: src/i18n/README.md.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -157,10 +160,15 @@ if (isMain) {
     console.error('dist/ missing: run `npm run build` first');
     process.exit(1);
   }
-  const { problems, refused, current } = inspect();
+  const { problems, refused: all, current } = inspect();
+  const accepted = (process.argv.find((a) => a.startsWith('--accept='))?.slice(9) ?? '').split(',').filter(Boolean);
+  const refused = all.filter((p) => !accepted.includes(p));
   if (write) {
     if (refused.length) {
-      console.error(`Refused: the English changed but these translations did not:\n  - ${refused.join('\n  - ')}`);
+      console.error(
+        `Refused: the English changed but these translations did not:\n  - ${refused.join('\n  - ')}\n` +
+          'Update them, or if you checked they are still right: --write --accept=<path>[,<path>]',
+      );
       process.exit(1);
     }
     const sorted = Object.fromEntries(Object.entries(current).sort(([a], [b]) => a.localeCompare(b)));
