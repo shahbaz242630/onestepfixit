@@ -1,4 +1,8 @@
 ---
+// Legal page shell. English pages + Arabic versions at /ar/... (owner 2026-12-21; UAE consumer
+// protection law Art. 26: consumer terms in Arabic, other languages alongside). The Arabic pages
+// keep the English site header/footer; their content (hero + text) is lang="ar-AE" dir="rtl".
+// Each version links to the other (`alt`). No hreflang yet (site is English-only otherwise).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from './PageHero.astro';
 import { breadcrumbSchema } from '../lib/schema';
@@ -9,30 +13,61 @@ interface Props {
   path: string;
   heading: string;
   updated: string;
+  /** 'ar' renders the content right-to-left in Arabic */
+  lang?: 'en' | 'ar';
+  /** the same page in the other language */
+  alt?: { href: string; label: string };
 }
-const { title, description, path, heading, updated } = Astro.props;
+const { title, description, path, heading, updated, lang = 'en', alt } = Astro.props;
+const ar = lang === 'ar';
 const crumbs = [
-  { name: 'Home', path: '/' },
+  { name: ar ? 'الرئيسية' : 'Home', path: '/' },
   { name: heading, path },
 ];
 ---
 
 <BaseLayout title={title} description={description} path={path} schema={[breadcrumbSchema(crumbs)]}>
-  <PageHero crumbs={crumbs} title={heading} lede={`Last updated ${updated}`} />
-  <section class="section">
-    <div class="wrap">
-      <div class="prose legal">
-        <slot />
+  <div lang={ar ? 'ar-AE' : undefined} dir={ar ? 'rtl' : undefined} class:list={[ar && 'legal-ar']}>
+    <PageHero crumbs={crumbs} title={heading} lede={ar ? `آخر تحديث: ${updated}` : `Last updated ${updated}`} />
+    <section class="section">
+      <div class="wrap">
+        <div class="prose legal">
+          {
+            alt && (
+              <p class="legal__alt">
+                <a href={alt.href} lang={ar ? 'en' : 'ar'} dir={ar ? 'ltr' : 'rtl'}>
+                  {alt.label}
+                </a>
+              </p>
+            )
+          }
+          <slot />
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </BaseLayout>
 
 <style>
-  .legal :global(h2:first-child) {
-    margin-top: 0;
+  .legal__alt {
+    font-weight: 600;
   }
-  .legal :global(h2) {
-    font-size: var(--step-2);
+  /* IBM Plex Sans has no Arabic glyphs: use the system Arabic UI font, a little larger */
+  .legal-ar {
+    font-family: 'Segoe UI', Tahoma, 'Geeza Pro', 'Noto Sans Arabic', 'Noto Naskh Arabic', sans-serif;
+  }
+  .legal-ar :global(.prose) {
+    font-size: 1.06em;
+    line-height: 1.8;
+  }
+  /* phone numbers, emails and numbers stay in one LTR piece inside Arabic lines */
+  .legal-ar :global(a[dir='ltr']),
+  .legal-ar :global(bdi) {
+    white-space: nowrap;
+  }
+  .legal-ar :global(h1),
+  .legal-ar :global(h2) {
+    font-family: inherit;
+    letter-spacing: 0;
   }
 </style>

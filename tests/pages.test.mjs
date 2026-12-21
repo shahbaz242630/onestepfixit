@@ -166,3 +166,23 @@ test('prices are shown including VAT (no ex-VAT headline prices)', () => {
   assert.match(ac, /class="price__incl"[^>]*>AED 262\.50/, 'price table leads with the VAT-inclusive price');
   for (const f of ['llms.txt']) assert.ok(!/\+ 5% VAT/.test(readFileSync(join('public', f), 'utf8')), `${f}: ex-VAT price`);
 });
+
+// Arabic legal pages (owner 2026-12-21; CPL 15/2020 Art. 26): separate URLs under /ar/, RTL,
+// linked both ways, same sections as the English page so the translation cannot drift.
+test('Arabic legal pages mirror the English ones', () => {
+  for (const slug of ['terms', 'privacy-policy', 'refund-policy']) {
+    const en = read(`${slug}.html`);
+    const ar = read(`ar/${slug}.html`);
+    assert.match(ar, /<div lang="ar-AE" dir="rtl"/, `/ar/${slug}: Arabic RTL content`);
+    assert.ok(ar.includes(`href="/${slug}"`), `/ar/${slug} links to English`);
+    assert.ok(en.includes(`href="/ar/${slug}"`), `/${slug} links to Arabic`);
+    const h2 = (h) => (h.match(/<h2\b/g) ?? []).length;
+    assert.equal(h2(ar), h2(en), `/ar/${slug}: same number of sections as /${slug}`);
+    assert.ok(ar.includes(site.legalNameAr), `/ar/${slug}: Arabic legal name`);
+  }
+  const terms = read('ar/terms.html');
+  for (const must of [site.trn, site.tradeLicence.number, 'consumerrights.gov.ae', 'محاكم دبي']) {
+    assert.ok(terms.includes(must), `/ar/terms must mention ${must}`);
+  }
+  assert.ok(read('terms.html').includes(site.trn), 'English terms show the TRN');
+});

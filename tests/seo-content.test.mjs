@@ -10,7 +10,8 @@ import { ORIGIN } from '../scripts/url-rules.mjs';
 import { DIST, decode, pages, problems, stripScriptsAndStyles, tags } from './helpers.mjs';
 
 const all = pages();
-const norm = (s) => decode(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+// Unicode letters/digits, so Arabic pages (/ar/...) are compared on their real text
+const norm = (s) => decode(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const metaName = (html, name) => tags(html, 'meta').find((t) => t.attrs.name === name)?.attrs.content;
 const metaProp = (html, prop) => tags(html, 'meta').find((t) => t.attrs.property === prop)?.attrs.content;
 /** Remove tags (and comments), repeating until stable (no tag rebuilt from fragments). */
