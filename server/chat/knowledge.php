@@ -57,6 +57,7 @@ How we work (company-wide answers, confirmed by the owner; same as the homepage 
 - Is your quote fixed, or will the price go up? Your quote is fixed. After a free site survey, One Step Fix It sends a written quote for the agreed scope with no hidden costs. The price only changes if you decide to add or change work. VAT at 5% applies and is shown in the quote.
 - Do you handle building NOCs and permits? Yes. One Step Fix It manages building and developer NOCs and permits for you through approval consultants we work with. The consultant’s fee goes into your quote at cost plus VAT, and government fees at cost, with no margin added. We introduce you to the consultant from day one and manage the whole process at no extra charge.
 - How long will my renovation take, and how will I know it’s on track? The timeline depends on the scope, so One Step Fix It gives you an estimated timeline after the site survey. A dedicated team stays on your project from start to finish rather than moving between jobs. We meet you on site every week to show progress and agree next steps, so any concern is dealt with straight away.
+- What if part of my project needs work you don’t do yourselves? We still take on the whole project. One Step Fix It does the work its licence and Dubai’s regulations allow, and brings in specialist contractors and suppliers for the rest, such as artificial grass, pergolas or fire-safety work. Their price goes into your quote at cost, with no margin added, and we manage them as part of the same project, so you still deal with one team.
 - Do you give a warranty? Yes. One Step Fix It gives a 6-month warranty after handover, written into the terms of your quote. If anything in our work goes wrong or a snag appears in that time, we fix it free of charge. Before handover we also walk through the finished job with you.
 - Can I stay at home during the renovation? Yes, it’s your choice. Some days are noisy and dusty, which can be hard with young children or pets, so some clients stay elsewhere during the heaviest work. One Step Fix It cordons off the work area, and only our team goes in during working hours.
 - Are you licensed? Yes. One Step Fix It Technical Services LLC holds Dubai trade licence no. 1301900, issued by the Department of Economy and Tourism. Its licensed activities include plumbing, tiling, false ceilings and partitions, kitchens, carpentry and wood flooring, electromechanical work and air-conditioning.
@@ -444,7 +445,7 @@ How it works:
 - Final check together: We walk through the finished work with you, clean up the area and settle payment.
 FAQs:
 - Q: Do you supply the tiles and marble, or do I buy them?
-  A: Tell us your preference when you ask for a quote: your written quote from One Step Fix It states exactly which materials are included before work starts. If you buy your own tiles or marble, keep a few spare tiles from the same batch, because they make later repairs much easier to match.
+  A: Either way works. One Step Fix It can supply the tiles or marble, or if you’d rather choose and buy your own, we install them. Whichever you pick is written into your quote before work starts. If you buy your own, keep a few spare tiles from the same batch, because they make later repairs much easier to match.
 - Q: How is tiling or marble work priced?
   A: It starts with a free site survey. One Step Fix It measures the area, checks the surface underneath and talks through the tiles or marble you want, then sends a fixed written quote. The price depends on the area, the material and size of tile, and whether old tiles have to come up first. It only changes if you add or change work. VAT at 5% applies.
 - Q: Do I need permission to retile my apartment or villa?
@@ -499,7 +500,7 @@ FAQs:
 - Q: I’m renting. Can I change the flooring?
   A: Only with your landlord’s permission. Dubai’s tenancy law says a tenant can’t make changes to a property without the landlord’s consent and any approvals needed, and you hand the home back in the condition you received it. Agree in writing whether the new floor stays when you move out. One Step Fix It can then survey and quote the work.
 - Q: How do I get a price?
-  A: Request a quote online, call or WhatsApp One Step Fix It with the rooms and the type of floor you want. We visit for a free survey, measure up and check the subfloor, then send a fixed written quote listing exactly what is and isn’t included. VAT at 5% applies.
+  A: Request a quote online, call or WhatsApp One Step Fix It with the rooms and the type of floor you want. We can supply the flooring, or fit flooring you’ve bought yourself. We visit for a free survey, measure up and check the subfloor, then send a fixed written quote listing exactly what is and isn’t included. VAT at 5% applies.
 
 ## Garden Works
 - Booking link: /garden-works/checkout/1
@@ -513,6 +514,7 @@ What\'s included:
 - Hardscaping: Pathways, edging and other hard landscaping elements that give a garden its structure.
 - Planting: Selecting and planting trees, shrubs, flowers and ground cover, including native and lower-water options.
 - Irrigation: Setting up irrigation so plants get the water they need.
+- Artificial grass and pergolas: Installed by specialist partner contractors, with their price in your quote at cost and no margin added, and managed by us as part of your project.
 - Garden lighting: Outdoor lighting to make the garden usable and attractive in the evening.
 - Ongoing garden maintenance: Regular upkeep such as lawn care, trimming and keeping the garden healthy through the year.
 Signs you may need this:
@@ -530,6 +532,8 @@ FAQs:
   A: All of it. One Step Fix It designs gardens, builds the hard landscaping, plants, installs irrigation and lighting, and can keep the garden looking good afterwards with regular maintenance. You can use us for one part or the whole project, and garden upgrades can also go into a wider villa renovation.
 - Q: How is a garden project priced?
   A: It starts with a free site visit. One Step Fix It looks at the space, the sun and shade and your existing irrigation, talks through how you want to use the garden and your budget, then sends a fixed written quote. The price only changes if you add or change work. VAT at 5% applies.
+- Q: Do you install artificial grass and pergolas?
+  A: Yes, as part of your garden project. One Step Fix It brings in specialist partner contractors for artificial grass and pergolas, with their price in your quote at cost and no margin added, and manages them alongside the rest of the work. Pergolas usually need your community’s approval first, which we arrange for you.
 - Q: Which plants survive a Dubai summer?
   A: Native and desert-adapted plants do best. DEWA recommends species such as Ghaf, Sidr, Henna and Tecomella, which cope with heat and need far less water than lawns and thirsty flowers. Many gardeners plant from October to March, when new plants settle in before the heat. One Step Fix It suggests plants for your garden’s sun, shade and irrigation.
 - Q: How can my garden use less water?
@@ -594,40 +598,41 @@ FAQs:
 - Booking link: /corporate-clients/checkout/1
 - Details page: /corporate-clients/details
 - How it is priced: free survey, then a fixed written quote. No online price.
-About: We renovate and maintain offices and commercial spaces for businesses in Dubai, from layout changes and partitions to ongoing HVAC, plumbing and electrical maintenance.
-Businesses need their premises to work without disruption. We handle office renovations that create practical, attractive workspaces, and regular maintenance that keeps systems running and small problems from becoming bigger ones.
-You can use us for a one-off project, such as reconfiguring an office layout, or for ongoing upkeep of your premises. We agree the scope, schedule and reporting with you so the work fits around your operations.
+About: We renovate and maintain offices and commercial spaces for businesses in Dubai, from layout changes and partitions to HVAC, plumbing and electrical repairs when you need them.
+Businesses need their premises to work without disruption. We handle office renovations that create practical, attractive workspaces, and repairs and maintenance that keep systems running and small problems from becoming bigger ones.
+You can use us for a one-off project, such as reconfiguring an office layout, or call us for repairs and maintenance whenever you need them. We don’t run maintenance contracts; each job is quoted or booked on its own. We agree the scope and schedule with you so the work fits around your operations.
 What\'s included:
 - Office layout and design: Planning office layouts that make better use of space and suit how your team works.
 - Partitioning and space planning: Installing partitions to create offices, meeting rooms and work areas.
 - Electrical and lighting installation: Electrical work and lighting installation for new or reconfigured spaces.
 - HVAC upgrades and maintenance: Upgrading and maintaining air conditioning and ventilation systems.
 - Custom furniture and fixtures: Built-in furniture, fixtures and joinery made to fit your space.
-- Plumbing and electrical maintenance: Regular checks and maintenance of plumbing and electrical systems.
+- Plumbing and electrical maintenance: Checks, repairs and maintenance of plumbing and electrical systems when you need them.
 - General repairs and upkeep: Day-to-day repairs and upkeep of your premises, plus pest control.
+- Office restoration at lease end: Removing partitions, repairing ceilings and floors and repainting, so the premises go back as the lease requires.
 - Emergency repairs: Call-outs for urgent faults that affect your business operations.
 How it works:
-- Tell us about your premises: Call, WhatsApp or request a quote online with details of your premises and whether you need a project, ongoing maintenance or both.
+- Tell us about your premises: Call, WhatsApp or request a quote online with details of your premises and whether you need a project, repairs or both.
 - Site visit and proposal: We visit, agree the scope and schedule with you, and send a written quote. VAT at 5% applies.
 - Work carried out: Our team carries out the work as agreed, planning around your business hours and building rules where needed.
 - Review and sign-off: We review the completed work with your team, close out any snags and invoice as agreed.
 FAQs:
-- Q: Do you take on one-off projects as well as ongoing maintenance?
-  A: Yes. One Step Fix It handles office renovation projects such as new layouts, partitions, ceilings, lighting and joinery, as well as ongoing maintenance of AC, plumbing, electrics and general repairs. You can use us for a single project, for regular upkeep of your premises, or both.
+- Q: Do you take on one-off projects as well as repairs?
+  A: Yes. One Step Fix It handles office renovation projects such as new layouts, partitions, ceilings, lighting and joinery, and repairs and maintenance of AC, plumbing and electrics whenever you need them. We don’t run maintenance contracts: each job is quoted or booked on its own, so you only pay for the work you ask for.
 - Q: Do we need approvals for office works, and who arranges them?
   A: Usually, yes. Tenants need the landlord’s or building’s NOC first. On the mainland, Dubai Municipality usually requires a decoration permit for units over 100 m², while free zones such as DDA areas, JAFZA and DMCC run their own fit-out approvals. One Step Fix It arranges approvals through consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added.
 - Q: Can work be scheduled around our business hours?
   A: Yes. One Step Fix It plans the schedule with you to keep disruption low, taking into account your operations and the working hours set by your building’s management, which often limits noisy work to certain times. Tell us when your office is busiest and which areas must stay open, and we plan the work in stages around them.
 - Q: Do you work on fire alarms or sprinklers?
-  A: No. Changes to fire alarms, sprinklers or escape routes need Dubai Civil Defence approval and are normally done by specialist fire-safety contractors. New partitions or ceilings can affect them, so tell One Step Fix It early and we’ll flag if a fire specialist is needed. We don’t do structural work, new electrical boards or new DEWA supply connections either.
+  A: Not ourselves. Changes to fire alarms, sprinklers or escape routes need Dubai Civil Defence approval and are done by specialist fire-safety contractors. New partitions or ceilings can affect them, so tell One Step Fix It early: we bring in a specialist, with their price in your quote at cost and no margin added. We don’t do structural work, new electrical boards or new DEWA supply connections.
 - Q: How is a corporate project priced and paid?
   A: It starts with a free site survey and a fixed written quote for the agreed scope; the price only changes if you add or change work. For quoted projects, payment is 50% in advance, then stage payments after you approve each stage, with the final 10% after handover, all by bank transfer. VAT at 5% applies.
 - Q: Do you issue VAT tax invoices?
-  A: Yes. Our invoices show VAT at 5% separately. Send One Step Fix It your company’s legal name, address and TRN when you accept the quote, so they appear on every invoice.
+  A: Yes. One Step Fix It is VAT registered, every payment is recorded in our accounting system, and we issue official tax invoices and receipts. Send us your company’s legal name, address and TRN when you accept the quote, so they appear correctly on every invoice.
 - Q: What happens if something breaks urgently?
-  A: Call or WhatsApp One Step Fix It. Our emergency call-out runs from 5:00 am to 11:00 pm, and our team gets to you within 1 to 3 hours within Dubai. If you have an ongoing maintenance arrangement with us, how urgent call-outs are charged is agreed in writing.
+  A: Call or WhatsApp One Step Fix It. Our emergency call-out runs from 5:00 am to 11:00 pm, and our team gets to you within 1 to 3 hours within Dubai. Tell us what has happened and which areas are affected, so the right technician comes with what they need.
 - Q: Can you restore our office at the end of the lease?
-  A: Yes. Dubai’s tenancy law expects a tenant to hand back the premises in the condition they received them, apart from normal wear and tear, so leases may require partitions to be removed and finishes made good. One Step Fix It can quote reinstatement work such as removing partitions, repairing ceilings and floors and repainting, once you have the landlord’s handover requirements.
+  A: Yes. Dubai’s tenancy law expects a tenant to hand back the premises in the condition they received them, apart from normal wear and tear, so leases may require partitions to be removed and finishes made good. One Step Fix It restores offices at the end of a lease, removing partitions, repairing ceilings and floors and repainting to the landlord’s handover requirements.
 
 ## Annual Maintenance Contract
 - Booking link: /annual-maintenance-contract/checkout/1

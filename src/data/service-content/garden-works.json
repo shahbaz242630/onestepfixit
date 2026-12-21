@@ -13,6 +13,7 @@
     { "title": "Hardscaping", "text": "Pathways, edging and other hard landscaping elements that give a garden its structure." },
     { "title": "Planting", "text": "Selecting and planting trees, shrubs, flowers and ground cover, including native and lower-water options." },
     { "title": "Irrigation", "text": "Setting up irrigation so plants get the water they need." },
+    { "title": "Artificial grass and pergolas", "text": "Installed by specialist partner contractors, with their price in your quote at cost and no margin added, and managed by us as part of your project." },
     { "title": "Garden lighting", "text": "Outdoor lighting to make the garden usable and attractive in the evening." },
     { "title": "Ongoing garden maintenance", "text": "Regular upkeep such as lawn care, trimming and keeping the garden healthy through the year." }
   ],
@@ -43,6 +44,10 @@
     {
       "q": "How is a garden project priced?",
       "a": "It starts with a free site visit. One Step Fix It looks at the space, the sun and shade and your existing irrigation, talks through how you want to use the garden and your budget, then sends a fixed written quote. The price only changes if you add or change work. VAT at 5% applies."
+    },
+    {
+      "q": "Do you install artificial grass and pergolas?",
+      "a": "Yes, as part of your garden project. One Step Fix It brings in specialist partner contractors for artificial grass and pergolas, with their price in your quote at cost and no margin added, and manages them alongside the rest of the work. Pergolas usually need your community’s approval first, which we arrange for you."
     },
     {
       "q": "Which plants survive a Dubai summer?",
@@ -76,9 +81,8 @@
     "description": "Beautiful garden works in Dubai. One Step Fix It creates stunning outdoor spaces. Contact us at 050 369 9774 today!"
   },
   "todoOwner": [
-    "TODO(owner): Do you offer artificial grass, water features, pergolas? (to add to scope + FAQ)",
-    "TODO(owner): Are plants supplied by us, and any plant replacement policy?",
-    "TODO(owner): Typical project timeframe, if you want it shown.",
-    "TODO(owner): Do you repair irrigation leaks? Is garden/landscaping work covered by the trade licence activities?"
+    "TODO(owner): Plant replacement policy, if any.",
+    "TODO(owner): Do you repair irrigation leaks?",
+    "TODO(owner): Typical project timeframe, if you want it shown."
   ]
 }
