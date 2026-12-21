@@ -28,7 +28,7 @@ const config = {
   DATA_DIR: v('DATA_DIR'),
   ANTHROPIC_API_KEY: v('ANTHROPIC_API_KEY'),
   CHAT_ENABLED: v('CHAT_ENABLED', 'false') === 'true',
-  CHAT_DAILY_LIMIT: Number(v('CHAT_DAILY_LIMIT', '1500')),
+  CHAT_DAILY_LIMIT: Number(v('CHAT_DAILY_LIMIT', '200')),
 };
 
 const json = JSON.stringify(config, null, 2);
