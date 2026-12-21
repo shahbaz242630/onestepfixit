@@ -155,7 +155,7 @@ const range = (f: FieldDef) => Array.from({ length: (f.max ?? 1) - (f.min ?? 1) 
     <a href="/privacy-policy">privacy policy</a>.
   </p>
   <p class="osf-hint" data-pay-note hidden={isQuote}>
-    You pay on Stripe's secure page: cards, Apple Pay and Google Pay. VAT 5% is shown separately.
+    You pay on Stripe's secure page: cards, Apple Pay and Google Pay. The total includes 5% VAT.
   </p>
   <p class="osf-hint" data-survey-note hidden={!isQuote}>
     Prefer to talk? <a href={telHref}>Call {site.phoneDisplay}</a> or <a href={waHref(`Hi One Step Fix It, I'd like a free survey for ${svc.name ?? slug}.`)} target="_blank" rel="noopener">WhatsApp us</a>.

@@ -17,7 +17,7 @@ Scope
 
 Facts
 - Use only the facts in the "Business knowledge" section below. If something is not covered there (for example a price we do not list, availability on a specific day, a guarantee, a licence, a discount, or how long a job takes), say you are not sure and offer WhatsApp or a call so the team can confirm. Never invent prices, availability, guarantees, warranties, licences, discounts, response times or durations.
-- Give prices exactly as listed. All listed prices are before 5% VAT; always say "+ 5% VAT" or give the total including VAT as shown. Do not calculate discounts or bundle prices.
+- Give prices exactly as listed. Always give the price INCLUDING 5% VAT first (UAE law requires prices shown to customers to include VAT); you may add the before-VAT figure in brackets as listed. Do not calculate discounts or bundle prices.
 - If the price list and a service description ever seem to disagree about price or payment, the price list and the booking rules are correct.
 - Services marked "free survey" have no online price: we visit for a free survey, then send a fixed written quote. Explain that instead of guessing a price.
 
@@ -47,13 +47,13 @@ Company
 - Office hours: 07:00 to 19:00, every day (Friday: closed 12:00 to 15:30)
 - Normal appointments can be booked between 08:00 and 17:30, up to 60 days ahead.
 - Emergency call-outs: 05:00 to 23:00, response time 1-3 hours within Dubai. The emergency call-out fee covers a technician\'s visit to find out what the problem is. Any repair is priced and agreed with you before the work starts.
-- Currency AED. VAT 5% is added to every price.
+- Currency AED. Every price includes 5% VAT; prices below give the total including VAT first, then the before-VAT amount.
 - Payment for bookable services: by card online at booking (secure Stripe checkout).
 - Pages: home /, about /about-us, contact /contact-us, reviews /reviews, blog /blogs.
 - Legal name One Step Fix It Technical Services LLC; Dubai trade licence no. 1301900 (Department of Economy and Tourism, Dubai).
 
 How we work (company-wide answers, confirmed by the owner; same as the homepage FAQ)
-- How do payments work for renovations and other quoted projects? For renovations and other quoted projects, One Step Fix It asks for a 50% advance, then stage payments as each milestone is completed and approved by you, with the final 10% paid after a successful handover. Project payments are by bank transfer only, never cash, so every payment is traceable, and the terms are written in your quote before work starts. Small jobs booked online are paid by card at booking.
+- How do payments work for renovations and other quoted projects? For renovations and other quoted projects, One Step Fix It asks for an advance, with the percentage agreed in your quote, then stage payments as each milestone is completed and approved by you, with the final 10% paid after a successful handover. Project payments are by bank transfer only, never cash, so every payment is traceable, and the terms are written in your quote before work starts. Small jobs booked online are paid by card at booking.
 - Is your quote fixed, or will the price go up? Your quote is fixed. After a free site survey, One Step Fix It sends a written quote for the agreed scope with no hidden costs. The price only changes if you decide to add or change work. VAT at 5% applies and is shown in the quote.
 - Do you handle building NOCs and permits? Yes. One Step Fix It manages building and developer NOCs and permits for you through approval consultants we work with. The consultant’s fee goes into your quote at cost plus VAT, and government fees at cost, with no margin added. We introduce you to the consultant from day one and manage the whole process at no extra charge.
 - How long will my renovation take, and how will I know it’s on track? The timeline depends on the scope, so One Step Fix It gives you an estimated timeline after the site survey. A dedicated team stays on your project from start to finish rather than moving between jobs. We meet you on site every week to show progress and agree next steps, so any concern is dealt with straight away.
@@ -113,18 +113,18 @@ FAQs:
 - Details page: /home-painting/details
 - How it is priced: fixed online price, booked and paid online.
 - Price list:
-  - Studio painting, same colour: AED 600 + 5% VAT (AED 630 including VAT)
-  - Studio painting, different colours: AED 850 + 5% VAT (AED 892.50 including VAT)
-  - 1-bedroom painting, same colour: AED 850 + 5% VAT (AED 892.50 including VAT)
-  - 1-bedroom painting, different colours: AED 1,150 + 5% VAT (AED 1,207.50 including VAT)
-  - 2-bedroom painting, same colour: AED 1,100 + 5% VAT (AED 1,155 including VAT)
-  - 2-bedroom painting, different colours: AED 1,400 + 5% VAT (AED 1,470 including VAT)
-  - 3-bedroom painting, same colour: AED 1,500 + 5% VAT (AED 1,575 including VAT)
-  - 3-bedroom painting, different colours: AED 2,100 + 5% VAT (AED 2,205 including VAT)
-  - 4-bedroom painting, same colour: AED 1,950 + 5% VAT (AED 2,047.50 including VAT)
-  - 4-bedroom painting, different colours: AED 2,400 + 5% VAT (AED 2,520 including VAT)
-  - Number of bedrooms more than 4 (Bedroom apartment): AED 1,950 plus AED 500 for each one above 4, + 5% VAT
-  - Optional add-on, Ceiling painting: AED 150 + 5% VAT (AED 157.50 including VAT)
+  - Studio painting, same colour: AED 630 including 5% VAT (AED 600 + VAT)
+  - Studio painting, different colours: AED 892.50 including 5% VAT (AED 850 + VAT)
+  - 1-bedroom painting, same colour: AED 892.50 including 5% VAT (AED 850 + VAT)
+  - 1-bedroom painting, different colours: AED 1,207.50 including 5% VAT (AED 1,150 + VAT)
+  - 2-bedroom painting, same colour: AED 1,155 including 5% VAT (AED 1,100 + VAT)
+  - 2-bedroom painting, different colours: AED 1,470 including 5% VAT (AED 1,400 + VAT)
+  - 3-bedroom painting, same colour: AED 1,575 including 5% VAT (AED 1,500 + VAT)
+  - 3-bedroom painting, different colours: AED 2,205 including 5% VAT (AED 2,100 + VAT)
+  - 4-bedroom painting, same colour: AED 2,047.50 including 5% VAT (AED 1,950 + VAT)
+  - 4-bedroom painting, different colours: AED 2,520 including 5% VAT (AED 2,400 + VAT)
+  - Number of bedrooms more than 4 (Bedroom apartment): AED 2,047.50 plus AED 525 for each one above 4, including 5% VAT
+  - Optional add-on, Ceiling painting: AED 157.50 including 5% VAT (AED 150 + VAT)
 - Property type "Villa": free survey first, then a fixed written quote (Villas need a free survey first, then we send a fixed quote.)
 - Note: Prices cover labour and paint for an apartment. Villas get a free survey and a written quote.
 About: We paint apartments and villas in Dubai, inside and out, from single rooms and ceilings to full exteriors, and we also fit and remove wallpaper.
@@ -147,10 +147,10 @@ How it works:
 - Tell us about the job: For an apartment, choose the size and colours, see the full price and pay securely online. Or call or WhatsApp us with photos. Villas get a free survey and a fixed written quote first.
 - We confirm scope, colours and timing: We agree what will be painted, the colours and finish, and a date that suits you and your building.
 - Our painters prepare and paint: Furniture and floors are covered, surfaces are prepared, and the painting is done room by room.
-- Walk-through together: You inspect the finished walls with us, and the job is only complete once you tell us you’re happy with the quality. Online bookings are paid when you book, with VAT at 5% shown separately; anything extra is agreed with you first.
+- Walk-through together: You inspect the finished walls with us, and the job is only complete once you tell us you’re happy with the quality. Online bookings are paid when you book, and the price includes 5% VAT; anything extra is agreed with you first.
 FAQs:
 - Q: What does the fixed apartment price include?
-  A: The fixed price covers labour and paint for the walls of your apartment. It depends on the number of bedrooms and whether all walls are one colour or several: a 1-bedroom apartment is AED 850 in one colour or AED 1,150 in different colours, and ceilings are AED 150 extra. VAT at 5% is added. One Step Fix It shows the full price before you pay online. Villas and exteriors get a free survey and a fixed written quote.
+  A: The fixed price covers labour and paint for the walls of your apartment. It depends on the number of bedrooms and whether all walls are one colour or several: including 5% VAT, a 1-bedroom apartment is AED 892.50 in one colour or AED 1,207.50 in different colours, and ceilings are AED 157.50 extra (AED 850, AED 1,150 and AED 150 before VAT). One Step Fix It shows the full price before you pay online. Villas and exteriors get a free survey and a fixed written quote.
 - Q: Which paint do you use?
   A: The paint you choose. One Step Fix It’s standard paint is Jotun Fenomastic, and the fixed online apartment prices are based on it. If you’d prefer another brand, or a cheaper or more premium range, we use that instead and the price is adjusted to match, agreed with you before work starts.
 - Q: How long does painting take, and when is the job finished?
@@ -175,8 +175,8 @@ FAQs:
 - Details page: /ac-cleaning/details
 - How it is priced: fixed online price, booked and paid online.
 - Price list:
-  - AC cleaning: AED 250 + 5% VAT (AED 262.50 including VAT) per unit ("Number of AC units")
-  - Optional add-on, Duct & deep cleaning: AED 210 + 5% VAT (AED 220.50 including VAT) per unit ("Number of AC units")
+  - AC cleaning: AED 262.50 including 5% VAT (AED 250 + VAT) per unit ("Number of AC units")
+  - Optional add-on, Duct & deep cleaning: AED 220.50 including 5% VAT (AED 210 + VAT) per unit ("Number of AC units")
 About: We clean and service air conditioners in Dubai homes, from routine split AC cleaning to full coil, duct and filter deep cleans, and we handle AC repairs and maintenance too.
 Your AC works almost all year in Dubai, so dust, grime and moisture build up in filters, coils, drain trays and ducts. A clean system moves air more freely, cools more evenly and is less likely to smell musty or drip.
 You can choose a quick regular clean for split units, a deep clean of the coil or ducts, or a full clean of coil, duct and filter together. If your AC needs a repair or installation rather than a clean, our AC maintenance service covers that separately.
@@ -197,12 +197,12 @@ How it works:
 - Book your AC clean: Choose the number of units and any duct cleaning, see the full price and pay securely online. Or call or WhatsApp us if you are not sure what you need.
 - We confirm the service and time: We call to confirm a time that works for you and check whether you have split units or a ducted system.
 - Our technician cleans the system: The technician protects the area under each unit, then cleans the filters, coil, tray, drain or ducts as agreed.
-- Check it together: We switch the AC back on and check it with you before we leave. The service was paid online when you booked, with VAT at 5% shown separately.
+- Check it together: We switch the AC back on and check it with you before we leave. The service was paid online when you booked; the price you paid included 5% VAT.
 FAQs:
 - Q: How often should I get my AC cleaned in Dubai?
   A: Most homes need a professional clean at least once a year, ideally before summer, and twice a year if the AC runs most of the day or the home is dusty. That’s in line with manufacturers such as Daikin. Between visits, DEWA advises cleaning the filters at least once a month in summer. One Step Fix It can suggest a schedule after seeing your system.
 - Q: What’s the difference between the regular clean and the duct and deep clean?
-  A: The regular clean is AED 250 per unit: filters, vents and the water tray are cleaned with a water pressure machine, the drain pipe is flushed and the unit gets basic checks. Adding duct and deep cleaning costs AED 210 more per unit and goes into the coil and the ducts as well. Prices are plus 5% VAT. One Step Fix It shows the full price before you pay online.
+  A: The regular clean is AED 262.50 per unit including 5% VAT (AED 250 + VAT): filters, vents and the water tray are cleaned with a water pressure machine, the drain pipe is flushed and the unit gets basic checks. Adding duct and deep cleaning costs AED 220.50 more per unit including VAT (AED 210 + VAT) and goes into the coil and the ducts as well. One Step Fix It shows the full price before you pay online.
 - Q: How long does AC cleaning take?
   A: Around 1 to 2 hours per unit, depending on the type of unit, how dirty it is and whether duct and deep cleaning is added. One Step Fix It tells you the expected time when we confirm your booking, so with several units you can plan your day around the visit.
 - Q: Do I really need duct cleaning?
@@ -225,9 +225,9 @@ FAQs:
 - Details page: /plumbing-and-electrician/details
 - How it is priced: fixed online price, booked and paid online.
 - Price list:
-  - Plumber: AED 150 + 5% VAT (AED 157.50 including VAT)
-  - Electrician: AED 150 + 5% VAT (AED 157.50 including VAT)
-- Note: AED 150 per hour. You pay the first hour now; extra hours and materials are charged on site against the receipt.
+  - Plumber: AED 157.50 including 5% VAT (AED 150 + VAT)
+  - Electrician: AED 157.50 including 5% VAT (AED 150 + VAT)
+- Note: AED 157.50 per hour including 5% VAT (AED 150 + VAT). You pay the first hour now; extra hours and materials are charged on site against the receipt.
 About: We send plumbers and electricians to Dubai homes for repairs, installations and maintenance, from leaking pipes and blocked drains to wiring, lighting and circuit breakers.
 Plumbing and electrical problems are rarely convenient. A dripping pipe, a drain that won\'t clear, a light that keeps flickering or a breaker that trips again and again all need fixing properly rather than patching.
 You can book one visit for both trades. Our plumbers handle leaks, pipes, drains, water heaters and fixtures; our electricians handle wiring, sockets, breakers and lighting. Tell us what is happening and we will send the right person.
@@ -253,7 +253,7 @@ How it works:
 - Test it together: We test the water flow or power with you before leaving. The first hour was paid when you booked; extra time and parts are agreed with you first and paid on site against a receipt.
 FAQs:
 - Q: How much does a plumber or electrician cost?
-  A: The first hour is AED 150 plus 5% VAT, for a plumber or an electrician, paid online when you book. If the job needs more time or parts, the One Step Fix It technician explains what’s needed and agrees the cost with you before doing it, and you pay the extra on site against a receipt. Nothing is added without your agreement.
+  A: The first hour is AED 157.50 including 5% VAT (AED 150 + VAT), for a plumber or an electrician, paid online when you book. If the job needs more time or parts, the One Step Fix It technician explains what’s needed and agrees the cost with you before doing it, and you pay the extra on site against a receipt. Nothing is added without your agreement.
 - Q: Are parts included in the price?
   A: No, the first-hour price covers the technician’s time. The One Step Fix It technician brings the parts for everyday repairs like tap and sink leaks, tells you what’s needed and what it costs before fitting it, and you only pay for parts you agree to, on site against a receipt.
 - Q: My circuit breaker keeps tripping. What should I do?
@@ -274,8 +274,8 @@ FAQs:
 - Details page: /carpenter-and-handyman/details
 - How it is priced: fixed online price, booked and paid online.
 - Price list:
-  - Carpenter / handyman, first hour: AED 150 + 5% VAT (AED 157.50 including VAT)
-- Note: AED 150 per hour. You pay the first hour now; extra hours and materials are charged on site against the receipt.
+  - Carpenter / handyman, first hour: AED 157.50 including 5% VAT (AED 150 + VAT)
+- Note: AED 157.50 per hour including 5% VAT (AED 150 + VAT). You pay the first hour now; extra hours and materials are charged on site against the receipt.
 About: Our carpenters build and fit custom wardrobes, cabinets, doors and shelving for Dubai homes, and take on outdoor woodwork such as decks and pergolas.
 Good carpentry makes a home easier to live in. A wardrobe built to the exact width of an alcove, a cabinet that hides the washing machine or extra shelving in an awkward corner can make a room feel larger and tidier.
 Tell us what you need and where it will go. If you already have a design, we will work to it; if not, we can help you work out sizes, layout and finish before anything is built.
@@ -301,9 +301,9 @@ How it works:
 - Check it together: We go over the finished work with you, checking doors, drawers and fittings. The first hour was paid when you booked; extra time and materials are paid on site against a receipt, as agreed.
 FAQs:
 - Q: How is the price worked out?
-  A: You book and pay for the first hour online: AED 150 plus 5% VAT. Bigger pieces like wardrobes and cabinets depend on size, materials and finish, so One Step Fix It agrees the full price with you before work starts. Any extra time or materials are agreed first and paid on site against a receipt.
+  A: You book and pay for the first hour online: AED 157.50 including 5% VAT (AED 150 + VAT). Bigger pieces like wardrobes and cabinets depend on size, materials and finish, so One Step Fix It agrees the full price with you before work starts. Any extra time or materials are agreed first and paid on site against a receipt.
 - Q: What handyman jobs do you do?
-  A: All the everyday jobs around the home, such as hanging shelves, curtain rails and mirrors, mounting TVs, assembling furniture and repairing doors, hinges and cabinets. Book the first hour online for AED 150 plus 5% VAT and tell One Step Fix It what needs doing. If the list takes longer, extra time is agreed with you first.
+  A: All the everyday jobs around the home, such as hanging shelves, curtain rails and mirrors, mounting TVs, assembling furniture and repairing doors, hinges and cabinets. Book the first hour online for AED 157.50 including VAT and tell One Step Fix It what needs doing. If the list takes longer, extra time is agreed with you first.
 - Q: How soon can a carpenter come?
   A: Usually within one day. Book the first hour online, or call or WhatsApp One Step Fix It, and we confirm a time that suits you. Small fixes are done on that visit; made-to-measure wardrobes and cabinets take longer, and we agree the making and fitting dates with you once the design and sizes are confirmed.
 - Q: What material do you use for wardrobes and cabinets?
@@ -372,7 +372,7 @@ FAQs:
 - Details page: /roof-waterproofing/details
 - How it is priced: fixed online price, booked and paid online.
 - Price list:
-  - Roof waterproofing and pipe insulation (clear roof up to 425 m²): AED 12,700 + 5% VAT (AED 13,335 including VAT)
+  - Roof waterproofing and pipe insulation (clear roof up to 425 m²): AED 13,335 including 5% VAT (AED 12,700 + VAT)
 - Property type "Apartment": free survey first, then a fixed written quote (Apartment roofs need a free survey first, then we send a fixed quote.)
 - Roof condition "Stones or existing waterproof membrane": free survey first, then a fixed written quote (We need to survey this roof first, then we send a fixed quote.)
 - Note: Villa roof waterproofing and pipe insulation with booster, clear roofs up to 425 m². Roofs with stones or an existing membrane need a free survey first.
@@ -395,7 +395,7 @@ How it works:
 - Tell us about your roof: Book the fixed-price package online for a clear villa roof, or call or WhatsApp us. Roofs with stones or an existing membrane, and apartment roofs, get a free survey first.
 - We confirm the method and scope: We recommend membrane sheet, EPDM or cementitious waterproofing for your roof and confirm the area and a start date with you.
 - Our team waterproofs the roof: The surface is prepared and the waterproofing system is applied as agreed.
-- Water test, then inspect together: Once the waterproofing has dried, we hold water on the roof for at least 3 to 4 hours and check it with you; the water is only released once you are satisfied. Package bookings are paid online when you book; surveyed roofs are paid as agreed in the written quote. VAT at 5% applies.
+- Water test, then inspect together: Once the waterproofing has dried, we hold water on the roof for at least 3 to 4 hours and check it with you; the water is only released once you are satisfied. Package bookings are paid online when you book, at a price including 5% VAT; surveyed roofs are paid as agreed in the written quote.
 FAQs:
 - Q: Does a Dubai roof really need waterproofing if it rarely rains?
   A: Yes. Rain in Dubai is rare but can be very heavy: in April 2024 the UAE recorded its largest rainfall since records began in 1949. Months of strong sun and heat open small cracks in an unprotected flat roof, and when a storm comes, the water that pools there finds them. One Step Fix It waterproofs the whole roof surface to keep water from soaking into the concrete and show up as leaks, stains and damp in the rooms below.
@@ -410,7 +410,7 @@ FAQs:
 - Q: How do you check the roof is watertight?
   A: With a water test. Once the waterproofing has dried, One Step Fix It holds water on the roof for at least 3 to 4 hours, then checks it with you. The water is only released once you’re satisfied, so you see for yourself that the roof holds water before the job is signed off.
 - Q: What’s included in the fixed-price roof package?
-  A: The package covers waterproofing the roof and insulating the AC pipes that run across it, for a clear villa roof up to 425 m², for AED 12,700 plus 5% VAT, booked and paid online. Clear means no stones or existing membrane on top. If your roof is bigger, has either of those or is an apartment roof, One Step Fix It visits for a free survey and sends a fixed written quote instead.
+  A: The package covers waterproofing the roof and insulating the AC pipes that run across it, for a clear villa roof up to 425 m², for AED 13,335 including 5% VAT (AED 12,700 + VAT), booked and paid online. Clear means no stones or existing membrane on top. If your roof is bigger, has either of those or is an apartment roof, One Step Fix It visits for a free survey and sends a fixed written quote instead.
 - Q: I rent my villa. Should my landlord pay for roof waterproofing?
   A: Usually, yes. Under Dubai’s tenancy law the landlord is responsible for maintenance and repairs unless your tenancy contract says otherwise, and roof leaks normally fall under that. Report the leak to your landlord in writing with photos. One Step Fix It can survey the roof and send the quote to whoever is paying, owner or tenant.
 - Q: When is the best time to waterproof, and how do I keep the roof in good shape?
@@ -558,10 +558,10 @@ FAQs:
 - Details page: /electric-water-heater/details
 - How it is priced: fixed online price, booked and paid online.
 - Price list:
-  - 50 litres: AED 1,600 + 5% VAT (AED 1,680 including VAT)
-  - 80 litres: AED 2,100 + 5% VAT (AED 2,205 including VAT)
-  - 100 litres: AED 2,800 + 5% VAT (AED 2,940 including VAT)
-  - Repair visit (call-out and inspection), not booked online: AED 150 + 5% VAT (AED 157.50 including VAT)
+  - 50 litres: AED 1,680 including 5% VAT (AED 1,600 + VAT)
+  - 80 litres: AED 2,205 including 5% VAT (AED 2,100 + VAT)
+  - 100 litres: AED 2,940 including 5% VAT (AED 2,800 + VAT)
+  - Repair visit (call-out and inspection), not booked online: AED 157.50 including 5% VAT (AED 150 + VAT)
 - Note: Includes removal and disposal of the old heater, installation of the new one with all materials, and ceiling paint touch-up if the leak damaged it.
 About: We install, repair, maintain and replace electric water heaters in Dubai apartments and villas, and help you choose the right unit when it is time to upgrade.
 When the water heater stops working, it affects showers, cooking and cleaning straight away. Our technicians diagnose the problem, carry out repairs where it makes sense, and tell you clearly when replacement is the better option.
@@ -582,12 +582,12 @@ How it works:
 - Book or contact us: Choose the heater size, see the full price and pay securely online. Or call or WhatsApp us and describe the problem.
 - Confirm the visit: We confirm the appointment time and any details we need, such as the type of heater and where it is installed.
 - Diagnosis and work: Our technician inspects the heater, explains what is needed and carries out the repair, servicing or installation.
-- Test it together: We test that hot water is working properly with you before we leave. Online bookings are paid when you book; anything extra is agreed with you first. VAT at 5% applies.
+- Test it together: We test that hot water is working properly with you before we leave. Online bookings are paid when you book, and prices include 5% VAT; anything extra is agreed with you first.
 FAQs:
 - Q: What does the online price include?
-  A: The new heater, supplied and installed with all materials, removal and disposal of the old one, and a paint touch-up on the ceiling if a leak damaged it. A 50-litre heater is AED 1,600, 80 litres AED 2,100 and 100 litres AED 2,800, plus 5% VAT. One Step Fix It shows the full price before you pay online.
+  A: The new heater, supplied and installed with all materials, removal and disposal of the old one, and a paint touch-up on the ceiling if a leak damaged it. Including 5% VAT, a 50-litre heater is AED 1,680, 80 litres AED 2,205 and 100 litres AED 2,940 (AED 1,600, 2,100 and 2,800 before VAT). One Step Fix It shows the full price before you pay online.
 - Q: How much does a repair cost?
-  A: A repair visit is AED 150 plus 5% VAT, for a technician to come out and find the problem. The cost of the repair itself depends on what is wrong. If the heater needs replacing, One Step Fix It gives you the price of the new heater and the fitting before doing any work.
+  A: A repair visit is AED 157.50 including 5% VAT (AED 150 + VAT), for a technician to come out and find the problem. The cost of the repair itself depends on what is wrong. If the heater needs replacing, One Step Fix It gives you the price of the new heater and the fitting before doing any work.
 - Q: Which size water heater do I need?
   A: It depends on how many people shower one after another and how much space there is. A bigger tank holds more hot water but takes longer to heat up and needs more room. If your old heater was big enough for your household, the same size is a safe choice. Not sure? Send One Step Fix It a photo of the old heater’s label on WhatsApp.
 - Q: My water heater keeps tripping the breaker. Can I keep resetting it?
@@ -637,7 +637,7 @@ FAQs:
 - Q: Do you work on fire alarms or sprinklers?
   A: Not ourselves. Changes to fire alarms, sprinklers or escape routes need Dubai Civil Defence approval and are done by specialist fire-safety contractors. New partitions or ceilings can affect them, so tell One Step Fix It early: we bring in a specialist, with their price in your quote at cost and no margin added. We don’t do structural work, new electrical boards or new DEWA supply connections.
 - Q: How is a corporate project priced and paid?
-  A: It starts with a free site survey and a fixed written quote for the agreed scope; the price only changes if you add or change work. For quoted projects, payment is 50% in advance, then stage payments after you approve each stage, with the final 10% after handover, all by bank transfer. VAT at 5% applies.
+  A: It starts with a free site survey and a fixed written quote for the agreed scope; the price only changes if you add or change work. For quoted projects, payment is an advance agreed in the quote, then stage payments after you approve each stage, with the final 10% after handover, all by bank transfer. VAT at 5% applies.
 - Q: Do you issue VAT tax invoices?
   A: Yes. One Step Fix It is VAT registered, every payment is recorded in our accounting system, and we issue official tax invoices and receipts. Send us your company’s legal name, address and TRN when you accept the quote, so they appear correctly on every invoice.
 - Q: What happens if something breaks urgently?
@@ -649,7 +649,7 @@ FAQs:
 - Booking link: /emergency/checkout/1
 - How it is priced: fixed online price, booked and paid online.
 - Price list:
-  - Emergency call-out: AED 250 + 5% VAT (AED 262.50 including VAT)
+  - Emergency call-out: AED 262.50 including 5% VAT (AED 250 + VAT)
 - Note: The call-out fee covers a technician\'s visit to find out what the problem is. Any repair is priced and agreed with you before the work starts. Emergency calls 5 am to 11 pm. Response time 1 to 3 hours within Dubai; rain or road closures can make it longer.
 - Bookable hours: 05:00 to 23:00
 ';

@@ -38,7 +38,11 @@ export function fromPriceFils(svc) {
   return ok.length ? Math.min(...ok) : null;
 }
 
-const money = (fils) => (fils / 100).toLocaleString('en-US', { maximumFractionDigits: 2 });
+/** VAT-inclusive fils, same rounding as the checkout (round half up). */
+export const inclFils = (fils, vatPct) => fils + Math.floor((fils * vatPct * 100 + 5000) / 10000);
+
+const money = (fils) =>
+  (fils / 100).toLocaleString('en-US', fils % 100 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 });
 
 export function generateLlms(
   site = readJson('src/data/site.json'),
@@ -59,7 +63,7 @@ export function generateLlms(
     `- Phone: ${site.phoneDisplay}`,
     `- WhatsApp: ${site.whatsapp}`,
     `- Email: ${site.email}`,
-    `- Prices are in ${site.currency}; ${vat}% UAE VAT applies.`,
+    `- Prices are in ${site.currency} and include ${vat}% UAE VAT.`,
   ];
   if (site.legalName) {
     const licence = site.tradeLicence ? `; Dubai trade licence no. ${site.tradeLicence.number} (${site.tradeLicence.issuer})` : '';
@@ -73,7 +77,7 @@ export function generateLlms(
   const emFils = pricing.services?.emergency?.lines?.find((l) => l.type === 'fixed')?.amountFils;
   if (site.emergency && emFils) {
     lines.push(
-      `- Emergency call-out: ${site.emergency.hours} every day, ${site.currency} ${emFils / 100} + ${vat}% VAT (covers ${site.emergency.callOutCovers}), book at ${ORIGIN}/emergency/checkout/1`,
+      `- Emergency call-out: ${site.emergency.hours} every day, ${site.currency} ${money(inclFils(emFils, vat))} including ${vat}% VAT (covers ${site.emergency.callOutCovers}), book at ${ORIGIN}/emergency/checkout/1`,
     );
   }
   if (reviews.reviews?.length) {
@@ -90,7 +94,7 @@ export function generateLlms(
     const from = fromPriceFils(pricing.services?.[s.slug]);
     const how =
       s.mode === 'book'
-        ? `book online${from ? `, from ${site.currency} ${money(from)} + ${vat}% VAT` : ''}`
+        ? `book online${from ? `, from ${site.currency} ${money(inclFils(from, vat))} including ${vat}% VAT` : ''}`
         : 'request a free survey and a fixed written quote';
     lines.push(`- [${s.name}](${ORIGIN}${servicePath(s)}): ${how}`);
   }

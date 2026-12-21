@@ -77,7 +77,7 @@
   "faq": [
     {
       "q": "How much does a plumber or electrician cost?",
-      "a": "The first hour is AED 150 plus 5% VAT, for a plumber or an electrician, paid online when you book. If the job needs more time or parts, the One Step Fix It technician explains what’s needed and agrees the cost with you before doing it, and you pay the extra on site against a receipt. Nothing is added without your agreement."
+      "a": "The first hour is AED 157.50 including 5% VAT (AED 150 + VAT), for a plumber or an electrician, paid online when you book. If the job needs more time or parts, the One Step Fix It technician explains what’s needed and agrees the cost with you before doing it, and you pay the extra on site against a receipt. Nothing is added without your agreement."
     },
     {
       "q": "Are parts included in the price?",
@@ -113,7 +113,8 @@
   "legacy": {
     "title": "Plumbing & Electrician Dubai | One Step Fix It",
     "description": "Expert plumbing & electrician services in Dubai. One Step Fix It ensures quality repairs. Call 050 369 9774 for fast service!"
-  },
+  },
+
   "todoOwner": [
     "TODO(owner): Is there a call-out or inspection fee? If so, state it.",
     "TODO(owner): Do you use leak-detection equipment (e.g. thermal camera, moisture meter) that we can mention?"

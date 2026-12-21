@@ -6,7 +6,7 @@
 // always told first; the owner can set fixed amounts later (REVIEW_NOTES_3 open questions).
 import LegalPage from '../components/LegalPage.astro';
 import { PRICING } from '../lib/pricing';
-import { aed } from '../lib/price-table';
+import { aed, inclVat } from '../lib/price-table';
 import { mailHref, site, telHref, waHref } from '../lib/site';
 
 const vat = Math.round(site.vatRate * 100);
@@ -51,7 +51,7 @@ const emFils = PRICING.services.emergency.lines.find((l) => l.type === 'fixed')?
 
   <h2>Emergency call-out</h2>
   <p>
-    The emergency call-out fee (AED {aed(emFils)} + {vat}% VAT) pays for a technician's visit to find out what the
+    The emergency call-out fee (AED {aed(inclVat(emFils))} including {vat}% VAT) pays for a technician's visit to find out what the
     problem is. If you cancel before the technician sets off, we refund it in full. Once the technician has visited and
     checked the problem, the fee is not refunded, even if you decide not to go ahead with the repair. Any repair is priced
     and agreed with you before the work starts.

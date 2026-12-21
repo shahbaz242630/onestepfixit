@@ -14,7 +14,7 @@
  *  - when the last dimension is a 2–3 option choice and there are several rows,
  *    the rows become a matrix (e.g. painting: size × same/different colours).
  */
-import { PRICING, quote, type FieldDef, type Scalar, type ServiceDef } from './pricing.ts';
+import { PRICING, quote, vatOf, type FieldDef, type Scalar, type ServiceDef } from './pricing.ts';
 
 export interface PriceRow {
   label: string;
@@ -244,6 +244,16 @@ export function aed(fils: number): string {
     .toString()
     .replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   return fils % 100 === 0 ? whole : `${whole}.${String(fils % 100).padStart(2, '0')}`;
+}
+
+/**
+ * Price including VAT, in fils. UAE law: prices shown to consumers must include VAT
+ * (VAT Decree-Law 8/2017 Art. 38; Cabinet Decision 52/2017 Art. 27). pricing.json stays
+ * ex-VAT (the server charges subtotal + VAT from it); everything SHOWN leads with this.
+ * Same rounding as the checkout (vatOf), so a single item's total = what Stripe charges.
+ */
+export function inclVat(fils: number): number {
+  return fils + vatOf(fils, PRICING.vatBasisPoints);
 }
 
 /** Lowest price shown in the public table (fils, excl. VAT), or null for quote-first services. */

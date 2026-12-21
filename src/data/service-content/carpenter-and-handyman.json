@@ -77,11 +77,11 @@
   "faq": [
     {
       "q": "How is the price worked out?",
-      "a": "You book and pay for the first hour online: AED 150 plus 5% VAT. Bigger pieces like wardrobes and cabinets depend on size, materials and finish, so One Step Fix It agrees the full price with you before work starts. Any extra time or materials are agreed first and paid on site against a receipt."
+      "a": "You book and pay for the first hour online: AED 157.50 including 5% VAT (AED 150 + VAT). Bigger pieces like wardrobes and cabinets depend on size, materials and finish, so One Step Fix It agrees the full price with you before work starts. Any extra time or materials are agreed first and paid on site against a receipt."
     },
     {
       "q": "What handyman jobs do you do?",
-      "a": "All the everyday jobs around the home, such as hanging shelves, curtain rails and mirrors, mounting TVs, assembling furniture and repairing doors, hinges and cabinets. Book the first hour online for AED 150 plus 5% VAT and tell One Step Fix It what needs doing. If the list takes longer, extra time is agreed with you first."
+      "a": "All the everyday jobs around the home, such as hanging shelves, curtain rails and mirrors, mounting TVs, assembling furniture and repairing doors, hinges and cabinets. Book the first hour online for AED 157.50 including VAT and tell One Step Fix It what needs doing. If the list takes longer, extra time is agreed with you first."
     },
     {
       "q": "How soon can a carpenter come?",
@@ -121,7 +121,8 @@
   "legacy": {
     "title": "Carpentry Dubai | One Step Fix It",
     "description": "Custom carpentry in Dubai for your home renovation. One Step Fix It delivers quality craftsmanship. Call 050 369 9774 now!"
-  },
+  },
+
   "todoOwner": [
     "TODO(owner): Any warranty on carpentry work?"
   ]

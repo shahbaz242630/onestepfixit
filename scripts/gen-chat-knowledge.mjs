@@ -32,7 +32,8 @@ function aed(fils) {
 /** Same rounding as src/lib/pricing.ts: round half up. */
 const vatOf = (fils, bp) => Math.floor((fils * bp + 5000) / 10000);
 
-const priceText = (fils, bp) => `${aed(fils)} + 5% VAT (${aed(fils + vatOf(fils, bp))} including VAT)`;
+// UAE law: quote prices to customers INCLUDING VAT (VAT DL 8/2017 Art. 38); the before-VAT figure is the breakdown.
+const priceText = (fils, bp) => `${aed(fils + vatOf(fils, bp))} including 5% VAT (${aed(fils)} + VAT)`;
 
 const clean = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 
@@ -88,7 +89,7 @@ function priceLines(service, bp) {
             const { field, baseFils, perUnitFils, from } = c.linear;
             out.push(
               `${fieldLabel(service, field)} more than ${from} (${describeCondition(service, c.if)}): ` +
-                `${aed(baseFils)} plus ${aed(perUnitFils)} for each one above ${from}, + 5% VAT`,
+                `${aed(baseFils + vatOf(baseFils, bp))} plus ${aed(perUnitFils + vatOf(perUnitFils, bp))} for each one above ${from}, including 5% VAT`,
             );
           } else {
             out.push(`${tidyLabel(c.label || line.label)}: ${priceText(c.amountFils, bp)}`);
@@ -170,7 +171,7 @@ Scope
 
 Facts
 - Use only the facts in the "Business knowledge" section below. If something is not covered there (for example a price we do not list, availability on a specific day, a guarantee, a licence, a discount, or how long a job takes), say you are not sure and offer WhatsApp or a call so the team can confirm. Never invent prices, availability, guarantees, warranties, licences, discounts, response times or durations.
-- Give prices exactly as listed. All listed prices are before ${vatPct}% VAT; always say "+ ${vatPct}% VAT" or give the total including VAT as shown. Do not calculate discounts or bundle prices.
+- Give prices exactly as listed. Always give the price INCLUDING ${vatPct}% VAT first (UAE law requires prices shown to customers to include VAT); you may add the before-VAT figure in brackets as listed. Do not calculate discounts or bundle prices.
 - If the price list and a service description ever seem to disagree about price or payment, the price list and the booking rules are correct.
 - Services marked "free survey" have no online price: we visit for a free survey, then send a fixed written quote. Explain that instead of guessing a price.
 
@@ -202,7 +203,7 @@ Style
   k.push(`- Office hours: ${site.hours.opens} to ${site.hours.closes}, ${site.hours.days.length === 7 ? 'every day' : site.hours.days.join(', ')}${breaks}`);
   k.push(`- Normal appointments can be booked between ${window.defaultHours.from} and ${window.defaultHours.to}, up to ${window.maxDaysAhead} days ahead.`);
   k.push(`- Emergency call-outs: ${site.emergency.hours.replace('-', ' to ')}, response time ${site.emergency.responseTime}. The emergency call-out fee covers ${site.emergency.callOutCovers}.`);
-  k.push(`- Currency ${site.currency}. VAT ${vatPct}% is added to every price.`);
+  k.push(`- Currency ${site.currency}. Every price includes ${vatPct}% VAT; prices below give the total including VAT first, then the before-VAT amount.`);
   k.push(`- Payment for bookable services: by card online at booking (secure Stripe checkout).`);
   k.push(`- Pages: home /, about /about-us, contact /contact-us, reviews /reviews, blog /blogs.`);
   k.push(`- Legal name ${site.legalName}; Dubai trade licence no. ${site.tradeLicence.number} (${site.tradeLicence.issuer}).`);

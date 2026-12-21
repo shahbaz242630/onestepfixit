@@ -5,7 +5,7 @@
 import Icon from './Icon.astro';
 import summaries from '../data/service-summaries.json';
 import { checkoutPath, detailServices, detailsPath, prettyTime, site, type Service } from '../lib/site';
-import { aed, minPriceFils } from '../lib/price-table';
+import { aed, minPriceFils, inclVat } from '../lib/price-table';
 
 interface Props {
   slugs?: string[];
@@ -29,7 +29,7 @@ const emFils = minPriceFils('emergency');
 const emergencyStop: Stop = {
   href: checkoutPath('emergency'),
   name: 'Emergency service',
-  blurb: `Burst pipe, leak or no power? Call-out from AED ${emFils ? aed(emFils) : ''} + VAT, ${emOpens} – ${emCloses} every day.`,
+  blurb: `Burst pipe, leak or no power? Call-out AED ${emFils ? aed(inclVat(emFils)) : ''} including VAT, ${emOpens} – ${emCloses} every day.`,
   urgent: true,
 };
 const lines: Line[] = slugs

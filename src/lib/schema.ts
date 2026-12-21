@@ -1,6 +1,7 @@
 // JSON-LD builders. Rules (SEO_GEO_HANDOFF §4/#14, §5): no AggregateRating/Review,
 // no invisible claims, service-area business => address is locality + country only.
 import { site, SITE_URL, BUSINESS_ID, ORG_ID, WEBSITE_ID, absUrl, schemaSameAs } from './site';
+import { inclVat } from './price-table';
 
 const LOGO_URL = `${SITE_URL}/icon-512.png`;
 const IMAGE_URL = `${SITE_URL}/og-default.jpg`;
@@ -76,7 +77,7 @@ export function businessSchema() {
 
 /**
  * Offer for a bookable service: the lowest price shown in the page's price table
- * (same pricing.json the checkout charges), excl. VAT, with the booking URL.
+ * (same pricing.json the checkout charges; minFils ex-VAT, published VAT-inclusive), with the booking URL.
  */
 export type ServiceOffer = { minFils: number; url: string };
 
@@ -110,9 +111,10 @@ export function serviceSchema(opts: {
             areaServed: { '@type': 'City', name: site.areaServed },
             priceSpecification: {
               '@type': 'PriceSpecification',
-              minPrice: opts.offer.minFils / 100,
+              // VAT-inclusive, the same figure the price table leads with (UAE price-display rule)
+              minPrice: inclVat(opts.offer.minFils) / 100,
               priceCurrency: site.currency,
-              valueAddedTaxIncluded: false,
+              valueAddedTaxIncluded: true,
             },
           },
         }

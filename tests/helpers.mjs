@@ -92,3 +92,13 @@ export function problems() {
     message: (title) => `${title} (${list.length}):\n  - ${list.slice(0, 60).join('\n  - ')}${list.length > 60 ? `\n  … and ${list.length - 60} more` : ''}`,
   };
 }
+
+/** Remove tags until none are left (fixed-point loop: CodeQL-safe, see codeql.yml note). */
+export function stripTags(s, sep = '') {
+  let prev;
+  do {
+    prev = s;
+    s = s.replace(/<[^>]*>/g, sep);
+  } while (s !== prev);
+  return s.replace(/[<>]/g, sep);
+}

@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { readJson } from '../scripts/url-rules.mjs';
-import { fromPriceFils } from '../scripts/gen-llms.mjs';
+import { fromPriceFils, inclFils } from '../scripts/gen-llms.mjs';
 import { pages, problems } from './helpers.mjs';
 
 const pricing = readJson('src/data/pricing.json');
@@ -17,7 +17,11 @@ const jsonLd = (html) =>
     return j['@graph'] || (Array.isArray(j) ? j : [j]);
   });
 
-const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+// 262.5 → "262.50", 13335 → "13,335" (same format as the price table)
+const fmt = (n) => {
+  const [w, f] = Number(n).toFixed(2).split('.');
+  return w.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (f === '00' ? '' : `.${f}`);
+};
 
 test('service Offer minPrice is a price shown on the page; quote services have none', () => {
   const p = problems();
@@ -30,7 +34,8 @@ test('service Offer minPrice is a price shown on the page; quote services have n
     if (mode === 'book') {
       const ps = svc.offers?.priceSpecification;
       if (!ps) { p.add(`${page.path}: bookable service without Offer`); continue; }
-      if (ps.priceCurrency !== 'AED' || ps.valueAddedTaxIncluded !== false) p.add(`${page.path}: Offer must be AED excl. VAT`);
+      // UAE price-display rule: published prices include VAT
+      if (ps.priceCurrency !== 'AED' || ps.valueAddedTaxIncluded !== true) p.add(`${page.path}: Offer must be AED incl. VAT`);
       if (!page.html.includes(`AED ${fmt(ps.minPrice)}`)) p.add(`${page.path}: minPrice ${ps.minPrice} not visible on the page`);
       if (!svc.offers.url?.startsWith('https://onestepfixit.ae/')) p.add(`${page.path}: Offer url must be .ae`);
       checked++;
@@ -52,8 +57,9 @@ test('llms.txt "from" price of each bookable service = the Offer minPrice on its
     const ps = jsonLd(page.html).find((o) => o['@type'] === 'Service')?.offers?.priceSpecification;
     const from = fromPriceFils(pricing.services[slug]);
     if (!ps || from === null) { p.add(`${slug}: missing Offer or llms price`); continue; }
-    if (from / 100 !== Number(ps.minPrice)) p.add(`${slug}: llms from ${from / 100} ≠ Offer minPrice ${ps.minPrice}`);
-    if (!llms.includes(`(https://onestepfixit.ae${page.path}): book online, from AED ${fmt(from / 100)} + 5% VAT`)) p.add(`${slug}: llms.txt line missing`);
+    const incl = inclFils(from, 5);
+    if (incl / 100 !== Number(ps.minPrice)) p.add(`${slug}: llms from ${incl / 100} ≠ Offer minPrice ${ps.minPrice}`);
+    if (!llms.includes(`(https://onestepfixit.ae${page.path}): book online, from AED ${fmt(incl / 100)} including 5% VAT`)) p.add(`${slug}: llms.txt line missing`);
     checked++;
   }
   assert.ok(checked >= 5, `expected several bookable services, checked ${checked}`);

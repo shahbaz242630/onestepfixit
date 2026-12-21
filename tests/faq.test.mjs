@@ -85,7 +85,7 @@ test('FAQPage JSON-LD matches the visible FAQ word for word', () => {
 // answer can never go stale when src/data/pricing.json changes.
 test('every AED price in a service FAQ appears in that page’s price table', () => {
   const p = problems();
-  const amounts = (s) => [...s.matchAll(/AED\s*([\d,]+)/g)].map((m) => m[1].replace(/,/g, ''));
+  const amounts = (s) => [...s.matchAll(/AED\s*([\d,]+(?:\.\d+)?)/g)].map((m) => m[1].replace(/,/g, ''));
   for (const page of servicePages) {
     const tables = [...page.html.matchAll(/<table\b[\s\S]*?<\/table>/g)].map((m) => decode(stripTags(m[0], ' '))).join(' '); // cells apart, so 850 | 1-bedroom never reads as 8501
     const inTable = new Set(amounts(tables));

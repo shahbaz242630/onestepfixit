@@ -25,7 +25,9 @@ test('prompt has every service booking link and VAT-clear prices', () => {
   const p = buildPrompt();
   const services = JSON.parse(readFileSync('src/data/services.json', 'utf8'));
   for (const s of services) assert.ok(p.includes(`/${s.slug}/checkout/1`), `missing booking link for ${s.slug}`);
-  assert.match(p, /AC cleaning: AED 250 \+ 5% VAT \(AED 262\.50 including VAT\)/);
+  // UAE law: VAT-inclusive price first, before-VAT breakdown second
+  assert.match(p, /AC cleaning: AED 262\.50 including 5% VAT \(AED 250 \+ VAT\)/);
+  assert.ok(!/is added to every price/.test(p), 'no ex-VAT price framing');
   assert.ok(!p.includes('TODO'), 'owner TODOs must never reach the assistant');
 });
 

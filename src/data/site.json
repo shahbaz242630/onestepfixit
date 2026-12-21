@@ -1,6 +1,10 @@
 {
   "name": "One Step Fix It",
   "legalName": "One Step Fix It Technical Services LLC",
+  "legalNameAr": "ون ستيب فيكس ايت للخدمات الفنية ش.ذ.م.م",
+  "_address": "Registered office from the Ejari tenancy certificate (2026-01-19 to 2027-01-18; owner 2026-12-21). Renew with the Ejari. Makani = official Dubai address number.",
+  "address": { "building": "Al Bahar Building", "area": "Al Khabeesi", "city": "Dubai", "makani": "32624 96064", "buildingAr": "بناية البحر", "areaAr": "الخبيصي", "cityAr": "دبي" },
+  "trn": "104409376100003",
   "tagline": "Make it right in just one step",
   "url": "https://onestepfixit.ae",
   "phone": "+971503699774",
