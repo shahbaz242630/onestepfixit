@@ -52,7 +52,7 @@ What started as a personal upgrade became a productivity booster.
 
 **Bonus:** He rented out the property a year later at 20% higher than market rate — proving how a little smart planning can go a long way.
 
-This project also taught him the importance of **full home maintenance in Dubai**, as he now keeps a regular contract to avoid future headaches.
+This project also taught him the importance of **full home maintenance in Dubai**, as he now books regular check-ups to avoid future headaches.
 
 ## Story 3: An Al Barsha Family Home Reimagined for Generational Living
 
@@ -72,7 +72,7 @@ Install solar panels for energy efficiency
 
 **Outcome?** A more functional, future-ready space that met every family member’s needs. Even better, the energy-efficient upgrades significantly cut monthly DEWA bills.
 
-The family also signed up for a **full home maintenance plan in Dubai**, ensuring the systems and fixtures stay in top shape without added stress.\
+The family now books regular **full home maintenance in Dubai**, ensuring the systems and fixtures stay in top shape without added stress.\
 **Thinking About Your Own Renovation?**
 
 These stories prove that with the right plan, a renovation isn’t just a spend — it’s an investment.
