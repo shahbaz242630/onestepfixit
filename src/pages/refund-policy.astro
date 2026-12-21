@@ -38,22 +38,24 @@ const emFils = PRICING.services.emergency.lines.find((l) => l.type === 'fixed')?
   <ul>
     <li>
       <strong>Before our technician sets off to you:</strong> cancel by phone, WhatsApp or email and we refund your
-      online payment in full.
+      online payment, minus the <a href="#card-fee">card processing fee</a>.
     </li>
     <li>
       <strong>After our technician has set off, or if we cannot get access</strong> at the agreed time (for example no
       one at home, or no building or gate pass): we may keep a charge for the wasted visit. It covers only our real cost
-      of that visit, we tell you the amount before we keep anything, and the rest of your payment is refunded.
+      of that visit, we tell you the amount before we keep anything, and the rest of your payment is refunded, minus the card
+      processing fee.
     </li>
     <li>
-      <strong>If we cancel, cannot come, or cannot do the work you booked:</strong> you get a full refund.
+      <strong>If we cancel, cannot come, or cannot do the work you booked:</strong> you get a full refund, with no
+      fee deducted.
     </li>
   </ul>
 
   <h2>Emergency call-out</h2>
   <p>
     The emergency call-out fee (AED {aed(inclVat(emFils))} including {vat}% VAT) pays for a technician's visit to find out what the
-    problem is. If you cancel before the technician sets off, we refund it in full. Once the technician has visited and
+    problem is. If you cancel before the technician sets off, we refund it, minus the card processing fee. Once the technician has visited and
     checked the problem, the fee is not refunded, even if you decide not to go ahead with the repair. Any repair is priced
     and agreed with you before the work starts.
   </p>
@@ -94,6 +96,12 @@ const emFils = PRICING.services.emergency.lines.find((l) => l.type === 'fixed')?
       your statement.
     </li>
     <li>If you were charged twice for the same booking by mistake, we refund the duplicate in full.</li>
+    <li id="card-fee">
+      <strong>Card processing fee:</strong> Stripe, our payment provider, does not give back its processing fee when we
+      refund a card payment. When you cancel a booking for your own reasons, we deduct that fee from your refund and tell
+      you the exact amount first. We never deduct it when we cancel, cannot come or cannot do the work, when you were
+      charged twice by mistake, or when the problem is in our work.
+    </li>
   </ul>
 
   <h2>Contact</h2>
