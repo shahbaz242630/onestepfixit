@@ -77,7 +77,7 @@ const socialLabel = (url: string) =>
 
   <div class="wrap footer-legal">
     <p>
-      © {year} {site.legalName}, trade licence no. {site.tradeLicence.number} ({site.tradeLicence.issuer}), TRN
+      © {year} {site.legalName}, trade licence no. {site.tradeLicence.number} ({site.tradeLicence.issuer}), TRN{' '}
       {site.trn}. Office: {site.address.building}, {site.address.area}, {site.address.city} (Makani {site.address.makani}).{' '}
       {`Prices in ${site.currency} include ${Math.round(site.vatRate * 100)}% VAT.`}
     </p>
@@ -127,9 +127,16 @@ const socialLabel = (url: string) =>
     display: grid;
     gap: var(--s-2);
   }
+  /* Two columns that each flow downwards (not a shared-row grid), so a long name that
+     wraps never leaves a gap next to it. */
   .links--services {
-    grid-template-columns: 1fr 1fr;
-    column-gap: var(--s-4);
+    display: block;
+    columns: 2;
+    column-gap: var(--s-5);
+  }
+  .links--services li {
+    break-inside: avoid;
+    margin-bottom: var(--s-2);
   }
   .links a {
     color: #fff;
@@ -145,7 +152,8 @@ const socialLabel = (url: string) =>
     align-items: flex-start;
     color: var(--ink-on-plum-2);
   }
-  .contact svg {
+  /* Icon renders its own <svg>, so reach it with :global (scoped styles don't) */
+  .contact :global(svg) {
     margin-top: 0.25em;
     flex: none;
     color: var(--line);
@@ -194,7 +202,7 @@ const socialLabel = (url: string) =>
   }
   @media (min-width: 68rem) {
     .footer-grid {
-      grid-template-columns: 1.1fr 1.5fr 0.8fr 1.2fr;
+      grid-template-columns: 1fr 1.9fr 0.75fr 1.15fr;
     }
   }
 </style>
