@@ -108,12 +108,12 @@
       "a": "No, they’re separate. AC cleaning, including the regular split AC clean, is booked and paid online. Installation and repairs come under AC maintenance, which you arrange by calling or sending a WhatsApp message. If you’re not sure which you need, ask One Step Fix It and we’ll point you to the right one."
     }
   ],
-  "related": ["annual-maintenance-contract", "plumbing-and-electrician", "electric-water-heater"],
+  "related": ["plumbing-and-electrician", "electric-water-heater", "home-renovations"],
   "imageAlt": "Technician opening the front panel of a wall-mounted split AC unit to clean it",
   "legacy": {
     "title": "A/C Servicing Dubai | One Step Fix It",
     "description": "Reliable A/C servicing in Dubai. Keep your home cool with One Step Fix It’s expert maintenance. Contact us at 050 369 9774!"
-  },
+  },
   "todoOwner": [
     "TODO(owner): Recommended cleaning interval you give customers (e.g. filters every X months, deep clean every X months), if you want it stated."
   ]

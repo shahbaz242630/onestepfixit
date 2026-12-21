@@ -41,7 +41,7 @@ test('home JSON-LD has legalName and GBP in sameAs', () => {
   }
 });
 
-test('no AMC Silver/Gold/Platinum packages or package discounts (owner: not true)', () => {
+test('no Silver/Gold/Platinum packages or package discounts (owner: not true)', () => {
   const bad = /\b(silver|platinum)\b|\bgold (package|plan|option)|package holders?|discounts? (on|for) (additional|other) services/i;
   const found = [];
   for (const page of pages().filter((p) => !p.path.startsWith('/blog') && p.html.includes('<h1'))) {
@@ -58,4 +58,16 @@ test('no unconfirmed service claims in service-content data', () => {
     const j = JSON.parse(fs.readFileSync(`${dir}/${f}`, 'utf8'));
     assert.equal(j.ownerConfirm, undefined, `${f}: ownerConfirm claims were declared untrue by the owner`);
   }
+});
+
+// Owner 2026-12-21: "drop the AMC part, we want to move away from AMC". No annual maintenance
+// contract offer, page, link or mention anywhere on the built site, chat knowledge or llms.txt.
+test('no annual maintenance contract (AMC) anywhere (owner: dropped)', () => {
+  const bad = /annual[\s-]+maintenance[\s-]+contract|maintenance[\s-]+contracts?\b|\bAMCs?\b/i;
+  const found = pages().filter((p) => bad.test(p.html)).map((p) => p.path);
+  for (const f of ['server/chat/knowledge.php', 'public/llms.txt']) if (bad.test(fs.readFileSync(f, 'utf8'))) found.push(f);
+  for (const f of fs.readdirSync('src/content/blog')) {
+    if (bad.test(fs.readFileSync(`src/content/blog/${f}`, 'utf8'))) found.push(`src/content/blog/${f}`);
+  }
+  assert.deepEqual(found, []);
 });

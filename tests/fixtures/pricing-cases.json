@@ -59,7 +59,6 @@
     { "name": "Garden works is a survey", "service": "garden-works", "selections": {}, "expect": { "mode": "quote", "subtotalFils": 0, "vatFils": 0, "totalFils": 0 } },
     { "name": "Renovations is a survey", "service": "home-renovations", "selections": {}, "expect": { "mode": "quote", "subtotalFils": 0, "vatFils": 0, "totalFils": 0 } },
     { "name": "Corporate clients is a survey", "service": "corporate-clients", "selections": {}, "expect": { "mode": "quote", "subtotalFils": 0, "vatFils": 0, "totalFils": 0 } },
-    { "name": "AMC is a survey", "service": "annual-maintenance-contract", "selections": {}, "expect": { "mode": "quote", "subtotalFils": 0, "vatFils": 0, "totalFils": 0 } },
     { "name": "Corporate clients has no home type", "service": "corporate-clients", "selections": { "homeType": "villa" }, "expectError": "unknown_option" },
 
     { "name": "Unknown service rejected", "service": "gold-plating", "selections": {}, "expectError": "unknown_service" },

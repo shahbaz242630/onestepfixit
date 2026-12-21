@@ -28,37 +28,43 @@
   "path": "/annual-maintenance-contract-in-dubai-comprehensive-packages-for-every-need",
   "oldStatus": 200,
   "action": "redirect",
-  "to": "/annual-maintenance-contract/details"
+  "to": "/"
  },
  {
   "path": "/annual-maintenance-contract-in-dubai-know-this-before-picking-one",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/"
  },
  {
   "path": "/annual-maintenance-contract-in-dubai-the-key-to-a-hassle-free-home",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/"
  },
  {
   "path": "/annual-maintenance-contract-services-in-dubai",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/"
  },
  {
   "path": "/annual-maintenance-contract-villa-annual-maintenance-contract-in-dubai",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/"
  },
  {
   "path": "/annual-maintenance-contract/checkout/1",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/"
  },
  {
   "path": "/annual-maintenance-contract/details",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/"
  },
  {
   "path": "/beat-the-heat-before-it-strikes-4-reasons-to-service-your-ac-before-summer",
@@ -93,7 +99,8 @@
  {
   "path": "/choosing-the-right-provider-for-your-annual-maintenance-contract-in-dubai",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/"
  },
  {
   "path": "/complete-home-repairs-in-dubai-from-repairs-to-full-renovations-weve-got-you-covered",
@@ -290,7 +297,8 @@
  {
   "path": "/how-to-choose-an-annual-maintenance-contract-provider",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/"
  },
  {
   "path": "/how-to-choose-the-best-home-renovation-company-in-dubai-for-a-hassle-free-upgrade",
@@ -485,12 +493,14 @@
  {
   "path": "/the-ultimate-guide-to-annual-maintenance-contracts-in-dubai-benefits-and-services",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/"
  },
  {
   "path": "/the-ultimate-guide-to-annual-maintenance-contracts-in-dubai-benefits-for-homeowners",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/"
  },
  {
   "path": "/the-ultimate-guide-to-home-cleaning-in-dubai-tips-for-a-spotless-space",
@@ -540,7 +550,8 @@
  {
   "path": "/top-reasons-to-invest-in-an-annual-maintenance-contract-today",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/"
  },
  {
   "path": "/transform-your-home-with-expert-home-painting-services-in-dubai-full-home-renovation-services-by-one-step-fix-it",
@@ -585,7 +596,8 @@
  {
   "path": "/why-an-annual-maintenance-contract-in-dubai-is-essential-for-your-property",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/"
  },
  {
   "path": "/why-full-home-renovation-in-dubai-increases-property-value-and-attracts-buyers",
@@ -600,7 +612,8 @@
  {
   "path": "/why-getting-an-annual-maintenance-contract-is-a-must-now-more-than-ever",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/"
  },
  {
   "path": "/why-home-maintenance-in-dubai-is-essential-for-villas-apartments",
@@ -615,7 +628,8 @@
  {
   "path": "/why-you-need-an-annual-maintenance-contract-in-dubai",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/"
  },
  {
   "path": "/wooden-flooring/checkout/1",
