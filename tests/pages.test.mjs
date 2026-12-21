@@ -116,3 +116,32 @@ test('no third-party reviews widget anywhere; /reviews shows every review from o
   assert.equal(cards.length, data.reviews.length, '/reviews must list every Google review exactly once');
   assert.ok(!/data-gr-row/.test(html), '/reviews grid must not animate');
 });
+
+// Legal pages (rewritten 2026-12-21, docs/research/legal-agent-{A,B}): the disclosures UAE law
+// and Stripe expect must stay. PDPL Art. 13(2): recipients + cross-border; DL 14/2023 Art. 6:
+// trader identity + complaints channel; Stripe: refund + cancellation policy, consent before pay.
+test('legal pages keep the required disclosures', () => {
+  const text = (f) => read(f).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const privacy = text('privacy-policy.html');
+  for (const must of ['Stripe', 'Hostinger', 'Microsoft', 'Anthropic', 'outside the United Arab Emirates', 'Cookies and storage', 'UAE Data Office', site.legalName]) {
+    assert.ok(privacy.includes(must), `privacy policy must mention "${must}"`);
+  }
+  assert.ok(!/elfsight/i.test(privacy), 'privacy policy must not mention Elfsight');
+  assert.match(read('privacy-policy.html'), /id="our-chat-assistant"/, 'chat widget links to #our-chat-assistant');
+  const terms = text('terms.html');
+  for (const must of [site.legalName, site.tradeLicence.number, 'consumerrights.gov.ae', 'courts of Dubai', 'not a quote']) {
+    assert.ok(terms.includes(must), `terms must mention "${must}"`);
+  }
+  assert.match(read('terms.html'), /id="complaints"/);
+  assert.ok(!/arbitration/i.test(terms), 'no arbitration clause (DL 14/2023 Art. 9(2)(b))');
+  const refund = text('refund-policy.html');
+  for (const must of ['Emergency call-out', 'in full', 'How refunds are paid']) {
+    assert.ok(refund.includes(must), `refund policy must mention "${must}"`);
+  }
+  for (const s of services) {
+    const html = read(`${s.slug}/checkout/1.html`);
+    for (const href of ['/terms', '/refund-policy', '/privacy-policy']) {
+      assert.ok(html.includes(`class="osf-hint osf-consent"`) && html.includes(`href="${href}"`), `${s.slug} booking: consent link ${href}`);
+    }
+  }
+});

@@ -1,65 +1,165 @@
 ---
-// DRAFT — owner review required before launch (TODO(owner)): confirm data uses,
-// retention, processors (Stripe, hosting, email) and the legal entity name/licence.
+// Privacy policy (rewritten 2026-12-21 from docs/research/legal-agent-{A,B}-*.md).
+// Legal basis: Federal Decree-Law 45/2021 (PDPL) Art. 4–6 (legal bases, consent), Art. 13(2)
+// (purposes, recipients inside/outside the UAE, cross-border safeguards before processing),
+// Art. 13–19 (rights), Art. 22–23 (transfers), Art. 24 (complaints). Executive Regulations not yet
+// issued (checked 2026-12-21). Data flows traced from the code (agent B §4): update this page
+// whenever a new processor, cookie, form field or storage is added.
 import LegalPage from '../components/LegalPage.astro';
 import { mailHref, site, telHref } from '../lib/site';
 ---
 
 <LegalPage
   title="Privacy Policy | One Step Fix It"
-  description="How One Step Fix It collects, uses and protects your personal data when you contact us, book a service or pay online."
+  description="What personal data One Step Fix It collects when you contact us, book, pay online or use our chat, who it is shared with, how long we keep it and your rights."
   path="/privacy-policy"
   heading="Privacy policy"
-  updated="19 December 2026"
+  updated="21 December 2026"
 >
   <h2>Who we are</h2>
   <p>
-    {site.name} provides home maintenance, repair and renovation services in {site.areaServed}, United Arab Emirates.
-    This policy explains what personal data we collect through this website and when you contact us, and how we use it.
-    We aim to handle personal data in line with UAE law, including Federal Decree-Law No. 45 of 2021 on the Protection of
-    Personal Data.
+    {site.legalName} ("{site.name}", "we", "us"), Dubai trade licence no. {site.tradeLicence.number}, decides how your
+    personal data is used for this website and our services in {site.areaServed}, United Arab Emirates. We handle personal
+    data in line with UAE Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data. Questions or requests:
+    <a href={mailHref}>{site.email}</a>.
   </p>
 
   <h2>What we collect</h2>
   <ul>
-    <li><strong>Contact details</strong>: your name, phone number and email address when you call, WhatsApp, use the contact form or book.</li>
-    <li><strong>Job details</strong>: the service you need, your address or building and community, access notes, and any photos you send us.</li>
-    <li><strong>Payment details</strong>: online payments are processed by Stripe. We do not see or store your full card number.</li>
-    <li><strong>Technical data</strong>: basic information your browser sends (such as IP address and device type) in server logs, used to keep the site secure.</li>
+    <li>
+      <strong>Contact details</strong>: your name, phone number and email address, when you call, WhatsApp, email, use the
+      contact or survey form, or book.
+    </li>
+    <li>
+      <strong>Job details</strong>: the service and options you choose, your address or building and community, the date
+      and time you prefer, access notes, a description of the problem, and any photos you send us.
+    </li>
+    <li>
+      <strong>Payment details</strong>: online payments are made on Stripe's secure page. We do not see or store your full
+      card number.
+    </li>
+    <li>
+      <strong>Chat messages</strong>: what you type in the chat on our website, and the page you were on.
+    </li>
+    <li>
+      <strong>Technical data</strong>: your IP address and basic browser details, which every website receives. We use
+      them to keep the site secure and to limit abuse of our forms and chat.
+    </li>
   </ul>
 
-  <h2>How we use it</h2>
+  <h2>Why we use it, and on what basis</h2>
   <ul>
-    <li>To reply to you, quote, schedule and carry out the work you ask for.</li>
-    <li>To take payment and issue invoices, including VAT records we must keep by law.</li>
-    <li>To follow up on a job, handle complaints and improve our service.</li>
+    <li>
+      <strong>To answer you and do the work you ask for</strong>: reply to enquiries, arrange surveys, quote, schedule
+      visits, carry out the job and follow up. This is needed to take the steps you ask for before a contract and to carry
+      out our contract with you.
+    </li>
+    <li>
+      <strong>To take payment and keep records</strong>: payments, receipts, invoices and the VAT and accounting records
+      that UAE law requires us to keep.
+    </li>
+    <li>
+      <strong>To keep the website safe</strong>: blocking spam and abuse, and protecting our systems.
+    </li>
   </ul>
-  <p>We do not sell your personal data, and we do not send marketing messages unless you ask us to.</p>
-
-  <h2>Who we share it with</h2>
   <p>
-    Only with the people and services needed to do the job: our technicians, our payment processor (Stripe), our website
-    and email hosting providers, and authorities where the law requires it. Building management may need a technician’s
-    details for a work permit; they do not receive more of your data than the permit requires.
+    We do not sell your personal data. We do not send you marketing messages unless you ask us to, and you can tell us to
+    stop at any time.
   </p>
 
-  <h2>Third-party content</h2>
+  <h2>Who we share it with</h2>
+  <p>Only with the people and services we need to run the website and do your job:</p>
+  <ul>
+    <li>
+      <strong>Stripe</strong> (payments): processes your card payment. Your booking details (name, phone, email, address,
+      chosen time and notes) are stored with the payment in our Stripe account as the booking record.
+    </li>
+    <li>
+      <strong>Hostinger</strong> (website hosting and delivery, and sending email from our website): runs the servers that
+      receive your form, booking and chat requests.
+    </li>
+    <li>
+      <strong>Microsoft</strong> (our business email): form messages and booking notifications arrive in our business
+      mailbox. We also email you a booking confirmation.
+    </li>
+    <li>
+      <strong>Anthropic</strong> (our AI chat assistant): your chat messages are sent to Anthropic to write the replies.
+    </li>
+    <li>
+      <strong>People involved in your job</strong>: our technicians and, where your project needs them, partner contractors,
+      suppliers and approval consultants. Building management or the community may need a technician's details for a work
+      permit; they get no more than the permit requires.
+    </li>
+    <li><strong>Authorities</strong>, where UAE law requires it.</li>
+  </ul>
   <p>
-    Our homepage and reviews page show our Google reviews as plain text on our own site; their "Read on Google" links
-    open Google Maps, which is run by Google under its own privacy policy. WhatsApp links open WhatsApp, which is run by Meta under its
-    own privacy policy.
+    Links to Google Maps (our reviews), WhatsApp, Facebook, Instagram, LinkedIn and X open those services, which handle
+    your data under their own privacy policies. Nothing from them loads on our pages until you click.
+  </p>
+
+  <h2>Data outside the UAE</h2>
+  <p>
+    Some of these providers, including Stripe, Anthropic and Microsoft, may process your data outside the United Arab
+    Emirates. We share only what is needed to provide the service you asked for, and these providers handle it under their
+    data-protection terms with us.
+  </p>
+
+  <h2 id="our-chat-assistant">Our chat assistant</h2>
+  <ul>
+    <li>The chat is an AI assistant, not a person. The chat window says so.</li>
+    <li>
+      We do not keep chat transcripts. While the chat is open, the conversation is kept in your browser tab only, and it is
+      cleared when you close the tab.
+    </li>
+    <li>
+      Anthropic may keep messages for a limited time under its own terms, for example to check for misuse.
+    </li>
+    <li>Please don't type card details, passwords or other sensitive information into the chat.</li>
+  </ul>
+
+  <h2>Cookies and storage</h2>
+  <p>
+    Our website sets no cookies and uses no analytics, advertising or tracking tools. The chat keeps your conversation in
+    your browser's session storage until you close the tab. When you pay, Stripe's payment page may set its own cookies,
+    for security and fraud prevention.
   </p>
 
   <h2>How long we keep it</h2>
+  <ul>
+    <li>Job, payment, invoice and VAT records: for as long as UAE tax and commercial law requires, at least five years.</li>
+    <li>Enquiries that don't lead to a job: as long as we need to deal with your enquiry and any follow-up.</li>
+    <li>Data we use to limit abuse of our forms and chat: about a day, stored in a coded form, not as your IP address.</li>
+    <li>Chat transcripts: not kept by us.</li>
+  </ul>
+
+  <h2>How we protect it</h2>
   <p>
-    We keep job and invoice records for as long as UAE tax and commercial law requires, and contact-form messages for as
-    long as needed to deal with your enquiry.
+    Our website uses an encrypted connection (HTTPS), has no customer accounts or public database, and sends payments
+    straight to Stripe. Only the people who handle your job can see your details. If a breach of your personal data
+    happens, we will tell you and the authorities as the law requires.
   </p>
 
   <h2>Your rights</h2>
+  <p>Under UAE law you can ask us to:</p>
+  <ul>
+    <li>tell you what personal data we hold about you and give you a copy;</li>
+    <li>correct it if it is wrong;</li>
+    <li>delete it, unless we have to keep it by law (for example VAT records);</li>
+    <li>restrict or stop using it, or stop any marketing;</li>
+    <li>withdraw your consent where we rely on it.</li>
+  </ul>
   <p>
-    You can ask us for a copy of the personal data we hold about you, ask us to correct it, or ask us to delete it where we
-    are not required to keep it. Contact us using the details below.
+    To ask, email <a href={mailHref}>{site.email}</a> or call <a href={telHref}>{site.phoneDisplay}</a>. We may need to
+    check it is really you before we act. If you are not happy with how we handle your data, you can complain to the UAE
+    Data Office.
+  </p>
+
+  <h2>Children</h2>
+  <p>Our services are for adults. We do not knowingly collect personal data from anyone under 18.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>
+    If we change how we use personal data, we update this page and the date at the top.
   </p>
 
   <h2>Contact</h2>

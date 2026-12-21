@@ -1,55 +1,177 @@
 ---
-// DRAFT — owner review required before launch (TODO(owner)): legal entity name,
-// trade licence number, payment terms (deposits for quote jobs), workmanship warranty.
+// Terms and conditions (rewritten 2026-12-21 from docs/research/legal-agent-{A,B}-*.md).
+// Legal basis: Federal Decree-Law 14/2023 (e-commerce: published terms, trader identity, complaints
+// channel, no arbitration clause under AED 50,000), Federal Law 15/2020 + Cabinet Resolution 66/2023
+// (void terms, stage payments, re-performance), Federal Decree-Law 46/2021 (e-contracts).
+// Every business fact comes from HANDOFF §4 (owner-confirmed). Open owner items: REVIEW_NOTES_3.
 import LegalPage from '../components/LegalPage.astro';
-import { mailHref, site } from '../lib/site';
+import { PRICING } from '../lib/pricing';
+import { aed } from '../lib/price-table';
+import { mailHref, site, telHref, waHref } from '../lib/site';
+
+const vat = Math.round(site.vatRate * 100);
+const emFils = PRICING.services.emergency.lines.find((l) => l.type === 'fixed')?.amountFils ?? 0;
 ---
 
 <LegalPage
   title="Terms & Conditions | One Step Fix It"
-  description="The terms that apply when you book, request a quote or pay for a One Step Fix It service in Dubai."
+  description="The terms that apply when you book, request a quote or pay for a One Step Fix It service in Dubai: bookings, quotes, payments, warranty, complaints."
   path="/terms"
   heading="Terms and conditions"
-  updated="19 December 2026"
+  updated="21 December 2026"
 >
-  <h2>About these terms</h2>
+  <h2>Who we are</h2>
   <p>
-    These terms apply when you book a service, accept a quote or pay {site.name} through this website, by phone or on
-    WhatsApp. By booking or paying you agree to them.
+    {site.name} is the trading name of {site.legalName} ("we", "us"), a company in Dubai, United Arab Emirates, with
+    trade licence no. {site.tradeLicence.number} issued by the {site.tradeLicence.issuer}. Contact: <a href={telHref}
+      >{site.phoneDisplay}</a
+    >, <a href={mailHref}>{site.email}</a>.
   </p>
 
-  <h2>Bookings and quotes</h2>
+  <h2>About these terms</h2>
   <ul>
-    <li>Fixed-scope services can be booked and paid for online. The booking covers the work described on the service page.</li>
-    <li>Larger works are quoted first. A quote is based on what you tell us and what we see on site, and states what it includes.</li>
-    <li>If we find something on site that changes the job, we explain it and agree any extra cost with you before doing it.</li>
+    <li>
+      These terms apply when you book a service, request a survey, accept a quote or pay us, through this website, by
+      phone, by email or on WhatsApp. When you book or pay, you agree to them.
+    </li>
+    <li>
+      A written quote you accept, and our <a href="/refund-policy">refund and cancellation policy</a>, are part of these
+      terms. If a quote says something different from these terms, the quote applies to that job.
+    </li>
+    <li>
+      We may update these terms. The version published on the day you book or accept a quote applies to that job.
+    </li>
+    <li>You must be 18 or older to book or accept a quote.</li>
   </ul>
 
-  <h2>Prices and payment</h2>
+  <h2>Where we work</h2>
+  <p>We work in {site.areaServed} only.</p>
+
+  <h2>Booked services</h2>
+  <ul>
+    <li>
+      Some services can be booked and paid for online. Your booking covers the options you chose and the work described
+      on the service page. The full price, with VAT, is shown before you pay.
+    </li>
+    <li>
+      Plumbing, electrical, carpentry and handyman bookings are paid by the hour: you pay the first hour online, and extra
+      hours and materials are agreed with you and charged on site, against a receipt.
+    </li>
+    <li>
+      The emergency call-out fee (AED {aed(emFils)} + {vat}% VAT) pays for a technician's visit to find out what the
+      problem is. Any repair is priced and agreed with you before the work starts.
+    </li>
+    <li>
+      After you book, we call or WhatsApp you to confirm the visit time. If the job turns out to need more than you booked,
+      we explain why and agree the price with you before doing it.
+    </li>
+  </ul>
+
+  <h2>Surveys and quotes</h2>
+  <ul>
+    <li>
+      For renovations and larger works we visit first. The site survey is free, and you are under no obligation to accept
+      our quote.
+    </li>
+    <li>
+      After the survey we send a fixed written quote for the agreed scope. The price only changes if you change the scope,
+      and any change is agreed in writing before it is done.
+    </li>
+    <li>
+      We supply the materials, or you can buy materials such as tiles, marble, flooring or worktops yourself and we fit
+      them. The quote says which.
+    </li>
+    <li>
+      Where part of a project needs a specialist (for example artificial grass, pergolas or fire-safety work), we bring in
+      a partner contractor or supplier. Their price goes into your quote at cost, with no margin added.
+    </li>
+    <li>
+      Where a permit or approval (NOC) is needed, we arrange it through approval consultants. Their fees are passed on at
+      cost plus VAT and government fees at cost, with no margin added. We cannot promise that an authority, developer or
+      building management will approve a request, or how long they take.
+    </li>
+  </ul>
+
+  <h2>What we do and don't do</h2>
   <p>
-    Prices are in {site.currency}. VAT at {Math.round(site.vatRate * 100)}% applies and is shown separately. Online card
-    payments are processed securely by Stripe.
+    We do finishing and fit-out work. We do not do structural or engineering work, new DEWA supply pipes or new electrical
+    boards. If a job needs one of these, we tell you before you accept the quote.
   </p>
+
+  <h2>Prices and payment</h2>
+  <ul>
+    <li>
+      Prices are in UAE dirhams ({site.currency}). VAT at {vat}% applies to every price, and your receipt or invoice shows it.
+    </li>
+    <li>
+      Online bookings are paid by card, Apple Pay or Google Pay on Stripe's secure payment page. We never see or store your
+      full card number. We do not add a fee for paying by card.
+    </li>
+    <li>
+      Quoted projects follow the payment plan in your quote: a 50% advance, then stage payments after you approve each
+      stage, and the final 10% after handover. These are paid by bank transfer.
+    </li>
+    <li>
+      Only pay through this website's Stripe payment page or to our company bank account named in your quote or
+      invoice. If anyone asks you to pay another way in our name, check with us first on {site.phoneDisplay}.
+    </li>
+  </ul>
 
   <h2>Access, permits and your property</h2>
   <ul>
-    <li>Please make sure we can access the property at the agreed time, with parking or a gate pass where needed.</li>
-    <li>Many buildings and communities require a work permit or approval before work starts. We’ll tell you what is usually needed; the permit itself is normally issued to the property owner or tenant.</li>
-    <li>Please move valuables and fragile items away from the work area.</li>
+    <li>Please make sure we can get into the property at the agreed time, with parking or a gate pass where needed.</li>
+    <li>
+      Many buildings and communities need a work permit or approval before work starts. We tell you what is usually needed;
+      the permit itself is normally issued to the property owner or tenant.
+    </li>
+    <li>Please move valuables and fragile items away from the work area before we start.</li>
   </ul>
 
   <h2>Changes and cancellations</h2>
   <p>See our <a href="/refund-policy">refund and cancellation policy</a>.</p>
 
-  <h2>Our responsibility</h2>
+  <h2>Quality of our work and our responsibility</h2>
+  <ul>
+    <li>We carry out the work with reasonable care and skill, as agreed in your booking or quote.</li>
+    <li>Before handover of a project we walk through the finished work with you.</li>
+    <li>For quoted projects, {site.name} gives a 6-month warranty after handover, written into the terms of your quote.</li>
+    <li>
+      If something in our work is not right, tell us as soon as possible. We inspect it and, where the problem is in our
+      work, we put it right at no extra cost. If we cannot, we agree a partial or full refund with you.
+    </li>
+    <li>We are responsible for damage we cause to your property while we work.</li>
+    <li>Nothing in these terms limits the rights you have under UAE consumer protection law.</li>
+  </ul>
+
+  <h2>Our chat assistant</h2>
   <p>
-    We carry out work with reasonable care and skill. If you are not happy with the work, tell us as soon as possible so
-    we can inspect it and put it right. Nothing in these terms limits rights you have under UAE consumer protection law.
+    The chat on this website is an AI assistant, not a person. Its answers are general information to help you find your
+    way. They are not a quote or an offer. The price on our booking page, or in your written quote, is the one that
+    applies.
   </p>
 
-  <h2>Law</h2>
-  <p>These terms are governed by the laws of the Emirate of Dubai and the federal laws of the UAE.</p>
+  <h2 id="complaints">Complaints</h2>
+  <ol>
+    <li>
+      Tell us first: <a href={waHref('Hi One Step Fix It, I want to raise a complaint about a job.')} target="_blank"
+        rel="noopener">WhatsApp</a
+      > or call <a href={telHref}>{site.phoneDisplay}</a>, or email <a href={mailHref}>{site.email}</a>. Please include
+      your booking reference or address, what went wrong and photos if you can.
+    </li>
+    <li>We confirm we have your complaint, look into it, and tell you what we will do and when.</li>
+    <li>
+      If you are not satisfied with our answer, you can contact Dubai Consumer Rights at the Department of Economy and
+      Tourism: <a href="https://consumerrights.gov.ae/en" target="_blank" rel="noopener">consumerrights.gov.ae</a> or
+      600 54 5555.
+    </li>
+  </ol>
+
+  <h2>Law and disputes</h2>
+  <p>
+    These terms are governed by the laws of the Emirate of Dubai and the federal laws of the United Arab Emirates. Any
+    dispute that we cannot settle together goes to the courts of Dubai.
+  </p>
 
   <h2>Contact</h2>
-  <p>Questions about these terms: <a href={mailHref}>{site.email}</a>.</p>
+  <p>Questions about these terms: <a href={mailHref}>{site.email}</a> or <a href={telHref}>{site.phoneDisplay}</a>.</p>
 </LegalPage>
