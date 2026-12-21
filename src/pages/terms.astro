@@ -62,7 +62,8 @@ const emFils = PRICING.services.emergency.lines.find((l) => l.type === 'fixed')?
     </li>
     <li>
       The emergency call-out fee (AED {aed(inclVat(emFils))} including {vat}% VAT) pays for a technician's visit to find out what the
-      problem is. Any repair is priced and agreed with you before the work starts.
+      problem is. It is separate from the repair: any repair is priced and agreed with you before the work starts, and
+      charged on top of the call-out fee.
     </li>
     <li>
       After you book, we call or WhatsApp you to confirm the visit time. If the job turns out to need more than you booked,
@@ -140,6 +141,14 @@ const emFils = PRICING.services.emergency.lines.find((l) => l.type === 'fixed')?
     <li>Before handover of a project we walk through the finished work with you.</li>
     <li>For quoted projects, {site.name} gives a 6-month warranty after handover, written into the terms of your quote.</li>
     <li>
+      For booked repairs and services: if the same problem comes back within 15 days because of our work, we come back
+      and fix it again at no cost.
+    </li>
+    <li>
+      Materials and parts are covered by their manufacturer or supplier only. We tell you what that cover is before we
+      buy them.
+    </li>
+    <li>
       If something in our work is not right, tell us as soon as possible. We inspect it and, where the problem is in our
       work, we put it right at no extra cost. If we cannot, we agree a partial or full refund with you.
     </li>
@@ -162,7 +171,10 @@ const emFils = PRICING.services.emergency.lines.find((l) => l.type === 'fixed')?
       > or call <a href={telHref}>{site.phoneDisplay}</a>, or email <a href={mailHref}>{site.email}</a>. Please include
       your booking reference or address, what went wrong and photos if you can.
     </li>
-    <li>We confirm we have your complaint, look into it, and tell you what we will do and when.</li>
+    <li>
+      We reply on WhatsApp within 48 hours to confirm we have your complaint, then look into it and tell you what we will
+      do and when. WhatsApp is the quickest way to reach us.
+    </li>
     <li>
       If you are not satisfied with our answer, you can contact Dubai Consumer Rights at the Department of Economy and
       Tourism: <a href="https://consumerrights.gov.ae/en" target="_blank" rel="noopener">consumerrights.gov.ae</a> or
