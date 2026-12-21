@@ -1,13 +1,14 @@
 // Language-aware versions of the small text helpers in src/lib/site.ts.
 // English always returns exactly what src/lib/site.ts returns.
-import { DEFAULT_LANG, type Lang } from './locales';
+import { DEFAULT_LANG, LOCALES, type Lang } from './locales';
 import { t } from './t';
 import { DEFAULT_WA_TEXT, hoursBreaks, hoursLabel, prettyTime, serviceWaText, site } from '../lib/site';
 
-/** "08:00" → "8:00 am" (English) / "8:00 ص" (Arabic). Digits stay Western. */
+/** "08:00" → "8:00 am" (English) / "8:00 ص" (Arabic) / "19:00" (24-hour languages). Digits stay Western. */
 export function timeIn(time: string, lang: Lang): string {
   if (lang === DEFAULT_LANG) return prettyTime(time);
   const [h, m] = time.split(':').map(Number);
+  if (LOCALES[lang].clock === '24h') return `${h}:${String(m).padStart(2, '0')}`;
   const h12 = h % 12 === 0 ? 12 : h % 12;
   return t(lang, h >= 12 ? '{h}:{m} pm' : '{h}:{m} am', { h: h12, m: String(m).padStart(2, '0') });
 }

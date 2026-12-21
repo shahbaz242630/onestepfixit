@@ -18,6 +18,8 @@ export interface Locale {
   name: string;
   ready: boolean;
   reviewed: boolean;
+  /** "24h" = 19:00 (most European languages, Chinese); default 12-hour with am/pm words from the dictionary. */
+  clock?: '12h' | '24h';
 }
 export type Alternate = { lang: Lang | 'x-default'; hreflang: string; path: string };
 

@@ -1,0 +1,41 @@
+{
+  "home-painting": {
+    "name": "Peinture"
+  },
+  "ac-cleaning": {
+    "name": "Nettoyage de climatisation"
+  },
+  "plumbing-and-electrician": {
+    "name": "Plomberie et électricité"
+  },
+  "carpenter-and-handyman": {
+    "name": "Menuiserie et petits travaux"
+  },
+  "kitchen-works": {
+    "name": "Travaux de cuisine"
+  },
+  "roof-waterproofing": {
+    "name": "Étanchéité de toiture"
+  },
+  "tiles-and-marbles": {
+    "name": "Carrelage et marbre"
+  },
+  "wooden-flooring": {
+    "name": "Parquet et sols en bois"
+  },
+  "garden-works": {
+    "name": "Travaux de jardin"
+  },
+  "home-renovations": {
+    "name": "Rénovation complète"
+  },
+  "electric-water-heater": {
+    "name": "Chauffe-eau électrique"
+  },
+  "corporate-clients": {
+    "name": "Clients professionnels"
+  },
+  "emergency": {
+    "name": "Urgence"
+  }
+}
