@@ -6,10 +6,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { pages, problems, scripts, stripScriptsAndStyles, tags } from './helpers.mjs';
 
-// Pages that carry the wider Elfsight policy (see .htaccess). Inline styles are
-// still not allowed in OUR markup there; only Elfsight's own runtime styles are.
-const ELFSIGHT_PAGES = new Set(['/reviews']); // homepage uses our own reviews strip since 2026-12-20
-const ELFSIGHT_SCRIPT = 'https://static.elfsight.com/platform/platform.js';
 
 test('no inline <script> (except JSON-LD), no inline <style>, no style="" or on*="" attributes', () => {
   const p = problems();
@@ -19,8 +15,7 @@ test('no inline <script> (except JSON-LD), no inline <style>, no style="" or on*
       if (type === 'application/ld+json') continue;
       if (!s.attrs.src && s.body.trim()) p.add(`${page.path}: inline <script${type ? ` type="${type}"` : ''}> (move it to a file; Astro bundles <script> in components)`);
       if (s.attrs.src && /^(https?:)?\/\//.test(s.attrs.src)) {
-        const allowed = ELFSIGHT_PAGES.has(page.path) && s.attrs.src === ELFSIGHT_SCRIPT;
-        if (!allowed) p.add(`${page.path}: third-party script ${s.attrs.src} (not allowed by the CSP)`);
+        p.add(`${page.path}: third-party script ${s.attrs.src} (not allowed by the CSP)`);
       }
     }
     if (/<style\b/i.test(page.html)) p.add(`${page.path}: inline <style> (build.inlineStylesheets must stay 'never')`);
@@ -60,7 +55,8 @@ test('.htaccess keeps the required security headers and policies', () => {
   }
   assert.match(ht, /Header always unset X-Powered-By/, 'X-Powered-By (PHP version) must be removed');
   const csps = [...ht.matchAll(/Header always set Content-Security-Policy "([^"]+)"/g)].map((m) => m[1]);
-  assert.equal(csps.length, 2, 'expected exactly two CSPs (strict + Elfsight pages)');
+  // one strict policy for every page (the Elfsight exception for /reviews was removed 2026-12-21)
+  assert.equal(csps.length, 1, 'expected exactly one site-wide CSP');
   for (const csp of csps) {
     for (const d of ["default-src 'self'", "object-src 'none'", "base-uri 'self'", "frame-ancestors 'none'",
       "form-action 'self' https://checkout.stripe.com", 'upgrade-insecure-requests']) {
@@ -68,6 +64,7 @@ test('.htaccess keeps the required security headers and policies', () => {
     }
     assert.ok(!/unsafe-eval|script-src[^;]*unsafe-inline|\*/.test(csp), `CSP too broad: ${csp}`);
   }
-  assert.ok(!/elfsight|unsafe-inline/.test(csps[0]), 'first (site-wide) CSP must stay strict');
+  assert.ok(!/elfsight|unsafe-inline/.test(csps[0]), 'site-wide CSP must stay strict');
+  assert.ok(!/elfsight/i.test(ht), 'no Elfsight left in .htaccess');
   assert.ok(!/preload/.test(ht.match(/Strict-Transport-Security "[^"]+"/)[0]), 'no HSTS preload yet');
 });

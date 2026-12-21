@@ -6,8 +6,6 @@
 //   A11Y_MAX_PAGES=20 npm run test:a11y   (sample: first N pages)
 //
 // Needs the browser once: `npx playwright install chromium` (CI: --with-deps).
-// Third-party widgets (Elfsight reviews) are excluded: we cannot fix their DOM,
-// and they never load in this offline check anyway.
 
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
@@ -62,7 +60,6 @@ try {
     await page.goto(base + path, { waitUntil: 'load' });
     const result = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-      .exclude('[class^="elfsight-app"]')
       .analyze();
     if (result.violations.length) {
       failed++;

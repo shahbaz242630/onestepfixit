@@ -201,7 +201,7 @@ Style
   const breaks = (site.hours.breaks ?? []).map((b) => ` (${b.day}: closed ${b.from} to ${b.to})`).join('');
   k.push(`- Office hours: ${site.hours.opens} to ${site.hours.closes}, ${site.hours.days.length === 7 ? 'every day' : site.hours.days.join(', ')}${breaks}`);
   k.push(`- Normal appointments can be booked between ${window.defaultHours.from} and ${window.defaultHours.to}, up to ${window.maxDaysAhead} days ahead.`);
-  k.push(`- Emergency call-outs: ${site.emergency.hours.replace('-', ' to ')}, response time ${site.emergency.responseTime}.`);
+  k.push(`- Emergency call-outs: ${site.emergency.hours.replace('-', ' to ')}, response time ${site.emergency.responseTime}. The emergency call-out fee covers ${site.emergency.callOutCovers}.`);
   k.push(`- Currency ${site.currency}. VAT ${vatPct}% is added to every price.`);
   k.push(`- Payment for bookable services: by card online at booking (secure Stripe checkout).`);
   k.push(`- Pages: home /, about /about-us, contact /contact-us, reviews /reviews, blog /blogs.`);

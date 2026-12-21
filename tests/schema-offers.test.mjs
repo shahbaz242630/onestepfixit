@@ -4,7 +4,9 @@
 // Also: no invented GeoCoordinates for this service-area business.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { readJson } from '../scripts/url-rules.mjs';
+import { fromPriceFils } from '../scripts/gen-llms.mjs';
 import { pages, problems } from './helpers.mjs';
 
 const pricing = readJson('src/data/pricing.json');
@@ -38,6 +40,24 @@ test('service Offer minPrice is a price shown on the page; quote services have n
   }
   assert.ok(checked >= 5, `expected several bookable services, checked ${checked}`);
   assert.equal(p.list.length, 0, p.message('Offer problems'));
+});
+
+test('llms.txt "from" price of each bookable service = the Offer minPrice on its page', () => {
+  const llms = readFileSync('public/llms.txt', 'utf8');
+  const p = problems();
+  let checked = 0;
+  for (const page of pages().filter((x) => /^\/[^/]+\/details$/.test(x.path))) {
+    const slug = page.path.split('/')[1];
+    if (pricing.services[slug]?.mode !== 'book') continue;
+    const ps = jsonLd(page.html).find((o) => o['@type'] === 'Service')?.offers?.priceSpecification;
+    const from = fromPriceFils(pricing.services[slug]);
+    if (!ps || from === null) { p.add(`${slug}: missing Offer or llms price`); continue; }
+    if (from / 100 !== Number(ps.minPrice)) p.add(`${slug}: llms from ${from / 100} ≠ Offer minPrice ${ps.minPrice}`);
+    if (!llms.includes(`(https://onestepfixit.ae${page.path}): book online, from AED ${fmt(from / 100)} + 5% VAT`)) p.add(`${slug}: llms.txt line missing`);
+    checked++;
+  }
+  assert.ok(checked >= 5, `expected several bookable services, checked ${checked}`);
+  assert.equal(p.list.length, 0, p.message('llms.txt price problems'));
 });
 
 test('no GeoCoordinates in JSON-LD (no real public location for a service-area business)', () => {

@@ -140,18 +140,9 @@ ErrorDocument 410 /404.html
   # CSP. Strict everywhere: no inline script/style (astro.config.mjs keeps all
   # JS/CSS in files; tests/csp.test.mjs enforces it on the build). Stripe
   # Checkout is a redirect, so only form-action needs checkout.stripe.com.
-  # /reviews embeds the Elfsight Google-reviews widget, which needs its own
-  # origins + inline styles; that wider policy applies to that page only (the
-  # homepage shows reviews from our own data since 2026-12-20, strict CSP). Keep the two policies in sync except for the Elfsight parts.
-  # Elfsight origins (found by loading the widget under CSP in Chromium, 2026-12-19):
-  #   script  static.elfsight.com (platform.js), universe-static.elfsightcdn.com (widget)
-  #   connect core.service.elfsight.com (boot), static.elfsight.com (icons),
-  #           universe-static.elfsightcdn.com (i18n), service-reviews-ultimate.elfsight.com (reviews)
-  #   img     phosphor.utils.elfsightcdn.com (avatar proxy), lh3.googleusercontent.com,
-  #           static.elfsight.com
-  #   style   'unsafe-inline' (the widget sets inline styles at runtime)
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; manifest-src 'self'; worker-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com; frame-ancestors 'none'; upgrade-insecure-requests" "expr=%{REQUEST_URI} !~ m#^/reviews(\.html)?$#"
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://static.elfsight.com https://universe-static.elfsightcdn.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://static.elfsight.com https://phosphor.utils.elfsightcdn.com https://lh3.googleusercontent.com; font-src 'self'; connect-src 'self' https://core.service.elfsight.com https://static.elfsight.com https://universe-static.elfsightcdn.com https://service-reviews-ultimate.elfsight.com; frame-src 'none'; object-src 'none'; manifest-src 'self'; worker-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com; frame-ancestors 'none'; upgrade-insecure-requests" "expr=%{REQUEST_URI} =~ m#^/reviews(\.html)?$#"
+  # One policy for every page (no third-party widgets; reviews come
+  # from our own data).
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; manifest-src 'self'; worker-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com; frame-ancestors 'none'; upgrade-insecure-requests"
 
   # PHP endpoints are not pages.
   Header always set X-Robots-Tag "noindex, nofollow" "expr=%{REQUEST_URI} =~ m#^/api/#"

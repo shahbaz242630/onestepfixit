@@ -60,7 +60,7 @@ const description = clip(
   160,
 );
 const lede = isEmergency
-  ? `For burst pipes, leaks, power cuts and other urgent problems. Emergency visits ${site.emergency.hours.replace('-', ' to ')}, usually within ${site.emergency.responseTime}. If water or power is a danger right now, call us instead of booking.`
+  ? `For burst pipes, leaks, power cuts and other urgent problems. Emergency visits ${site.emergency.hours.replace('-', ' to ')}, usually within ${site.emergency.responseTime}. The call-out fee covers ${site.emergency.callOutCovers}. If water or power is a danger right now, call us instead of booking.`
   : isQuote
     ? 'Tell us about the job and when suits you. We visit, measure and agree the scope, then send a fixed written quote. There’s nothing to pay now.'
     : `Choose your options and you’ll see the full price, with ${vat} VAT shown separately, before you pay. We call to confirm your visit time.`;
@@ -86,8 +86,10 @@ const steps = isQuote
       { title: 'Pay securely online', text: 'You pay on Stripe’s secure page. A confirmation e-mail with your booking reference follows.' },
       { title: 'We confirm your visit', text: 'Our team calls or WhatsApps you to confirm the time.' },
       {
-        title: isEmergency ? 'A technician comes out' : 'We do the job',
-        text: 'If the job turns out to need more than you booked, we explain it and agree the price with you before doing it.',
+        title: isEmergency ? 'A technician finds the problem' : 'We do the job',
+        text: isEmergency
+          ? 'The technician checks what is wrong and tells you what the repair needs and what it costs. Nothing more is done until you agree the price.'
+          : 'If the job turns out to need more than you booked, we explain it and agree the price with you before doing it.',
       },
     ];
 const waText = serviceWaText(name, service.mode);

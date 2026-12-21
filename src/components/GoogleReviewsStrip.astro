@@ -1,7 +1,10 @@
 ---
 // Real Google reviews, ALL of them (owner 2026-12-20: "all reviews, good or bad, full transparency"),
 // verbatim from src/data/google-reviews.json. Visible text only: no Review/AggregateRating schema
-// (Google self-serving review policy). Replaces the Elfsight widget (designer's free plan, 200 views/month).
+// (Google self-serving review policy). Replaced the Elfsight widget everywhere (homepage 2026-12-20, /reviews 2026-12-21).
+//
+// layout="marquee" (homepage): two drifting rows. layout="grid" (/reviews): every review once in a
+// static responsive grid, no motion, no JS.
 //
 // Without JS (and for crawlers / reduced motion) each row is a plain horizontally scrollable list,
 // every review once. With JS the rows become a slow marquee (row 1 → left, row 2 → right) that
@@ -11,11 +14,18 @@ import { googleReviewsHref } from '../lib/site';
 import { reviewAverage as average, reviewCount as total, reviews, reviewUrl, type GoogleReview } from '../lib/reviews';
 
 // average + count are calculated from the list, so adding a review updates the summary by itself
-const rows: GoogleReview[][] = [reviews.filter((_, i) => i % 2 === 0), reviews.filter((_, i) => i % 2 === 1)];
+interface Props {
+  layout?: 'marquee' | 'grid';
+}
+const { layout = 'marquee' } = Astro.props;
+const grid = layout === 'grid';
+const rows: GoogleReview[][] = grid
+  ? [reviews]
+  : [reviews.filter((_, i) => i % 2 === 0), reviews.filter((_, i) => i % 2 === 1)];
 const stars = (n: number) => `${n} out of 5 stars`;
 ---
 
-<div class="gr" data-gr>
+<div class:list={['gr', grid && 'gr--grid']} data-gr={grid ? undefined : ''}>
   <div class="gr__summary">
     <p class="gr__score">
       <span class="gr__avg">{average.toFixed(1)}</span>
@@ -25,7 +35,7 @@ const stars = (n: number) => `${n} out of 5 stars`;
       <span>from {total} Google reviews</span>
     </p>
     <div class="gr__actions">
-      <button type="button" class="gr__toggle" data-gr-toggle hidden aria-pressed="false">Pause reviews</button>
+      {!grid && <button type="button" class="gr__toggle" data-gr-toggle hidden aria-pressed="false">Pause reviews</button>}
       <a class="gr__all" href={googleReviewsHref} target="_blank" rel="noopener"
         >See all reviews on Google <Icon name="arrow" size={18} /></a
       >
@@ -34,7 +44,7 @@ const stars = (n: number) => `${n} out of 5 stars`;
 
   {
     rows.map((row, r) => (
-      <div class:list={['gr__row', r === 1 && 'gr__row--rev']} data-gr-row>
+      <div class:list={['gr__row', r === 1 && 'gr__row--rev']} data-gr-row={grid ? undefined : ''}>
         <ul class="gr__track" data-gr-track>
           {row.map((rv) => (
             <li class="gr__card">
@@ -258,6 +268,18 @@ const stars = (n: number) => `${n} out of 5 stars`;
   .gr__row.is-moving:focus-within .gr__track,
   .gr.is-paused .gr__track {
     animation-play-state: paused;
+  }
+  /* grid layout (/reviews): every review once, wrapping, no scroll, no motion */
+  .gr--grid .gr__row {
+    overflow: visible;
+  }
+  .gr--grid .gr__track {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+    width: auto;
+  }
+  .gr--grid .gr__card {
+    width: auto;
   }
   @keyframes gr-drift {
     to {

@@ -29,6 +29,7 @@ module.exports = {
         '/about-us.html',
         '/contact-us.html',
         '/areas.html',
+        '/reviews.html',
         '/what-to-expect-during-a-full-home-renovation-in-dubai-a-step-by-step-experience-guide.html',
       ],
       // The error page is noindex on purpose (SEO category would always fail).
@@ -42,26 +43,8 @@ module.exports = {
       },
     },
     assert: {
-      assertMatrix: [
-        {
-          // /reviews loads the Elfsight Google-reviews widget eagerly. Measured
-          // 2026-12-19: its JS adds ~1.4-1.7 s Total Blocking Time (performance
-          // ~0.70) and two third-party cookies (elfsight_viewed_recently, _cfuvid;
-          // best-practices 0.77). Known, accepted exception for this page only;
-          // LCP/CLS budgets still apply. Tighten if the widget is lazy-loaded.
-          matchingUrlPattern: '/reviews',
-          assertions: {
-            ...budgets(),
-            'categories:performance': ['error', { minScore: 0.6 }],
-            'categories:best-practices': ['error', { minScore: 0.75 }],
-            'total-blocking-time': 'off',
-          },
-        },
-        {
-          matchingUrlPattern: '^(?!.*/reviews).*$',
-          assertions: budgets(),
-        },
-      ],
+      // One budget for every page (the /reviews Elfsight exception was removed 2026-12-21).
+      assertions: budgets(),
     },
     upload: {
       target: 'filesystem',
