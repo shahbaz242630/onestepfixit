@@ -7,57 +7,67 @@ import Icon from './Icon.astro';
 import Price from './Price.astro';
 import { priceTable } from '../lib/price-table';
 import { checkoutPath, serviceBySlug } from '../lib/site';
+import { DEFAULT_LANG, type Lang } from '../i18n/locales';
+import { priceLabel, serviceName } from '../i18n/content';
+import { translator } from '../i18n/t';
 
 interface Props {
   slug: string;
+  lang?: Lang;
 }
-const { slug } = Astro.props;
+const { slug, lang = DEFAULT_LANG } = Astro.props;
+const en = lang === DEFAULT_LANG;
+const tr = translator(lang);
+/** labels built from pricing.json → src/i18n/content/<lang>/pricing.json */
+const pl = (label: string) => priceLabel(label, lang);
 const data = priceTable(slug);
 const service = serviceBySlug(slug);
-const name = service?.name ?? slug;
+const name = service ? serviceName(slug, lang) : slug;
 const isQuote = !data || data.mode === 'quote';
 const headingId = `prices-${slug}-h`;
 const vat = data && data.mode === 'book' ? `${data.vatPercent}%` : '';
+const addLabel = (label: string) => (en ? `Add ${label.toLowerCase()}` : tr('Add {item}', { item: pl(label) }));
+const perUnitSuffix = en ? ' per unit' : ` ${tr('per unit')}`;
 ---
 
 <section class="price-region" data-price-slot={slug} aria-labelledby={headingId}>
-  <h2 id={headingId}>{isQuote ? `${name}: how pricing works` : `${name} prices`}</h2>
+  <h2 id={headingId}>{isQuote ? tr('{name}: how pricing works', { name }) : tr('{name} prices', { name })}</h2>
   {
     data && data.mode === 'book' ? (
       <>
         {data.matrix ? (
           <div class="pt-scroll">
             <table class="pt">
-              <caption>Prices in AED, including {vat} VAT.</caption>
+              <caption>{tr('Prices in AED, including {vat} VAT.', { vat })}</caption>
               <thead>
                 <tr>
                   <td />
                   {data.matrix.columns.map((c) => (
-                    <th scope="col">{c}</th>
+                    <th scope="col">{pl(c)}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {data.matrix.rows.map((r) => (
                   <tr>
-                    <th scope="row">{r.label}</th>
+                    <th scope="row">{pl(r.label)}</th>
                     {r.fils.map((f) => (
-                      <td>{f === null ? '–' : <Price fils={f} />}</td>
+                      <td>{f === null ? '–' : <Price fils={f} lang={lang} />}</td>
                     ))}
                   </tr>
                 ))}
                 {data.addOns.map((a) => (
                   <tr class="pt__addon">
-                    <th scope="row">Add {a.label.toLowerCase()}</th>
+                    <th scope="row">{addLabel(a.label)}</th>
                     <td colspan={data.matrix!.columns.length}>
-                      <Price fils={a.fils} plus suffix={a.perUnit ? ' per unit' : ''} />
+                      <Price fils={a.fils} plus suffix={a.perUnit ? perUnitSuffix : ''} lang={lang} />
                     </td>
                   </tr>
                 ))}
                 {data.others.map((o) => (
                   <tr class="pt__other">
-                    <th scope="row">{o.label}</th>
-                    <td colspan={data.matrix!.columns.length}><Price fils={o.fils} /></td>
+                    <th scope="row">{pl(o.label)}</th>
+                    <td colspan={data.matrix!.columns.length}><Price fils={o.fils} lang={lang} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -65,66 +75,72 @@ const vat = data && data.mode === 'book' ? `${data.vatPercent}%` : '';
           </div>
         ) : (
           <table class="pt">
-            <caption>Prices in AED, including {vat} VAT.</caption>
+            <caption>{tr('Prices in AED, including {vat} VAT.', { vat })}</caption>
             <thead>
               <tr>
-                <th scope="col">Service</th>
-                <th scope="col">Price</th>
+                <th scope="col">{tr('Service')}</th>
+                <th scope="col">{tr('Price')}</th>
               </tr>
             </thead>
             <tbody>
               {data.rows.map((r) => (
                 <tr>
-                  <th scope="row">{r.label}</th>
-                  <td><Price fils={r.fils} /></td>
+                  <th scope="row">{pl(r.label)}</th>
+                  <td><Price fils={r.fils} lang={lang} /></td>
                 </tr>
               ))}
               {data.addOns.map((a) => (
                 <tr class="pt__addon">
-                  <th scope="row">Add {a.label.toLowerCase()}{a.perUnit && ', per unit'}</th>
-                  <td><Price fils={a.fils} plus /></td>
+                  <th scope="row">{addLabel(a.label)}{a.perUnit && (en ? ', per unit' : tr(', per unit'))}</th>
+                  <td><Price fils={a.fils} plus lang={lang} /></td>
                 </tr>
               ))}
               {data.others.map((o) => (
                 <tr class="pt__other">
-                  <th scope="row">{o.label}</th>
-                  <td><Price fils={o.fils} /></td>
+                  <th scope="row">{pl(o.label)}</th>
+                  <td><Price fils={o.fils} lang={lang} /></td>
                 </tr>
               ))}
             </tbody>
           </table>
         )}
-        {data.note && <p class="pt__note">{data.note}</p>}
+        {data.note && <p class="pt__note">{pl(data.note)}</p>}
         {data.survey.length > 0 && (
           <ul class="pt__survey">
             {data.survey.map((s) => (
               <li>
                 <strong>
-                  {s.field}: {s.label}.
+                  {pl(s.field)}: {pl(s.label)}{en ? '.' : tr('.')}
                 </strong>{' '}
-                {s.hint ?? 'Free survey, then a fixed written quote.'}
+                {s.hint ? pl(s.hint) : tr('Free survey, then a fixed written quote.')}
               </li>
             ))}
           </ul>
         )}
         <a class="btn btn--line pt__btn" href={checkoutPath(slug)}>
           <Icon name="calendar" />
-          Book now
+          {tr('Book now')}
         </a>
       </>
     ) : (
       <>
         <div class="pt__free">
-          <p class="pt__free-title">Free survey, then a fixed written quote</p>
-          <p>
-            Every job is different, so we don’t publish a price list for {name}. We visit, measure and agree the scope
-            with you, then send a fixed written quote. There’s nothing to pay for the survey.
-          </p>
-          {data?.note && <p>{data.note}</p>}
+          <p class="pt__free-title">{tr('Free survey, then a fixed written quote')}</p>
+          {en ? (
+            <p>
+              Every job is different, so we don’t publish a price list for {name}. We visit, measure and agree the scope
+              with you, then send a fixed written quote. There’s nothing to pay for the survey.
+            </p>
+          ) : (
+            <p>
+              {tr('Every job is different, so we don’t publish a price list for {name}. We visit, measure and agree the scope with you, then send a fixed written quote. There’s nothing to pay for the survey.', { name })}
+            </p>
+          )}
+          {data?.note && <p>{pl(data.note)}</p>}
         </div>
         <a class="btn btn--line pt__btn" href={checkoutPath(slug)}>
           <Icon name="quote" />
-          Get a quote
+          {tr('Get a quote')}
         </a>
       </>
     )
@@ -161,7 +177,8 @@ const vat = data && data.mode === 'book' ? `${data.vatPercent}%` : '';
   }
   .pt th,
   .pt td {
-    padding: 0.8rem 0.75rem 0.8rem 0;
+    padding-block: 0.8rem;
+    padding-inline: 0 0.75rem;
     border-bottom: 1px solid var(--rule);
     text-align: start;
     vertical-align: top;
@@ -181,23 +198,21 @@ const vat = data && data.mode === 'book' ? `${data.vatPercent}%` : '';
     white-space: nowrap;
     font-weight: 600;
     color: var(--plum-800);
-    padding-right: 0;
-    padding-left: 0.75rem;
+    padding-inline: 0.75rem 0;
   }
   .pt thead th:not(:first-child) {
     text-align: end;
-    padding-right: 0;
-    padding-left: 0.75rem;
+    padding-inline: 0.75rem 0;
   }
   .pt__addon th,
   .pt__addon td {
     background: var(--plum-50);
   }
   .pt__addon th {
-    padding-left: 0.75rem;
+    padding-inline-start: 0.75rem;
   }
   .pt__addon td {
-    padding-right: 0.75rem;
+    padding-inline-end: 0.75rem;
   }
   .pt__note {
     color: var(--ink-2);
@@ -242,7 +257,7 @@ const vat = data && data.mode === 'book' ? `${data.vatPercent}%` : '';
     }
     .pt td,
     .pt thead th:not(:first-child) {
-      padding-left: 0.5rem;
+      padding-inline-start: 0.5rem;
     }
     .pt thead th {
       font-size: var(--step--1);

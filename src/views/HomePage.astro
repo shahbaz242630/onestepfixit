@@ -1,0 +1,437 @@
+---
+// Homepage, every language (src/pages/index.astro = English, src/pages/[lang]/index.astro = translations).
+// Page copy: English keys through t() → src/i18n/ui/<lang>.json; FAQ: src/i18n/content/<lang>/home-faq.json.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactRoute from '../components/ContactRoute.astro';
+import ServiceLineMap from '../components/ServiceLineMap.astro';
+import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
+import GoogleReviewsStrip from '../components/GoogleReviewsStrip.astro';
+import CtaEnd from '../components/CtaEnd.astro';
+import { businessSchema, faqSchema } from '../lib/schema';
+import { checkoutPath, detailServices } from '../lib/site';
+import { DEFAULT_LANG, localize, LOCALES, pathIn, type Lang } from '../i18n/locales';
+import { homeFaq as homeFaqIn } from '../i18n/content';
+import { hoursIn } from '../i18n/format';
+import { translator } from '../i18n/t';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = DEFAULT_LANG } = Astro.props;
+const en = lang === DEFAULT_LANG;
+const tr = translator(lang);
+const homeFaq = homeFaqIn(lang);
+const hoursLabel = hoursIn(lang);
+const inLanguage = en ? undefined : LOCALES[lang].htmlLang;
+
+const title = tr('Home Renovation Company in Dubai | One Step Fix It');
+const description = tr(
+  'Kitchen, bathroom, flooring and full home renovations in Dubai. Free survey, then a fixed written quote. AC, plumbing and electrical jobs too.',
+);
+
+const steps = [
+  {
+    title: tr('Tell us about your project'),
+    text: tr('Call, send photos on WhatsApp or request a quote online. Tell us which rooms and what you have in mind.'),
+  },
+  {
+    title: tr('Free site survey'),
+    text: tr('We visit your apartment or villa, look at the space and talk through your ideas and budget.'),
+  },
+  {
+    title: tr('Fixed written quote'),
+    text: tr('You get a fixed price for the agreed scope before any work starts. No hidden costs; VAT at 5% applies.'),
+  },
+  {
+    title: tr('Weekly site meetings, then handover'),
+    text: tr(
+      'While we work, we meet you on site every week to show progress and sort out any concern straight away. At the end we walk through the finished job together.',
+    ),
+  },
+];
+
+const reasons = [
+  {
+    title: tr('Weekly site meetings'),
+    text: tr(
+      'During a renovation we meet you on site every week to show progress and agree next steps. If something concerns you, we fix it then, not at the end of the project.',
+    ),
+  },
+  {
+    title: tr('Free survey, fixed written quote'),
+    text: tr(
+      'We look at the space for free and give you a fixed written price for the agreed scope before any work starts. No hidden costs: the price only changes if you change the scope.',
+    ),
+  },
+  {
+    title: tr('One team, start to finish'),
+    text: tr(
+      'Kitchens, bathrooms, flooring, tiling, painting, carpentry, plumbing and electrical: {n} services under one contact, so you don’t need a different company for every part of the job.',
+      { n: detailServices.length },
+    ),
+  },
+  {
+    title: tr('Built for Dubai homes'),
+    text: tr(
+      'Heat, dust and humidity are hard on finishes, roofs and ACs. We plan the work around them and around your building’s rules.',
+    ),
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={pathIn('/', lang)}
+  lang={lang}
+  schema={[businessSchema(), faqSchema(homeFaq.items, inLanguage)]}
+>
+  <!-- Hero: the route is the first viewport -->
+  <section class="hero on-plum">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <h1>{tr('Home renovations in Dubai, done in one step.')}</h1>
+        <p class="lede">
+          {
+            tr(
+              'Kitchens, bathrooms, flooring, tiling, painting and full renovations for apartments and villas, starting with a free survey and a fixed written quote. We also handle AC, plumbing, electrical and everyday repairs.',
+            )
+          }
+        </p>
+        <p class="hero__hours"><Icon name="clock" size={20} />{hoursLabel}</p>
+      </div>
+      <div class="hero__route">
+        <ContactRoute
+          lang={lang}
+          bookHref={checkoutPath('home-renovations')}
+          bookLabel={tr('Get a free quote')}
+          bookNote={tr('Renovations, kitchens, bathrooms')}
+          animate
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Services as a line map -->
+  <section class="section" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="services-h">{tr('Our services')}</h2>
+        <p>{tr('Pick a service to see what’s included, how the visit works and the questions people usually ask.')}</p>
+      </div>
+      <ServiceLineMap reveal lang={lang} />
+    </div>
+  </section>
+
+  <!-- How it works: four stations -->
+  <section class="section section--tint how-sec" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-h">{tr('How a job works')}</h2>
+        <p>
+          {tr('The same four stops for one bathroom or a whole villa. Small jobs like AC cleaning can be booked online straight away.')}
+        </p>
+      </div>
+      <ol class="route route--h route--plum how" data-reveal>
+        {
+          steps.map((s) => (
+            <li>
+              <span class="route__title">{s.title}</span>
+              <span class="route__text">{s.text}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Why us: plain reasons, no invented stats -->
+  <section class="section why on-plum" aria-labelledby="why-h">
+    <div class="wrap why__grid">
+      <div class="why__head">
+        <h2 id="why-h">{tr('Why people call us')}</h2>
+        <p class="lede">{tr('One company that picks up the phone, turns up and does the job properly.')}</p>
+      </div>
+      <ul class="why__list">
+        {
+          reasons.map((r) => (
+            <li>
+              <h3>{r.title}</h3>
+              <p>{r.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Every real Google review, verbatim (src/data/google-reviews.json), as a drifting strip -->
+  <section class="section rev-sec" aria-labelledby="reviews-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="reviews-h">{tr('What customers say')}</h2>
+        <p>
+          {
+            en
+              ? 'Every review from our Google Business Profile, good or bad, in the customer’s own words.'
+              : tr('Every review from our Google Business Profile, good or bad, in the customer’s own words (in English, as written).')
+          }
+        </p>
+      </div>
+      <GoogleReviewsStrip lang={lang} />
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--tint" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faq-h">{tr('Questions we get asked')}</h2>
+      </div>
+      <Faq items={homeFaq.items} collapsible open={homeFaq.open} />
+    </div>
+  </section>
+
+  <!-- Closing call to action: one button (call/WhatsApp are in the hero, header and phone bar) -->
+  <CtaEnd
+    heading={tr('Ready to start your project?')}
+    text={tr('Free site survey, fixed written quote, no hidden costs.')}
+    href={localize('/contact-us', lang)}
+    label={tr('Get in touch')}
+  />
+</BaseLayout>
+
+<script>
+  import { reveal } from '../lib/reveal';
+  reveal('.how[data-reveal]', 0.4);
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(1.5rem, 1rem + 2.5vw, 3.5rem) clamp(1.75rem, 1.25rem + 2.5vw, 3.5rem);
+    border-bottom: var(--line-w) solid var(--line);
+  }
+  .hero__grid {
+    position: relative;
+    display: grid;
+    gap: var(--s-5);
+    align-items: center;
+  }
+  .hero h1 {
+    font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    max-width: 16ch;
+  }
+  .hero .lede {
+    margin-top: var(--s-3);
+  }
+  .hero__hours {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: var(--s-4);
+    font-weight: 600;
+    color: var(--ink-on-plum-2);
+  }
+
+  /* Entrance: copy rises in, then the contact route draws itself (ContactRoute `animate`).
+     Text only moves (never faded/hidden): it paints at once for LCP and keeps full contrast. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero h1 {
+      animation: hero-rise 0.7s var(--ease-out) backwards;
+    }
+    .hero .lede,
+    .hero__hours {
+      animation: hero-rise 0.7s var(--ease-out) backwards;
+    }
+    .hero .lede {
+      animation-delay: 0.12s;
+    }
+    .hero__hours {
+      animation-delay: 0.22s;
+    }
+  }
+  @keyframes hero-rise {
+    from {
+      transform: translateY(14px);
+    }
+  }
+  .hero__hours :global(svg) {
+    color: var(--line);
+  }
+  @media (min-width: 60rem) {
+    .hero__grid {
+      grid-template-columns: 1.25fr 1fr;
+      gap: var(--s-8);
+    }
+    .hero__route {
+      justify-self: end;
+      width: 100%;
+      max-width: 26rem;
+    }
+  }
+
+  /* "How a job works" + reviews: compact bands (owner: sections were too tall) */
+  .how-sec,
+  .rev-sec {
+    padding-block: clamp(2.5rem, 2rem + 2.5vw, 4rem);
+  }
+  .how-sec .section-head,
+  .rev-sec .section-head {
+    margin-bottom: var(--s-5);
+  }
+  .how-sec h2,
+  .rev-sec h2 {
+    font-size: var(--step-3);
+  }
+  .how {
+    --route-gap: var(--s-4);
+  }
+  .how :global(.route__text) {
+    font-size: var(--step--1);
+    line-height: 1.5;
+  }
+
+  /* Timeline plays once when scrolled into view: station 1 pops, its text rises,
+     the line runs on to station 2, and so on (0.4 s per stop). Horizontal line on
+     wide screens draws left→right, vertical on phones top→bottom. */
+  .how.is-waiting > li::before {
+    transform: scale(0);
+  }
+  .how.is-waiting > li::after,
+  .how.is-waiting :global(.route__title),
+  .how.is-waiting :global(.route__text) {
+    opacity: 0;
+  }
+  .how.is-in > li::after {
+    animation: how-pop 0.5s var(--ease-out) backwards;
+    animation-delay: var(--d);
+  }
+  .how.is-in :global(.route__title),
+  .how.is-in :global(.route__text) {
+    animation: how-rise 0.6s var(--ease-out) backwards;
+    animation-delay: calc(var(--d) + 0.08s);
+  }
+  .how.is-in :global(.route__text) {
+    animation-delay: calc(var(--d) + 0.16s);
+  }
+  .how.is-in > li::before {
+    transform-origin: top;
+    animation: how-draw-v 0.45s var(--ease-out) backwards;
+    animation-delay: calc(var(--d) + 0.2s);
+  }
+  .how > li {
+    --d: 0.1s;
+  }
+  .how > li:nth-child(2) {
+    --d: 0.55s;
+  }
+  .how > li:nth-child(3) {
+    --d: 1s;
+  }
+  .how > li:nth-child(4) {
+    --d: 1.45s;
+  }
+  @media (min-width: 56rem) {
+    .how.is-in > li::before {
+      transform-origin: left;
+      animation-name: how-draw-h;
+    }
+    :global([dir='rtl']) .how.is-in > li::before {
+      transform-origin: right;
+    }
+  }
+  @keyframes how-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+  @keyframes how-rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  @keyframes how-draw-v {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes how-draw-h {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  .how :global(.route__title) {
+    color: var(--plum-800);
+  }
+
+  .why__grid {
+    display: grid;
+    gap: var(--s-7);
+  }
+  .why__head h2 {
+    font-size: var(--step-4);
+  }
+  .why__head .lede {
+    margin-top: var(--s-4);
+  }
+  .why__list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0;
+  }
+  .why__list li {
+    padding-block: var(--s-5);
+    border-top: 2px solid rgb(255 255 255 / 0.16);
+  }
+  .why__list li:first-child {
+    border-top-color: var(--line);
+  }
+  .why__list h3 {
+    font-size: var(--step-2);
+  }
+  .why__list p {
+    margin-top: var(--s-2);
+    color: var(--ink-on-plum-2);
+    max-width: 52ch;
+  }
+  @media (min-width: 56rem) {
+    .why__grid {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: var(--s-8);
+    }
+    .why__head {
+      position: sticky;
+      top: calc(var(--header-h) + var(--s-6));
+      align-self: start;
+    }
+  }
+  /* wide screens: the four reasons as a 2 × 2 grid (one long column was ~900 px tall) */
+  @media (min-width: 64rem) {
+    .why__grid {
+      grid-template-columns: 1fr;
+      gap: var(--s-6);
+    }
+    .why__head {
+      position: static;
+    }
+    .why__list {
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--s-7);
+    }
+    .why__list li:nth-child(2) {
+      border-top-color: var(--line);
+    }
+    .why__list p {
+      max-width: 48ch;
+    }
+  }
+
+</style>

@@ -1,0 +1,213 @@
+---
+// About page, every language (src/pages/about-us.astro + src/pages/[lang]/about-us.astro).
+// Renovation-first About page (REVIEW_NOTES_3, round 3). Every fact here is owner-confirmed
+// (HANDOFF §4) or comes from src/data. Not on the page until the owner gives them: years in
+// business, team size, names/photos. Never add insurance or other claims the tests block.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ServiceLineMap from '../components/ServiceLineMap.astro';
+import ContactRoute from '../components/ContactRoute.astro';
+import ValuesRoute from '../components/ValuesRoute.astro';
+import { breadcrumbSchema } from '../lib/schema';
+import { site } from '../lib/site';
+import { reviewCount } from '../lib/reviews';
+import { DEFAULT_LANG, localize, LOCALES, pathIn, type Lang } from '../i18n/locales';
+import { hoursIn } from '../i18n/format';
+import { esc, translator } from '../i18n/t';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = DEFAULT_LANG } = Astro.props;
+const en = lang === DEFAULT_LANG;
+const ar = lang === 'ar';
+const tr = translator(lang);
+const L = (href: string) => localize(href, lang);
+const hoursLabel = hoursIn(lang);
+
+const path = pathIn('/about-us', lang);
+const crumbs = [
+  { name: tr('Home'), path: pathIn('/', lang) },
+  { name: tr('About us'), path },
+];
+const title = tr('About One Step Fix It | Renovation Company in Dubai');
+const description = tr(
+  'One Step Fix It is a Dubai renovation company: full home renovations, finishing works and repairs, managed by one team from site survey to handover.',
+);
+const vat = Math.round(site.vatRate * 100);
+const a = site.address;
+const area = tr(site.areaServed);
+const legalName = ar ? `${site.legalNameAr} (${site.legalName})` : site.legalName;
+const office = ar ? `${a.buildingAr}، ${a.areaAr}، ${a.cityAr}` : `${a.building}, ${a.area}, ${a.city}`;
+const reviewsLink = tr('Read what our customers say: <a href="{href}">all {count} of our Google reviews</a>, word for word.', {
+  href: esc(L('/reviews')),
+  count: reviewCount,
+});
+---
+
+<BaseLayout title={title} description={description} path={path} lang={lang} schema={[breadcrumbSchema(crumbs, en ? undefined : LOCALES[lang].htmlLang)]}>
+  <PageHero
+    crumbs={crumbs}
+    crumbsLabel={tr('Breadcrumb')}
+    title={tr('One team, from site survey to handover')}
+    lede={tr(
+      '{name} is a renovation company in {area}. We take on your whole project in one step, and we also handle the repairs a home or office needs along the way.',
+      { name: site.name, area },
+    )}
+  >
+    <ValuesRoute slot="aside" lang={lang} />
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap about">
+      <div class="prose">
+        <h2>{tr('Why we started')}</h2>
+        <p>
+          {
+            tr(
+              'We started {name} after renovating our own home in Dubai. The jobs got done, but the experience was hard: calls and messages went unanswered, prices and progress were unclear, and once the work started there was no one to turn to when something went wrong.',
+              { name: site.name },
+            )
+          }
+        </p>
+        <p>
+          {
+            tr(
+              'So we built the company we wished we had found: one team that takes your job from the first visit to the finished work, keeps you informed all the way, and is there when you need it.',
+            )
+          }
+        </p>
+
+        <h2>{tr('What we stand for')}</h2>
+        <h3>{tr('Clear communication')}</h3>
+        <ul>
+          <li>{tr('One team and one number for your whole job, by phone or WhatsApp.')}</li>
+          <li>{tr('On projects, we meet you on site every week to show progress and agree the next steps.')}</li>
+          <li>{tr('After you book, we call or WhatsApp you to confirm the visit time.')}</li>
+        </ul>
+        <h3>{tr('Full transparency')}</h3>
+        <ul>
+          <li>{tr('A fixed written quote after a free site survey. The price only changes if you change the scope.')}</li>
+          <li>{tr('Specialists’ and approval consultants’ prices are passed on at cost, with no margin, and you see them.')}</li>
+          <li>{tr('Prices on this website include {vat}% VAT, so there is no VAT to add at checkout.', { vat })}</li>
+        </ul>
+        <h3>{tr('World-class service')}</h3>
+        <ul>
+          <li>{tr('A dedicated team on your project, and we walk through the finished work with you before handover.')}</li>
+          <li>{tr('If something in our work is not right, we come back and put it right.')}</li>
+          <li>{tr('Complaints get a reply on WhatsApp within 48 hours.')}</li>
+        </ul>
+
+        <h2>{tr('What we do')}</h2>
+        <p>
+          {
+            tr(
+              'Our main work is renovation and finishing: full home renovations, kitchen works, tiles and marble, wooden flooring, painting, roof waterproofing and garden works. We also do repairs, including AC cleaning, plumbing and electrical, carpentry and handyman jobs and electric water heaters, and we work for offices in commercial buildings. Small jobs can be booked online. Projects start with a free site survey.',
+            )
+          }
+        </p>
+
+        <h2>{tr('How a project works')}</h2>
+        <ul>
+          <li>
+            {
+              tr(
+                'We visit for a free site survey, then give you a fixed written quote. The price only changes if you change the scope, so there are no hidden costs.',
+              )
+            }
+          </li>
+          <li>
+            {
+              tr(
+                'You pay an advance agreed in your quote, then a payment after you approve each stage, and the final 10% after handover.',
+              )
+            }
+          </li>
+          <li>{tr('A dedicated team works on your project, and we meet you on site every week. You can stay at home while we work.')}</li>
+          <li>{tr('Before handover we walk through the finished work with you.')}</li>
+          <li>{tr('{name} gives a 6-month warranty after handover, written into the terms of your quote.', { name: site.name })}</li>
+        </ul>
+
+        <h2>{tr('One step, even when a job needs a specialist')}</h2>
+        <p>
+          {
+            tr(
+              "We do the finishing and fit-out work that our trade licence and Dubai's rules allow. We don't do structural work. When a project needs a specialist, such as artificial grass, pergolas, fire systems or an approval consultant for NOCs and permits, we bring them in and pass their price on at cost, with no margin, and show it to you openly. For materials, we can supply them, or you can buy your own tiles, marble, flooring or worktops and we fit them.",
+            )
+          }
+        </p>
+
+        <h2>{tr('The company')}</h2>
+        <ul>
+          <li>
+            {
+              tr('{legalName}, trade licence no. {licence}, issued by the {issuer}.', {
+                legalName,
+                licence: site.tradeLicence.number,
+                issuer: tr(site.tradeLicence.issuer),
+              })
+            }
+          </li>
+          <li>{tr('VAT registered, TRN {trn}. Prices on this website include {vat}% VAT.', { trn: site.trn, vat })}</li>
+          <li>{tr('Office: {office} (Makani {makani}).', { office, makani: a.makani })}</li>
+          <li>{tr('Opening hours: {hours}.', { hours: hoursLabel })}</li>
+          <li set:html={reviewsLink} />
+        </ul>
+      </div>
+      <aside class="about__aside on-plum" aria-label={tr('Contact')}>
+        <p class="about__tagline">{tr(site.tagline)}{en ? '.' : tr('.')}</p>
+        <p class="about__hours">{hoursLabel}</p>
+        <ContactRoute lang={lang} bookHref={L('/#services')} bookLabel={tr('Book online')} bookNote={tr('Choose a service')} />
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="svc-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="svc-h">{tr('Our services')}</h2>
+      </div>
+      <ServiceLineMap lang={lang} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about {
+    display: grid;
+    gap: var(--s-7);
+  }
+  .about .prose h2:first-child {
+    margin-top: 0;
+  }
+  .about__aside {
+    /* end where its content ends, not at the height of the text column */
+    align-self: start;
+    display: grid;
+    gap: var(--s-4);
+    align-content: start;
+    padding: var(--s-6);
+    border-radius: 0 0 var(--radius) var(--radius);
+    border-top: var(--line-w) solid var(--line);
+  }
+  .about__tagline {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-3);
+    line-height: 1.05;
+  }
+  .about__hours {
+    color: var(--ink-on-plum-2);
+    font-weight: 600;
+  }
+  @media (min-width: 60rem) {
+    .about {
+      grid-template-columns: minmax(0, 1fr) 24rem;
+      gap: var(--s-8);
+    }
+    .about__aside {
+      position: sticky;
+      top: calc(var(--header-h) + var(--s-5));
+    }
+  }
+</style>

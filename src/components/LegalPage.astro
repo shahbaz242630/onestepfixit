@@ -2,7 +2,8 @@
 // Legal page shell. English pages + Arabic versions at /ar/... (owner 2026-12-21; UAE consumer
 // protection law Art. 26: consumer terms in Arabic, other languages alongside). The Arabic pages
 // keep the English site header/footer; their content (hero + text) is lang="ar-AE" dir="rtl".
-// Each version links to the other (`alt`). No hreflang yet (site is English-only otherwise).
+// Each version links to the other (`alt`) and the pair carries reciprocal hreflang en/ar + x-default
+// (src/i18n/locales.json legalPairs; printed by BaseLayout).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from './PageHero.astro';
 import { breadcrumbSchema } from '../lib/schema';
@@ -26,7 +27,7 @@ const crumbs = [
 ];
 ---
 
-<BaseLayout title={title} description={description} path={path} schema={[breadcrumbSchema(crumbs)]}>
+<BaseLayout title={title} description={description} path={path} ogLocale={ar ? 'ar_AE' : undefined} schema={[breadcrumbSchema(crumbs)]}>
   <div lang={ar ? 'ar-AE' : undefined} dir={ar ? 'rtl' : undefined} class:list={[ar && 'legal-ar']}>
     <PageHero crumbs={crumbs} title={heading} lede={ar ? `آخر تحديث: ${updated}` : `Last updated ${updated}`} />
     <section class="section">

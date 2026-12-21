@@ -2,21 +2,37 @@
 // One displayed price: the VAT-inclusive amount first (UAE law: consumer prices include
 // VAT), with the before-VAT breakdown underneath. `fils` is the ex-VAT amount from pricing.json.
 import { aed, inclVat } from '../lib/price-table';
+import { DEFAULT_LANG, type Lang } from '../i18n/locales';
+import { t } from '../i18n/t';
 
 interface Props {
   fils: number;
   /** add-on prices read "+ AED x" */
   plus?: boolean;
   suffix?: string;
+  lang?: Lang;
 }
-const { fils, plus = false, suffix = '' } = Astro.props;
+const { fils, plus = false, suffix = '', lang = DEFAULT_LANG } = Astro.props;
+const en = lang === DEFAULT_LANG;
 ---
 
-<span class="price"
-  ><span class="price__incl">{plus ? '+ ' : ''}AED {aed(inclVat(fils))}{suffix}</span><span class="price__ex"
-    >AED {aed(fils)} + VAT</span
-  ></span
->
+{
+  en ? (
+    <span class="price"
+      ><span class="price__incl">{plus ? '+ ' : ''}AED {aed(inclVat(fils))}{suffix}</span><span class="price__ex"
+        >AED {aed(fils)} + VAT</span
+      ></span
+    >
+  ) : (
+    <span class="price">
+      <span class="price__incl">
+        <bdi dir="ltr">{plus ? '+ ' : ''}AED {aed(inclVat(fils))}</bdi>
+        {suffix}
+      </span>
+      <span class="price__ex">{t(lang, 'AED {amount} + VAT', { amount: aed(fils) })}</span>
+    </span>
+  )
+}
 
 <style>
   .price {

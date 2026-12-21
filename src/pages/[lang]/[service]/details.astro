@@ -1,0 +1,18 @@
+---
+// Translated service pages for every ready language. Template: src/views/ServicePage.astro
+import type { GetStaticPaths } from 'astro';
+import ServicePage from '../../../views/ServicePage.astro';
+import { detailServices, type Service } from '../../../lib/site';
+import { TRANSLATIONS, type Lang } from '../../../i18n/locales';
+
+export const getStaticPaths = (() =>
+  TRANSLATIONS.flatMap((lang) =>
+    detailServices.map((s) => ({ params: { lang, service: s.slug }, props: { service: s } })),
+  )) satisfies GetStaticPaths;
+
+interface Props {
+  service: Service;
+}
+---
+
+<ServicePage service={Astro.props.service} lang={Astro.params.lang as Lang} />

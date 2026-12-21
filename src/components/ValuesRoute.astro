@@ -3,15 +3,21 @@
 // entrance as ContactRoute's homepage hero (line draws, stations pop, cards slide in),
 // but these are statements, not links: no hover, no ring. Reduced motion: no animation.
 import Icon from './Icon.astro';
+import { DEFAULT_LANG, type Lang } from '../i18n/locales';
+import { translator } from '../i18n/t';
 
+interface Props {
+  lang?: Lang;
+}
+const tr = translator(Astro.props.lang ?? DEFAULT_LANG);
 const values = [
-  { icon: 'quote', title: 'Clear communication', note: 'One team and one number, start to finish' },
-  { icon: 'check', title: 'Full transparency', note: 'A fixed written quote, no hidden costs' },
-  { icon: 'star', title: 'World-class service', note: 'A dedicated team, right through to handover' },
+  { icon: 'quote', title: tr('Clear communication'), note: tr('One team and one number, start to finish') },
+  { icon: 'check', title: tr('Full transparency'), note: tr('A fixed written quote, no hidden costs') },
+  { icon: 'star', title: tr('World-class service'), note: tr('A dedicated team, right through to handover') },
 ] as const;
 ---
 
-<ul class="vroute" aria-label="What we stand for">
+<ul class="vroute" aria-label={tr('What we stand for')}>
   {
     values.map((v, i) => (
       <li>
@@ -39,13 +45,13 @@ const values = [
   }
   .vroute li {
     position: relative;
-    padding-left: 2.5rem;
+    padding-inline-start: 2.5rem;
   }
   /* line */
   .vroute li::before {
     content: '';
     position: absolute;
-    left: calc(11px - var(--line-w) / 2);
+    inset-inline-start: calc(11px - var(--line-w) / 2);
     top: 50%;
     height: calc(100% + var(--gap));
     width: var(--line-w);
@@ -58,7 +64,7 @@ const values = [
   .vroute li::after {
     content: '';
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     top: calc(50% - 11px);
     width: 22px;
     height: 22px;
@@ -141,7 +147,7 @@ const values = [
   @keyframes vroute-in {
     from {
       opacity: 0;
-      transform: translateX(-16px);
+      transform: translateX(calc(-16px * var(--dir-x, 1)));
     }
   }
 </style>

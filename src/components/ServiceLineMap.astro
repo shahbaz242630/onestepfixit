@@ -3,9 +3,12 @@
 // Default: two named lines — the plum "Quote first" line (renovation-first, shown first) and the amber "Book online" line.
 // With `slugs`, draws one short line of just those services (e.g. related services).
 import Icon from './Icon.astro';
-import summaries from '../data/service-summaries.json';
-import { checkoutPath, detailServices, detailsPath, prettyTime, site, type Service } from '../lib/site';
+import { checkoutPath, detailsPath, site, type Service } from '../lib/site';
 import { aed, minPriceFils, inclVat } from '../lib/price-table';
+import { DEFAULT_LANG, localize, type Lang } from '../i18n/locales';
+import { localServices, serviceSummary } from '../i18n/content';
+import { timeIn } from '../i18n/format';
+import { translator } from '../i18n/t';
 
 interface Props {
   slugs?: string[];
@@ -13,23 +16,30 @@ interface Props {
   headingLevel?: 'h3' | 'h4';
   /** homepage only: the lines draw in when scrolled into view */
   reveal?: boolean;
+  lang?: Lang;
 }
-const { slugs, headingLevel = 'h3', reveal = false } = Astro.props;
+const { slugs, headingLevel = 'h3', reveal = false, lang = DEFAULT_LANG } = Astro.props;
+const tr = translator(lang);
+const detailServices = localServices(lang).filter((s) => s.hasDetailsPage);
 const LineTag = headingLevel;
 const StopTag = slugs ? headingLevel : 'h4';
-const blurb = (slug: string) => (summaries as Record<string, string>)[slug] ?? '';
+const blurb = (slug: string) => serviceSummary(slug, lang);
 
 type Stop = { href: string; name: string; blurb: string; urgent?: boolean };
 type Line = { name?: string; note?: string; tone: 'book' | 'quote'; stops: Stop[] };
-const toStop = (s: Service): Stop => ({ href: detailsPath(s.slug), name: s.name, blurb: blurb(s.slug) });
+const toStop = (s: Service): Stop => ({ href: localize(detailsPath(s.slug), lang), name: s.name, blurb: blurb(s.slug) });
 
 // Emergency has no details page; on the full map it is the terminus of the "Book online" line.
-const [emOpens, emCloses] = site.emergency.hours.split('-').map(prettyTime);
+const [emOpens, emCloses] = site.emergency.hours.split('-').map((h) => timeIn(h, lang));
 const emFils = minPriceFils('emergency');
 const emergencyStop: Stop = {
   href: checkoutPath('emergency'),
-  name: 'Emergency service',
-  blurb: `Burst pipe, leak or no power? Call-out AED ${emFils ? aed(inclVat(emFils)) : ''} including VAT, ${emOpens} – ${emCloses} every day.`,
+  name: tr('Emergency service'),
+  blurb: tr('Call-out AED {price} including VAT to find the problem; any repair is priced and agreed first. {opens} – {closes} every day.', {
+    price: emFils ? aed(inclVat(emFils)) : '',
+    opens: emOpens,
+    closes: emCloses,
+  }),
   urgent: true,
 };
 const lines: Line[] = slugs
@@ -44,14 +54,14 @@ const lines: Line[] = slugs
     ]
   : [
       {
-        name: 'Quote first',
-        note: 'Bigger works we look at and quote before starting',
+        name: tr('Quote first'),
+        note: tr('Bigger works we look at and quote before starting'),
         tone: 'quote',
         stops: detailServices.filter((s) => s.mode === 'quote').map(toStop),
       },
       {
-        name: 'Book online',
-        note: 'Fixed jobs you can book straight away',
+        name: tr('Book online'),
+        note: tr('Fixed jobs you can book straight away'),
         tone: 'book',
         stops: [...detailServices.filter((s) => s.mode === 'book').map(toStop), emergencyStop],
       },
@@ -111,13 +121,13 @@ const lines: Line[] = slugs
     display: grid;
     gap: var(--s-1);
     margin-bottom: var(--s-3);
-    padding-left: calc(var(--st) + 1.1rem);
+    padding-inline-start: calc(var(--st) + 1.1rem);
   }
   /* route badge in the line's colour */
   .line__head::before {
     content: '';
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     top: 0.2rem;
     width: var(--st);
     height: 1.6rem;
@@ -139,12 +149,12 @@ const lines: Line[] = slugs
   }
   .line__stops li {
     position: relative;
-    padding-left: calc(var(--st) + 1.1rem);
+    padding-inline-start: calc(var(--st) + 1.1rem);
   }
   .line__stops li::before {
     content: '';
     position: absolute;
-    left: calc(var(--st) / 2 - var(--line-w) / 2);
+    inset-inline-start: calc(var(--st) / 2 - var(--line-w) / 2);
     top: 0;
     bottom: 0;
     width: var(--line-w);
@@ -163,7 +173,7 @@ const lines: Line[] = slugs
   .line__stops li::after {
     content: '';
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     top: 1.05rem;
     width: var(--st);
     height: var(--st);
@@ -219,7 +229,7 @@ const lines: Line[] = slugs
     transition: transform 0.25s var(--ease-out);
   }
   .stop:hover :global(.stop__arrow) {
-    transform: translateX(4px);
+    transform: translateX(calc(4px * var(--dir-x, 1)));
   }
   /* Emergency terminus: amber-tinted row so it reads as the urgent option */
   .stop--urgent {
@@ -288,7 +298,7 @@ const lines: Line[] = slugs
   @keyframes lm-in {
     from {
       opacity: 0;
-      transform: translateX(-14px);
+      transform: translateX(calc(-14px * var(--dir-x, 1)));
     }
   }
   @keyframes lm-fade {
