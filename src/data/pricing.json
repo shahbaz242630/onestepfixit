@@ -112,7 +112,7 @@
           "max": 30,
           "presets": [1, 2, 3, 4]
         },
-        { "name": "ductCleaning", "type": "bool", "label": "Add duct & deep cleaning (AED 210 per unit)", "default": false }
+        { "name": "ductCleaning", "type": "bool", "label": "Add duct & deep cleaning (AED 220.50 per unit incl. VAT)", "default": false }
       ],
       "lines": [
         { "type": "perUnit", "field": "units", "label": "AC cleaning, {units} × AED 250", "unitFils": 25000 },
@@ -122,7 +122,7 @@
     "plumbing-and-electrician": {
       "name": "Plumbing & Electrician",
       "mode": "book",
-      "note": "AED 150 per hour. You pay the first hour now; extra hours and materials are charged on site against the receipt.",
+      "note": "AED 157.50 per hour including 5% VAT (AED 150 + VAT). You pay the first hour now; extra hours and materials are charged on site against the receipt.",
       "fields": [
         {
           "name": "homeType",
@@ -152,7 +152,7 @@
     "carpenter-and-handyman": {
       "name": "Carpenter & Handyman",
       "mode": "book",
-      "note": "AED 150 per hour. You pay the first hour now; extra hours and materials are charged on site against the receipt.",
+      "note": "AED 157.50 per hour including 5% VAT (AED 150 + VAT). You pay the first hour now; extra hours and materials are charged on site against the receipt.",
       "fields": [
         {
           "name": "homeType",

@@ -56,7 +56,7 @@
     },
     {
       "title": "Check it together",
-      "text": "We switch the AC back on and check it with you before we leave. The service was paid online when you booked, with VAT at 5% shown separately."
+      "text": "We switch the AC back on and check it with you before we leave. The service was paid online when you booked; the price you paid included 5% VAT."
     }
   ],
   "dubai": {
@@ -73,7 +73,7 @@
     },
     {
       "q": "What’s the difference between the regular clean and the duct and deep clean?",
-      "a": "The regular clean is AED 250 per unit: filters, vents and the water tray are cleaned with a water pressure machine, the drain pipe is flushed and the unit gets basic checks. Adding duct and deep cleaning costs AED 210 more per unit and goes into the coil and the ducts as well. Prices are plus 5% VAT. One Step Fix It shows the full price before you pay online."
+      "a": "The regular clean is AED 262.50 per unit including 5% VAT (AED 250 + VAT): filters, vents and the water tray are cleaned with a water pressure machine, the drain pipe is flushed and the unit gets basic checks. Adding duct and deep cleaning costs AED 220.50 more per unit including VAT (AED 210 + VAT) and goes into the coil and the ducts as well. One Step Fix It shows the full price before you pay online."
     },
     {
       "q": "How long does AC cleaning take?",
@@ -113,7 +113,8 @@
   "legacy": {
     "title": "A/C Servicing Dubai | One Step Fix It",
     "description": "Reliable A/C servicing in Dubai. Keep your home cool with One Step Fix It’s expert maintenance. Contact us at 050 369 9774!"
-  },
+  },
+
   "todoOwner": [
     "TODO(owner): Recommended cleaning interval you give customers (e.g. filters every X months, deep clean every X months), if you want it stated."
   ]

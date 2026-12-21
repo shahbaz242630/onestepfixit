@@ -52,7 +52,7 @@
     },
     {
       "title": "Water test, then inspect together",
-      "text": "Once the waterproofing has dried, we hold water on the roof for at least 3 to 4 hours and check it with you; the water is only released once you are satisfied. Package bookings are paid online when you book; surveyed roofs are paid as agreed in the written quote. VAT at 5% applies."
+      "text": "Once the waterproofing has dried, we hold water on the roof for at least 3 to 4 hours and check it with you; the water is only released once you are satisfied. Package bookings are paid online when you book, at a price including 5% VAT; surveyed roofs are paid as agreed in the written quote."
     }
   ],
   "dubai": {
@@ -89,7 +89,7 @@
     },
     {
       "q": "What’s included in the fixed-price roof package?",
-      "a": "The package covers waterproofing the roof and insulating the AC pipes that run across it, for a clear villa roof up to 425 m², for AED 12,700 plus 5% VAT, booked and paid online. Clear means no stones or existing membrane on top. If your roof is bigger, has either of those or is an apartment roof, One Step Fix It visits for a free survey and sends a fixed written quote instead."
+      "a": "The package covers waterproofing the roof and insulating the AC pipes that run across it, for a clear villa roof up to 425 m², for AED 13,335 including 5% VAT (AED 12,700 + VAT), booked and paid online. Clear means no stones or existing membrane on top. If your roof is bigger, has either of those or is an apartment roof, One Step Fix It visits for a free survey and sends a fixed written quote instead."
     },
     {
       "q": "I rent my villa. Should my landlord pay for roof waterproofing?",
@@ -105,7 +105,8 @@
   "legacy": {
     "title": "Roof Waterproofing Dubai | One Step Fix It",
     "description": "Expert roof waterproofing in Dubai by One Step Fix It. Protect your home today. Call 050 369 9774 for a free quote!"
-  },
+  },
+
   "todoOwner": [
     "TODO(owner): Warranty you give on each waterproofing method (membrane, EPDM, cementitious), if any.",
     "TODO(owner): Do you also waterproof bathrooms, balconies or water tanks? The old page only covers roofs."

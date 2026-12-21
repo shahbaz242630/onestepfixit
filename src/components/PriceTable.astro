@@ -4,7 +4,8 @@
 // prices are HTML text, VAT stated, never images. Quote-first services show
 // "free survey, then a fixed written quote" instead of prices.
 import Icon from './Icon.astro';
-import { aed, priceTable } from '../lib/price-table';
+import Price from './Price.astro';
+import { priceTable } from '../lib/price-table';
 import { checkoutPath, serviceBySlug } from '../lib/site';
 
 interface Props {
@@ -16,7 +17,7 @@ const service = serviceBySlug(slug);
 const name = service?.name ?? slug;
 const isQuote = !data || data.mode === 'quote';
 const headingId = `prices-${slug}-h`;
-const vat = data && data.mode === 'book' ? `+ ${data.vatPercent}% VAT` : '';
+const vat = data && data.mode === 'book' ? `${data.vatPercent}%` : '';
 ---
 
 <section class="price-region" data-price-slot={slug} aria-labelledby={headingId}>
@@ -27,7 +28,7 @@ const vat = data && data.mode === 'book' ? `+ ${data.vatPercent}% VAT` : '';
         {data.matrix ? (
           <div class="pt-scroll">
             <table class="pt">
-              <caption>Prices in AED, {vat}. VAT is shown separately before you pay.</caption>
+              <caption>Prices in AED, including {vat} VAT.</caption>
               <thead>
                 <tr>
                   <td />
@@ -41,7 +42,7 @@ const vat = data && data.mode === 'book' ? `+ ${data.vatPercent}% VAT` : '';
                   <tr>
                     <th scope="row">{r.label}</th>
                     {r.fils.map((f) => (
-                      <td>{f === null ? '–' : `AED ${aed(f)}`}</td>
+                      <td>{f === null ? '–' : <Price fils={f} />}</td>
                     ))}
                   </tr>
                 ))}
@@ -49,15 +50,14 @@ const vat = data && data.mode === 'book' ? `+ ${data.vatPercent}% VAT` : '';
                   <tr class="pt__addon">
                     <th scope="row">Add {a.label.toLowerCase()}</th>
                     <td colspan={data.matrix!.columns.length}>
-                      + AED {aed(a.fils)}
-                      {a.perUnit && ' per unit'}
+                      <Price fils={a.fils} plus suffix={a.perUnit ? ' per unit' : ''} />
                     </td>
                   </tr>
                 ))}
                 {data.others.map((o) => (
                   <tr class="pt__other">
                     <th scope="row">{o.label}</th>
-                    <td colspan={data.matrix!.columns.length}>AED {aed(o.fils)}</td>
+                    <td colspan={data.matrix!.columns.length}><Price fils={o.fils} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -65,7 +65,7 @@ const vat = data && data.mode === 'book' ? `+ ${data.vatPercent}% VAT` : '';
           </div>
         ) : (
           <table class="pt">
-            <caption>Prices in AED, {vat}. VAT is shown separately before you pay.</caption>
+            <caption>Prices in AED, including {vat} VAT.</caption>
             <thead>
               <tr>
                 <th scope="col">Service</th>
@@ -76,19 +76,19 @@ const vat = data && data.mode === 'book' ? `+ ${data.vatPercent}% VAT` : '';
               {data.rows.map((r) => (
                 <tr>
                   <th scope="row">{r.label}</th>
-                  <td>AED {aed(r.fils)}</td>
+                  <td><Price fils={r.fils} /></td>
                 </tr>
               ))}
               {data.addOns.map((a) => (
                 <tr class="pt__addon">
                   <th scope="row">Add {a.label.toLowerCase()}{a.perUnit && ', per unit'}</th>
-                  <td>+ AED {aed(a.fils)}</td>
+                  <td><Price fils={a.fils} plus /></td>
                 </tr>
               ))}
               {data.others.map((o) => (
                 <tr class="pt__other">
                   <th scope="row">{o.label}</th>
-                  <td>AED {aed(o.fils)}</td>
+                  <td><Price fils={o.fils} /></td>
                 </tr>
               ))}
             </tbody>

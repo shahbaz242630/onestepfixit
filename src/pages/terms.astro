@@ -6,10 +6,11 @@
 // Every business fact comes from HANDOFF §4 (owner-confirmed). Open owner items: REVIEW_NOTES_3.
 import LegalPage from '../components/LegalPage.astro';
 import { PRICING } from '../lib/pricing';
-import { aed } from '../lib/price-table';
+import { aed, inclVat } from '../lib/price-table';
 import { mailHref, site, telHref, waHref } from '../lib/site';
 
 const vat = Math.round(site.vatRate * 100);
+const address = `${site.address.building}, ${site.address.area}, ${site.address.city} (Makani ${site.address.makani})`;
 const emFils = PRICING.services.emergency.lines.find((l) => l.type === 'fixed')?.amountFils ?? 0;
 ---
 
@@ -23,7 +24,8 @@ const emFils = PRICING.services.emergency.lines.find((l) => l.type === 'fixed')?
   <h2>Who we are</h2>
   <p>
     {site.name} is the trading name of {site.legalName} ("we", "us"), a company in Dubai, United Arab Emirates, with
-    trade licence no. {site.tradeLicence.number} issued by the {site.tradeLicence.issuer}. Contact: <a href={telHref}
+    trade licence no. {site.tradeLicence.number} issued by the {site.tradeLicence.issuer}, VAT registration
+    number (TRN) {site.trn}. Office: {address}. Contact: <a href={telHref}
       >{site.phoneDisplay}</a
     >, <a href={mailHref}>{site.email}</a>.
   </p>
@@ -58,7 +60,7 @@ const emFils = PRICING.services.emergency.lines.find((l) => l.type === 'fixed')?
       hours and materials are agreed with you and charged on site, against a receipt.
     </li>
     <li>
-      The emergency call-out fee (AED {aed(emFils)} + {vat}% VAT) pays for a technician's visit to find out what the
+      The emergency call-out fee (AED {aed(inclVat(emFils))} including {vat}% VAT) pays for a technician's visit to find out what the
       problem is. Any repair is priced and agreed with you before the work starts.
     </li>
     <li>
@@ -101,14 +103,15 @@ const emFils = PRICING.services.emergency.lines.find((l) => l.type === 'fixed')?
   <h2>Prices and payment</h2>
   <ul>
     <li>
-      Prices are in UAE dirhams ({site.currency}). VAT at {vat}% applies to every price, and your receipt or invoice shows it.
+      Prices are in UAE dirhams ({site.currency}) and the prices we show you include VAT at {vat}%; your receipt or
+      invoice shows the VAT amount. Quotes for VAT-registered companies may be given before VAT, and then say so clearly.
     </li>
     <li>
       Online bookings are paid by card, Apple Pay or Google Pay on Stripe's secure payment page. We never see or store your
       full card number. We do not add a fee for paying by card.
     </li>
     <li>
-      Quoted projects follow the payment plan in your quote: a 50% advance, then stage payments after you approve each
+      Quoted projects follow the payment plan in your quote: an advance (the percentage is agreed in your quote), then stage payments after you approve each
       stage, and the final 10% after handover. These are paid by bank transfer.
     </li>
     <li>

@@ -2,7 +2,7 @@
 // Run after `npm run build`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const DIST = 'dist';
@@ -144,4 +144,24 @@ test('legal pages keep the required disclosures', () => {
       assert.ok(html.includes(`class="osf-hint osf-consent"`) && html.includes(`href="${href}"`), `${s.slug} booking: consent link ${href}`);
     }
   }
+});
+
+// UAE VAT price-display rule (VAT DL 8/2017 Art. 38; CD 52/2017 Art. 27; fine AED 5,000):
+// consumer prices are shown INCLUDING VAT. A before-VAT figure may only appear as the
+// breakdown ("AED 250 + VAT") next to the inclusive price, or in the checkout summary.
+test('prices are shown including VAT (no ex-VAT headline prices)', () => {
+  const bad = /plus 5% VAT|\+ ?5% VAT|VAT (at )?5% (is )?shown separately|VAT is shown separately|is added to every price/i;
+  const offenders = [];
+  for (const f of readdirSync(DIST, { recursive: true })) {
+    if (!String(f).endsWith('.html')) continue;
+    const html = readFileSync(join(DIST, String(f)), 'utf8');
+    if (/"@type":"BlogPosting"/.test(html)) continue; // migrated blog posts: restarted after launch
+    const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    const m = text.match(bad);
+    if (m) offenders.push(`${f}: "${text.slice(Math.max(0, m.index - 40), m.index + 30)}"`);
+  }
+  assert.deepEqual(offenders, []);
+  const ac = read('ac-cleaning/details.html');
+  assert.match(ac, /class="price__incl"[^>]*>AED 262\.50/, 'price table leads with the VAT-inclusive price');
+  for (const f of ['llms.txt']) assert.ok(!/\+ 5% VAT/.test(readFileSync(join('public', f), 'utf8')), `${f}: ex-VAT price`);
 });

@@ -18,7 +18,8 @@ import { mailHref, site, telHref } from '../lib/site';
 >
   <h2>Who we are</h2>
   <p>
-    {site.legalName} ("{site.name}", "we", "us"), Dubai trade licence no. {site.tradeLicence.number}, decides how your
+    {site.legalName} ("{site.name}", "we", "us"), Dubai trade licence no. {site.tradeLicence.number}, office at
+    {site.address.building}, {site.address.area}, {site.address.city}, decides how your
     personal data is used for this website and our services in {site.areaServed}, United Arab Emirates. We handle personal
     data in line with UAE Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data. Questions or requests:
     <a href={mailHref}>{site.email}</a>.

@@ -56,7 +56,7 @@
     },
     {
       "title": "Walk-through together",
-      "text": "You inspect the finished walls with us, and the job is only complete once you tell us you’re happy with the quality. Online bookings are paid when you book, with VAT at 5% shown separately; anything extra is agreed with you first."
+      "text": "You inspect the finished walls with us, and the job is only complete once you tell us you’re happy with the quality. Online bookings are paid when you book, and the price includes 5% VAT; anything extra is agreed with you first."
     }
   ],
   "dubai": {
@@ -69,7 +69,7 @@
   "faq": [
     {
       "q": "What does the fixed apartment price include?",
-      "a": "The fixed price covers labour and paint for the walls of your apartment. It depends on the number of bedrooms and whether all walls are one colour or several: a 1-bedroom apartment is AED 850 in one colour or AED 1,150 in different colours, and ceilings are AED 150 extra. VAT at 5% is added. One Step Fix It shows the full price before you pay online. Villas and exteriors get a free survey and a fixed written quote."
+      "a": "The fixed price covers labour and paint for the walls of your apartment. It depends on the number of bedrooms and whether all walls are one colour or several: including 5% VAT, a 1-bedroom apartment is AED 892.50 in one colour or AED 1,207.50 in different colours, and ceilings are AED 157.50 extra (AED 850, AED 1,150 and AED 150 before VAT). One Step Fix It shows the full price before you pay online. Villas and exteriors get a free survey and a fixed written quote."
     },
     {
       "q": "Which paint do you use?",
@@ -113,7 +113,8 @@
   "legacy": {
     "title": "Home Painting Dubai | One Step Fix It",
     "description": "Professional home painting in Dubai by One Step Fix It. Quality finishes for your renovation. Call 050 369 9774 for a free quote!"
-  },
+  },
+
   "todoOwner": [
     "TODO(owner): Any warranty on painting work?"
   ]
