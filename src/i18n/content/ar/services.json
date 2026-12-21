@@ -1,0 +1,15 @@
+{
+  "home-painting": { "name": "دهان المنازل" },
+  "ac-cleaning": { "name": "تنظيف المكيفات" },
+  "plumbing-and-electrician": { "name": "السباكة والكهرباء" },
+  "carpenter-and-handyman": { "name": "النجارة وأعمال الصيانة العامة" },
+  "kitchen-works": { "name": "أعمال المطابخ" },
+  "roof-waterproofing": { "name": "عزل الأسطح المائي" },
+  "tiles-and-marbles": { "name": "البلاط والرخام" },
+  "wooden-flooring": { "name": "الأرضيات الخشبية" },
+  "garden-works": { "name": "أعمال الحدائق" },
+  "home-renovations": { "name": "تجديد المنازل بالكامل" },
+  "electric-water-heater": { "name": "سخانات المياه الكهربائية" },
+  "corporate-clients": { "name": "عملاء الشركات" },
+  "emergency": { "name": "خدمة الطوارئ" }
+}

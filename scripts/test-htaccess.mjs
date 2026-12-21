@@ -22,6 +22,7 @@ import https from 'node:https';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { HOST, ORIGIN, STRICT_URLS, legacyUrls, pathToDistFile } from './url-rules.mjs';
+import { routing } from './i18n-routing.mjs';
 
 const DIST = 'dist';
 const IMAGE_TAG = 'osfi-apache-test';
@@ -197,6 +198,33 @@ async function legacyChecks() {
   await expectRedirect(`${ORIGIN}/sitemap.xml`, `${ORIGIN}/sitemap-index.xml`, '(old sitemap URL)');
 }
 
+// Translated pages (src/i18n): /ar is ar.html next to the ar/ folder, like /blogs.
+async function languageChecks() {
+  const r = routing();
+  for (const lang of r.TRANSLATIONS) {
+    const home = r.pathIn('/', lang);
+    const samples = [home, r.pathIn('/about-us', lang), r.pathIn('/ac-cleaning/details', lang), r.pathIn('/contact-us', lang)];
+    for (const p of samples) {
+      if (!target.live && !existsSync(pathToDistFile(p, DIST))) {
+        pending.push(p);
+        continue;
+      }
+      const res = await request(ORIGIN + p);
+      if (target.live && res.status === 404 && !STRICT_URLS) {
+        pending.push(p);
+        continue;
+      }
+      check(res.status === 200 && html(res), `${p} → ${res.status}, expected 200 HTML`);
+      check(res.body.includes(`<html lang="${r.LOCALES[lang].htmlLang}"`), `${p} is not the ${lang} page`);
+    }
+    if (!target.live && existsSync(pathToDistFile(home, DIST))) {
+      await expectRedirect(`${ORIGIN}${home}/`, `${ORIGIN}${home}`, '(language home, trailing slash)');
+      await expectRedirect(`${ORIGIN}${home}.html`, `${ORIGIN}${home}`, '(language home .html)');
+      await expectRedirect(`${ORIGIN}${home}/about-us/`, `${ORIGIN}${home}/about-us`, '(translated page, trailing slash)');
+    }
+  }
+}
+
 const REQUIRED_HEADERS = {
   'strict-transport-security': /^max-age=31536000; includeSubDomains$/,
   'x-content-type-options': /^nosniff$/,
@@ -350,6 +378,7 @@ if (isMain) {
     if (!live) await cleanUrlChecks();
     await errorPageChecks();
     await legacyChecks();
+    await languageChecks();
     await securityChecks();
     await cachingChecks();
     if (!live) {

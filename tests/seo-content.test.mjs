@@ -1,6 +1,6 @@
 // Content-level SEO/GEO checks on the built site (dist/), complementing
 // seo-audit.test.mjs: unique, useful meta descriptions; social tags that agree
-// with the canonical; no hreflang while the site is English only; and no
+// with the canonical; hreflang exactly as the language config says; and no
 // unverified service claims (SEO_GEO_HANDOFF §5, owner decision 2026-12-20).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,6 +8,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ORIGIN } from '../scripts/url-rules.mjs';
 import { DIST, decode, pages, problems, stripScriptsAndStyles, tags } from './helpers.mjs';
+import { routing } from '../scripts/i18n-routing.mjs';
 
 const all = pages();
 // Unicode letters/digits, so Arabic pages (/ar/...) are compared on their real text
@@ -64,9 +65,20 @@ test('Open Graph + Twitter tags present and agree with the canonical', () => {
   assert.equal(p.list.length, 0, p.message('social tag problems'));
 });
 
-test('no hreflang while the site is English only (add en-AE/ar-AE/x-default with the Arabic version)', () => {
-  const offenders = all.filter((page) => /hreflang\s*=/i.test(page.html)).map((page) => page.path);
-  assert.deepEqual(offenders, [], 'hreflang declared without alternate-language pages');
+test('hreflang <link>s only where the language config says (src/i18n/routing.mjs), self-referencing and reciprocal', () => {
+  const r = routing();
+  const p = problems();
+  for (const page of all) {
+    const links = tags(page.html, 'link').filter((t) => t.attrs.rel === 'alternate' && t.attrs.hreflang);
+    const have = links.map((t) => `${t.attrs.hreflang} ${t.attrs.href}`).sort();
+    const want = r.alternatesOf(page.path).map((a) => `${a.hreflang} ${a.path === '/' ? `${ORIGIN}/` : `${ORIGIN}${a.path}`}`).sort();
+    if (JSON.stringify(have) !== JSON.stringify(want)) p.add(`${page.path}: hreflang ${have.join(', ') || '(none)'} ≠ ${want.join(', ') || '(none)'}`);
+    // self-referencing: a page with alternates lists itself
+    if (want.length && !links.some((t) => t.attrs.href === tags(page.html, 'link').find((c) => c.attrs.rel === 'canonical')?.attrs.href)) {
+      p.add(`${page.path}: alternates do not include the page itself`);
+    }
+  }
+  assert.equal(p.list.length, 0, p.message('hreflang problems'));
 });
 
 // The owner confirmed these claims are not true for the business (2026-12-20).

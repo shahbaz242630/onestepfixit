@@ -1,0 +1,11 @@
+---
+// Translated page for every ready language (src/i18n/locales.json). Template: src/views/ContactPage.astro
+import type { GetStaticPaths } from 'astro';
+import ContactPage from '../../views/ContactPage.astro';
+import { TRANSLATIONS, type Lang } from '../../i18n/locales';
+
+export const getStaticPaths = (() => TRANSLATIONS.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
+const lang = Astro.params.lang as Lang;
+---
+
+<ContactPage lang={lang} />

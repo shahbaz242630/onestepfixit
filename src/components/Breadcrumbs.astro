@@ -7,11 +7,13 @@ import type { Crumb } from '../lib/schema';
 interface Props {
   crumbs: Crumb[];
   tone?: 'plum' | 'light';
+  /** accessible name of the trail (translated by the caller) */
+  label?: string;
 }
-const { crumbs, tone = 'plum' } = Astro.props;
+const { crumbs, tone = 'plum', label = 'Breadcrumb' } = Astro.props;
 ---
 
-<nav class:list={['crumbs', `crumbs--${tone}`]} aria-label="Breadcrumb">
+<nav class:list={['crumbs', `crumbs--${tone}`]} aria-label={label}>
   <ol>
     {
       crumbs.map((c, i) => (

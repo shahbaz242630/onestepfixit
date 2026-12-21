@@ -8,8 +8,10 @@ interface Props {
   crumbs: Crumb[];
   title: string;
   lede?: string;
+  /** accessible name of the breadcrumb trail (translated pages) */
+  crumbsLabel?: string;
 }
-const { crumbs, title, lede } = Astro.props;
+const { crumbs, title, lede, crumbsLabel } = Astro.props;
 // Optional right-hand column on wide screens (like the homepage hero); stacks below on phones.
 const hasAside = Astro.slots.has('aside');
 ---
@@ -17,7 +19,7 @@ const hasAside = Astro.slots.has('aside');
 <section class="phero on-plum">
   <div class:list={['wrap phero__inner', { 'phero__inner--aside': hasAside }]}>
     <div class="phero__copy">
-      <Breadcrumbs crumbs={crumbs} />
+      <Breadcrumbs crumbs={crumbs} label={crumbsLabel} />
       <h1>{title}</h1>
       {lede && <p class="lede">{lede}</p>}
       <slot />

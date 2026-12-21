@@ -2,12 +2,39 @@
 import { Image } from 'astro:assets';
 import logoWhite from '../assets/brand/logo-white.png';
 import Icon from './Icon.astro';
-import { checkoutPath, detailServices, detailsPath, hoursLabel, mailHref, site, telHref, waHref } from '../lib/site';
+import { checkoutPath, detailsPath, mailHref, site, telHref, waHref } from '../lib/site';
+import { alternatesOf, DEFAULT_LANG, localize, type Lang } from '../i18n/locales';
+import { localServices } from '../i18n/content';
+import { defaultWaTextIn, hoursIn } from '../i18n/format';
+import { translator } from '../i18n/t';
 
 interface Props {
   waText?: string;
+  lang?: Lang;
 }
-const { waText } = Astro.props;
+const { lang = DEFAULT_LANG } = Astro.props;
+const en = lang === DEFAULT_LANG;
+const tr = translator(lang);
+const L = (href: string) => localize(href, lang);
+// legal pages: the hand-made twin in this language when there is one (/ar/terms), else English
+const legal = (p: string) => alternatesOf(p).find((a) => a.lang === lang)?.path ?? p;
+const waText = Astro.props.waText ?? (en ? undefined : defaultWaTextIn(lang));
+const detailServices = localServices(lang).filter((s) => s.hasDetailsPage);
+const hoursLabel = hoursIn(lang);
+const area = tr(site.areaServed);
+const ar = lang === 'ar';
+const a = site.address;
+const legalLine = en
+  ? ''
+  : tr('© {year} {legalName}, trade licence no. {licence} ({issuer}), TRN {trn}. Office: {address} (Makani {makani}).', {
+      year: new Date().getFullYear(),
+      legalName: ar ? site.legalNameAr : site.legalName,
+      licence: site.tradeLicence.number,
+      issuer: tr(site.tradeLicence.issuer),
+      trn: site.trn,
+      address: ar ? `${a.buildingAr}، ${a.areaAr}، ${a.cityAr}` : `${a.building}, ${a.area}, ${a.city}`,
+      makani: a.makani,
+    }) + ' ' + tr('Prices in {currency} include {vat}% VAT.', { currency: site.currency, vat: Math.round(site.vatRate * 100) });
 const year = new Date().getFullYear();
 const socialLabel = (url: string) =>
   url.includes('facebook') ? 'Facebook' : url.includes('instagram') ? 'Instagram' : url.includes('linkedin') ? 'LinkedIn' : 'Profile';
@@ -16,12 +43,12 @@ const socialLabel = (url: string) =>
 <footer class="site-footer on-plum">
   <div class="wrap footer-grid">
     <div class="col col--brand">
-      <a href="/" aria-label={`${site.name} home`}>
+      <a href={L('/')} aria-label={tr('{name} home', { name: site.name })}>
         <Image src={logoWhite} alt="" width={180} densities={[1, 2]} class="footer-logo" />
       </a>
-      <p class="tagline">{site.tagline}.</p>
-      <p class="muted">Home renovations, maintenance and repairs across {site.areaServed}.</p>
-      <ul class="socials" aria-label="Social media">
+      <p class="tagline">{tr(site.tagline)}{en ? '.' : tr('.')}</p>
+      <p class="muted">{tr('Home renovations, maintenance and repairs across {area}.', { area })}</p>
+      <ul class="socials" aria-label={tr('Social media')}>
         {
           site.sameAs.map((u) => (
             <li>
@@ -34,58 +61,59 @@ const socialLabel = (url: string) =>
       </ul>
     </div>
 
-    <nav class="col" aria-label="Services">
-      <h2 class="col__title">Services</h2>
+    <nav class="col" aria-label={tr('Services')}>
+      <h2 class="col__title">{tr('Services')}</h2>
       <ul class="links links--services">
         {
           detailServices.map((s) => (
             <li>
-              <a href={detailsPath(s.slug)}>{s.name}</a>
+              <a href={L(detailsPath(s.slug))}>{s.name}</a>
             </li>
           ))
         }
-        <li><a href={checkoutPath('emergency')}>Emergency call-out</a></li>
+        <li><a href={checkoutPath('emergency')}>{tr('Emergency call-out')}</a></li>
       </ul>
     </nav>
 
-    <nav class="col" aria-label="Company">
-      <h2 class="col__title">Company</h2>
+    <nav class="col" aria-label={tr('Company')}>
+      <h2 class="col__title">{tr('Company')}</h2>
       <ul class="links">
-        <li><a href="/about-us">About us</a></li>
-        <li><a href="/areas">Areas we cover</a></li>
-        <li><a href="/reviews">Reviews</a></li>
-        <li><a href="/blogs">Blog</a></li>
-        <li><a href="/contact-us">Contact</a></li>
+        <li><a href={L('/about-us')}>{tr('About us')}</a></li>
+        <li><a href={L('/areas')}>{tr('Areas we cover')}</a></li>
+        <li><a href={L('/reviews')}>{tr('Reviews')}</a></li>
+        <li><a href={L('/blogs')}>{tr('Blog')}</a></li>
+        <li><a href={L('/contact-us')}>{tr('Contact')}</a></li>
       </ul>
     </nav>
 
     <div class="col">
-      <h2 class="col__title">Contact</h2>
+      <h2 class="col__title">{tr('Contact')}</h2>
       <ul class="links contact">
-        <li><Icon name="phone" size={18} /><a href={telHref}>{site.phoneDisplay}</a></li>
+        <li><Icon name="phone" size={18} /><a href={telHref} dir="ltr">{site.phoneDisplay}</a></li>
         <li>
           <Icon name="whatsapp" size={18} /><a href={waHref(waText)} target="_blank" rel="noopener"
             >WhatsApp</a
           >
         </li>
-        <li><Icon name="mail" size={18} /><a href={mailHref}>{site.email}</a></li>
+        <li><Icon name="mail" size={18} /><a href={mailHref} dir="ltr">{site.email}</a></li>
         <li><Icon name="clock" size={18} /><span>{hoursLabel}</span></li>
-        <li><Icon name="pin" size={18} /><span>We come to you, anywhere in {site.areaServed}</span></li>
+        <li><Icon name="pin" size={18} /><span>{tr('We come to you, anywhere in {area}', { area })}</span></li>
       </ul>
     </div>
   </div>
 
   <div class="wrap footer-legal">
-    <p>
+    {!en && <p>{legalLine}</p>}
+    {en && (<p>
       © {year} {site.legalName}, trade licence no. {site.tradeLicence.number} ({site.tradeLicence.issuer}), TRN{' '}
       {site.trn}. Office: {site.address.building}, {site.address.area}, {site.address.city} (Makani {site.address.makani}).{' '}
       {`Prices in ${site.currency} include ${Math.round(site.vatRate * 100)}% VAT.`}
-    </p>
+    </p>)}
     <ul>
-      <li><a href="/privacy-policy">Privacy</a></li>
-      <li><a href="/terms">Terms</a></li>
-      <li><a href="/refund-policy">Refunds &amp; cancellations</a></li>
-      <li><a href="/ar/terms" lang="ar" dir="rtl">الشروط والسياسات بالعربية</a></li>
+      <li><a href={legal('/privacy-policy')}>{tr('Privacy')}</a></li>
+      <li><a href={legal('/terms')}>{tr('Terms')}</a></li>
+      <li><a href={legal('/refund-policy')}>{tr('Refunds & cancellations')}</a></li>
+      {!ar && <li><a href="/ar/terms" lang="ar" dir="rtl">الشروط والسياسات بالعربية</a></li>}
     </ul>
   </div>
 </footer>

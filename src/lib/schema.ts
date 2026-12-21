@@ -87,10 +87,13 @@ export function serviceSchema(opts: {
   path: string;
   image?: string;
   offer?: ServiceOffer;
+  /** BCP 47 language of the page (translated pages only) */
+  inLanguage?: string;
 }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
+    ...(opts.inLanguage ? { inLanguage: opts.inLanguage } : {}),
     '@id': `${absUrl(opts.path)}#service`,
     name: opts.name,
     serviceType: opts.name,
@@ -124,10 +127,11 @@ export function serviceSchema(opts: {
 
 export type Crumb = { name: string; path: string };
 
-export function breadcrumbSchema(crumbs: Crumb[]) {
+export function breadcrumbSchema(crumbs: Crumb[], inLanguage?: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
+    ...(inLanguage ? { inLanguage } : {}),
     itemListElement: crumbs.map((c, i) => ({
       '@type': 'ListItem',
       position: i + 1,
@@ -138,10 +142,11 @@ export function breadcrumbSchema(crumbs: Crumb[]) {
 }
 
 /** FAQPage from the SAME items as the visible FAQ (word for word; Google sd-policies). Bing uses it; Google ignores it harmlessly. */
-export function faqSchema(items: { q: string; a: string }[]) {
+export function faqSchema(items: { q: string; a: string }[], inLanguage?: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
+    ...(inLanguage ? { inLanguage } : {}),
     mainEntity: items.map((f) => ({
       '@type': 'Question',
       name: f.q,

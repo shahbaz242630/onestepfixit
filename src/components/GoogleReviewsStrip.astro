@@ -12,17 +12,23 @@
 import Icon from './Icon.astro';
 import { googleReviewsHref } from '../lib/site';
 import { reviewAverage as average, reviewCount as total, reviews, reviewUrl, type GoogleReview } from '../lib/reviews';
+import { DEFAULT_LANG, type Lang } from '../i18n/locales';
+import { translator } from '../i18n/t';
 
 // average + count are calculated from the list, so adding a review updates the summary by itself
 interface Props {
   layout?: 'marquee' | 'grid';
+  lang?: Lang;
 }
-const { layout = 'marquee' } = Astro.props;
+const { layout = 'marquee', lang = DEFAULT_LANG } = Astro.props;
+const en = lang === DEFAULT_LANG;
+const tr = translator(lang);
+// reviews are verbatim English: on translated pages the rows run left-to-right and the quotes carry lang="en".
 const grid = layout === 'grid';
 const rows: GoogleReview[][] = grid
   ? [reviews]
   : [reviews.filter((_, i) => i % 2 === 0), reviews.filter((_, i) => i % 2 === 1)];
-const stars = (n: number) => `${n} out of 5 stars`;
+const stars = (n: number) => tr('{n} out of 5 stars', { n });
 ---
 
 <div class:list={['gr', grid && 'gr--grid']} data-gr={grid ? undefined : ''}>
@@ -32,39 +38,53 @@ const stars = (n: number) => `${n} out of 5 stars`;
       <span class="gr__stars" aria-hidden="true">
         {[1, 2, 3, 4, 5].map(() => <Icon name="star" size={20} />)}
       </span>
-      <span>from {total} Google reviews</span>
+      <span>{tr('from {total} Google reviews', { total })}</span>
     </p>
     <div class="gr__actions">
-      {!grid && <button type="button" class="gr__toggle" data-gr-toggle hidden aria-pressed="false">Pause reviews</button>}
+      {
+        !grid && (
+          <button
+            type="button"
+            class="gr__toggle"
+            data-gr-toggle
+            data-pause={en ? undefined : tr('Pause reviews')}
+            data-play={en ? undefined : tr('Play reviews')}
+            hidden
+            aria-pressed="false"
+          >
+            {tr('Pause reviews')}
+          </button>
+        )
+      }
       <a class="gr__all" href={googleReviewsHref} target="_blank" rel="noopener"
-        >See all reviews on Google <Icon name="arrow" size={18} /></a
+        >{tr('See all reviews on Google')} <Icon name="arrow" size={18} /></a
       >
     </div>
   </div>
 
   {
     rows.map((row, r) => (
-      <div class:list={['gr__row', r === 1 && 'gr__row--rev']} data-gr-row={grid ? undefined : ''}>
+      <div class:list={['gr__row', r === 1 && 'gr__row--rev']} data-gr-row={grid ? undefined : ''} dir={en ? undefined : 'ltr'}>
         <ul class="gr__track" data-gr-track>
           {row.map((rv) => (
             <li class="gr__card">
               <p class="gr__rating">
-                <span class="visually-hidden">Rated {stars(rv.rating)}</span>
+                <span class="visually-hidden">{tr('Rated {stars}', { stars: stars(rv.rating) })}</span>
                 {[1, 2, 3, 4, 5].map((i) => (
                   <Icon name="star" size={16} class={i <= rv.rating ? 'is-on' : 'is-off'} />
                 ))}
               </p>
               {rv.text ? (
-                <blockquote class="gr__text">
+                <blockquote class="gr__text" lang={en ? undefined : 'en'}>
                   <p>{rv.text}</p>
                 </blockquote>
               ) : (
-                <p class="gr__text gr__text--none">Rated {rv.rating} stars, no written comment.</p>
+                <p class="gr__text gr__text--none">{tr('Rated {n} stars, no written comment.', { n: rv.rating })}</p>
               )}
               <p class="gr__foot">
                 <span class="gr__name">{rv.name}</span>
                 <a href={reviewUrl(rv.id)} target="_blank" rel="noopener" class="gr__link">
-                  Read on Google<span class="visually-hidden">: review by {rv.name}</span>
+                  {tr('Read on Google')}<span class="visually-hidden">{tr(': review by {name}', { name: rv.name })}</span>
                 </a>
               </p>
             </li>
@@ -104,7 +124,7 @@ const stars = (n: number) => `${n} out of 5 stars`;
       btn.addEventListener('click', () => {
         const paused = root.classList.toggle('is-paused');
         btn.setAttribute('aria-pressed', String(paused));
-        btn.textContent = paused ? 'Play reviews' : 'Pause reviews';
+        btn.textContent = paused ? (btn.dataset.play ?? 'Play reviews') : (btn.dataset.pause ?? 'Pause reviews');
       });
     }
   }

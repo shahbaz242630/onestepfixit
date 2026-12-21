@@ -109,13 +109,20 @@ export function buildLastmodIndex() {
     if (url) index.set(url, date);
   }
 
-  // 3: static route files (dynamic [param] routes are covered by content above).
+  // 3: static route files (dynamic [param] routes are covered by content above). A page whose
+  //    template lives in src/views/ (shared by every language) also counts that template's date.
   const pagesDir = join(ROOT, 'src', 'pages');
+  const latest = (...ds) => ds.filter(Boolean).sort((a, b) => b - a)[0] ?? null;
+  const viewOf = (file) => {
+    const m = /from '(?:\.\.\/)+views\/([\w-]+\.astro)'/.exec(readFileSync(file, 'utf8'));
+    return m ? join(ROOT, 'src', 'views', m[1]) : null;
+  };
   for (const file of walk(pagesDir).filter((f) => /\.(astro|md|mdx)$/.test(f))) {
     const rel = toPosix(relative(pagesDir, file)).replace(/\.(astro|md|mdx)$/, '');
     if (rel.includes('[')) continue;
     const url = rel === 'index' ? '/' : '/' + rel.replace(/\/index$/, '');
-    const date = gitDate(file);
+    const view = viewOf(file);
+    const date = latest(gitDate(file), view && gitDate(view));
     if (date && !index.has(url)) index.set(url, date);
   }
 
@@ -137,10 +144,29 @@ export function buildLastmodIndex() {
   for (const s of services) {
     if (!s.hasDetailsPage) continue;
     const url = `/${s.slug}/details`;
-    const date = newest([`src/data/service-content/${s.slug}.json`, ...shared, 'src/pages/[service]/details.astro']);
+    const date = newest([`src/data/service-content/${s.slug}.json`, ...shared, 'src/pages/[service]/details.astro', 'src/views/ServicePage.astro']);
     if (date && !index.has(url)) index.set(url, date);
   }
   const em = newest([...shared, 'src/data/site.json', 'src/pages/[service]/checkout/1.astro']);
   if (em && !index.has('/emergency/checkout/1')) index.set('/emergency/checkout/1', em);
+
+  // 5: translated pages (/ar/about-us …): newest of the English page's date and the language's
+  //    dictionaries (src/i18n/ui/<lang>.json, src/i18n/content/<lang>/**).
+  const i18nConfig = join(ROOT, 'src', 'i18n', 'locales.json');
+  if (existsSync(i18nConfig)) {
+    const cfg = JSON.parse(readFileSync(i18nConfig, 'utf8'));
+    const translated = [...cfg.translated, ...services.filter((s) => s.hasDetailsPage).map((s) => `/${s.slug}/details`)];
+    for (const [lang, loc] of Object.entries(cfg.locales)) {
+      if (lang === cfg.default || !loc.ready) continue;
+      const dict = latest(
+        gitDate(join(ROOT, 'src', 'i18n', 'ui', `${lang}.json`)),
+        ...walk(join(ROOT, 'src', 'i18n', 'content', lang)).map(gitDate),
+      );
+      for (const en of translated) {
+        const date = latest(index.get(en), dict);
+        if (date) index.set(en === '/' ? loc.prefix : `${loc.prefix}${en}`, date);
+      }
+    }
+  }
   return index;
 }

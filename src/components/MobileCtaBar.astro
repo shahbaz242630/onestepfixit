@@ -3,17 +3,23 @@
 // BaseLayout pads <body> by the bar height so it never covers content.
 import Icon from './Icon.astro';
 import { telHref, waHref } from '../lib/site';
+import { DEFAULT_LANG, type Lang } from '../i18n/locales';
+import { defaultWaTextIn } from '../i18n/format';
+import { translator } from '../i18n/t';
 
 interface Props {
   bookHref: string;
   bookLabel: string;
   waText?: string;
+  lang?: Lang;
 }
-const { bookHref, bookLabel, waText } = Astro.props;
+const { bookHref, bookLabel, lang = DEFAULT_LANG } = Astro.props;
+const tr = translator(lang);
+const waText = Astro.props.waText ?? (lang === DEFAULT_LANG ? undefined : defaultWaTextIn(lang));
 ---
 
-<nav class="cta-bar" aria-label="Quick contact">
-  <a href={telHref} class="cta-bar__item"><Icon name="phone" /><span>Call</span></a>
+<nav class="cta-bar" aria-label={tr('Quick contact')}>
+  <a href={telHref} class="cta-bar__item"><Icon name="phone" /><span>{tr('Call')}</span></a>
   <a href={waHref(waText)} class="cta-bar__item cta-bar__item--wa" target="_blank" rel="noopener"
     ><Icon name="whatsapp" /><span>WhatsApp</span></a
   >
@@ -45,6 +51,15 @@ const { bookHref, bookLabel, waText } = Astro.props;
     font-weight: 700;
     font-size: 1.0625rem;
     text-decoration: none;
+    /* longer labels in other languages wrap inside the button instead of overflowing */
+    min-width: 0;
+    padding-inline: 4px;
+    text-align: center;
+    line-height: 1.1;
+  }
+  .cta-bar__item span {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .cta-bar__item:hover {
     color: var(--line-ink);

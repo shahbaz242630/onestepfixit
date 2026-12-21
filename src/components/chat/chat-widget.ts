@@ -19,29 +19,58 @@ interface Msg {
 const STORE = 'osf-chat-v1';
 const DISABLED = 'osf-chat-disabled';
 const WA = 'https://wa.me/971503699774';
-const WA_CHAT = `${WA}?text=${encodeURIComponent('Hi, I have a question about your services.')}`;
 const MAX_USER = 1000;
 const MAX_ASSISTANT = 4000;
 const MAX_MESSAGES = 20;
 const MAX_TOTAL = 12000;
 
-const GREETING = "Hi! I'm the One Step Fix It assistant. Ask me about our services, prices or booking.";
-// AI disclosure at the start of every session (Anthropic Usage Policy) + link to the privacy policy.
-const PRIVACY = "You're chatting with an AI assistant, not a person. Messages are sent to our AI provider to answer you; we don't keep transcripts. Don't share card details. ";
-const OFFLINE = 'Sorry, I could not reach the assistant. Please check your connection, or WhatsApp us at https://wa.me/971503699774.';
-const NOT_AVAILABLE = 'Chat is not available right now. Please WhatsApp us at https://wa.me/971503699774 or call +971 50 369 9774.';
+/**
+ * Every visible string. English here; translated pages pass their own set as JSON in the
+ * launcher's data-i18n attribute (ChatWidget.astro, from src/i18n/ui/<lang>.json).
+ */
+const EN = {
+  title: 'One Step Fix It assistant',
+  close: 'Close chat',
+  conversation: 'Conversation',
+  yourMessage: 'Your message',
+  placeholder: 'Type your question…',
+  send: 'Send',
+  typing: 'Assistant is typing',
+  greeting: "Hi! I'm the One Step Fix It assistant. Ask me about our services, prices or booking.",
+  // AI disclosure at the start of every session (Anthropic Usage Policy) + link to the privacy policy.
+  privacy: "You're chatting with an AI assistant, not a person. Messages are sent to our AI provider to answer you; we don't keep transcripts. Don't share card details. ",
+  privacyLink: 'Privacy policy',
+  privacyHref: '/privacy-policy#our-chat-assistant',
+  offline: 'Sorry, I could not reach the assistant. Please check your connection, or WhatsApp us at https://wa.me/971503699774.',
+  notAvailable: 'Chat is not available right now. Please WhatsApp us at https://wa.me/971503699774 or call +971 50 369 9774.',
+  waText: 'Hi, I have a question about your services.',
+  chips: [
+    { label: 'Prices', send: 'What are your prices?' },
+    { label: 'Renovation quote', send: "I'd like a quote for a renovation." },
+    { label: 'Emergency', send: 'I have an emergency at home.' },
+    { label: 'Talk on WhatsApp' },
+  ] as { label: string; send?: string }[],
+};
+type Strings = typeof EN;
+let S: Strings = EN;
 
-const CHIPS: { label: string; send?: string; href?: string }[] = [
-  { label: 'Prices', send: 'What are your prices?' },
-  { label: 'Book AC cleaning', send: "I'd like to book AC cleaning." },
-  { label: 'Emergency', send: 'I have an emergency at home.' },
-  { label: 'Talk on WhatsApp', href: WA_CHAT },
-];
+function stringsFrom(launcher: HTMLElement): Strings {
+  try {
+    const raw = launcher.dataset.i18n;
+    if (!raw) return EN;
+    const o = JSON.parse(raw) as Partial<Strings>;
+    const chips = Array.isArray(o.chips) && o.chips.length === EN.chips.length ? o.chips : EN.chips;
+    return { ...EN, ...o, chips };
+  } catch {
+    return EN;
+  }
+}
 
 let ui: Panel | null = null;
 
 /** Open (creating on first use) the chat panel. */
 export function openChat(launcher: HTMLButtonElement, endpoint: string): void {
+  if (!ui) S = stringsFrom(launcher);
   ui ??= new Panel(launcher, endpoint);
   ui.open();
 }
@@ -137,27 +166,27 @@ class Panel {
     this.root.hidden = true;
 
     const head = el('div', 'osf-chat__head');
-    const title = el('h2', 'osf-chat__title', 'One Step Fix It assistant');
+    const title = el('h2', 'osf-chat__title', S.title);
     title.id = id;
     const close = el('button', 'osf-chat__close', '×');
     close.type = 'button';
-    close.setAttribute('aria-label', 'Close chat');
+    close.setAttribute('aria-label', S.close);
     close.addEventListener('click', () => this.close());
     this.closeBtn = close;
     head.append(title, close);
 
     this.log = el('div', 'osf-chat__log');
     this.log.setAttribute('role', 'log');
-    this.log.setAttribute('aria-label', 'Conversation');
+    this.log.setAttribute('aria-label', S.conversation);
     this.live = el('div', 'osf-chat-sr');
     this.live.setAttribute('aria-live', 'polite');
     this.live.setAttribute('aria-atomic', 'true');
 
     this.chips = el('div', 'osf-chat__chips');
-    for (const c of CHIPS) {
-      if (c.href) {
+    for (const c of S.chips) {
+      if (!c.send) {
         const a = el('a', 'osf-chat__chip', c.label);
-        a.href = c.href;
+        a.href = `${WA}?text=${encodeURIComponent(S.waText)}`;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
         this.chips.append(a);
@@ -170,13 +199,13 @@ class Panel {
     }
 
     const form = el('form', 'osf-chat__form');
-    const label = el('label', 'osf-chat-sr', 'Your message');
+    const label = el('label', 'osf-chat-sr', S.yourMessage);
     label.htmlFor = 'osf-chat-input';
     this.input = el('textarea', 'osf-chat__input');
     this.input.id = 'osf-chat-input';
     this.input.rows = 1;
     this.input.maxLength = MAX_USER;
-    this.input.placeholder = 'Type your question…';
+    this.input.placeholder = S.placeholder;
     this.input.autocomplete = 'off';
     this.input.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
@@ -188,7 +217,7 @@ class Panel {
       this.input.style.height = 'auto';
       this.input.style.height = `${Math.min(this.input.scrollHeight, 120)}px`;
     });
-    this.send = el('button', 'osf-chat__send', 'Send');
+    this.send = el('button', 'osf-chat__send', S.send);
     this.send.type = 'submit';
     form.append(label, this.input, this.send);
     form.addEventListener('submit', (e) => {
@@ -196,16 +225,16 @@ class Panel {
       void this.submit(this.input.value);
     });
 
-    const privacy = el('p', 'osf-chat__privacy', PRIVACY);
-    const policy = el('a', undefined, 'Privacy policy');
-    policy.href = '/privacy-policy#our-chat-assistant';
+    const privacy = el('p', 'osf-chat__privacy', S.privacy);
+    const policy = el('a', undefined, S.privacyLink);
+    policy.href = S.privacyHref;
     privacy.append(policy);
 
     this.root.append(head, this.log, this.chips, form, privacy, this.live);
     this.root.addEventListener('keydown', (e) => this.onKey(e));
     document.body.append(this.root);
 
-    this.bubble('assistant', GREETING);
+    this.bubble('assistant', S.greeting);
     for (const m of this.history) this.bubble(m.role, m.content);
     this.chips.hidden = this.history.length > 0;
   }
@@ -285,8 +314,8 @@ class Panel {
     this.chips.hidden = true;
     this.input.disabled = true;
     this.send.disabled = true;
-    this.bubble('note', message || NOT_AVAILABLE);
-    this.announce(message || NOT_AVAILABLE);
+    this.bubble('note', message || S.notAvailable);
+    this.announce(message || S.notAvailable);
     if (!this.root.hidden) this.closeBtn.focus(); // keep focus (and Esc) inside the dialog
   }
 
@@ -308,7 +337,7 @@ class Panel {
     this.checked = true;
     try {
       const r = await this.post({ ping: true });
-      if (r.code === 'disabled') this.turnOff(r.message ?? NOT_AVAILABLE);
+      if (r.code === 'disabled') this.turnOff(r.message ?? S.notAvailable);
     } catch {
       this.checked = false; // offline: try again next time
     }
@@ -326,7 +355,7 @@ class Panel {
 
     const typing = el('div', 'osf-chat__typing');
     typing.setAttribute('role', 'status');
-    typing.setAttribute('aria-label', 'Assistant is typing');
+    typing.setAttribute('aria-label', S.typing);
     typing.append(el('span'), el('span'), el('span'));
     this.log.append(typing);
     this.scroll();
@@ -341,18 +370,18 @@ class Panel {
         this.announce(r.reply);
       } else if (r.code === 'disabled') {
         this.history.pop();
-        this.turnOff(r.message ?? NOT_AVAILABLE);
+        this.turnOff(r.message ?? S.notAvailable);
       } else {
         this.history.pop(); // keep user/assistant alternation for the next try
-        const msg = r.message || OFFLINE;
+        const msg = r.message || S.offline;
         this.bubble('note', msg);
         this.announce(msg);
       }
     } catch {
       typing.remove();
       this.history.pop();
-      this.bubble('note', OFFLINE);
-      this.announce(OFFLINE);
+      this.bubble('note', S.offline);
+      this.announce(S.offline);
     } finally {
       this.setBusy(false);
       if (!this.disabled) this.input.focus();

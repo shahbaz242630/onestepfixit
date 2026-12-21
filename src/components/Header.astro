@@ -2,19 +2,29 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo-color.png';
 import Icon from './Icon.astro';
-import { detailServices, detailsPath, site, telHref, waHref } from '../lib/site';
+import { detailsPath, site, telHref, waHref } from '../lib/site';
+import { BUILT_LANGS, DEFAULT_LANG, localize, LOCALES, switchTo, type Lang } from '../i18n/locales';
+import { localServices } from '../i18n/content';
+import { defaultWaTextIn } from '../i18n/format';
+import { translator } from '../i18n/t';
 
 interface Props {
   path: string;
   waText?: string;
+  lang?: Lang;
 }
-const { path, waText } = Astro.props;
+const { path, lang = DEFAULT_LANG } = Astro.props;
+const tr = translator(lang);
+const L = (href: string) => localize(href, lang);
+const waText = Astro.props.waText ?? (lang === DEFAULT_LANG ? undefined : defaultWaTextIn(lang));
+const detailServices = localServices(lang).filter((s) => s.hasDetailsPage);
+const loc = LOCALES[lang];
 
 const nav = [
-  { href: '/about-us', label: 'About' },
-  { href: '/blogs', label: 'Blog' },
-  { href: '/reviews', label: 'Reviews' },
-  { href: '/contact-us', label: 'Contact' },
+  { href: L('/about-us'), label: tr('About') },
+  { href: L('/blogs'), label: tr('Blog') },
+  { href: L('/reviews'), label: tr('Reviews') },
+  { href: L('/contact-us'), label: tr('Contact') },
 ];
 const isCurrent = (href: string) => (path === href || path.startsWith(`${href}/`) ? 'page' : undefined);
 const inServices = path.endsWith('/details') || path.includes('/checkout/');
@@ -22,30 +32,30 @@ const inServices = path.endsWith('/details') || path.includes('/checkout/');
 
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label={`${site.name} home`}>
+    <a class="brand" href={L('/')} aria-label={tr('{name} home', { name: site.name })}>
       <Image src={logo} alt="" width={168} densities={[1, 2]} loading="eager" class="brand__logo" />
     </a>
 
-    <nav class="nav-desktop" aria-label="Main">
+    <nav class="nav-desktop" aria-label={tr('Main')}>
       <ul>
         <li>
           <details class="dd" data-dd>
             <summary class:list={['nav-link', { 'is-current': inServices }]}>
-              Services <Icon name="chevron" size={18} />
+              {tr('Services')} <Icon name="chevron" size={18} />
             </summary>
             <div class="dd__panel">
               <ul class="dd__list">
                 {
                   detailServices.map((s) => (
                     <li>
-                      <a href={detailsPath(s.slug)} aria-current={isCurrent(detailsPath(s.slug))}>
+                      <a href={L(detailsPath(s.slug))} aria-current={isCurrent(L(detailsPath(s.slug)))}>
                         {s.name}
                       </a>
                     </li>
                   ))
                 }
               </ul>
-              <a class="dd__foot" href="/areas">Areas we cover in Dubai <Icon name="arrow" size={18} /></a>
+              <a class="dd__foot" href={L('/areas')}>{tr('Areas we cover in Dubai')} <Icon name="arrow" size={18} /></a>
             </div>
           </details>
         </li>
@@ -61,9 +71,35 @@ const inServices = path.endsWith('/details') || path.includes('/checkout/');
       </ul>
     </nav>
 
+    <details class="lang" data-dd>
+      <summary class="lang__toggle">
+        <Icon name="globe" size={20} /><span class="visually-hidden">{tr('Language')}: </span><abbr
+          lang={loc.htmlLang}
+          title={loc.name}>{loc.short}</abbr
+        >
+      </summary>
+      <ul class="lang__panel">
+        {
+          BUILT_LANGS.map((l) => (
+            <li>
+              <a
+                href={switchTo(path, l)}
+                hreflang={LOCALES[l].hreflang}
+                lang={LOCALES[l].htmlLang}
+                dir={LOCALES[l].dir}
+                aria-current={l === lang ? 'true' : undefined}
+              >
+                {LOCALES[l].name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </details>
+
     <div class="bar__ctas">
       <a class="btn btn--ghost btn--sm call" href={telHref}>
-        <Icon name="phone" /><span class="call__num">{site.phoneDisplay}</span><span class="call__short">Call</span>
+        <Icon name="phone" /><span class="call__num">{site.phoneDisplay}</span><span class="call__short">{tr('Call')}</span>
       </a>
       <a class="btn btn--sm wa" href={waHref(waText)} target="_blank" rel="noopener">
         <Icon name="whatsapp" /><span>WhatsApp</span>
@@ -71,16 +107,16 @@ const inServices = path.endsWith('/details') || path.includes('/checkout/');
     </div>
 
     <details class="menu" data-dd>
-      <summary class="menu__toggle" aria-label="Menu">
-        <Icon name="menu" class="i-open" /><Icon name="close" class="i-close" /><span>Menu</span>
+      <summary class="menu__toggle" aria-label={tr('Menu')}>
+        <Icon name="menu" class="i-open" /><Icon name="close" class="i-close" /><span>{tr('Menu')}</span>
       </summary>
-      <nav class="menu__panel" aria-label="Mobile">
-        <p class="menu__label">Services</p>
+      <nav class="menu__panel" aria-label={tr('Mobile')}>
+        <p class="menu__label">{tr('Services')}</p>
         <ul class="menu__services">
           {
             detailServices.map((s) => (
               <li>
-                <a href={detailsPath(s.slug)} aria-current={isCurrent(detailsPath(s.slug))}>
+                <a href={L(detailsPath(s.slug))} aria-current={isCurrent(L(detailsPath(s.slug)))}>
                   {s.name}
                 </a>
               </li>
@@ -97,10 +133,10 @@ const inServices = path.endsWith('/details') || path.includes('/checkout/');
               </li>
             ))
           }
-          <li><a href="/areas" aria-current={isCurrent('/areas')}>Areas we cover</a></li>
+          <li><a href={L('/areas')} aria-current={isCurrent(L('/areas'))}>{tr('Areas we cover')}</a></li>
         </ul>
         <div class="menu__ctas">
-          <a class="btn btn--line" href={telHref}><Icon name="phone" />Call {site.phoneDisplay}</a>
+          <a class="btn btn--line" href={telHref}><Icon name="phone" />{tr('Call')} <bdi dir="ltr">{site.phoneDisplay}</bdi></a>
           <a class="btn" href={waHref(waText)} target="_blank" rel="noopener"
             ><Icon name="whatsapp" />WhatsApp</a
           >
@@ -162,7 +198,7 @@ const inServices = path.endsWith('/details') || path.includes('/checkout/');
     display: none;
   }
   .bar__ctas {
-    margin-left: auto;
+    flex: none;
     display: flex;
     gap: var(--s-2);
   }
@@ -221,7 +257,7 @@ const inServices = path.endsWith('/details') || path.includes('/checkout/');
   .dd__panel {
     position: absolute;
     top: calc(100% + 0.75rem);
-    left: -1rem;
+    inset-inline-start: -1rem;
     width: min(34rem, 80vw);
     padding: var(--s-5);
     background: #fff;
@@ -259,6 +295,66 @@ const inServices = path.endsWith('/details') || path.includes('/checkout/');
     width: 100%;
     font-weight: 600;
     text-decoration: none;
+  }
+
+  /* language switcher: plain links in a <details> (crawlable, works without JS) */
+  .lang {
+    position: relative;
+    flex: none;
+    margin-inline-start: auto;
+  }
+  .lang__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 2.75rem;
+    padding: 0 0.7rem;
+    border-radius: var(--radius-pill);
+    color: var(--plum-800);
+    font-family: var(--font-display);
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  .lang__toggle abbr {
+    text-decoration: none;
+  }
+  .lang__toggle::-webkit-details-marker {
+    display: none;
+  }
+  .lang__toggle:hover,
+  .lang[open] .lang__toggle {
+    background: var(--plum-50);
+  }
+  .lang__panel {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    inset-inline-end: 0;
+    z-index: 5;
+    min-width: 11rem;
+    list-style: none;
+    margin: 0;
+    padding: var(--s-2);
+    background: #fff;
+    border-radius: 0 0 var(--radius) var(--radius);
+    border-top: 4px solid var(--line);
+    box-shadow: var(--shadow-2);
+  }
+  .lang__panel a {
+    display: block;
+    padding: 0.55rem 0.75rem;
+    border-radius: 6px;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .lang__panel a:hover,
+  .lang__panel a[aria-current] {
+    background: var(--plum-50);
+    color: var(--plum-800);
+  }
+  .lang__panel a[aria-current] {
+    border-inline-start: 3px solid var(--line);
   }
 
   /* mobile menu */
@@ -371,19 +467,34 @@ const inServices = path.endsWith('/details') || path.includes('/checkout/');
     .bar__ctas {
       display: none;
     }
-    .menu {
-      margin-left: auto;
-    }
   }
   @media (min-width: 40rem) {
     .wa span {
       display: inline;
     }
   }
+  /* other languages: longer nav labels → the call button shows "Call" until there is room for the number */
+  @media (min-width: 64rem) and (max-width: 89.99rem) {
+    :global(html:not([lang|='en'])) .call__num {
+      display: none !important;
+    }
+    :global(html:not([lang|='en'])) .call__short {
+      display: inline !important;
+    }
+    :global(html:not([lang|='en'])) .nav-link {
+      padding-inline: 0.5rem;
+      font-size: 1.0625rem;
+    }
+    :global(html:not([lang|='en'])) .nav-desktop > ul {
+      flex-wrap: wrap;
+      row-gap: 0;
+    }
+  }
   @media (min-width: 64rem) {
     .nav-desktop {
+      min-width: 0;
       display: block;
-      margin-left: var(--s-4);
+      margin-inline-start: var(--s-4);
     }
     .menu {
       display: none;
