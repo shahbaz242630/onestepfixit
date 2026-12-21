@@ -51,6 +51,15 @@ const waText = Astro.props.waText ?? (lang === DEFAULT_LANG ? undefined : defaul
     font-weight: 700;
     font-size: 1.0625rem;
     text-decoration: none;
+    /* longer labels in other languages wrap inside the button instead of overflowing */
+    min-width: 0;
+    padding-inline: 4px;
+    text-align: center;
+    line-height: 1.1;
+  }
+  .cta-bar__item span {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .cta-bar__item:hover {
     color: var(--line-ink);

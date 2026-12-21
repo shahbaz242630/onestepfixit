@@ -198,6 +198,7 @@ const inServices = path.endsWith('/details') || path.includes('/checkout/');
     display: none;
   }
   .bar__ctas {
+    flex: none;
     display: flex;
     gap: var(--s-2);
   }
@@ -472,8 +473,26 @@ const inServices = path.endsWith('/details') || path.includes('/checkout/');
       display: inline;
     }
   }
+  /* other languages: longer nav labels → the call button shows "Call" until there is room for the number */
+  @media (min-width: 64rem) and (max-width: 89.99rem) {
+    :global(html:not([lang|='en'])) .call__num {
+      display: none !important;
+    }
+    :global(html:not([lang|='en'])) .call__short {
+      display: inline !important;
+    }
+    :global(html:not([lang|='en'])) .nav-link {
+      padding-inline: 0.5rem;
+      font-size: 1.0625rem;
+    }
+    :global(html:not([lang|='en'])) .nav-desktop > ul {
+      flex-wrap: wrap;
+      row-gap: 0;
+    }
+  }
   @media (min-width: 64rem) {
     .nav-desktop {
+      min-width: 0;
       display: block;
       margin-inline-start: var(--s-4);
     }

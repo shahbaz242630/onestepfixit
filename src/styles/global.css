@@ -622,3 +622,6 @@ html[lang|='zh'] :is(h1, h2, h3, h4) {
 html:not([lang|='en']) :is(h1, h2, h3, .route__title) {
   hyphens: auto;
 }
+html:not([lang|='en']) body {
+  overflow-wrap: break-word;
+}
