@@ -15,14 +15,14 @@
     { "title": "HVAC upgrades and maintenance", "text": "Upgrading and maintaining air conditioning and ventilation systems." },
     { "title": "Custom furniture and fixtures", "text": "Built-in furniture, fixtures and joinery made to fit your space." },
     { "title": "Plumbing and electrical maintenance", "text": "Checks, repairs and maintenance of plumbing and electrical systems when you need them." },
-    { "title": "General repairs and upkeep", "text": "Day-to-day repairs and upkeep of your premises, plus pest control." },
+    { "title": "General repairs and upkeep", "text": "Day-to-day repairs and upkeep of your premises." },
     { "title": "Office restoration at lease end", "text": "Removing partitions, repairing ceilings and floors and repainting, so the premises go back as the lease requires." },
     { "title": "Emergency repairs", "text": "Call-outs for urgent faults that affect your business operations." }
   ],
   "signs": [],
   "process": [
     { "title": "Tell us about your premises", "text": "Call, WhatsApp or request a quote online with details of your premises and whether you need a project, repairs or both." },
-    { "title": "Site visit and proposal", "text": "We visit, agree the scope and schedule with you, and send a written quote. VAT at 5% applies." },
+    { "title": "Site visit and proposal", "text": "We visit, agree the scope and schedule with you, and send you a fixed written quote. VAT at 5% applies." },
     { "title": "Work carried out", "text": "Our team carries out the work as agreed, planning around your business hours and building rules where needed." },
     { "title": "Review and sign-off", "text": "We review the completed work with your team, close out any snags and invoice as agreed." }
   ],
@@ -64,7 +64,7 @@
     },
     {
       "q": "What happens if something breaks urgently?",
-      "a": "Call or WhatsApp One Step Fix It. Our emergency call-out runs from 5:00 am to 11:00 pm, and our team gets to you within 1 to 3 hours within Dubai. Tell us what has happened and which areas are affected, so the right technician comes with what they need."
+      "a": "Call or WhatsApp One Step Fix It. Our emergency call-out runs from 5:00 am to 11:00 pm, and we usually reach you within 1 to 3 hours anywhere in Dubai (rain or road closures can make it longer). Tell us what has happened and which areas are affected, so the right technician comes with what they need."
     },
     {
       "q": "Can you restore our office at the end of the lease?",

@@ -1,0 +1,65 @@
+{
+  "_note": "Single source for company policies told to the chat assistant (server/chat/knowledge.php) and llms.txt. Same facts as /terms, /refund-policy and the homepage FAQ (owner-confirmed 2026-12-20/21, HANDOFF §4). If you change one, change the legal pages too. Wording rules: no 'warranty' except the exact phrase 'gives a 6-month warranty after handover'; never 'maintenance contract'/'AMC' (tests/owner-facts.test.mjs). Items with \"llms\": true are also listed in public/llms.txt.",
+  "items": [
+    {
+      "topic": "Booked repairs and services (15-day re-fix)",
+      "llms": true,
+      "text": "If the same problem comes back within 15 days because of our work, we come back and fix it again at no cost. Materials and parts are covered by their manufacturer or supplier only, and we tell you what that cover is before we buy them."
+    },
+    {
+      "topic": "Quoted projects (after handover)",
+      "llms": true,
+      "text": "One Step Fix It gives a 6-month warranty after handover, written into the terms of your quote. It covers snags in our own work, such as paint touch-ups or paint stains, a loose tile, grout that needs redoing, door hinges that need tightening or a blocked drain, which we fix free of charge. It does not cover normal wear, blown bulbs or fuses, or your appliances and electrical items. Before handover we walk through the finished job with you."
+    },
+    {
+      "topic": "Rescheduling",
+      "text": "Moving a booking to another slot is free. Call or WhatsApp as early as you can."
+    },
+    {
+      "topic": "Cancelling an online booking",
+      "text": "Before our technician sets off: we refund the online payment minus Stripe's card processing fee, and we tell you the exact fee first. After the technician has set off, or if we cannot get access at the agreed time: we may keep a charge for the wasted visit that covers only our real cost, told to you before we keep anything; the rest is refunded minus the card processing fee. If we cancel, cannot come, cannot do the work you booked, the problem is in our work, or you were charged twice by mistake: full refund, no fee deducted."
+    },
+    {
+      "topic": "Emergency call-out fee",
+      "text": "If you cancel before the technician sets off, the emergency call-out fee is refunded minus the card processing fee. Once the technician has visited and checked the problem, it is not refunded, even if you decide not to go ahead with the repair."
+    },
+    {
+      "topic": "Hourly bookings",
+      "text": "Plumbing, electrical, carpentry and handyman: you pay the first hour online; extra hours and materials are agreed with you and charged on site against a receipt."
+    },
+    {
+      "topic": "Quoted works: cancelling",
+      "text": "The survey and written quote are free with no obligation. If you cancel after paying an advance, we refund the advance minus the work already done and any materials bought for your job that cannot be returned, with an itemised list of what we deduct. Approval-consultant and government fees already paid for you are passed on at cost."
+    },
+    {
+      "topic": "How refunds are paid",
+      "text": "Card payments are refunded to the same card through Stripe (never to a different card or account); banks usually take 5 to 10 working days to show it. Bank-transfer payments are refunded by bank transfer to the account that paid."
+    },
+    {
+      "topic": "Complaints",
+      "llms": true,
+      "text": "Tell us first on WhatsApp, by phone or email, with your booking reference or address and photos if you can. We reply on WhatsApp within 48 hours to confirm we have your complaint, then tell you what we will do and when. If you are not satisfied, you can contact Dubai Consumer Rights (Department of Economy and Tourism): consumerrights.gov.ae or 600 54 5555."
+    },
+    {
+      "topic": "Contracts and plans",
+      "llms": true,
+      "text": "We don't offer yearly or ongoing contracts, plans or packages: each job is quoted or booked on its own."
+    },
+    {
+      "topic": "Marketing",
+      "text": "We do not send marketing messages or make sales calls."
+    },
+    {
+      "topic": "Photos of your job",
+      "text": "We only use photos of your home or of our work there on our website or social media if you agree first. We ask you on WhatsApp after the job."
+    },
+    {
+      "topic": "Customer data",
+      "text": "We have no customer database: enquiries stay only as emails in our business mailbox. We do not keep chat transcripts."
+    },
+    {
+      "topic": "The chat",
+      "text": "The chat is an AI assistant, not a person. Its answers are general information, not a quote or an offer: the price on the booking page, or in your written quote, is the one that applies."
+    }
+  ]
+}

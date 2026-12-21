@@ -27,12 +27,6 @@ function stripTags(s, sep = '') {
 const titleOf = (html) => decode(html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? '');
 const h1Of = (html) => decode(stripTags(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? ''));
 
-// Exact duplicate post (legacy id 65 = id 64). Both legacy URLs are kept until the
-// planned 301 65 → 64 after launch (SEO_GEO_HANDOFF §8). Remove this entry then.
-const KNOWN_DUPLICATES = new Set([
-  '/luxury-villa-renovations-in-dubai-elevate-your-living-experience-1',
-]);
-
 test('meta descriptions are unique and do more than repeat the title or H1', () => {
   const p = problems();
   const seen = new Map();
@@ -42,7 +36,6 @@ test('meta descriptions are unique and do more than repeat the title or H1', () 
     if (norm(d) === norm(titleOf(page.html)) || norm(d) === norm(h1Of(page.html))) {
       p.add(`${page.path}: meta description only repeats the title/H1`);
     }
-    if (KNOWN_DUPLICATES.has(page.path)) continue;
     const key = norm(d);
     if (seen.has(key)) p.add(`${page.path}: same meta description as ${seen.get(key)}`);
     else seen.set(key, page.path);

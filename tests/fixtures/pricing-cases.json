@@ -1,11 +1,11 @@
 {
   "$comment": "Hand-computed price cases. Run by BOTH tests/pricing.test.mjs (JS) and server/tests/test_pricing.php (PHP) so the browser price and the charged price can never disagree. Amounts in fils (1 AED = 100 fils). VAT 5%.",
   "cases": [
-    { "name": "AC: defaults = 1 unit", "service": "ac-cleaning", "selections": {}, "expect": { "mode": "book", "subtotalFils": 25000, "vatFils": 1250, "totalFils": 26250, "lines": [["AC cleaning, 1 × AED 250", 25000]] } },
-    { "name": "AC: 3 units + duct cleaning", "service": "ac-cleaning", "selections": { "homeType": "villa", "units": "3", "ductCleaning": "on" }, "expect": { "mode": "book", "subtotalFils": 138000, "vatFils": 6900, "totalFils": 144900, "lines": [["AC cleaning, 3 × AED 250", 75000], ["Duct & deep cleaning, 3 × AED 210", 63000]] } },
+    { "name": "AC: defaults = 1 unit", "service": "ac-cleaning", "selections": {}, "expect": { "mode": "book", "subtotalFils": 25000, "vatFils": 1250, "totalFils": 26250, "lines": [["AC cleaning, 1 × AED 250 + VAT", 25000]] } },
+    { "name": "AC: 3 units + duct cleaning", "service": "ac-cleaning", "selections": { "homeType": "villa", "units": "3", "ductCleaning": "on" }, "expect": { "mode": "book", "subtotalFils": 138000, "vatFils": 6900, "totalFils": 144900, "lines": [["AC cleaning, 3 × AED 250 + VAT", 75000], ["Duct & deep cleaning, 3 × AED 210 + VAT", 63000]] } },
     { "name": "AC: 4 units (JSON numbers) + duct", "service": "ac-cleaning", "selections": { "units": 4, "ductCleaning": true }, "expect": { "mode": "book", "subtotalFils": 184000, "vatFils": 9200, "totalFils": 193200 } },
     { "name": "AC: 5 units ('other') + duct", "service": "ac-cleaning", "selections": { "units": "5", "ductCleaning": "1" }, "expect": { "mode": "book", "subtotalFils": 230000, "vatFils": 11500, "totalFils": 241500 } },
-    { "name": "AC: 2 units, duct unticked", "service": "ac-cleaning", "selections": { "units": "2", "ductCleaning": "0" }, "expect": { "mode": "book", "subtotalFils": 50000, "vatFils": 2500, "totalFils": 52500, "lines": [["AC cleaning, 2 × AED 250", 50000]] } },
+    { "name": "AC: 2 units, duct unticked", "service": "ac-cleaning", "selections": { "units": "2", "ductCleaning": "0" }, "expect": { "mode": "book", "subtotalFils": 50000, "vatFils": 2500, "totalFils": 52500, "lines": [["AC cleaning, 2 × AED 250 + VAT", 50000]] } },
     { "name": "AC: max 30 units", "service": "ac-cleaning", "selections": { "units": "30" }, "expect": { "mode": "book", "subtotalFils": 750000, "vatFils": 37500, "totalFils": 787500 } },
     { "name": "AC: 31 units rejected", "service": "ac-cleaning", "selections": { "units": "31" }, "expectError": "invalid_option" },
     { "name": "AC: 0 units rejected", "service": "ac-cleaning", "selections": { "units": "0" }, "expectError": "invalid_option" },

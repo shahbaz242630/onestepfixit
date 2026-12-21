@@ -36,8 +36,8 @@ Having clear goals ensures that your project stays **on track and within budget*
 A well-planned budget prevents unexpected expenses. Here’s how you can estimate costs:
 
 🔹 **Minor Renovations** (Painting, Flooring, Kitchen Cabinets) – AED 10,000 to AED 50,000\
-🔹 **Medium-Scale Renovations** (Bathroom Upgrade, Room Extensions) – AED 50,000 to AED 150,000\
-🔹 **Full Home Renovation** (Structural Changes, Luxury Finishes) – AED 200,000+
+🔹 **Medium-Scale Renovations** (Bathroom Upgrade, Room Upgrades) – AED 50,000 to AED 150,000\
+🔹 **Full Home Renovation** (Layout Changes, Luxury Finishes) – AED 200,000+
 
 💡 **Pro Tip:** Always keep an additional 10-15% of your budget for unexpected costs.
 
@@ -67,7 +67,7 @@ Once you’ve hired a professional renovation team, it’s time to design your d
 
 This is where the actual transformation happens! The renovation process includes:
 
-✔ **Structural Modifications** – Expanding rooms, removing walls for open-concept layouts.\
+✔ **Layout Changes** – Adding partitions and other non-structural changes (we don't do structural work).\
 ✔ **Electrical & Plumbing Work** – Upgrading wiring, lighting, and bathroom fittings.\
 ✔ **Painting & Finishing Touches** – Enhancing walls with textures, wallpapers, or premium paints.\
 ✔ **Furniture & Décor Placement** – Custom-made furniture and accessories for a final polished look.

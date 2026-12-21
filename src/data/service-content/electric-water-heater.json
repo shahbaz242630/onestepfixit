@@ -6,14 +6,14 @@
   "lede": "We install, repair, maintain and replace electric water heaters in Dubai apartments and villas, and help you choose the right unit when it is time to upgrade.",
   "intro": [
     "When the water heater stops working, it affects showers, cooking and cleaning straight away. Our technicians diagnose the problem, carry out repairs where it makes sense, and tell you clearly when replacement is the better option.",
-    "If you are replacing an old unit or fitting a new one, we help you weigh up size, energy efficiency, space and budget. We work with storage tank, tankless and hybrid systems."
+    "If you are replacing an old unit or fitting a new one, we help you weigh up size, energy efficiency, space and budget. We work with storage tank water heaters."
   ],
   "included": [
     { "title": "Water heater installation", "text": "Fitting new electric water heaters and connecting them safely to your water and power supply." },
     { "title": "Repairs", "text": "Diagnosing and fixing common problems such as no hot water, not enough hot water, leaks and tripping power." },
     { "title": "Maintenance", "text": "Routine checks and servicing to help prevent leaks, sediment build-up and inefficient heating." },
     { "title": "Replacement", "text": "Removing an old or failed unit and installing a suitable replacement." },
-    { "title": "Choosing the right unit", "text": "Advice on storage tank, tankless and hybrid models based on your household's hot water use, space and budget." }
+    { "title": "Choosing the right unit", "text": "Advice on storage tank models based on your household's hot water use, space and budget." }
   ],
   "signs": [
     "No hot water, or hot water runs out much faster than before",

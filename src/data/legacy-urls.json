@@ -356,7 +356,9 @@
  {
   "path": "/luxury-villa-renovations-in-dubai-elevate-your-living-experience-1",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/luxury-villa-renovations-in-dubai-elevate-your-living-experience",
+  "note": "exact duplicate of legacy post 64 (SEO_GEO_HANDOFF §8)"
  },
  {
   "path": "/maximize-comfort-and-style-trending-home-renovation-ideas-in-dubai-this-year",

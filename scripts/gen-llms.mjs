@@ -41,6 +41,12 @@ export function fromPriceFils(svc) {
 /** VAT-inclusive fils, same rounding as the checkout (round half up). */
 export const inclFils = (fils, vatPct) => fils + Math.floor((fils * vatPct * 100 + 5000) / 10000);
 
+/** "05:00" → "5:00 am" (same as prettyTime in src/lib/site.ts). */
+const prettyTime = (t) => {
+  const [h, m] = t.split(':').map(Number);
+  return `${h % 12 === 0 ? 12 : h % 12}:${String(m).padStart(2, '0')} ${h >= 12 ? 'pm' : 'am'}`;
+};
+
 const money = (fils) =>
   (fils / 100).toLocaleString('en-US', fils % 100 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 });
 
@@ -50,6 +56,7 @@ export function generateLlms(
   pricing = readJson('src/data/pricing.json'),
   reviews = readJson('src/data/google-reviews.json'),
   homeFaq = readJson('src/data/home-faq.json'),
+  policies = readJson('src/data/policies.json'),
 ) {
   const list = [...services].sort((a, b) => a.order - b.order);
   const vat = Math.round(site.vatRate * 100);
@@ -67,8 +74,13 @@ export function generateLlms(
   ];
   if (site.legalName) {
     const licence = site.tradeLicence ? `; Dubai trade licence no. ${site.tradeLicence.number} (${site.tradeLicence.issuer})` : '';
-    lines.push(`- Legal name: ${site.legalName}${licence}`);
+    lines.push(`- Legal name: ${site.legalName}${site.legalNameAr ? ` (${site.legalNameAr})` : ''}${licence}`);
   }
+  if (site.address) {
+    const a = site.address;
+    lines.push(`- Office: ${a.building}, ${a.area}, ${a.city}, UAE (Makani ${a.makani})`);
+  }
+  if (site.trn) lines.push(`- VAT registered, TRN ${site.trn}`);
   if (site.hours && !site.hours._confirm) {
     const breaks = (site.hours.breaks ?? []).map((b) => `; ${b.day} closed ${b.from}-${b.to}`).join('');
     const days = site.hours.days.length === 7 ? 'Every day' : site.hours.days.join(', ');
@@ -77,7 +89,7 @@ export function generateLlms(
   const emFils = pricing.services?.emergency?.lines?.find((l) => l.type === 'fixed')?.amountFils;
   if (site.emergency && emFils) {
     lines.push(
-      `- Emergency call-out: ${site.emergency.hours} every day, ${site.currency} ${money(inclFils(emFils, vat))} including ${vat}% VAT (covers ${site.emergency.callOutCovers}), book at ${ORIGIN}/emergency/checkout/1`,
+      `- Emergency call-out: ${site.emergency.hours.split('-').map(prettyTime).join(' – ')} every day, usually within ${site.emergency.responseTime}; fixed call-out fee ${site.currency} ${money(inclFils(emFils, vat))} including ${vat}% VAT (covers ${site.emergency.callOutCovers}), book at ${ORIGIN}/emergency/checkout/1`,
     );
   }
   if (reviews.reviews?.length) {
@@ -89,12 +101,20 @@ export function generateLlms(
     lines.push('', '## How we work (renovations and quoted projects)', '');
     for (const f of homeFaq.items) lines.push(`- ${f.q} ${f.a}`);
   }
+  const shortPolicies = (policies.items ?? []).filter((p) => p.llms);
+  if (shortPolicies.length) {
+    lines.push('', '## Policies (full text: /terms and /refund-policy)', '');
+    for (const p of shortPolicies) lines.push(`- ${p.topic}: ${p.text}`);
+  }
   lines.push('', '## Services', '');
   for (const s of list) {
-    const from = fromPriceFils(pricing.services?.[s.slug]);
+    const svc = pricing.services?.[s.slug];
+    const from = fromPriceFils(svc);
+    // The emergency call-out is one fixed fee, so no "from" (other services' prices vary by options or hours).
+    const fixed = s.slug === 'emergency';
     const how =
       s.mode === 'book'
-        ? `book online${from ? `, from ${site.currency} ${money(inclFils(from, vat))} including ${vat}% VAT` : ''}`
+        ? `book online${from ? `, ${fixed ? 'call-out fee ' : 'from '}${site.currency} ${money(inclFils(from, vat))} including ${vat}% VAT` : ''}`
         : 'request a free survey and a fixed written quote';
     lines.push(`- [${s.name}](${ORIGIN}${servicePath(s)}): ${how}`);
   }
@@ -105,6 +125,10 @@ export function generateLlms(
     `- [About us](${ORIGIN}/about-us)`,
     `- [Contact us](${ORIGIN}/contact-us)`,
     `- [Customer reviews](${ORIGIN}/reviews)`,
+    `- [Areas we cover in Dubai](${ORIGIN}/areas)`,
+    `- [Terms and conditions](${ORIGIN}/terms) (Arabic: ${ORIGIN}/ar/terms)`,
+    `- [Refund and cancellation policy](${ORIGIN}/refund-policy) (Arabic: ${ORIGIN}/ar/refund-policy)`,
+    `- [Privacy policy](${ORIGIN}/privacy-policy) (Arabic: ${ORIGIN}/ar/privacy-policy)`,
     `- [Blog: renovation and home maintenance guides for Dubai](${ORIGIN}/blogs)`,
     '',
   );

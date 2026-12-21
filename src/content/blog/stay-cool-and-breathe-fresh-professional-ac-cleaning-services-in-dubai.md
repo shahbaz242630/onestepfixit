@@ -64,7 +64,7 @@ We use only high-quality cleaning products and techniques to ensure your AC syst
 
 **Comprehensive Services**
 
-In addition to AC cleaning, One Step Fix It offers a wide range of home renovation services, including **home painting**, **plumbing & electrician work**, **carpentry**, **kitchen works**, **roof waterproofing**, **insulation work**, **tiles & marbles**, **wooden flooring**, **garden works**, **home renovations**, and **electric water heater installation**. This means we can help you with all aspects of maintaining and upgrading your home.
+In addition to AC cleaning, One Step Fix It offers a wide range of home renovation services, including **home painting**, **plumbing & electrician work**, **carpentry**, **kitchen works**, **roof waterproofing**, **tiles & marbles**, **wooden flooring**, **garden works**, **home renovations**, and **electric water heater installation**. This means we can help you with all aspects of maintaining and upgrading your home.
 
 **How to Get Started**
 

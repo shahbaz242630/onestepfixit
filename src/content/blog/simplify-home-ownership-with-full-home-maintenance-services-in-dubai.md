@@ -17,7 +17,7 @@ Full home maintenance services encompass a wide range of solutions aimed at keep
 -   **A/C Servicing and Repairs**: Ensuring efficient cooling in Dubai’s hot climate.
 -   **Plumbing and Electrical Fixes**: Addressing leaks, wiring issues, and more.
 -   **Painting and Renovations**: Keeping your interiors fresh and stylish.
--   **Waterproofing and Insulation**: Protecting your home from water damage and heat.
+-   **Roof Waterproofing**: Protecting your home from water damage (including insulation of the AC pipes on the roof).
 -   **Carpentry and Minor Repairs**: Fixing furniture, doors, and other household items.
 
 These services can be tailored to meet the needs of both villas and apartments, offering a comprehensive solution for homeowners in Dubai.
@@ -82,7 +82,7 @@ At **One Step Fix IT**, we specialize in delivering high-quality, reliable, and 
 -   **Skilled Team**: Our technicians are trained to handle all aspects of home maintenance.
 -   **Clear Pricing**: You get a written quote before any work starts.
 -   **Customer-Centric Approach**: We tailor our services to meet your unique needs.
--   **Emergency Support**: Emergencies don’t wait: our emergency call-out runs 05:00–23:00 every day, and our team gets to site within 1–3 hours in Dubai.
+-   **Emergency Support**: Emergencies don’t wait: our emergency call-out runs 5:00 am – 11:00 pm every day, and we usually reach you within 1–3 hours anywhere in Dubai.
 
 **Case Study: Hassle-Free Maintenance for a Villa in Dubai Hills**
 

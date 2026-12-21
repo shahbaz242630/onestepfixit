@@ -26,16 +26,17 @@ const posts = files.map((f) => ({ file: f, slug: f.replace(/\.md$/, ''), ...pars
 
 // 86 migrated. Retired with a 301: the insulation post (2026-12-20, service dropped by the owner) → /roof-waterproofing/details,
 // the AMC Silver/Gold/Platinum packages post (2026-12-21, packages + discounts not true) and the 12 other
-// annual-maintenance-contract posts (2026-12-21, owner dropped the AMC offer) → /.
-test('all 72 kept migrated posts exist', () => {
-  assert.equal(posts.length, 72);
+// annual-maintenance-contract posts (2026-12-21, owner dropped the AMC offer) → /, and post 65, an exact duplicate
+// of post 64 (2026-12-21) → post 64.
+test('all 71 kept migrated posts exist', () => {
+  assert.equal(posts.length, 71);
 });
 
 test('every legacy blog URL has a post with the exact same slug', () => {
   const nonBlog = new Set(['/', '/about-us', '/contact-us', '/reviews', '/blogs']);
   const isService = (p) => services.some((s) => p.startsWith(`/${s.slug}/`));
   const blogPaths = legacy.filter((u) => u.action === 'keep' && !nonBlog.has(u.path) && !isService(u.path)).map((u) => u.path);
-  assert.ok(blogPaths.length >= 72, `expected ≥ 72 legacy blog URLs, got ${blogPaths.length}`);
+  assert.ok(blogPaths.length >= 71, `expected ≥ 71 legacy blog URLs, got ${blogPaths.length}`);
   const missing = blogPaths.filter((p) => !existsSync(join(DIR, `${p.slice(1)}.md`)));
   assert.deepEqual(missing, []);
 });

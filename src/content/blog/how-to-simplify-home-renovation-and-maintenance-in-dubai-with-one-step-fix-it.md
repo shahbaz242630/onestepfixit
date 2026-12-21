@@ -44,7 +44,7 @@ Gone are the days of contacting multiple contractors for different tasks. **One 
 -   Plumbing and electrical maintenance
 -   A/C servicing and repairs
 -   Carpentry and furniture fixes
--   Roof waterproofing and insulation
+-   Roof waterproofing (including insulation of the AC pipes on the roof)
 
 Whether you’re upgrading your villa’s interior or ensuring your apartment’s systems run smoothly, we have you covered.
 

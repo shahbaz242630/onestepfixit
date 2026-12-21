@@ -58,9 +58,9 @@ A full renovation often involves upgrading plumbing and electrical systems to en
 
 From custom-built shelving and cabinetry to intricate woodwork, our carpentry services enhance both the beauty and functionality of your home. Whether it’s adding storage solutions or creating unique design features, our skilled carpenters deliver craftsmanship you can count on.
 
-**7\. Roof Waterproofing & Insulation**
+**7\. Roof Waterproofing**
 
-Protect your home from water damage and improve energy efficiency with our **roof waterproofing** and **insulation services**. These essential upgrades not only prevent leaks and dampness but also help maintain a comfortable indoor temperature.
+Protect your home from water damage and improve energy efficiency with our **roof waterproofing** (including insulation of the AC pipes on the roof). These essential upgrades not only prevent leaks and dampness but also help maintain a comfortable indoor temperature.
 
 **8\. Garden Works**
 

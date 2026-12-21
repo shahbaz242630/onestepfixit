@@ -25,9 +25,9 @@
   ],
   "process": [
     { "title": "Tell us about your garden", "text": "Call, WhatsApp or request a quote online with the size of the area, what you would like and a few photos if possible." },
-    { "title": "Consultation and quote", "text": "We visit, discuss your ideas and budget, agree the scope and send you a written quote. VAT at 5% applies." },
+    { "title": "Consultation and quote", "text": "We visit, discuss your ideas and budget, agree the scope and send you a fixed written quote. VAT at 5% applies." },
     { "title": "Garden works", "text": "Our team carries out the agreed work, such as hardscaping, irrigation, planting and lighting." },
-    { "title": "Review and handover", "text": "We walk round the finished garden with you, explain watering and care, and settle payment. Ongoing maintenance can be arranged if you want it." }
+    { "title": "Review and handover", "text": "We walk round the finished garden with you, explain watering and care, and the final payment (10%) is made as set out in your quote." }
   ],
   "dubai": {
     "heading": "Gardening in Dubai's desert climate",

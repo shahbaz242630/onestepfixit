@@ -13,6 +13,7 @@ import {
   checkoutPath,
   detailsPath,
   hoursLabel,
+  prettyTime,
   serviceWaText,
   services,
   site,
@@ -20,6 +21,8 @@ import {
   waHref,
   type Service,
 } from '../../../lib/site';
+
+const emHours = site.emergency.hours.split('-').map(prettyTime).join(' – ');
 
 export const getStaticPaths = (() =>
   services.map((s) => {
@@ -53,14 +56,14 @@ const title = clip(
 );
 const description = clip(
   isEmergency
-    ? `Book an emergency plumber, electrician or handyman in Dubai online, ${site.emergency.hours.replace('-', ' to ')}. Response ${site.emergency.responseTime}. Or call or WhatsApp now.`
+    ? `Book an emergency plumber, electrician or handyman in Dubai online, ${emHours}. We usually reach you within ${site.emergency.responseTime}. Or call or WhatsApp now.`
     : isQuote
       ? `Request a free survey for ${name} in Dubai. We visit, measure and send you a fixed written quote. There’s nothing to pay now.`
       : `Book ${name} in Dubai online: choose your options, see the full price including ${vat} VAT, pick a time and pay securely. Or call or WhatsApp us.`,
   160,
 );
 const lede = isEmergency
-  ? `For burst pipes, leaks, power cuts and other urgent problems. Emergency visits ${site.emergency.hours.replace('-', ' to ')}, usually within ${site.emergency.responseTime}. The call-out fee covers ${site.emergency.callOutCovers}. If water or power is a danger right now, call us instead of booking.`
+  ? `For burst pipes, leaks, power cuts and other urgent problems. Emergency visits ${emHours}, usually within ${site.emergency.responseTime}. The call-out fee covers ${site.emergency.callOutCovers}. If water or power is a danger right now, call us instead of booking.`
   : isQuote
     ? 'Tell us about the job and when suits you. We visit, measure and agree the scope, then send a fixed written quote. There’s nothing to pay now.'
     : `Choose your options and you’ll see the full price, including ${vat} VAT, before you pay. We call to confirm your visit time.`;
@@ -103,7 +106,7 @@ const waText = serviceWaText(name, service.mode);
       <p class="lede">{lede}</p>
       <p class="khero__meta">
         <Icon name="clock" size={20} />
-        {isEmergency ? `Emergency calls ${site.emergency.hours.replace('-', ' to ')}` : hoursLabel}
+        {isEmergency ? `Emergency calls ${emHours}` : hoursLabel}
       </p>
     </div>
   </section>
