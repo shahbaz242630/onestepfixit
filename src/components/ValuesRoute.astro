@@ -1,0 +1,147 @@
+---
+// Our three values as stations on the amber line (About hero). Same look and one-time
+// entrance as ContactRoute's homepage hero (line draws, stations pop, cards slide in),
+// but these are statements, not links: no hover, no ring. Reduced motion: no animation.
+import Icon from './Icon.astro';
+
+const values = [
+  { icon: 'quote', title: 'Clear communication', note: 'One team and one number, start to finish' },
+  { icon: 'check', title: 'Full transparency', note: 'A fixed written quote, no hidden costs' },
+  { icon: 'star', title: 'World-class service', note: 'A dedicated team, right through to handover' },
+] as const;
+---
+
+<ul class="vroute" aria-label="What we stand for">
+  {
+    values.map((v, i) => (
+      <li>
+        <div class:list={['vroute__card', `vroute__card--${i + 1}`]}>
+          <Icon name={v.icon} />
+          <span>
+            <strong>{v.title}</strong>
+            <small>{v.note}</small>
+          </span>
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .vroute {
+    --gap: 0.875rem;
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--gap);
+    width: 100%;
+    max-width: 28rem;
+  }
+  .vroute li {
+    position: relative;
+    padding-left: 2.5rem;
+  }
+  /* line */
+  .vroute li::before {
+    content: '';
+    position: absolute;
+    left: calc(11px - var(--line-w) / 2);
+    top: 50%;
+    height: calc(100% + var(--gap));
+    width: var(--line-w);
+    background: var(--line);
+  }
+  .vroute li:last-child::before {
+    display: none;
+  }
+  /* station */
+  .vroute li::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc(50% - 11px);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    border: 5px solid var(--line);
+    box-sizing: border-box;
+  }
+  .vroute__card {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 3.75rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 14px;
+    line-height: 1.2;
+  }
+  .vroute__card svg {
+    width: 1.6rem;
+    height: 1.6rem;
+    flex: none;
+  }
+  .vroute__card span {
+    display: grid;
+  }
+  .vroute__card strong {
+    font-family: var(--font-display);
+    font-size: 1.3125rem;
+    font-weight: 700;
+  }
+  .vroute__card small {
+    font-size: 0.9375rem;
+    opacity: 0.85;
+  }
+  .vroute__card--1 {
+    background: var(--line);
+    color: var(--line-ink);
+  }
+  .vroute__card--2 {
+    background: #fff;
+    color: var(--plum-800);
+  }
+  .vroute__card--3 {
+    color: #fff;
+    box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.6);
+  }
+
+  /* One-time entrance, same pacing as the homepage hero route. */
+  @media (prefers-reduced-motion: no-preference) {
+    .vroute li::before {
+      transform-origin: top;
+      animation: vroute-draw 0.6s var(--ease-out) backwards;
+    }
+    .vroute li::after {
+      animation: vroute-pop 0.55s var(--ease-out) backwards;
+    }
+    .vroute__card {
+      animation: vroute-in 0.8s var(--ease-out) backwards;
+    }
+    .vroute li:nth-child(1)::after { animation-delay: 0.3s; }
+    .vroute li:nth-child(1) .vroute__card { animation-delay: 0.35s; }
+    .vroute li:nth-child(1)::before { animation-delay: 0.45s; }
+    .vroute li:nth-child(2)::after { animation-delay: 0.8s; }
+    .vroute li:nth-child(2) .vroute__card { animation-delay: 0.55s; }
+    .vroute li:nth-child(2)::before { animation-delay: 0.9s; }
+    .vroute li:nth-child(3)::after { animation-delay: 1.25s; }
+    .vroute li:nth-child(3) .vroute__card { animation-delay: 0.75s; }
+  }
+  @keyframes vroute-draw {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes vroute-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+  @keyframes vroute-in {
+    from {
+      opacity: 0;
+      transform: translateX(-16px);
+    }
+  }
+</style>

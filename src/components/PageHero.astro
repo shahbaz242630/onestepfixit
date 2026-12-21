@@ -1,5 +1,6 @@
 ---
-// Plum page header for inner pages: breadcrumbs, the page's single H1, lede.
+// Plum page header for inner pages: breadcrumbs, the page's single H1, lede,
+// and an optional `aside` slot shown on the right on wide screens.
 import Breadcrumbs from './Breadcrumbs.astro';
 import type { Crumb } from '../lib/schema';
 
@@ -9,14 +10,25 @@ interface Props {
   lede?: string;
 }
 const { crumbs, title, lede } = Astro.props;
+// Optional right-hand column on wide screens (like the homepage hero); stacks below on phones.
+const hasAside = Astro.slots.has('aside');
 ---
 
 <section class="phero on-plum">
-  <div class="wrap phero__inner">
-    <Breadcrumbs crumbs={crumbs} />
-    <h1>{title}</h1>
-    {lede && <p class="lede">{lede}</p>}
-    <slot />
+  <div class:list={['wrap phero__inner', { 'phero__inner--aside': hasAside }]}>
+    <div class="phero__copy">
+      <Breadcrumbs crumbs={crumbs} />
+      <h1>{title}</h1>
+      {lede && <p class="lede">{lede}</p>}
+      <slot />
+    </div>
+    {
+      hasAside && (
+        <div class="phero__aside">
+          <slot name="aside" />
+        </div>
+      )
+    }
   </div>
 </section>
 
@@ -30,8 +42,24 @@ const { crumbs, title, lede } = Astro.props;
   .phero__inner {
     position: relative;
     display: grid;
+    gap: var(--s-6);
+    align-items: center;
+  }
+  .phero__copy {
+    display: grid;
     gap: var(--s-4);
     justify-items: start;
+  }
+  @media (min-width: 60rem) {
+    .phero__inner--aside {
+      grid-template-columns: 1.25fr 1fr;
+      gap: var(--s-8);
+    }
+    .phero__aside {
+      justify-self: end;
+      width: 100%;
+      max-width: 26rem;
+    }
   }
   .phero h1 {
     font-size: var(--step-5);
