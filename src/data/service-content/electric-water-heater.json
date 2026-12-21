@@ -36,21 +36,47 @@
     ]
   },
   "faq": [
-    { "q": "Why is my water heater not producing hot water?", "a": "Common causes include a tripped breaker, a faulty heating element or thermostat, or a fault in the wiring. A technician needs to inspect the unit safely to find the cause." },
-    { "q": "Should I repair or replace my water heater?", "a": "If the fault is a part such as an element or thermostat, repair is often worthwhile. If the tank itself is leaking or corroded, replacement is usually the better option. We explain the options after inspecting it." },
-    { "q": "What type of water heater should I choose?", "a": "It depends on how much hot water your household uses, the space available and your budget. We can advise on storage tank, tankless and hybrid models." },
-    { "q": "Does hard water damage water heaters?", "a": "Hard water leaves scale and sediment in the tank and on heating elements, which can reduce efficiency and shorten the unit's life. Regular maintenance helps limit this." },
-    { "q": "How do I book a water heater technician?", "a": "To replace a heater, choose the size and book and pay online: the price covers the new heater and installation. For a repair, call or WhatsApp us and describe the problem, and we confirm a time for a technician to inspect it. VAT at 5% applies." }
+    {
+      "q": "What does the online price include?",
+      "a": "The new heater, supplied and installed with all materials, removal and disposal of the old one, and a paint touch-up on the ceiling if a leak damaged it. A 50-litre heater is AED 1,600, 80 litres AED 2,100 and 100 litres AED 2,800, plus 5% VAT. One Step Fix It shows the full price before you pay online."
+    },
+    {
+      "q": "Which size water heater do I need?",
+      "a": "It depends on how many people shower one after another and how much space there is. A bigger tank holds more hot water but takes longer to heat up and needs more room. If your old heater was big enough for your household, the same size is a safe choice. Not sure? Send One Step Fix It a photo of the old heater’s label on WhatsApp."
+    },
+    {
+      "q": "My water heater keeps tripping the breaker. Can I keep resetting it?",
+      "a": "No. A breaker that trips again usually means a fault, such as a failed heating element or thermostat, or water reaching the wiring. Switch the heater off at its isolator switch or breaker and leave it off until it’s been checked. Call or WhatsApp One Step Fix It and a technician will inspect it and tell you whether a repair or a new heater makes sense."
+    },
+    {
+      "q": "My heater is leaking. What should I do right now?",
+      "a": "If you can do it safely without touching water, switch the heater off at its isolator switch or breaker, close the cold-water valve feeding it and catch the water with a bucket or towels. Then call or WhatsApp One Step Fix It. A leaking valve or pipe can often be repaired; a leak from the tank itself means the heater needs replacing, and our replacement price includes a ceiling paint touch-up if the leak damaged it."
+    },
+    {
+      "q": "Should I repair or replace my water heater?",
+      "a": "If a part has failed, such as the element, thermostat or safety valve, a repair is often worthwhile. If the tank is leaking or rusty water comes only from the hot tap, the tank is usually corroded and replacement is the better option. One Step Fix It explains the choice after inspecting the heater, so you’re not replacing a unit that could be fixed."
+    },
+    {
+      "q": "How often should a water heater be serviced in Dubai?",
+      "a": "Most service companies and manufacturers suggest about once a year. Dubai’s hard water leaves scale in the tank and on the element, and manufacturers such as Ariston advise checking the anode, the metal rod that protects the tank from corrosion, around once a year and replacing it when worn. A service also checks the thermostat and the safety valve, which should match the heater and meet the standard. Call or WhatsApp One Step Fix It to arrange one."
+    },
+    {
+      "q": "What temperature should my water heater be set to?",
+      "a": "Around 60°C. Dubai Municipality’s Legionella guidelines and the World Health Organization recommend storing hot water at 60°C, because Legionella bacteria grow in lukewarm water. Water that hot can scald, so take care with children and older family members, and mix in cold water at the tap. One Step Fix It can check the thermostat when we service or install your heater."
+    },
+    {
+      "q": "I rent my home. Who pays for a new water heater?",
+      "a": "Check your tenancy contract. Dubai’s tenancy law makes the landlord responsible for maintenance and repairs unless the contract says otherwise, and tenants need the landlord’s approval before replacing fixtures. Report the fault to your landlord in writing, and if they agree you can arrange it, get that in writing too. One Step Fix It can replace or repair the heater whether you or your landlord is paying."
+    }
   ],
   "related": ["plumbing-and-electrician", "annual-maintenance-contract", "carpenter-and-handyman"],
   "imageAlt": "Technician tightening a valve on a wall-mounted electric water heater",
   "legacy": {
     "title": "Electric Water Heater Dubai | One Step Fix It",
     "description": "Reliable electric water heater services in Dubai. One Step Fix It ensures comfort. Call 050 369 9774 for fast repairs!"
-  },
+  },
   "todoOwner": [
-    "TODO(owner): Confirm whether we supply the replacement water heater units or install customer-supplied units.",
-    "TODO(owner): Add call-out/inspection fee or starting price if you want it shown.",
-    "TODO(owner): Add any warranty on repairs or installations."
+    "TODO(owner): Call-out/inspection fee or starting price for repairs, if you want it shown.",
+    "TODO(owner): Typical installation time, if you want it shown."
   ]
 }

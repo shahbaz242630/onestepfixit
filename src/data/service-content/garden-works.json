@@ -36,11 +36,38 @@
     ]
   },
   "faq": [
-    { "q": "Do you only design gardens or also build and maintain them?", "a": "We cover the full range: design, hardscaping, planting, irrigation, lighting and ongoing maintenance. You can use us for one part or the whole project." },
-    { "q": "Can you create a low-maintenance garden?", "a": "Yes. A modern, low-maintenance landscape with heat-tolerant plants, efficient irrigation and more hard landscaping can reduce the upkeep a garden needs." },
-    { "q": "Which plants do well in Dubai?", "a": "Plants that tolerate heat, strong sun and dry conditions, including many native and desert-adapted species, generally do best. We suggest plants based on your garden's sun, shade and irrigation." },
-    { "q": "Do I need permission for garden works in my community?", "a": "Some communities and developers have rules about landscaping changes, especially for front gardens and structures. Check with your community management before major works." },
-    { "q": "How do I get a quote for my garden?", "a": "Request a quote online, call or WhatsApp us with the size of the area and what you would like. We arrange a consultation and send a written quote, with VAT at 5% applied." }
+    {
+      "q": "Do you only design gardens, or also build and maintain them?",
+      "a": "All of it. One Step Fix It designs gardens, builds the hard landscaping, plants, installs irrigation and lighting, and can keep the garden looking good afterwards with regular maintenance. You can use us for one part or the whole project, and garden upgrades can also go into a wider villa renovation."
+    },
+    {
+      "q": "How is a garden project priced?",
+      "a": "It starts with a free site visit. One Step Fix It looks at the space, the sun and shade and your existing irrigation, talks through how you want to use the garden and your budget, then sends a fixed written quote. The price only changes if you add or change work. VAT at 5% applies."
+    },
+    {
+      "q": "Which plants survive a Dubai summer?",
+      "a": "Native and desert-adapted plants do best. DEWA recommends species such as Ghaf, Sidr, Henna and Tecomella, which cope with heat and need far less water than lawns and thirsty flowers. Many gardeners plant from October to March, when new plants settle in before the heat. One Step Fix It suggests plants for your garden’s sun, shade and irrigation."
+    },
+    {
+      "q": "How can my garden use less water?",
+      "a": "Water early or late, not in the heat of the day, and use drip irrigation for beds and trees. DEWA also advises grouping plants by how much water they need, adding mulch, keeping lawns smaller and adjusting irrigation timers with the seasons. In 2019 DEWA said the average owner over-waters plants by 38%. One Step Fix It can set up drip lines and timers to match."
+    },
+    {
+      "q": "My water bill is suddenly high. Could the irrigation be leaking?",
+      "a": "It could. Buried irrigation pipes can leak unnoticed. DEWA suggests a simple test: turn off every tap and the irrigation, read the meter, wait about an hour and read it again; if it has moved, water is escaping somewhere. If the leak is in the garden irrigation, One Step Fix It can repair or replace the lines."
+    },
+    {
+      "q": "Do I need community approval for garden works?",
+      "a": "For many changes, yes. Master developers such as Emaar require an NOC before landscaping changes and structures like pergolas, and contractors need a community entry permit even for routine maintenance. Rules differ between communities, so check yours early. One Step Fix It arranges approvals through consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added."
+    },
+    {
+      "q": "I’m renting my villa. Can I change the garden?",
+      "a": "Only with your landlord’s permission. Dubai’s tenancy law says a tenant can’t make changes to a property without the landlord’s consent and any approvals needed, so get the agreement in writing first. Routine upkeep such as watering, trimming and mowing is often the tenant’s job under the tenancy contract, though contractors may still need a community entry permit. One Step Fix It can quote either the changes or regular maintenance."
+    },
+    {
+      "q": "Can you work on gardens in summer?",
+      "a": "Yes, with the hours adjusted. Outdoor work in direct sun stops for the government’s midday break each summer, 12:30 to 3:00 pm from 15 June to 15 September, so One Step Fix It works in the cooler parts of the day. Hard landscaping and irrigation can go ahead in summer, while big new planting is usually better left for the cooler months."
+    }
   ],
   "related": ["home-renovations", "tiles-and-marbles", "annual-maintenance-contract"],
   "imageAlt": "Gardener mowing a green lawn with a lawnmower",
@@ -49,7 +76,9 @@
     "description": "Beautiful garden works in Dubai. One Step Fix It creates stunning outdoor spaces. Contact us at 050 369 9774 today!"
   },
   "todoOwner": [
-    "TODO(owner): List any garden extras offered (e.g. artificial grass, water features, pergolas) to add to the scope.",
-    "TODO(owner): Confirm whether plants are supplied by us and whether any plant replacement guarantee applies."
+    "TODO(owner): Do you offer artificial grass, water features, pergolas? (to add to scope + FAQ)",
+    "TODO(owner): Are plants supplied by us, and any plant replacement policy?",
+    "TODO(owner): Typical project timeframe, if you want it shown.",
+    "TODO(owner): Do you repair irrigation leaks? Is garden/landscaping work covered by the trade licence activities?"
   ]
 }

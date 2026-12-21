@@ -33,11 +33,38 @@
     ]
   },
   "faq": [
-    { "q": "Do you work with businesses on one-off projects as well as ongoing maintenance?", "a": "Yes. We handle office renovation projects such as layout changes and partitions, and ongoing maintenance of HVAC, plumbing, electrical systems and general repairs." },
-    { "q": "Can work be scheduled around our business hours?", "a": "Yes, we plan work schedules with you to limit disruption, taking into account your operations and any working-hour rules set by building management." },
-    { "q": "Do you handle emergency repairs for businesses?", "a": "Yes, emergency repair services are part of our corporate offering. Contact us by phone or WhatsApp and describe the issue." },
-    { "q": "Do you need building management approval for office works?", "a": "Most commercial buildings in Dubai require approval from building or facilities management before fit-out or renovation work. One Step Fix It arranges the approvals for you through approval consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added." },
-    { "q": "How do we get a corporate quote?", "a": "Request a quote online, call or WhatsApp us with details of your premises and the work needed. We arrange a site visit and send a written quote, with VAT at 5% applied." }
+    {
+      "q": "Do you take on one-off projects as well as ongoing maintenance?",
+      "a": "Yes. One Step Fix It handles office renovation projects such as new layouts, partitions, ceilings, lighting and joinery, as well as ongoing maintenance of AC, plumbing, electrics and general repairs. You can use us for a single project, for regular upkeep of your premises, or both."
+    },
+    {
+      "q": "Do we need approvals for office works, and who arranges them?",
+      "a": "Usually, yes. Tenants need the landlord’s or building’s NOC first. On the mainland, Dubai Municipality usually requires a decoration permit for units over 100 m², while free zones such as DDA areas, JAFZA and DMCC run their own fit-out approvals. One Step Fix It arranges approvals through consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added."
+    },
+    {
+      "q": "Can work be scheduled around our business hours?",
+      "a": "Yes. One Step Fix It plans the schedule with you to keep disruption low, taking into account your operations and the working hours set by your building’s management, which often limits noisy work to certain times. Tell us when your office is busiest and which areas must stay open, and we plan the work in stages around them."
+    },
+    {
+      "q": "Do you work on fire alarms or sprinklers?",
+      "a": "No. Changes to fire alarms, sprinklers or escape routes need Dubai Civil Defence approval and are normally done by specialist fire-safety contractors. New partitions or ceilings can affect them, so tell One Step Fix It early and we’ll flag if a fire specialist is needed. We don’t do structural work, new electrical boards or new DEWA supply connections either."
+    },
+    {
+      "q": "How is a corporate project priced and paid?",
+      "a": "It starts with a free site survey and a fixed written quote for the agreed scope; the price only changes if you add or change work. For quoted projects, payment is 50% in advance, then stage payments after you approve each stage, with the final 10% after handover, all by bank transfer. VAT at 5% applies."
+    },
+    {
+      "q": "Do you issue VAT tax invoices?",
+      "a": "Yes. Our invoices show VAT at 5% separately. Send One Step Fix It your company’s legal name, address and TRN when you accept the quote, so they appear on every invoice."
+    },
+    {
+      "q": "What happens if something breaks urgently?",
+      "a": "Call or WhatsApp One Step Fix It. Our emergency call-out runs from 5:00 am to 11:00 pm, and our team gets to you within 1 to 3 hours within Dubai. If you have an ongoing maintenance arrangement with us, how urgent call-outs are charged is agreed in writing."
+    },
+    {
+      "q": "Can you restore our office at the end of the lease?",
+      "a": "Yes. Dubai’s tenancy law expects a tenant to hand back the premises in the condition they received them, apart from normal wear and tear, so leases may require partitions to be removed and finishes made good. One Step Fix It can quote reinstatement work such as removing partitions, repairing ceilings and floors and repainting, once you have the landlord’s handover requirements."
+    }
   ],
   "related": ["annual-maintenance-contract", "home-renovations", "ac-cleaning"],
   "imageAlt": "Business people shaking hands outside office towers in Dubai",
@@ -46,7 +73,10 @@
     "description": "Tailored renovation for corporate clients in Dubai. One Step Fix It delivers quality. Contact us at 050 369 9774 for quotes!"
   },
   "todoOwner": [
-    "TODO(owner): Confirm whether corporate maintenance is offered on a contract basis (monthly/annual) and how it is invoiced.",
-    "TODO(owner): Confirm the types of premises served (offices, retail, warehouses, residential buildings) to add to the copy."
+    "TODO(owner): Is corporate maintenance offered on a contract basis (monthly/annual), and how is it invoiced?",
+    "TODO(owner): Types of premises served (offices, retail, warehouses, residential buildings).",
+    "TODO(owner): Do you hold Dubai Municipality approved-contractor status, or apply through a partner?",
+    "TODO(owner): Do you issue full tax invoices with our TRN?",
+    "TODO(owner): Confirm lease-end reinstatement work is offered."
   ]
 }

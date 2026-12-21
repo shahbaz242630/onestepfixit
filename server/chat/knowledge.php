@@ -95,7 +95,7 @@ FAQs:
 - Q: How does a renovation start, and is the price fixed?
   A: It starts with a free site survey. One Step Fix It visits, looks at the space and talks through your ideas and budget, then sends a fixed written quote for the agreed scope before any work starts. There are no hidden costs: the price only changes if you decide to add or change work. VAT at 5% applies.
 - Q: Do I need a permit to renovate my home in Dubai?
-  A: Often, yes. Dubai Municipality requires a permit for decoration works such as false ceilings, flooring and internal partitions in units over 100 m², and most buildings and communities also need their own NOC before works start. Homes in DDA or Trakhees areas follow those authorities’ rules. One Step Fix It arranges the permits and NOCs for you through approval consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added.
+  A: Often, yes. Dubai Municipality can require a permit for decoration works such as false ceilings, flooring and internal partitions in units over 100 m², and most buildings and communities also need their own NOC before works start. Homes in DDA or Trakhees areas follow those authorities’ rules. One Step Fix It arranges the permits and NOCs for you through approval consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added.
 - Q: I’m renting. Can I renovate?
   A: Only with your landlord’s permission. Under Dubai’s tenancy law a tenant can’t make changes to a property without the landlord’s consent and any approvals the authorities require, so get the landlord’s agreement in writing first. One Step Fix It can then survey the home, quote the work and arrange the building approvals, whether you or your landlord is paying.
 - Q: What work does a renovation include?
@@ -443,16 +443,22 @@ How it works:
 - Preparation and installation: We prepare the surface, then lay, cut and finish the tiles or marble as agreed in the quote.
 - Final check together: We walk through the finished work with you, clean up the area and settle payment.
 FAQs:
-- Q: Do you supply the tiles and marble or should I buy them?
-  A: Tell us your preference when you request a quote. We will confirm in the quote whether materials are included or whether we are installing materials you have chosen.
+- Q: Do you supply the tiles and marble, or do I buy them?
+  A: Tell us your preference when you ask for a quote: your written quote from One Step Fix It states exactly which materials are included before work starts. If you buy your own tiles or marble, keep a few spare tiles from the same batch, because they make later repairs much easier to match.
+- Q: How is tiling or marble work priced?
+  A: It starts with a free site survey. One Step Fix It measures the area, checks the surface underneath and talks through the tiles or marble you want, then sends a fixed written quote. The price depends on the area, the material and size of tile, and whether old tiles have to come up first. It only changes if you add or change work. VAT at 5% applies.
+- Q: Do I need permission to retile my apartment or villa?
+  A: Usually you need your building’s or community’s approval, and in units over 100 m² Dubai Municipality may also require a decoration permit. Rules vary: the landlord wasl, for example, asks for an NOC to change all the tiles in a room but treats repairing damaged tiles as maintenance. Tenants need the landlord’s written consent first. One Step Fix It arranges approvals through consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added.
+- Q: Why do some tiles sound hollow, and can you fix them?
+  A: A hollow sound usually means the tile isn’t fully stuck to the floor underneath, often because too little adhesive was used or the surface wasn’t prepared properly. Hollow tiles can crack or come loose later. One Step Fix It lifts them, prepares the surface and re-lays or replaces them. Cracks running across many tiles and walls can be a sign of building movement, which needs an engineer first and is outside our scope.
 - Q: Can you replace just a few broken tiles?
-  A: Yes, tile repair and replacement is part of our service. Matching older tiles can be tricky, so it helps if you have spare tiles from the original installation.
-- Q: Can dull or scratched marble be restored?
-  A: In many cases, yes. Marble polishing and restoration can bring back the finish on floors and countertops, and we can repair chips. We will assess the condition before quoting.
-- Q: Do you tile bathrooms and showers?
-  A: Yes. We install floor and wall tiles in bathrooms and shower areas. We will discuss the condition of the existing surfaces and any waterproofing needs during the site visit.
-- Q: Do I need building permission for tiling in my apartment?
-  A: Often yes: many buildings and communities in Dubai require approval from building management before works start, and some limit working hours. One Step Fix It arranges the approval for you through approval consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added.
+  A: Yes. One Step Fix It replaces cracked, chipped or loose tiles and makes good the grout around them. The hardest part is matching: if the original tile is no longer made, spare tiles from the first installation are the best match. If there are none, we look for the closest match with you.
+- Q: My shower grout is black or leaking. What can be done?
+  A: Dark grout that stays black after cleaning usually needs raking out and regrouting, with fresh silicone around the tray and corners. If water is already getting behind the tiles, the tiles in that area have to come up so the cause can be found and fixed before retiling. One Step Fix It checks which it is at the site visit and puts the work in the quote. Good ventilation helps stop mould coming back.
+- Q: Can dull or etched marble be restored, and how should I clean it?
+  A: Usually, yes. One Step Fix It polishes dull, scratched or etched marble floors and countertops and repairs chips. Etch marks come from acids such as lemon juice, vinegar and soft drinks. Stone-care makers such as Mapei say sealing slows stains but doesn’t stop etching, and advise wiping spills quickly and cleaning with a pH-neutral stone cleaner rather than vinegar or harsh chemicals.
+- Q: Will outdoor tiles crack in Dubai’s heat?
+  A: Good laying makes cracking much less likely. Tiles in the sun expand and contract every day, so industry guidance calls for a flexible adhesive outdoors, and adhesive makers such as Laticrete and Mapei call for movement joints. One Step Fix It plans patio and terrace work around the summer midday break, when outdoor work in direct sun stops from 12:30 to 3:00 pm, 15 June to 15 September.
 
 ## Wooden Flooring
 - Booking link: /wooden-flooring/checkout/1
@@ -478,16 +484,22 @@ How it works:
 - Installation or refinishing: We prepare the subfloor, then install the new flooring or sand and refinish your existing floor as agreed.
 - Walk-through and handover: We check the finished floor with you, tidy up and settle payment, and explain how to care for it.
 FAQs:
-- Q: Which is better for Dubai homes: hardwood, engineered wood or laminate?
-  A: It depends on the room, your budget and how much maintenance you want. Engineered wood is generally more stable than solid hardwood when temperature and humidity change, while laminate is a lower-cost wood-look option. We will talk through the options during the site visit.
-- Q: Can you install wooden flooring over existing tiles?
-  A: Often it is possible, depending on the condition and level of the tiles and the height available at doors. We check this on site before recommending an approach.
+- Q: Engineered wood, solid wood or laminate: which suits a Dubai home?
+  A: It depends on the room, your budget and how long you want the floor to last. Engineered wood copes with changes in temperature and humidity better than solid wood. Solid wood can be sanded many times over its life. Laminate costs less but can’t be sanded. One Step Fix It talks you through the options for each room at the free site survey.
+- Q: Will a wooden floor gap or swell with Dubai’s humidity and AC?
+  A: It can, if it isn’t fitted and looked after properly. Wood moves as the air gets more or less humid: manufacturers such as Kährs ask for room humidity of about 30–60% and a movement gap of at least 10 mm around the edges, hidden under the skirting. Letting boards settle in the room before fitting also helps. At home, keep the AC steady rather than off for weeks, fix leaks quickly and avoid wet mopping.
+- Q: Can you lay the new floor over my existing tiles?
+  A: Often, if the tiles are firmly stuck down and level. The new floor raises the height, so doors may need trimming and thresholds adjusting, and loose or hollow tiles have to be fixed first. One Step Fix It checks the tiles, levels and door clearances at the free survey before recommending whether to lay over them or take them up.
 - Q: Can my old wooden floor be sanded instead of replaced?
-  A: Solid hardwood and many engineered floors can be sanded and refinished. Laminate cannot be sanded, so damaged laminate boards usually need replacing.
-- Q: Is wooden flooring suitable for bathrooms or kitchens?
-  A: Wood is generally not recommended for areas that get wet regularly, such as bathrooms. We can suggest suitable options for kitchens and other areas when we see the space.
+  A: Solid wood, yes: experts at the US National Wood Flooring Association say a solid floor can usually be sanded six to eight times over its life. Engineered wood depends on the thickness of its top wood layer, so we check it first. Laminate can’t be sanded, so damaged boards are replaced. One Step Fix It sands and refinishes floors and tells you if replacing makes more sense.
+- Q: Is wooden flooring OK in kitchens or bathrooms?
+  A: Not in bathrooms or other rooms that get wet regularly. Kitchens can work with care, as long as spills are wiped up and leaks under the sink are fixed quickly. Even laminate sold as water-resistant only resists water for a limited time with sealed edges, according to makers such as Quick-Step. One Step Fix It suggests suitable floors for each area when we see the space.
+- Q: Do I need building approval for new flooring?
+  A: Usually your building’s approval, and in units over 100 m² Dubai Municipality may also require a decoration permit. Most buildings set working hours for noisy work, and some have their own underlay rules; a good acoustic underlay also cuts footstep noise for neighbours below. One Step Fix It arranges approvals through consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added.
+- Q: I’m renting. Can I change the flooring?
+  A: Only with your landlord’s permission. Dubai’s tenancy law says a tenant can’t make changes to a property without the landlord’s consent and any approvals needed, and you hand the home back in the condition you received it. Agree in writing whether the new floor stays when you move out. One Step Fix It can then survey and quote the work.
 - Q: How do I get a price?
-  A: Request a quote online, call or WhatsApp us with the rooms and the type of flooring you want. We confirm the measurements and send a written quote, with VAT at 5% applied.
+  A: Request a quote online, call or WhatsApp One Step Fix It with the rooms and the type of floor you want. We visit for a free survey, measure up and check the subfloor, then send a fixed written quote listing exactly what is and isn’t included. VAT at 5% applies.
 
 ## Garden Works
 - Booking link: /garden-works/checkout/1
@@ -514,16 +526,22 @@ How it works:
 - Garden works: Our team carries out the agreed work, such as hardscaping, irrigation, planting and lighting.
 - Review and handover: We walk round the finished garden with you, explain watering and care, and settle payment. Ongoing maintenance can be arranged if you want it.
 FAQs:
-- Q: Do you only design gardens or also build and maintain them?
-  A: We cover the full range: design, hardscaping, planting, irrigation, lighting and ongoing maintenance. You can use us for one part or the whole project.
-- Q: Can you create a low-maintenance garden?
-  A: Yes. A modern, low-maintenance landscape with heat-tolerant plants, efficient irrigation and more hard landscaping can reduce the upkeep a garden needs.
-- Q: Which plants do well in Dubai?
-  A: Plants that tolerate heat, strong sun and dry conditions, including many native and desert-adapted species, generally do best. We suggest plants based on your garden\'s sun, shade and irrigation.
-- Q: Do I need permission for garden works in my community?
-  A: Some communities and developers have rules about landscaping changes, especially for front gardens and structures. Check with your community management before major works.
-- Q: How do I get a quote for my garden?
-  A: Request a quote online, call or WhatsApp us with the size of the area and what you would like. We arrange a consultation and send a written quote, with VAT at 5% applied.
+- Q: Do you only design gardens, or also build and maintain them?
+  A: All of it. One Step Fix It designs gardens, builds the hard landscaping, plants, installs irrigation and lighting, and can keep the garden looking good afterwards with regular maintenance. You can use us for one part or the whole project, and garden upgrades can also go into a wider villa renovation.
+- Q: How is a garden project priced?
+  A: It starts with a free site visit. One Step Fix It looks at the space, the sun and shade and your existing irrigation, talks through how you want to use the garden and your budget, then sends a fixed written quote. The price only changes if you add or change work. VAT at 5% applies.
+- Q: Which plants survive a Dubai summer?
+  A: Native and desert-adapted plants do best. DEWA recommends species such as Ghaf, Sidr, Henna and Tecomella, which cope with heat and need far less water than lawns and thirsty flowers. Many gardeners plant from October to March, when new plants settle in before the heat. One Step Fix It suggests plants for your garden’s sun, shade and irrigation.
+- Q: How can my garden use less water?
+  A: Water early or late, not in the heat of the day, and use drip irrigation for beds and trees. DEWA also advises grouping plants by how much water they need, adding mulch, keeping lawns smaller and adjusting irrigation timers with the seasons. In 2019 DEWA said the average owner over-waters plants by 38%. One Step Fix It can set up drip lines and timers to match.
+- Q: My water bill is suddenly high. Could the irrigation be leaking?
+  A: It could. Buried irrigation pipes can leak unnoticed. DEWA suggests a simple test: turn off every tap and the irrigation, read the meter, wait about an hour and read it again; if it has moved, water is escaping somewhere. If the leak is in the garden irrigation, One Step Fix It can repair or replace the lines.
+- Q: Do I need community approval for garden works?
+  A: For many changes, yes. Master developers such as Emaar require an NOC before landscaping changes and structures like pergolas, and contractors need a community entry permit even for routine maintenance. Rules differ between communities, so check yours early. One Step Fix It arranges approvals through consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added.
+- Q: I’m renting my villa. Can I change the garden?
+  A: Only with your landlord’s permission. Dubai’s tenancy law says a tenant can’t make changes to a property without the landlord’s consent and any approvals needed, so get the agreement in writing first. Routine upkeep such as watering, trimming and mowing is often the tenant’s job under the tenancy contract, though contractors may still need a community entry permit. One Step Fix It can quote either the changes or regular maintenance.
+- Q: Can you work on gardens in summer?
+  A: Yes, with the hours adjusted. Outdoor work in direct sun stops for the government’s midday break each summer, 12:30 to 3:00 pm from 15 June to 15 September, so One Step Fix It works in the cooler parts of the day. Hard landscaping and irrigation can go ahead in summer, while big new planting is usually better left for the cooler months.
 
 ## Electric Water Heater
 - Booking link: /electric-water-heater/checkout/1
@@ -555,16 +573,22 @@ How it works:
 - Diagnosis and work: Our technician inspects the heater, explains what is needed and carries out the repair, servicing or installation.
 - Test it together: We test that hot water is working properly with you before we leave. Online bookings are paid when you book; anything extra is agreed with you first. VAT at 5% applies.
 FAQs:
-- Q: Why is my water heater not producing hot water?
-  A: Common causes include a tripped breaker, a faulty heating element or thermostat, or a fault in the wiring. A technician needs to inspect the unit safely to find the cause.
+- Q: What does the online price include?
+  A: The new heater, supplied and installed with all materials, removal and disposal of the old one, and a paint touch-up on the ceiling if a leak damaged it. A 50-litre heater is AED 1,600, 80 litres AED 2,100 and 100 litres AED 2,800, plus 5% VAT. One Step Fix It shows the full price before you pay online.
+- Q: Which size water heater do I need?
+  A: It depends on how many people shower one after another and how much space there is. A bigger tank holds more hot water but takes longer to heat up and needs more room. If your old heater was big enough for your household, the same size is a safe choice. Not sure? Send One Step Fix It a photo of the old heater’s label on WhatsApp.
+- Q: My water heater keeps tripping the breaker. Can I keep resetting it?
+  A: No. A breaker that trips again usually means a fault, such as a failed heating element or thermostat, or water reaching the wiring. Switch the heater off at its isolator switch or breaker and leave it off until it’s been checked. Call or WhatsApp One Step Fix It and a technician will inspect it and tell you whether a repair or a new heater makes sense.
+- Q: My heater is leaking. What should I do right now?
+  A: If you can do it safely without touching water, switch the heater off at its isolator switch or breaker, close the cold-water valve feeding it and catch the water with a bucket or towels. Then call or WhatsApp One Step Fix It. A leaking valve or pipe can often be repaired; a leak from the tank itself means the heater needs replacing, and our replacement price includes a ceiling paint touch-up if the leak damaged it.
 - Q: Should I repair or replace my water heater?
-  A: If the fault is a part such as an element or thermostat, repair is often worthwhile. If the tank itself is leaking or corroded, replacement is usually the better option. We explain the options after inspecting it.
-- Q: What type of water heater should I choose?
-  A: It depends on how much hot water your household uses, the space available and your budget. We can advise on storage tank, tankless and hybrid models.
-- Q: Does hard water damage water heaters?
-  A: Hard water leaves scale and sediment in the tank and on heating elements, which can reduce efficiency and shorten the unit\'s life. Regular maintenance helps limit this.
-- Q: How do I book a water heater technician?
-  A: To replace a heater, choose the size and book and pay online: the price covers the new heater and installation. For a repair, call or WhatsApp us and describe the problem, and we confirm a time for a technician to inspect it. VAT at 5% applies.
+  A: If a part has failed, such as the element, thermostat or safety valve, a repair is often worthwhile. If the tank is leaking or rusty water comes only from the hot tap, the tank is usually corroded and replacement is the better option. One Step Fix It explains the choice after inspecting the heater, so you’re not replacing a unit that could be fixed.
+- Q: How often should a water heater be serviced in Dubai?
+  A: Most service companies and manufacturers suggest about once a year. Dubai’s hard water leaves scale in the tank and on the element, and manufacturers such as Ariston advise checking the anode, the metal rod that protects the tank from corrosion, around once a year and replacing it when worn. A service also checks the thermostat and the safety valve, which should match the heater and meet the standard. Call or WhatsApp One Step Fix It to arrange one.
+- Q: What temperature should my water heater be set to?
+  A: Around 60°C. Dubai Municipality’s Legionella guidelines and the World Health Organization recommend storing hot water at 60°C, because Legionella bacteria grow in lukewarm water. Water that hot can scald, so take care with children and older family members, and mix in cold water at the tap. One Step Fix It can check the thermostat when we service or install your heater.
+- Q: I rent my home. Who pays for a new water heater?
+  A: Check your tenancy contract. Dubai’s tenancy law makes the landlord responsible for maintenance and repairs unless the contract says otherwise, and tenants need the landlord’s approval before replacing fixtures. Report the fault to your landlord in writing, and if they agree you can arrange it, get that in writing too. One Step Fix It can replace or repair the heater whether you or your landlord is paying.
 
 ## Corporate Clients
 - Booking link: /corporate-clients/checkout/1
@@ -588,16 +612,22 @@ How it works:
 - Work carried out: Our team carries out the work as agreed, planning around your business hours and building rules where needed.
 - Review and sign-off: We review the completed work with your team, close out any snags and invoice as agreed.
 FAQs:
-- Q: Do you work with businesses on one-off projects as well as ongoing maintenance?
-  A: Yes. We handle office renovation projects such as layout changes and partitions, and ongoing maintenance of HVAC, plumbing, electrical systems and general repairs.
+- Q: Do you take on one-off projects as well as ongoing maintenance?
+  A: Yes. One Step Fix It handles office renovation projects such as new layouts, partitions, ceilings, lighting and joinery, as well as ongoing maintenance of AC, plumbing, electrics and general repairs. You can use us for a single project, for regular upkeep of your premises, or both.
+- Q: Do we need approvals for office works, and who arranges them?
+  A: Usually, yes. Tenants need the landlord’s or building’s NOC first. On the mainland, Dubai Municipality usually requires a decoration permit for units over 100 m², while free zones such as DDA areas, JAFZA and DMCC run their own fit-out approvals. One Step Fix It arranges approvals through consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added.
 - Q: Can work be scheduled around our business hours?
-  A: Yes, we plan work schedules with you to limit disruption, taking into account your operations and any working-hour rules set by building management.
-- Q: Do you handle emergency repairs for businesses?
-  A: Yes, emergency repair services are part of our corporate offering. Contact us by phone or WhatsApp and describe the issue.
-- Q: Do you need building management approval for office works?
-  A: Most commercial buildings in Dubai require approval from building or facilities management before fit-out or renovation work. One Step Fix It arranges the approvals for you through approval consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added.
-- Q: How do we get a corporate quote?
-  A: Request a quote online, call or WhatsApp us with details of your premises and the work needed. We arrange a site visit and send a written quote, with VAT at 5% applied.
+  A: Yes. One Step Fix It plans the schedule with you to keep disruption low, taking into account your operations and the working hours set by your building’s management, which often limits noisy work to certain times. Tell us when your office is busiest and which areas must stay open, and we plan the work in stages around them.
+- Q: Do you work on fire alarms or sprinklers?
+  A: No. Changes to fire alarms, sprinklers or escape routes need Dubai Civil Defence approval and are normally done by specialist fire-safety contractors. New partitions or ceilings can affect them, so tell One Step Fix It early and we’ll flag if a fire specialist is needed. We don’t do structural work, new electrical boards or new DEWA supply connections either.
+- Q: How is a corporate project priced and paid?
+  A: It starts with a free site survey and a fixed written quote for the agreed scope; the price only changes if you add or change work. For quoted projects, payment is 50% in advance, then stage payments after you approve each stage, with the final 10% after handover, all by bank transfer. VAT at 5% applies.
+- Q: Do you issue VAT tax invoices?
+  A: Yes. Our invoices show VAT at 5% separately. Send One Step Fix It your company’s legal name, address and TRN when you accept the quote, so they appear on every invoice.
+- Q: What happens if something breaks urgently?
+  A: Call or WhatsApp One Step Fix It. Our emergency call-out runs from 5:00 am to 11:00 pm, and our team gets to you within 1 to 3 hours within Dubai. If you have an ongoing maintenance arrangement with us, how urgent call-outs are charged is agreed in writing.
+- Q: Can you restore our office at the end of the lease?
+  A: Yes. Dubai’s tenancy law expects a tenant to hand back the premises in the condition they received them, apart from normal wear and tear, so leases may require partitions to be removed and finishes made good. One Step Fix It can quote reinstatement work such as removing partitions, repairing ceilings and floors and repainting, once you have the landlord’s handover requirements.
 
 ## Annual Maintenance Contract
 - Booking link: /annual-maintenance-contract/checkout/1
@@ -622,11 +652,21 @@ How it works:
 - Ongoing support and renewal: We stay your point of contact for the contract period and review the contract with you at renewal.
 FAQs:
 - Q: What is an annual maintenance contract?
-  A: It is a yearly agreement where we provide preventive maintenance and repair call-outs for your home. We agree what it covers for your property and look after that maintenance through the year.
-- Q: Is the AMC available for both apartments and villas?
-  A: Yes. We quote each contract for the property, whether it is an apartment or a villa in Dubai.
-- Q: How do I sign up?
-  A: Request a quote online, call or WhatsApp us with your property details. We confirm what the contract covers and send a written quote, with VAT at 5% applied.
+  A: It’s a yearly agreement where One Step Fix It looks after your home: regular preventive maintenance to catch small problems early, plus repair call-outs when something goes wrong, with one number to call. We look at your property first and agree with you what the contract covers, so it fits your apartment or villa rather than a fixed package.
+- Q: What does the contract cover, and what isn’t included?
+  A: Everything covered is listed in your written quote before you sign, so there are no surprises later. Typically that means the systems you want looked after, such as AC, plumbing and electrics, and how often we visit. Work outside the list, such as renovation or new installations, is quoted separately and only done if you agree. One Step Fix It doesn’t do structural or engineering work.
+- Q: Are spare parts and materials included?
+  A: Your written quote states whether spare parts and materials are included or charged as needed. When a part is charged, One Step Fix It tells you the price before fitting it, so nothing is added without your agreement.
+- Q: How many visits do I get, and how often is the AC serviced?
+  A: The number of visits is agreed for your home and written into the contract. For AC, manufacturers such as Daikin recommend a professional clean at least once a year, and twice for systems that run most of the day. Between visits, DEWA advises cleaning AC filters at least once a month in summer. One Step Fix It suggests a schedule after seeing your system.
+- Q: How much does an AMC cost?
+  A: It’s quoted for your property, because an apartment with two split units needs far less than a large villa with ducted AC. One Step Fix It visits, agrees the cover with you and sends a written quote. There are no fixed packages or hidden fees, and VAT at 5% applies.
+- Q: What happens if something breaks urgently?
+  A: Call or WhatsApp One Step Fix It. Our emergency call-out runs from 5:00 am to 11:00 pm, and our team gets to you within 1 to 3 hours within Dubai. Whether emergency call-outs are included in your contract or charged separately is written into your quote, so you know before anything happens.
+- Q: I rent my home. Should I or my landlord take out the AMC?
+  A: Check your tenancy contract. Dubai’s tenancy law makes the landlord responsible for maintenance unless the contract says otherwise, and many contracts give tenants small, routine jobs. Either of you can hold the contract with One Step Fix It. Tenants who want works beyond routine upkeep need the landlord’s consent first.
+- Q: Is the AMC available for apartments and villas?
+  A: Yes. One Step Fix It quotes each contract for the property, whether it’s an apartment or a villa in Dubai. Apartments usually focus on AC, plumbing and electrics, while villas usually need more, such as outdoor areas, agreed for your property, and the visits are planned around your building’s or community’s rules.
 
 ## Emergency
 - Booking link: /emergency/checkout/1
