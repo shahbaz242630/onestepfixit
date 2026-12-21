@@ -32,7 +32,7 @@ While affordability is important, don’t compromise on the quality of service. 
 
 **5\. Prioritize Emergency Support**
 
-Emergencies can occur at any time. A reliable AMC provider should offer 24/7 support to handle urgent issues like AC breakdowns, electrical faults, or plumbing leaks.
+Emergencies can occur at any time. A reliable AMC provider should have clear emergency call-out hours and respond quickly to urgent issues like AC breakdowns, electrical faults, or plumbing leaks.
 
 With **One Step Fix It**, you can expect all of the above and more, ensuring that your home receives the highest standard of care.\
 For more information about services we provide, kindly visit: [Home Painting](/home-painting/details), [A/C Servicing](/ac-cleaning/details), [Plumbing & Electrician](/plumbing-and-electrician/details), [Carpentry](/carpenter-and-handyman/details), [Kitchen Works](/kitchen-works/details), [Roof Waterproofing](/roof-waterproofing/details), [Tiles & Marbles](/tiles-and-marbles/details), [Wooden Flooring](/wooden-flooring/details), [Garden Works](/garden-works/details), [Home Renovations](/home-renovations/details), [Electric Water Heater](/electric-water-heater/details), [Annual Maintenance Contract](/annual-maintenance-contract/details)

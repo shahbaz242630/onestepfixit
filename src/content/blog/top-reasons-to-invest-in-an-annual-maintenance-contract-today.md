@@ -19,7 +19,6 @@ One of the primary benefits of an AMC is the significant cost savings it offers.
 **How AMCs Reduce Costs:**
 
 -   **Preventive Maintenance:** Regular inspections and servicing catch problems early, preventing costly repairs.
--   **Discounted Services:** Many AMC providers offer exclusive discounts on additional services outside the contract.
 -   **Avoid Emergency Charges:** Emergency repairs without a contract often come with hefty fees, which are usually covered under an AMC.
 
 For businesses, this cost efficiency directly impacts profitability, while homeowners can avoid unexpected financial burdens.
@@ -31,7 +30,7 @@ Managing maintenance tasks for a property can be overwhelming. From finding reli
 **Why AMCs Offer Peace of Mind:**
 
 -   **One-Stop Solution:** All your maintenance needs are handled by a single provider.
--   **Emergency Support:** Many AMCs include round-the-clock emergency call-out services.
+-   **Emergency Support:** Many AMCs include emergency call-out services.
 -   **Expert Technicians:** Reputable AMC providers employ skilled professionals, ensuring high-quality work.
 
 With an AMC, you can focus on your personal or professional priorities while leaving the maintenance to the experts.
@@ -68,7 +67,7 @@ Every property is unique, and so are its maintenance requirements. AMCs offer cu
 
 -   **Property Type:** Whether you own a studio apartment, villa, or commercial space, AMC packages are tailored to suit your property type.
 -   **Service Frequency:** Choose between monthly, quarterly, or annual servicing based on your needs.
--   **Additional Services:** Many AMCs offer add-ons like pest control, deep cleaning, and renovation discounts.
+-   **Additional Services:** Many AMCs offer add-ons like pest control and deep cleaning.
 
 This flexibility makes AMCs suitable for a wide range of customers, from homeowners to business owners.
 

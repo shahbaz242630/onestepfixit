@@ -42,7 +42,7 @@ Every renovation begins with understanding your needs and vision. Our expert des
 
 **2\. Comprehensive Renovation Services**
 
-As a leading provider of **full home renovation services in Dubai**, we offer a wide range of services, including:
+As a provider of **full home renovation services in Dubai**, we offer a wide range of services, including:
 
 -   **Home Painting**: Transform your interiors with fresh, modern colors and high-quality finishes.
 -   **A/C Servicing**: Ensure your home stays cool and comfortable with professional air conditioning maintenance.

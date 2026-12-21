@@ -77,7 +77,7 @@ Luxury doesn’t always mean expensive! Here’s how to save on materials:
 Renovation costs **fluctuate throughout the year** in Dubai. Here’s how to plan smartly:
 
 ✔ **Off-Peak Seasons** (Summer months) – Contractors offer lower rates.\
-✔ **Holiday & Festival Discounts** – Look for promotions during Ramadan & DSF (Dubai Shopping Festival).\
+✔ **Holiday & Festival Offers** – Look for supplier promotions on materials during Ramadan & DSF (Dubai Shopping Festival).\
 ✔ **Avoid Last-Minute Changes** – These increase labor costs and delay completion.
 
 ## Why Hire a Professional Home Renovation Company in Dubai?
@@ -87,7 +87,7 @@ Renovations require expertise, and hiring **trusted professionals** ensures qual
 ✔ **Expert Consultation & Design Planning**\
 ✔ **Dubai Municipality-Approved Work Permits**\
 ✔ **Skilled Workforce & Timely Completion**\
-✔ **Guaranteed Workmanship & Warranty**
+✔ **Written Warranty Terms in the Quote**
 
 At **One Step Fix It**, we specialize in **full home renovation in Dubai**, offering:
 

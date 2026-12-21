@@ -92,7 +92,7 @@ Renovating a villa requires **expert planning, precision, and execution**. Here�
 📌 **Step 4: Renovation & Execution** – Our skilled professionals handle **everything from demolition to installation**.\
 📌 **Step 5: Finishing Touches & Handover** – We conduct a final **quality check** to ensure perfection before delivering your renovated villa.
 
-At **One Step Fix It**, we guarantee a **stress-free, efficient, and luxurious renovation experience**.
+At **One Step Fix It**, we work to make your renovation **stress-free, efficient, and luxurious**.
 
 ## 4\. Why Choose One Step Fix It for Your Villa Renovation in Dubai?
 

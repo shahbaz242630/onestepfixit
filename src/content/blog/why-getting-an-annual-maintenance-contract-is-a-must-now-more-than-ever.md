@@ -22,7 +22,7 @@ Dubai's scorching summers, combined with occasional sandstorms, can take a heavy
 The cost of emergency repairs in Dubai is skyrocketing due to inflation and increasing labor costs. Without an AMC, unexpected breakdowns can strain your budget. Regular maintenance under an AMC can help you avoid such unforeseen expenses.
 
 -   Preventive maintenance minimizes repair costs.
--   Discounts on additional services (offered by AMC providers like **One Step Fix It**) reduce overall expenses.
+-   Fixing small issues early keeps overall expenses down.
 
 **3\. Preserving Property Value**
 
@@ -41,7 +41,7 @@ The core of any AMC lies in preventive care. Services such as regular AC checks,
 
 **2\. Emergency Response**
 
-A quick response time during emergencies is a hallmark of a good AMC provider. For instance, **One Step Fix It** guarantees a 90-minute emergency response time, ensuring urgent issues are resolved promptly.
+A quick response time during emergencies is a hallmark of a good AMC provider. At **One Step Fix It**, for instance, our emergency team gets to site within 1–3 hours in Dubai, so urgent issues are dealt with promptly.
 
 **3\. Comprehensive Coverage**
 
@@ -50,7 +50,6 @@ A well-rounded AMC includes a variety of services, such as:
 -   AC servicing and coil cleaning.
 -   Electrical and plumbing repairs.
 -   Water tank cleaning and pest control.
--   Discounts on additional renovation works like tiling, wooden flooring, and waterproofing.
 
 **Benefits of Annual Maintenance Contracts1\. Peace of Mind**
 
@@ -62,7 +61,7 @@ Scheduling individual services can be time-consuming. An AMC streamlines the pro
 
 **3\. Cost-Effective Solutions**
 
-Regular maintenance prevents costly breakdowns and repairs. Additionally, AMC packages often include discounts on extra services, reducing overall expenses.
+Regular maintenance prevents costly breakdowns and repairs. Planned visits also make maintenance costs easier to budget for.
 
 **4\. Enhanced Safety and Comfort**
 
@@ -102,13 +101,12 @@ Ensure the provider offers quick emergency response times, as delays can lead to
 
 **One Step Fix It: Your Trusted AMC Provider in Dubai**
 
-At **One Step Fix It**, we offer comprehensive AMC packages tailored to meet the unique needs of Dubai’s residents. Our Silver, Gold, and Platinum packages provide a range of services, from preventive maintenance to emergency call-outs.
+At **One Step Fix It**, we offer annual maintenance contracts tailored to the unique needs of Dubai’s residents, built around planned preventive maintenance for your property.
 
 **Key Features of Our AMCs:**
 
 -   **Preventive Maintenance:** Regular AC servicing, plumbing checks, and more.
--   **Emergency Support:** 90-minute response time for urgent issues.
--   **Exclusive Discounts:** Up to 15% off on renovation works like tiling, waterproofing, and garden enhancements.
+-   **Emergency Support:** Call-outs 05:00–23:00 every day, with our team on site within 1–3 hours in Dubai.
 
 **Why Choose Us?**
 

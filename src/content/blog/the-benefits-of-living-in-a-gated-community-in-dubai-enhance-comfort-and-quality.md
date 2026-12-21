@@ -13,7 +13,7 @@ Dubai’s luxury lifestyle and secure living environment make it an ideal locati
 
 ## 1\. Enhanced Security and Privacy
 
-One of the main attractions of gated communities is the added security they provide. With restricted access, 24/7 security, and surveillance, residents enjoy a sense of safety that is hard to find elsewhere. The secure perimeter and controlled entry points make these communities ideal for families and individuals who prioritize privacy and peace of mind.
+One of the main attractions of gated communities is the added security they provide. With restricted access, on-site security, and surveillance, residents enjoy a sense of safety that is hard to find elsewhere. The secure perimeter and controlled entry points make these communities ideal for families and individuals who prioritize privacy and peace of mind.
 
 ## 2\. Exclusive Amenities
 

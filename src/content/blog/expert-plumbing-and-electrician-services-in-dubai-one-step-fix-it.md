@@ -16,7 +16,7 @@ While minor repairs may seem easy to handle yourself, plumbing and electrical pr
 
 **1\. Safety First**
 
-Electrical work can be dangerous if not handled properly, and plumbing issues like leaks can lead to water damage. Hiring certified electricians and plumbers ensures that the work complies with safety standards, reducing the risk of electrical hazards, floods, or property damage.
+Electrical work can be dangerous if not handled properly, and plumbing issues like leaks can lead to water damage. Hiring qualified electricians and plumbers ensures that the work complies with safety standards, reducing the risk of electrical hazards, floods, or property damage.
 
 **2\. Long-Term Solutions**
 
@@ -78,9 +78,9 @@ Dubai’s residents are embracing smart home technology for increased convenienc
 
 At **One Step Fix It**, we pride ourselves on delivering high-quality plumbing and electrical services across Dubai. Here’s what makes us stand out:
 
-**Certified and Experienced Professionals**
+**Skilled and Experienced Professionals**
 
-Our team consists of licensed plumbers and electricians with extensive experience in their respective fields. We adhere to all safety standards and regulations, ensuring every job is completed with precision and professionalism.
+Our team consists of trained plumbers and electricians with extensive experience in their respective fields. We adhere to all safety standards and regulations, ensuring every job is completed with precision and professionalism.
 
 **Quick Response Time**
 

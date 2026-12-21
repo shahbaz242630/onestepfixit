@@ -28,7 +28,7 @@ Drain clogs can lead to water damage or mold growth. Flushing the drain line dur
 
 ## 5\. Electrical Issues
 
-Loose connections and worn-out wiring can cause frequent AC breakdowns. Regular electrical inspections by certified technicians can prevent fire hazards and extend AC longevity.
+Loose connections and worn-out wiring can cause frequent AC breakdowns. Regular electrical inspections by qualified technicians can prevent fire hazards and extend AC longevity.
 
 ## 6\. Frozen Evaporator Coils
 

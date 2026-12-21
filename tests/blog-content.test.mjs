@@ -24,16 +24,17 @@ function parse(file) {
 }
 const posts = files.map((f) => ({ file: f, slug: f.replace(/\.md$/, ''), ...parse(f) }));
 
-// 86 migrated; the insulation post was retired 2026-12-20 (service dropped by the owner) and 301s to /roof-waterproofing/details.
-test('all 85 kept migrated posts exist', () => {
-  assert.equal(posts.length, 85);
+// 86 migrated. Retired with a 301: the insulation post (2026-12-20, service dropped by the owner) → /roof-waterproofing/details,
+// and the AMC Silver/Gold/Platinum packages post (2026-12-21, packages + discounts not true) → /annual-maintenance-contract/details.
+test('all 84 kept migrated posts exist', () => {
+  assert.equal(posts.length, 84);
 });
 
 test('every legacy blog URL has a post with the exact same slug', () => {
   const nonBlog = new Set(['/', '/about-us', '/contact-us', '/reviews', '/blogs']);
   const isService = (p) => services.some((s) => p.startsWith(`/${s.slug}/`));
   const blogPaths = legacy.filter((u) => u.action === 'keep' && !nonBlog.has(u.path) && !isService(u.path)).map((u) => u.path);
-  assert.ok(blogPaths.length >= 85, `expected ≥ 85 legacy blog URLs, got ${blogPaths.length}`);
+  assert.ok(blogPaths.length >= 84, `expected ≥ 84 legacy blog URLs, got ${blogPaths.length}`);
   const missing = blogPaths.filter((p) => !existsSync(join(DIR, `${p.slice(1)}.md`)));
   assert.deepEqual(missing, []);
 });
@@ -91,4 +92,37 @@ test('no mojibake / encoding errors', () => {
   for (const { file, text } of posts) {
     assert.doesNotMatch(text, /â€|Ã|Â|\uFFFD/, `${file}: mojibake`);
   }
+});
+
+// The owner confirmed these claims are not true for the business (2026-12-20/21): no 24/7 or
+// round-the-clock service (emergency call-outs run 05:00–23:00), no 90-minute response (it is
+// 1–3 hours within Dubai), no guarantees, no "certified"/"licensed"/"insured" quality claims,
+// no discounts or tiered Silver/Gold/Platinum packages, no "100% satisfaction".
+// Plain "licence" (the DET trade licence) and "unlicensed" (advice) do not match.
+const BLOG_CLAIMS = [
+  /\b24\s*\/\s*7\b/i,
+  /\b24\s*x\s*7\b/i,
+  /\bround[- ]the[- ]clock\b/i,
+  /\b90[- ]?min(ute)?s?\b/i,
+  /\bwithin 90\b/i,
+  /\bguarantee(s|d|ing)?\b/i,
+  /\bcertified\b/i,
+  /\blicensed\b/i,
+  /\b(fully )?insured\b/i,
+  /\bdiscount(s|ed)?\b/i,
+  /\b\d+\s*% off\b/i,
+  /\b100\s*% (customer )?satisfaction\b/i,
+  /\b(silver|gold|platinum) (package|plan|option|tier)s?\b/i,
+  /\bsilver, gold,? and platinum\b/i,
+];
+
+test('no untrue claims in blog posts (24/7, 90-minute, guarantees, certified, licensed, insured, discounts, packages)', () => {
+  const found = [];
+  for (const { file, text } of posts) {
+    for (const re of BLOG_CLAIMS) {
+      const m = text.match(new RegExp(`.{0,50}${re.source}.{0,30}`, 'i'));
+      if (m) found.push(`${file}: "${m[0].trim()}"`);
+    }
+  }
+  assert.deepEqual(found, [], `untrue claims in blog posts:\n${found.join('\n')}`);
 });

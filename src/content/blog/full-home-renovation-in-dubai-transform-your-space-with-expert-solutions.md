@@ -73,7 +73,7 @@ If you own a villa in Dubai, your outdoor space is just as important as your int
 Home renovation is a major investment, and selecting the right professionals ensures a seamless experience. Here’s what to look for:
 
 🔹 **Experience & Portfolio** – Choose a company with a proven track record in full home renovation in Dubai.\
-🔹 **Licensed & Insured Contractors** – Ensure they are certified to work in your area.\
+🔹 **Valid Trade Licence** – Ensure the company holds a valid Dubai trade licence for the work.\
 🔹 **Transparent Pricing** – A reliable company provides clear estimates without hidden charges.\
 🔹 **Quality Materials** – Always ask about the quality of materials used for construction and finishing.\
 🔹 **Customer Reviews** – Check testimonials to gauge previous client satisfaction.
