@@ -600,7 +600,7 @@ FAQs:
 - How it is priced: free survey, then a fixed written quote. No online price.
 About: We renovate and maintain offices and commercial spaces for businesses in Dubai, from layout changes and partitions to HVAC, plumbing and electrical repairs when you need them.
 Businesses need their premises to work without disruption. We handle office renovations that create practical, attractive workspaces, and repairs and maintenance that keep systems running and small problems from becoming bigger ones.
-You can use us for a one-off project, such as reconfiguring an office layout, or call us for repairs and maintenance whenever you need them. We don’t run maintenance contracts; each job is quoted or booked on its own. We agree the scope and schedule with you so the work fits around your operations.
+You can use us for a one-off project, such as reconfiguring an office layout, or call us for repairs and maintenance whenever you need them. Each job is quoted or booked on its own. We agree the scope and schedule with you so the work fits around your operations.
 What\'s included:
 - Office layout and design: Planning office layouts that make better use of space and suit how your team works.
 - Partitioning and space planning: Installing partitions to create offices, meeting rooms and work areas.
@@ -618,7 +618,7 @@ How it works:
 - Review and sign-off: We review the completed work with your team, close out any snags and invoice as agreed.
 FAQs:
 - Q: Do you take on one-off projects as well as repairs?
-  A: Yes. One Step Fix It handles office renovation projects such as new layouts, partitions, ceilings, lighting and joinery, and repairs and maintenance of AC, plumbing and electrics whenever you need them. We don’t run maintenance contracts: each job is quoted or booked on its own, so you only pay for the work you ask for.
+  A: Yes. One Step Fix It handles office renovation projects such as new layouts, partitions, ceilings, lighting and joinery, and repairs and maintenance of AC, plumbing and electrics whenever you need them. Each job is quoted or booked on its own, so you only pay for the work you ask for.
 - Q: Do we need approvals for office works, and who arranges them?
   A: Usually, yes. Tenants need the landlord’s or building’s NOC first. On the mainland, Dubai Municipality usually requires a decoration permit for units over 100 m², while free zones such as DDA areas, JAFZA and DMCC run their own fit-out approvals. One Step Fix It arranges approvals through consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added.
 - Q: Can work be scheduled around our business hours?
@@ -633,45 +633,6 @@ FAQs:
   A: Call or WhatsApp One Step Fix It. Our emergency call-out runs from 5:00 am to 11:00 pm, and our team gets to you within 1 to 3 hours within Dubai. Tell us what has happened and which areas are affected, so the right technician comes with what they need.
 - Q: Can you restore our office at the end of the lease?
   A: Yes. Dubai’s tenancy law expects a tenant to hand back the premises in the condition they received them, apart from normal wear and tear, so leases may require partitions to be removed and finishes made good. One Step Fix It restores offices at the end of a lease, removing partitions, repairing ceilings and floors and repainting to the landlord’s handover requirements.
-
-## Annual Maintenance Contract
-- Booking link: /annual-maintenance-contract/checkout/1
-- Details page: /annual-maintenance-contract/details
-- How it is priced: free survey, then a fixed written quote. No online price.
-About: Our annual maintenance contracts cover preventive maintenance and repair call-outs for apartments and villas in Dubai, with the cover agreed for your home in a written quote.
-An annual maintenance contract means you have one team looking after your home through the year. Regular preventive maintenance catches small problems early, and when something does go wrong you have one number to call for repairs.
-We look at your property first and agree with you what the contract covers, so the cover fits your apartment or villa. Everything agreed is written in your quote.
-What\'s included:
-- Preventive maintenance: Scheduled maintenance visits to keep your home\'s systems in good working order.
-- Repair call-outs: Call-outs for repairs during the contract period, as agreed in your contract.
-- For apartments and villas: Contracts for both apartments and villas, quoted for the size and systems of your property.
-Signs you may need this:
-- You want routine maintenance handled without arranging each job yourself
-- Your home has had repeated issues with AC, plumbing or electrics
-- You own a rental property and want one contact for repairs
-- You want predictable maintenance costs over the year
-How it works:
-- Tell us about your property: Call, WhatsApp or request a quote online with your property type, size and location.
-- Agree the cover: We discuss what you want covered, confirm it for your property and send a written quote. VAT at 5% applies.
-- Scheduled maintenance: We carry out preventive maintenance visits through the year and handle repair call-outs as covered by your contract.
-- Ongoing support and renewal: We stay your point of contact for the contract period and review the contract with you at renewal.
-FAQs:
-- Q: What is an annual maintenance contract?
-  A: It’s a yearly agreement where One Step Fix It looks after your home: regular preventive maintenance to catch small problems early, plus repair call-outs when something goes wrong, with one number to call. We look at your property first and agree with you what the contract covers, so it fits your apartment or villa rather than a fixed package.
-- Q: What does the contract cover, and what isn’t included?
-  A: Everything covered is listed in your written quote before you sign, so there are no surprises later. Typically that means the systems you want looked after, such as AC, plumbing and electrics, and how often we visit. Work outside the list, such as renovation or new installations, is quoted separately and only done if you agree. One Step Fix It doesn’t do structural or engineering work.
-- Q: Are spare parts and materials included?
-  A: Your written quote states whether spare parts and materials are included or charged as needed. When a part is charged, One Step Fix It tells you the price before fitting it, so nothing is added without your agreement.
-- Q: How many visits do I get, and how often is the AC serviced?
-  A: The number of visits is agreed for your home and written into the contract. For AC, manufacturers such as Daikin recommend a professional clean at least once a year, and twice for systems that run most of the day. Between visits, DEWA advises cleaning AC filters at least once a month in summer. One Step Fix It suggests a schedule after seeing your system.
-- Q: How much does an AMC cost?
-  A: It’s quoted for your property, because an apartment with two split units needs far less than a large villa with ducted AC. One Step Fix It visits, agrees the cover with you and sends a written quote. There are no fixed packages or hidden fees, and VAT at 5% applies.
-- Q: What happens if something breaks urgently?
-  A: Call or WhatsApp One Step Fix It. Our emergency call-out runs from 5:00 am to 11:00 pm, and our team gets to you within 1 to 3 hours within Dubai. Whether emergency call-outs are included in your contract or charged separately is written into your quote, so you know before anything happens.
-- Q: I rent my home. Should I or my landlord take out the AMC?
-  A: Check your tenancy contract. Dubai’s tenancy law makes the landlord responsible for maintenance unless the contract says otherwise, and many contracts give tenants small, routine jobs. Either of you can hold the contract with One Step Fix It. Tenants who want works beyond routine upkeep need the landlord’s consent first.
-- Q: Is the AMC available for apartments and villas?
-  A: Yes. One Step Fix It quotes each contract for the property, whether it’s an apartment or a villa in Dubai. Apartments usually focus on AC, plumbing and electrics, while villas usually need more, such as outdoor areas, agreed for your property, and the visits are planned around your building’s or community’s rules.
 
 ## Emergency
 - Booking link: /emergency/checkout/1

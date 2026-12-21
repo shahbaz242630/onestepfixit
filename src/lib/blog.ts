@@ -36,7 +36,7 @@ export function clip(text: string, max: number, ellipsis = ''): string {
 
 /**
  * Title candidates for a long metaTitle, best first: the part before a separator
- * ("Annual Maintenance Contract in Dubai: Know This…" → the first half), then a word-boundary cut.
+ * ("Home Renovations in Dubai: Enhance Comfort…" → the first half), then a word-boundary cut.
  */
 function titleCandidates(t: string, max = 60): string[] {
   const clean = t.replace(/\s+/g, ' ').trim();

@@ -6,7 +6,7 @@ pubDate: 2025-01-22T05:36:16.000Z
 image: "../../assets/blog/complete-home-repairs-in-dubai-from-repairs-to-full-renovations-weve-got-you-covered.webp"
 imageAlt: "Complete Home repairs in Dubai: From Repairs to Full Renovations, We've Got You Covered"
 legacyId: 54
-relatedServices: ["home-renovations","annual-maintenance-contract"]
+relatedServices: ["home-renovations"]
 ---
 Owning a home in Dubai is a significant investment, and ensuring it remains in top-notch condition is essential for comfort, aesthetics, and long-term value. From minor repairs to full-scale renovations, keeping your home in pristine condition can often feel overwhelming, especially when juggling busy schedules and the complexities of finding reliable service providers.
 

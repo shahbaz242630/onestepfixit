@@ -50,7 +50,7 @@ Whether you’re upgrading your villa’s interior or ensuring your apartment’
 
 ### 2\. Customized Solutions for Every Home
 
-Every home is unique, and so are its needs. Our team tailors renovation and maintenance plans to suit your property type, size, and style. For instance:
+Every home is unique, and so are its needs. Our team tailors renovation and maintenance work to suit your property type, size, and style. For instance:
 
 -   Villas may require extensive A/C maintenance, roof waterproofing, and landscaping.
 -   Apartments might need interior upgrades like new flooring, painting, or electrical rewiring.
@@ -92,10 +92,6 @@ Our preventative maintenance services help you avoid costly repairs in the futur
 ### 3\. Emergency Repairs
 
 Unexpected issues like a burst pipe or A/C breakdown can disrupt your daily life. With **One Step Fix It**, you can count on quick and reliable emergency repairs to get your home back to normal.
-
-### 4\. Long-Term Care with AMCs
-
-We offer **Annual Maintenance Contracts (AMCs)** that cover all essential home maintenance tasks. AMCs are ideal for homeowners who want proactive care and consistent upkeep for their properties.
 
 ## How One Step Fix It Simplifies the Renovation Process
 

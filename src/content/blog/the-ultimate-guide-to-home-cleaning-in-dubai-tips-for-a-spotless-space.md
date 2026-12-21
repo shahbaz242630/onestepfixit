@@ -96,7 +96,6 @@ At **One Step Fix It**, we offer **top-tier home maintenance services in Dubai**
 
 A clean home is **just one part of the equation**—proper maintenance is equally important. If you’re looking for a **complete home care solution**, consider:
 
-🏡 **Annual Home Maintenance Contracts** – Regular inspections and repairs to keep your home in top shape.\
 🏡 **Full Home Renovation in Dubai** – Transform your living space with expert remodeling.\
 🏡 **Plumbing & Electrical Services** – Fix leaks, faulty wiring, and ensure home safety.\
 🏡 **Painting & Waterproofing** – Freshen up walls and protect against humidity.

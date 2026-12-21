@@ -16,7 +16,7 @@ Leaks reduce an AC’s cooling efficiency and can damage the compressor. Early s
 
 ## 2\. Dirty Filters
 
-Dirty filters restrict airflow and overwork the unit. A filter clogged with dust and debris will increase energy consumption and lower indoor air quality. Replace or clean filters monthly, especially during high-use months. We provide reliable filter maintenance in all our AC servicing packages to ensure your AC runs smoothly.
+Dirty filters restrict airflow and overwork the unit. A filter clogged with dust and debris will increase energy consumption and lower indoor air quality. Replace or clean filters monthly, especially during high-use months. We clean the filters every time we service your AC, so it keeps running smoothly.
 
 ## 3\. Thermostat Malfunctions
 
@@ -24,7 +24,7 @@ Malfunctioning thermostats lead to uneven temperatures and wasted energy. Ensure
 
 ## 4\. Clogged Drains
 
-Drain clogs can lead to water damage or mold growth. Flushing the drain line during regular servicing helps prevent these problems. At One Step Fix It, we inspect and clear all major drains in our maintenance packages to safeguard your home’s comfort and cleanliness.
+Drain clogs can lead to water damage or mold growth. Flushing the drain line during regular servicing helps prevent these problems. At One Step Fix It, we inspect and clear the main AC drains when we service your system to safeguard your home’s comfort and cleanliness.
 
 ## 5\. Electrical Issues
 

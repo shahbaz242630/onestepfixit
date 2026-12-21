@@ -108,15 +108,6 @@
     "order": 13
   },
   {
-    "id": 12,
-    "slug": "annual-maintenance-contract",
-    "name": "Annual Maintenance Contract",
-    "mode": "quote",
-    "hasDetailsPage": true,
-    "legacyImage": "annual-maintenance-contract.jpg",
-    "order": 14
-  },
-  {
     "id": 14,
     "slug": "emergency",
     "name": "Emergency",
