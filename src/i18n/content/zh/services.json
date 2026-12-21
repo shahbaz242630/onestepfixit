@@ -1,0 +1,15 @@
+{
+  "home-painting": { "name": "房屋粉刷" },
+  "ac-cleaning": { "name": "空调清洗" },
+  "plumbing-and-electrician": { "name": "水电维修" },
+  "carpenter-and-handyman": { "name": "木工与杂项维修" },
+  "kitchen-works": { "name": "厨房工程" },
+  "roof-waterproofing": { "name": "屋顶防水" },
+  "tiles-and-marbles": { "name": "瓷砖与大理石" },
+  "wooden-flooring": { "name": "木地板" },
+  "garden-works": { "name": "花园工程" },
+  "home-renovations": { "name": "全屋装修" },
+  "electric-water-heater": { "name": "电热水器" },
+  "corporate-clients": { "name": "企业客户" },
+  "emergency": { "name": "紧急服务" }
+}

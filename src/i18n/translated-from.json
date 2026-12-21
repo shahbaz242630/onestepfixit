@@ -62,5 +62,325 @@
   "/ar/wooden-flooring/details": {
     "en": "257a5566c8f0966c",
     "own": "841ac7a7a2694cb5"
+  },
+  "/de": {
+    "en": "01d6a8fe356f08f3",
+    "own": "b70cf5566c7e0d22"
+  },
+  "/de/about-us": {
+    "en": "f49d4852034690ca",
+    "own": "238bd7f8d7b4be4e"
+  },
+  "/de/ac-cleaning/details": {
+    "en": "e0dee4cfef4dec07",
+    "own": "722ea3344edb69b1"
+  },
+  "/de/areas": {
+    "en": "6693569366963e36",
+    "own": "12a33153a58a3ff5"
+  },
+  "/de/carpenter-and-handyman/details": {
+    "en": "ba80af8af9695f2a",
+    "own": "0023890e07d01778"
+  },
+  "/de/contact-us": {
+    "en": "4ff82a2e420c08bb",
+    "own": "0762ec01ff604d48"
+  },
+  "/de/corporate-clients/details": {
+    "en": "369105b6b3a93c79",
+    "own": "e9cd55cb433ebcbc"
+  },
+  "/de/electric-water-heater/details": {
+    "en": "7ea9c4d307b66306",
+    "own": "68b954827004ea7d"
+  },
+  "/de/garden-works/details": {
+    "en": "7ba8736d7d8fab8d",
+    "own": "7d105d249e5c2b1d"
+  },
+  "/de/home-painting/details": {
+    "en": "29b77ce3aff73d57",
+    "own": "71ce1a57501319d1"
+  },
+  "/de/home-renovations/details": {
+    "en": "1b41a9bdff5052a2",
+    "own": "e694d208c693e685"
+  },
+  "/de/kitchen-works/details": {
+    "en": "4a618a1446160ede",
+    "own": "8b1d480c914aca58"
+  },
+  "/de/plumbing-and-electrician/details": {
+    "en": "ce5c7203413e63c3",
+    "own": "d1d3716b5bc0077c"
+  },
+  "/de/roof-waterproofing/details": {
+    "en": "204eb63b261d0d4a",
+    "own": "6ecacc59902fe678"
+  },
+  "/de/tiles-and-marbles/details": {
+    "en": "0fcec7c69e6b09a8",
+    "own": "473bec05886af599"
+  },
+  "/de/wooden-flooring/details": {
+    "en": "257a5566c8f0966c",
+    "own": "b261e12ea9dc892d"
+  },
+  "/es": {
+    "en": "01d6a8fe356f08f3",
+    "own": "ab5328032f89f3b6"
+  },
+  "/es/about-us": {
+    "en": "f49d4852034690ca",
+    "own": "ae67b2a71d42c969"
+  },
+  "/es/ac-cleaning/details": {
+    "en": "e0dee4cfef4dec07",
+    "own": "a19b0e4553f55952"
+  },
+  "/es/areas": {
+    "en": "6693569366963e36",
+    "own": "4e344242240dd7ae"
+  },
+  "/es/carpenter-and-handyman/details": {
+    "en": "ba80af8af9695f2a",
+    "own": "047429bd86f4d57d"
+  },
+  "/es/contact-us": {
+    "en": "4ff82a2e420c08bb",
+    "own": "8adc8004ba62397c"
+  },
+  "/es/corporate-clients/details": {
+    "en": "369105b6b3a93c79",
+    "own": "ee8e4a054c6fe8ef"
+  },
+  "/es/electric-water-heater/details": {
+    "en": "7ea9c4d307b66306",
+    "own": "4ea2bb38c340a6de"
+  },
+  "/es/garden-works/details": {
+    "en": "7ba8736d7d8fab8d",
+    "own": "4fefda8c0f2b8278"
+  },
+  "/es/home-painting/details": {
+    "en": "29b77ce3aff73d57",
+    "own": "10f9accf4bbe6538"
+  },
+  "/es/home-renovations/details": {
+    "en": "1b41a9bdff5052a2",
+    "own": "ac6f66a028a3e0ff"
+  },
+  "/es/kitchen-works/details": {
+    "en": "4a618a1446160ede",
+    "own": "578a4e3ebd981eb6"
+  },
+  "/es/plumbing-and-electrician/details": {
+    "en": "ce5c7203413e63c3",
+    "own": "9e8a9df7083d73d6"
+  },
+  "/es/roof-waterproofing/details": {
+    "en": "204eb63b261d0d4a",
+    "own": "25fc94260e97598c"
+  },
+  "/es/tiles-and-marbles/details": {
+    "en": "0fcec7c69e6b09a8",
+    "own": "5955a45e6819637c"
+  },
+  "/es/wooden-flooring/details": {
+    "en": "257a5566c8f0966c",
+    "own": "753c67933f6a0db9"
+  },
+  "/fr": {
+    "en": "01d6a8fe356f08f3",
+    "own": "9430d904131ca0d3"
+  },
+  "/fr/about-us": {
+    "en": "f49d4852034690ca",
+    "own": "a7dd277ba522495a"
+  },
+  "/fr/ac-cleaning/details": {
+    "en": "e0dee4cfef4dec07",
+    "own": "8bfab9700182109d"
+  },
+  "/fr/areas": {
+    "en": "6693569366963e36",
+    "own": "e900d618da899584"
+  },
+  "/fr/carpenter-and-handyman/details": {
+    "en": "ba80af8af9695f2a",
+    "own": "2024e71980a06df7"
+  },
+  "/fr/contact-us": {
+    "en": "4ff82a2e420c08bb",
+    "own": "cf84a36da3802ccf"
+  },
+  "/fr/corporate-clients/details": {
+    "en": "369105b6b3a93c79",
+    "own": "754f6f7f547f5187"
+  },
+  "/fr/electric-water-heater/details": {
+    "en": "7ea9c4d307b66306",
+    "own": "6cf6b25fd7c3f3f1"
+  },
+  "/fr/garden-works/details": {
+    "en": "7ba8736d7d8fab8d",
+    "own": "a80385752fb721ac"
+  },
+  "/fr/home-painting/details": {
+    "en": "29b77ce3aff73d57",
+    "own": "ccbd08f270bf319c"
+  },
+  "/fr/home-renovations/details": {
+    "en": "1b41a9bdff5052a2",
+    "own": "f9b0ff23cc9e34e8"
+  },
+  "/fr/kitchen-works/details": {
+    "en": "4a618a1446160ede",
+    "own": "43146d3a350fc2b7"
+  },
+  "/fr/plumbing-and-electrician/details": {
+    "en": "ce5c7203413e63c3",
+    "own": "5b3375e458bcf117"
+  },
+  "/fr/roof-waterproofing/details": {
+    "en": "204eb63b261d0d4a",
+    "own": "7fbe255c4334bcc0"
+  },
+  "/fr/tiles-and-marbles/details": {
+    "en": "0fcec7c69e6b09a8",
+    "own": "45044ccd65d2208c"
+  },
+  "/fr/wooden-flooring/details": {
+    "en": "257a5566c8f0966c",
+    "own": "b2715e30b81d4d76"
+  },
+  "/ru": {
+    "en": "01d6a8fe356f08f3",
+    "own": "c00bec6bc853d8e7"
+  },
+  "/ru/about-us": {
+    "en": "f49d4852034690ca",
+    "own": "84a1236ee05f2528"
+  },
+  "/ru/ac-cleaning/details": {
+    "en": "e0dee4cfef4dec07",
+    "own": "3f98a44e7de469b7"
+  },
+  "/ru/areas": {
+    "en": "6693569366963e36",
+    "own": "6b0771842d00d328"
+  },
+  "/ru/carpenter-and-handyman/details": {
+    "en": "ba80af8af9695f2a",
+    "own": "b41ebbc91f1a1ae7"
+  },
+  "/ru/contact-us": {
+    "en": "4ff82a2e420c08bb",
+    "own": "6ab52c935ff69bfb"
+  },
+  "/ru/corporate-clients/details": {
+    "en": "369105b6b3a93c79",
+    "own": "d342c245d44aeb32"
+  },
+  "/ru/electric-water-heater/details": {
+    "en": "7ea9c4d307b66306",
+    "own": "70b397a2e8bdbdf3"
+  },
+  "/ru/garden-works/details": {
+    "en": "7ba8736d7d8fab8d",
+    "own": "44affe29ac1b0ed5"
+  },
+  "/ru/home-painting/details": {
+    "en": "29b77ce3aff73d57",
+    "own": "811376c460f9d82d"
+  },
+  "/ru/home-renovations/details": {
+    "en": "1b41a9bdff5052a2",
+    "own": "442bdfe00fb054f2"
+  },
+  "/ru/kitchen-works/details": {
+    "en": "4a618a1446160ede",
+    "own": "b0f7d60f6d85fe50"
+  },
+  "/ru/plumbing-and-electrician/details": {
+    "en": "ce5c7203413e63c3",
+    "own": "aa2aedf6bf1b5071"
+  },
+  "/ru/roof-waterproofing/details": {
+    "en": "204eb63b261d0d4a",
+    "own": "5e460484a257101b"
+  },
+  "/ru/tiles-and-marbles/details": {
+    "en": "0fcec7c69e6b09a8",
+    "own": "9d7b153ecc44e590"
+  },
+  "/ru/wooden-flooring/details": {
+    "en": "257a5566c8f0966c",
+    "own": "c291fb2c6ab0c0c1"
+  },
+  "/zh": {
+    "en": "01d6a8fe356f08f3",
+    "own": "5503992cde25f3a9"
+  },
+  "/zh/about-us": {
+    "en": "f49d4852034690ca",
+    "own": "5008e1e8f2cad6b9"
+  },
+  "/zh/ac-cleaning/details": {
+    "en": "e0dee4cfef4dec07",
+    "own": "0ac995ec3f60d9bb"
+  },
+  "/zh/areas": {
+    "en": "6693569366963e36",
+    "own": "acfc325cf026bb7f"
+  },
+  "/zh/carpenter-and-handyman/details": {
+    "en": "ba80af8af9695f2a",
+    "own": "337e4eaa85fd8a29"
+  },
+  "/zh/contact-us": {
+    "en": "4ff82a2e420c08bb",
+    "own": "f71a8eb7fd175271"
+  },
+  "/zh/corporate-clients/details": {
+    "en": "369105b6b3a93c79",
+    "own": "5914089102cf9269"
+  },
+  "/zh/electric-water-heater/details": {
+    "en": "7ea9c4d307b66306",
+    "own": "e6c00a80c7231c6d"
+  },
+  "/zh/garden-works/details": {
+    "en": "7ba8736d7d8fab8d",
+    "own": "146f07d6954d8218"
+  },
+  "/zh/home-painting/details": {
+    "en": "29b77ce3aff73d57",
+    "own": "ad5ae0c02b43312f"
+  },
+  "/zh/home-renovations/details": {
+    "en": "1b41a9bdff5052a2",
+    "own": "d2af78059b540fab"
+  },
+  "/zh/kitchen-works/details": {
+    "en": "4a618a1446160ede",
+    "own": "f33556c3eec887b0"
+  },
+  "/zh/plumbing-and-electrician/details": {
+    "en": "ce5c7203413e63c3",
+    "own": "4fd8dafb8d73b1ed"
+  },
+  "/zh/roof-waterproofing/details": {
+    "en": "204eb63b261d0d4a",
+    "own": "2f3416c37f5ba867"
+  },
+  "/zh/tiles-and-marbles/details": {
+    "en": "0fcec7c69e6b09a8",
+    "own": "3edda059b6f5fe1d"
+  },
+  "/zh/wooden-flooring/details": {
+    "en": "257a5566c8f0966c",
+    "own": "32f39e41f8b75897"
   }
 }

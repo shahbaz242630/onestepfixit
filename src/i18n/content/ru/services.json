@@ -1,0 +1,15 @@
+{
+  "home-painting": { "name": "Малярные работы" },
+  "ac-cleaning": { "name": "Чистка кондиционеров" },
+  "plumbing-and-electrician": { "name": "Сантехник и электрик" },
+  "carpenter-and-handyman": { "name": "Столяр и мастер на час" },
+  "kitchen-works": { "name": "Ремонт кухни" },
+  "roof-waterproofing": { "name": "Гидроизоляция кровли" },
+  "tiles-and-marbles": { "name": "Плитка и мрамор" },
+  "wooden-flooring": { "name": "Деревянные полы" },
+  "garden-works": { "name": "Садовые работы" },
+  "home-renovations": { "name": "Ремонт квартир и вилл" },
+  "electric-water-heater": { "name": "Электрические водонагреватели" },
+  "corporate-clients": { "name": "Корпоративным клиентам" },
+  "emergency": { "name": "Срочный вызов" }
+}

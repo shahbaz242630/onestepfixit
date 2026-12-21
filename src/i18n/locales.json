@@ -4,11 +4,11 @@
   "locales": {
     "en": { "prefix": "", "htmlLang": "en-AE", "hreflang": "en", "dir": "ltr", "ogLocale": "en_AE", "short": "EN", "name": "English", "ready": true, "reviewed": true },
     "ar": { "prefix": "/ar", "htmlLang": "ar-AE", "hreflang": "ar", "dir": "rtl", "ogLocale": "ar_AE", "short": "ع", "name": "العربية", "ready": true, "reviewed": true },
-    "ru": { "prefix": "/ru", "htmlLang": "ru", "hreflang": "ru", "dir": "ltr", "ogLocale": "ru_RU", "short": "RU", "name": "Русский", "ready": false, "reviewed": true },
-    "zh": { "prefix": "/zh", "htmlLang": "zh-Hans", "hreflang": "zh-Hans", "dir": "ltr", "ogLocale": "zh_CN", "short": "中文", "name": "中文", "ready": false, "reviewed": true },
-    "de": { "prefix": "/de", "htmlLang": "de", "hreflang": "de", "dir": "ltr", "ogLocale": "de_DE", "short": "DE", "name": "Deutsch", "ready": false, "reviewed": true },
-    "es": { "prefix": "/es", "htmlLang": "es", "hreflang": "es", "dir": "ltr", "ogLocale": "es_ES", "short": "ES", "name": "Español", "ready": false, "reviewed": true },
-    "fr": { "prefix": "/fr", "htmlLang": "fr", "hreflang": "fr", "dir": "ltr", "ogLocale": "fr_FR", "short": "FR", "name": "Français", "ready": false, "reviewed": true }
+    "ru": { "prefix": "/ru", "htmlLang": "ru", "hreflang": "ru", "dir": "ltr", "ogLocale": "ru_RU", "short": "RU", "name": "Русский", "ready": true, "reviewed": true, "clock": "24h" },
+    "zh": { "prefix": "/zh", "htmlLang": "zh-Hans", "hreflang": "zh-Hans", "dir": "ltr", "ogLocale": "zh_CN", "short": "中文", "name": "中文", "ready": true, "reviewed": true, "clock": "24h" },
+    "de": { "prefix": "/de", "htmlLang": "de", "hreflang": "de", "dir": "ltr", "ogLocale": "de_DE", "short": "DE", "name": "Deutsch", "ready": true, "reviewed": true, "clock": "24h" },
+    "es": { "prefix": "/es", "htmlLang": "es", "hreflang": "es", "dir": "ltr", "ogLocale": "es_ES", "short": "ES", "name": "Español", "ready": true, "reviewed": true, "clock": "24h" },
+    "fr": { "prefix": "/fr", "htmlLang": "fr", "hreflang": "fr", "dir": "ltr", "ogLocale": "fr_FR", "short": "FR", "name": "Français", "ready": true, "reviewed": true, "clock": "24h" }
   },
   "_translated": "English paths that exist in every ready language (plus every service with a /details page, added from src/data/services.json).",
   "translated": ["/", "/about-us", "/contact-us", "/areas"],
