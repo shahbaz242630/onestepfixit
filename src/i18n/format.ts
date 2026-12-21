@@ -13,9 +13,14 @@ export function timeIn(time: string, lang: Lang): string {
   return t(lang, h >= 12 ? '{h}:{m} pm' : '{h}:{m} am', { h: h12, m: String(m).padStart(2, '0') });
 }
 
-/** Opening hours line, e.g. "Every day, 7:00 am – 7:00 pm (Friday: closed 12:00 pm – 3:30 pm)". */
+/** Opening hours line, e.g. "Every day, 7:00 am – 7:00 pm (Friday: closed 12:00 pm – 3:30 pm)".
+ *  Translations keep each time range on one line: no-break spaces round the dash. */
 export function hoursIn(lang: Lang): string {
   if (lang === DEFAULT_LANG) return hoursLabel;
+  return hoursLine(lang).replace(/ – /g, '\u00a0–\u00a0');
+}
+
+function hoursLine(lang: Lang): string {
   const opens = timeIn(site.hours.opens, lang);
   const closes = timeIn(site.hours.closes, lang);
   const days = site.hours.days;
