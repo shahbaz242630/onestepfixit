@@ -99,6 +99,7 @@ function priceLines(service, bp) {
         throw new Error(`gen-chat-knowledge: unknown price line type "${line.type}"`);
     }
   }
+  for (const o of service.otherPrices || []) out.push(`${tidyLabel(o.label)}: ${priceText(o.amountFils, bp)}`);
   return out;
 }
 

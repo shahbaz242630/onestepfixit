@@ -39,6 +39,10 @@
       "a": "Yes. One Step Fix It handles office renovation projects such as new layouts, partitions, ceilings, lighting and joinery, and repairs and maintenance of AC, plumbing and electrics whenever you need them. Each job is quoted or booked on its own, so you only pay for the work you ask for."
     },
     {
+      "q": "What kind of premises do you work in?",
+      "a": "Mostly offices in commercial buildings in Dubai. One Step Fix It works with your building’s management on access, working hours and approvals, and with your landlord where their consent is needed."
+    },
+    {
       "q": "Do we need approvals for office works, and who arranges them?",
       "a": "Usually, yes. Tenants need the landlord’s or building’s NOC first. On the mainland, Dubai Municipality usually requires a decoration permit for units over 100 m², while free zones such as DDA areas, JAFZA and DMCC run their own fit-out approvals. One Step Fix It arranges approvals through consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added."
     },
@@ -74,7 +78,6 @@
     "description": "Tailored renovation for corporate clients in Dubai. One Step Fix It delivers quality. Contact us at 050 369 9774 for quotes!"
   },
   "todoOwner": [
-    "TODO(owner): Types of premises served (offices, retail, warehouses, residential buildings).",
     "TODO(owner): DM approved-contractor status: DM said registered (2026-12-21), verification by email pending."
   ]
 }

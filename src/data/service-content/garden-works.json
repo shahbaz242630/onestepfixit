@@ -54,12 +54,16 @@
       "a": "Native and desert-adapted plants do best. DEWA recommends species such as Ghaf, Sidr, Henna and Tecomella, which cope with heat and need far less water than lawns and thirsty flowers. Many gardeners plant from October to March, when new plants settle in before the heat. One Step Fix It suggests plants for your garden’s sun, shade and irrigation."
     },
     {
+      "q": "What if a new plant doesn’t do well?",
+      "a": "How new plants are looked after, and what happens if one fails, is agreed with you before the work starts. If a plant struggles, One Step Fix It asks the plant supplier to come and try to save it."
+    },
+    {
       "q": "How can my garden use less water?",
       "a": "Water early or late, not in the heat of the day, and use drip irrigation for beds and trees. DEWA also advises grouping plants by how much water they need, adding mulch, keeping lawns smaller and adjusting irrigation timers with the seasons. In 2019 DEWA said the average owner over-waters plants by 38%. One Step Fix It can set up drip lines and timers to match."
     },
     {
       "q": "My water bill is suddenly high. Could the irrigation be leaking?",
-      "a": "It could. Buried irrigation pipes can leak unnoticed. DEWA suggests a simple test: turn off every tap and the irrigation, read the meter, wait about an hour and read it again; if it has moved, water is escaping somewhere. If the leak is in the garden irrigation, One Step Fix It can repair or replace the lines."
+      "a": "It could. Buried irrigation pipes can leak unnoticed. DEWA suggests a simple test: turn off every tap and the irrigation, read the meter, wait about an hour and read it again; if it has moved, water is escaping somewhere. If the leak is in the garden irrigation, One Step Fix It finds and repairs it, or replaces the damaged lines."
     },
     {
       "q": "Do I need community approval for garden works?",
@@ -81,8 +85,6 @@
     "description": "Beautiful garden works in Dubai. One Step Fix It creates stunning outdoor spaces. Contact us at 050 369 9774 today!"
   },
   "todoOwner": [
-    "TODO(owner): Plant replacement policy, if any.",
-    "TODO(owner): Do you repair irrigation leaks?",
     "TODO(owner): Typical project timeframe, if you want it shown."
   ]
 }

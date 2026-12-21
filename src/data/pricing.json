@@ -204,6 +204,9 @@
       "name": "Electric Water Heater",
       "mode": "book",
       "note": "Includes removal and disposal of the old heater, installation of the new one with all materials, and ceiling paint touch-up if the leak damaged it.",
+      "otherPrices": [
+        { "label": "Repair visit (call-out and inspection), not booked online", "amountFils": 15000 }
+      ],
       "fields": [
         {
           "name": "homeType",

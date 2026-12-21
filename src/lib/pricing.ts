@@ -80,6 +80,8 @@ export interface ServiceDef {
   name: string;
   mode: 'book' | 'quote';
   note?: string;
+  /** Prices shown in the public table but not booked online (e.g. a repair call-out visit). */
+  otherPrices?: { label: string; amountFils: number }[];
   notesRequired?: boolean;
   notesLabel?: string;
   hours?: { from: string; to: string };

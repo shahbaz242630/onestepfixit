@@ -64,6 +64,10 @@
       "a": "Only with your landlord’s permission. Dubai’s tenancy law says a tenant can’t make changes to a property without the landlord’s consent and any approvals needed, and you hand the home back in the condition you received it. Agree in writing whether the new floor stays when you move out. One Step Fix It can then survey and quote the work."
     },
     {
+      "q": "How long does fitting or sanding take?",
+      "a": "It depends on the site and the size of the area. One Step Fix It checks both at the free survey and agrees the timings with you before work starts, so you know how long each room will be out of use."
+    },
+    {
       "q": "How do I get a price?",
       "a": "Request a quote online, call or WhatsApp One Step Fix It with the rooms and the type of floor you want. We can supply the flooring, or fit flooring you’ve bought yourself. We visit for a free survey, measure up and check the subfloor, then send a fixed written quote listing exactly what is and isn’t included. VAT at 5% applies."
     }
@@ -75,7 +79,6 @@
     "description": "Elegant wooden flooring in Dubai by One Step Fix It. Perfect for home renovations. Call 050 369 9774 for a free quote!"
   },
   "todoOwner": [
-    "TODO(owner): Typical days for fitting and for sanding/refinishing, if you want them shown.",
     "TODO(owner): Confirm whether we install over existing tiles (FAQ says 'often, if firmly stuck down and level')."
   ]
 }

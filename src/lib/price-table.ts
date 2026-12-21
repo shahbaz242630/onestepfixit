@@ -48,6 +48,8 @@ export type PriceTableData =
       rows: PriceRow[];
       matrix: PriceMatrix | null;
       addOns: AddOn[];
+      /** shown in the table, not booked online */
+      others: PriceRow[];
       survey: SurveyOption[];
       vatPercent: number;
     };
@@ -230,6 +232,7 @@ export function priceTable(slug: string): PriceTableData | null {
     rows,
     matrix,
     addOns,
+    others: (svc.otherPrices ?? []).map((o) => ({ label: o.label, fils: o.amountFils })),
     survey,
     vatPercent: PRICING.vatBasisPoints / 100,
   };
