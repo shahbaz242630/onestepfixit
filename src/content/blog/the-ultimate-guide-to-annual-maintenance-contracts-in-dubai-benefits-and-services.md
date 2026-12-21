@@ -49,7 +49,7 @@ An AMC is a comprehensive agreement between you and a maintenance service provid
 -   **Reputation and Experience:** Look for companies with proven expertise in handling properties in Dubai.
 -   **Comprehensive Services:** Ensure the provider covers all your maintenance needs.
 -   **Customized Plans:** Choose a provider who can tailor their services to suit your specific requirements.
--   **24/7 Support:** Reliable companies offer round-the-clock assistance for emergencies.
+-   **Emergency Support:** Reliable companies have clear emergency call-out hours and respond quickly.
 
 **Why Choose One Step Fix IT?**
 

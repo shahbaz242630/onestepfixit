@@ -49,7 +49,7 @@ A good AMC provider offers a comprehensive range of services to address all your
 -   Pest control
 -   Deep cleaning and handyman services
 
-Some providers also offer value-added services like discounts on renovation work or priority response for emergencies.
+Some providers also offer value-added services like priority response for emergencies.
 
 **4\. Check for Customizable Packages**
 
@@ -61,7 +61,7 @@ Every property is different, and a one-size-fits-all approach may not work for y
 -   Avoids paying for unnecessary services.
 -   Provides flexibility to add or remove services as needed.
 
-For example, One Step Fix It in Dubai offers Silver, Gold, and Platinum packages with varying levels of service, making it easier to find the right fit for your property.
+At One Step Fix It, for example, we tailor each contract to the property, so you can choose the level of service that fits.
 
 **5\. Consider Emergency Response and Availability**
 
@@ -69,8 +69,8 @@ Emergencies can happen at any time, and having a provider that offers swift and 
 
 **Key Features to Look For:**
 
--   **Response Time:** Check how quickly they respond to emergency calls. Many providers guarantee a response within 90 minutes.
--   **24/7 Availability:** Ensure the provider is available round the clock for emergencies.
+-   **Response Time:** Check how quickly they can reach you for emergency calls. At One Step Fix It, our team gets to site within 1–3 hours in Dubai.
+-   **Availability:** Check the provider’s emergency call-out hours. Ours run 05:00–23:00 every day.
 -   **Repair Call-Outs:** Look for packages that include unlimited or sufficient repair call-outs.
 
 A provider with a strong emergency support system offers peace of mind, knowing help is just a call away.
@@ -93,7 +93,7 @@ While cost is an important factor, it shouldn’t be the only consideration. Ins
 
 **What to Compare:**
 
--   **Package Costs:** Compare the prices of different packages (Silver, Gold, Platinum).
+-   **Contract Costs:** Compare what each quote includes for the price.
 -   **Inclusions:** Ensure the package covers all essential services.
 -   **Hidden Costs:** Check for any additional charges for extra visits or services.
 
@@ -129,7 +129,6 @@ Many AMC providers go the extra mile by offering additional benefits to their cl
 
 **Examples of Added Benefits:**
 
--   Discounts on renovation work, such as painting or flooring.
 -   Loyalty rewards for long-term clients.
 -   Priority scheduling during peak times.
 

@@ -64,7 +64,7 @@ Keep your home cool and comfortable with our professional AC servicing. We ensur
 
 **Plumbing & Electrical Work**
 
-Our certified plumbers and electricians provide reliable solutions for repairs, installations, and upgrades, ensuring your home’s systems function smoothly.
+Our skilled plumbers and electricians provide reliable solutions for repairs, installations, and upgrades, ensuring your home’s systems function smoothly.
 
 **Carpentry**
 

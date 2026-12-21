@@ -17,7 +17,7 @@ Maintaining a home in Dubai requires expertise, dedication, and the right tools.
 2.  **Plumbing Services**\
     From fixing leaks to installing new fixtures, our plumbing experts handle all tasks with precision, preventing water wastage and damage to your property.
 3.  **Electrical Work**\
-    Our certified electricians address everything from faulty wiring to power outages, ensuring your home remains safe and functional.
+    Our skilled electricians address everything from faulty wiring to power outages, ensuring your home remains safe and functional.
 4.  **Painting and Carpentry**\
     Our painting services refresh your interiors and exteriors, while carpentry solutions include custom furniture repairs, installations, and more.
 5.  **Comprehensive AMC Plans**\

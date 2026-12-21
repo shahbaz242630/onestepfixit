@@ -59,7 +59,7 @@ While ad-hoc maintenance may seem sufficient, it often leads to higher costs and
 
 **Consistency**: Scheduled maintenance ensures no aspect of your home is overlooked.
 
-**Reliability**: Partnering with a trusted provider guarantees quality workmanship.
+**Reliability**: Partnering with a trusted provider means consistent, quality workmanship.
 
 **Emergency Support**: AMC clients typically receive priority assistance during urgent situations.
 

@@ -27,7 +27,8 @@
  {
   "path": "/annual-maintenance-contract-in-dubai-comprehensive-packages-for-every-need",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/annual-maintenance-contract/details"
  },
  {
   "path": "/annual-maintenance-contract-in-dubai-know-this-before-picking-one",
