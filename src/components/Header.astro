@@ -72,8 +72,11 @@ const inServices = path.endsWith('/details') || path.includes('/checkout/');
     </nav>
 
     <details class="lang" data-dd>
-      <summary class="lang__toggle" aria-label={`${tr('Language')}: ${loc.name}`}>
-        <Icon name="globe" size={20} /><span lang={loc.htmlLang}>{loc.short}</span>
+      <summary class="lang__toggle">
+        <Icon name="globe" size={20} /><span class="visually-hidden">{tr('Language')}: </span><abbr
+          lang={loc.htmlLang}
+          title={loc.name}>{loc.short}</abbr
+        >
       </summary>
       <ul class="lang__panel">
         {
@@ -312,6 +315,9 @@ const inServices = path.endsWith('/details') || path.includes('/checkout/');
     cursor: pointer;
     list-style: none;
   }
+  .lang__toggle abbr {
+    text-decoration: none;
+  }
   .lang__toggle::-webkit-details-marker {
     display: none;
   }
@@ -347,7 +353,7 @@ const inServices = path.endsWith('/details') || path.includes('/checkout/');
     color: var(--plum-800);
   }
   .lang__panel a[aria-current] {
-    box-shadow: inset 3px 0 0 var(--line);
+    border-inline-start: 3px solid var(--line);
   }
 
   /* mobile menu */
