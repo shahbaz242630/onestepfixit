@@ -65,7 +65,7 @@
     },
     {
       "q": "How do I get a price?",
-      "a": "Request a quote online, call or WhatsApp One Step Fix It with the rooms and the type of floor you want. We visit for a free survey, measure up and check the subfloor, then send a fixed written quote listing exactly what is and isn’t included. VAT at 5% applies."
+      "a": "Request a quote online, call or WhatsApp One Step Fix It with the rooms and the type of floor you want. We can supply the flooring, or fit flooring you’ve bought yourself. We visit for a free survey, measure up and check the subfloor, then send a fixed written quote listing exactly what is and isn’t included. VAT at 5% applies."
     }
   ],
   "related": ["tiles-and-marbles", "carpenter-and-handyman", "home-renovations"],
@@ -75,7 +75,6 @@
     "description": "Elegant wooden flooring in Dubai by One Step Fix It. Perfect for home renovations. Call 050 369 9774 for a free quote!"
   },
   "todoOwner": [
-    "TODO(owner): Do we supply the flooring, install customer-supplied flooring, or both?",
     "TODO(owner): Typical days for fitting and for sanding/refinishing, if you want them shown.",
     "TODO(owner): Confirm whether we install over existing tiles (FAQ says 'often, if firmly stuck down and level')."
   ]

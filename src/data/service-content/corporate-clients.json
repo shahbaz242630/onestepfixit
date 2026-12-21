@@ -3,10 +3,10 @@
   "title": "Office Renovation & Maintenance in Dubai | One Step Fix It",
   "description": "Office renovation, fit-out and building maintenance for businesses in Dubai: partitions, lighting, HVAC, plumbing and repairs. Request a corporate quote.",
   "h1": "Office Renovation & Maintenance for Businesses in Dubai",
-  "lede": "We renovate and maintain offices and commercial spaces for businesses in Dubai, from layout changes and partitions to ongoing HVAC, plumbing and electrical maintenance.",
+  "lede": "We renovate and maintain offices and commercial spaces for businesses in Dubai, from layout changes and partitions to HVAC, plumbing and electrical repairs when you need them.",
   "intro": [
-    "Businesses need their premises to work without disruption. We handle office renovations that create practical, attractive workspaces, and regular maintenance that keeps systems running and small problems from becoming bigger ones.",
-    "You can use us for a one-off project, such as reconfiguring an office layout, or for ongoing upkeep of your premises. We agree the scope, schedule and reporting with you so the work fits around your operations."
+    "Businesses need their premises to work without disruption. We handle office renovations that create practical, attractive workspaces, and repairs and maintenance that keep systems running and small problems from becoming bigger ones.",
+    "You can use us for a one-off project, such as reconfiguring an office layout, or call us for repairs and maintenance whenever you need them. We don’t run maintenance contracts; each job is quoted or booked on its own. We agree the scope and schedule with you so the work fits around your operations."
   ],
   "included": [
     { "title": "Office layout and design", "text": "Planning office layouts that make better use of space and suit how your team works." },
@@ -14,13 +14,14 @@
     { "title": "Electrical and lighting installation", "text": "Electrical work and lighting installation for new or reconfigured spaces." },
     { "title": "HVAC upgrades and maintenance", "text": "Upgrading and maintaining air conditioning and ventilation systems." },
     { "title": "Custom furniture and fixtures", "text": "Built-in furniture, fixtures and joinery made to fit your space." },
-    { "title": "Plumbing and electrical maintenance", "text": "Regular checks and maintenance of plumbing and electrical systems." },
+    { "title": "Plumbing and electrical maintenance", "text": "Checks, repairs and maintenance of plumbing and electrical systems when you need them." },
     { "title": "General repairs and upkeep", "text": "Day-to-day repairs and upkeep of your premises, plus pest control." },
+    { "title": "Office restoration at lease end", "text": "Removing partitions, repairing ceilings and floors and repainting, so the premises go back as the lease requires." },
     { "title": "Emergency repairs", "text": "Call-outs for urgent faults that affect your business operations." }
   ],
   "signs": [],
   "process": [
-    { "title": "Tell us about your premises", "text": "Call, WhatsApp or request a quote online with details of your premises and whether you need a project, ongoing maintenance or both." },
+    { "title": "Tell us about your premises", "text": "Call, WhatsApp or request a quote online with details of your premises and whether you need a project, repairs or both." },
     { "title": "Site visit and proposal", "text": "We visit, agree the scope and schedule with you, and send a written quote. VAT at 5% applies." },
     { "title": "Work carried out", "text": "Our team carries out the work as agreed, planning around your business hours and building rules where needed." },
     { "title": "Review and sign-off", "text": "We review the completed work with your team, close out any snags and invoice as agreed." }
@@ -34,8 +35,8 @@
   },
   "faq": [
     {
-      "q": "Do you take on one-off projects as well as ongoing maintenance?",
-      "a": "Yes. One Step Fix It handles office renovation projects such as new layouts, partitions, ceilings, lighting and joinery, as well as ongoing maintenance of AC, plumbing, electrics and general repairs. You can use us for a single project, for regular upkeep of your premises, or both."
+      "q": "Do you take on one-off projects as well as repairs?",
+      "a": "Yes. One Step Fix It handles office renovation projects such as new layouts, partitions, ceilings, lighting and joinery, and repairs and maintenance of AC, plumbing and electrics whenever you need them. We don’t run maintenance contracts: each job is quoted or booked on its own, so you only pay for the work you ask for."
     },
     {
       "q": "Do we need approvals for office works, and who arranges them?",
@@ -47,7 +48,7 @@
     },
     {
       "q": "Do you work on fire alarms or sprinklers?",
-      "a": "No. Changes to fire alarms, sprinklers or escape routes need Dubai Civil Defence approval and are normally done by specialist fire-safety contractors. New partitions or ceilings can affect them, so tell One Step Fix It early and we’ll flag if a fire specialist is needed. We don’t do structural work, new electrical boards or new DEWA supply connections either."
+      "a": "Not ourselves. Changes to fire alarms, sprinklers or escape routes need Dubai Civil Defence approval and are done by specialist fire-safety contractors. New partitions or ceilings can affect them, so tell One Step Fix It early: we bring in a specialist, with their price in your quote at cost and no margin added. We don’t do structural work, new electrical boards or new DEWA supply connections."
     },
     {
       "q": "How is a corporate project priced and paid?",
@@ -55,15 +56,15 @@
     },
     {
       "q": "Do you issue VAT tax invoices?",
-      "a": "Yes. Our invoices show VAT at 5% separately. Send One Step Fix It your company’s legal name, address and TRN when you accept the quote, so they appear on every invoice."
+      "a": "Yes. One Step Fix It is VAT registered, every payment is recorded in our accounting system, and we issue official tax invoices and receipts. Send us your company’s legal name, address and TRN when you accept the quote, so they appear correctly on every invoice."
     },
     {
       "q": "What happens if something breaks urgently?",
-      "a": "Call or WhatsApp One Step Fix It. Our emergency call-out runs from 5:00 am to 11:00 pm, and our team gets to you within 1 to 3 hours within Dubai. If you have an ongoing maintenance arrangement with us, how urgent call-outs are charged is agreed in writing."
+      "a": "Call or WhatsApp One Step Fix It. Our emergency call-out runs from 5:00 am to 11:00 pm, and our team gets to you within 1 to 3 hours within Dubai. Tell us what has happened and which areas are affected, so the right technician comes with what they need."
     },
     {
       "q": "Can you restore our office at the end of the lease?",
-      "a": "Yes. Dubai’s tenancy law expects a tenant to hand back the premises in the condition they received them, apart from normal wear and tear, so leases may require partitions to be removed and finishes made good. One Step Fix It can quote reinstatement work such as removing partitions, repairing ceilings and floors and repainting, once you have the landlord’s handover requirements."
+      "a": "Yes. Dubai’s tenancy law expects a tenant to hand back the premises in the condition they received them, apart from normal wear and tear, so leases may require partitions to be removed and finishes made good. One Step Fix It restores offices at the end of a lease, removing partitions, repairing ceilings and floors and repainting to the landlord’s handover requirements."
     }
   ],
   "related": ["annual-maintenance-contract", "home-renovations", "ac-cleaning"],
@@ -73,10 +74,7 @@
     "description": "Tailored renovation for corporate clients in Dubai. One Step Fix It delivers quality. Contact us at 050 369 9774 for quotes!"
   },
   "todoOwner": [
-    "TODO(owner): Is corporate maintenance offered on a contract basis (monthly/annual), and how is it invoiced?",
     "TODO(owner): Types of premises served (offices, retail, warehouses, residential buildings).",
-    "TODO(owner): Do you hold Dubai Municipality approved-contractor status, or apply through a partner?",
-    "TODO(owner): Do you issue full tax invoices with our TRN?",
-    "TODO(owner): Confirm lease-end reinstatement work is offered."
+    "TODO(owner): DM approved-contractor status: DM said registered (2026-12-21), verification by email pending."
   ]
 }

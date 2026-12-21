@@ -40,7 +40,7 @@
   "faq": [
     {
       "q": "Do you supply the tiles and marble, or do I buy them?",
-      "a": "Tell us your preference when you ask for a quote: your written quote from One Step Fix It states exactly which materials are included before work starts. If you buy your own tiles or marble, keep a few spare tiles from the same batch, because they make later repairs much easier to match."
+      "a": "Either way works. One Step Fix It can supply the tiles or marble, or if you’d rather choose and buy your own, we install them. Whichever you pick is written into your quote before work starts. If you buy your own, keep a few spare tiles from the same batch, because they make later repairs much easier to match."
     },
     {
       "q": "How is tiling or marble work priced?",
@@ -78,7 +78,6 @@
     "description": "Premium tiles & marbles in Dubai for your renovation. One Step Fix It ensures stunning floors. Call 050 369 9774 today!"
   },
   "todoOwner": [
-    "TODO(owner): Do you supply tiles/marble, or install client-bought material only (or both)?",
     "TODO(owner): Is waterproofing under bathroom/shower tiles part of this service (we say wet areas are 'sealed again')?",
     "TODO(owner): Typical time for a bathroom retile, if you want it shown.",
     "TODO(owner): Do you tile over existing tiles, or always remove them?"
