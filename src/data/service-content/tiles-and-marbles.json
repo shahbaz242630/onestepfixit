@@ -38,11 +38,38 @@
     ]
   },
   "faq": [
-    { "q": "Do you supply the tiles and marble or should I buy them?", "a": "Tell us your preference when you request a quote. We will confirm in the quote whether materials are included or whether we are installing materials you have chosen." },
-    { "q": "Can you replace just a few broken tiles?", "a": "Yes, tile repair and replacement is part of our service. Matching older tiles can be tricky, so it helps if you have spare tiles from the original installation." },
-    { "q": "Can dull or scratched marble be restored?", "a": "In many cases, yes. Marble polishing and restoration can bring back the finish on floors and countertops, and we can repair chips. We will assess the condition before quoting." },
-    { "q": "Do you tile bathrooms and showers?", "a": "Yes. We install floor and wall tiles in bathrooms and shower areas. We will discuss the condition of the existing surfaces and any waterproofing needs during the site visit." },
-    { "q": "Do I need building permission for tiling in my apartment?", "a": "Often yes: many buildings and communities in Dubai require approval from building management before works start, and some limit working hours. One Step Fix It arranges the approval for you through approval consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added." }
+    {
+      "q": "Do you supply the tiles and marble, or do I buy them?",
+      "a": "Tell us your preference when you ask for a quote: your written quote from One Step Fix It states exactly which materials are included before work starts. If you buy your own tiles or marble, keep a few spare tiles from the same batch, because they make later repairs much easier to match."
+    },
+    {
+      "q": "How is tiling or marble work priced?",
+      "a": "It starts with a free site survey. One Step Fix It measures the area, checks the surface underneath and talks through the tiles or marble you want, then sends a fixed written quote. The price depends on the area, the material and size of tile, and whether old tiles have to come up first. It only changes if you add or change work. VAT at 5% applies."
+    },
+    {
+      "q": "Do I need permission to retile my apartment or villa?",
+      "a": "Usually you need your building’s or community’s approval, and in units over 100 m² Dubai Municipality may also require a decoration permit. Rules vary: the landlord wasl, for example, asks for an NOC to change all the tiles in a room but treats repairing damaged tiles as maintenance. Tenants need the landlord’s written consent first. One Step Fix It arranges approvals through consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added."
+    },
+    {
+      "q": "Why do some tiles sound hollow, and can you fix them?",
+      "a": "A hollow sound usually means the tile isn’t fully stuck to the floor underneath, often because too little adhesive was used or the surface wasn’t prepared properly. Hollow tiles can crack or come loose later. One Step Fix It lifts them, prepares the surface and re-lays or replaces them. Cracks running across many tiles and walls can be a sign of building movement, which needs an engineer first and is outside our scope."
+    },
+    {
+      "q": "Can you replace just a few broken tiles?",
+      "a": "Yes. One Step Fix It replaces cracked, chipped or loose tiles and makes good the grout around them. The hardest part is matching: if the original tile is no longer made, spare tiles from the first installation are the best match. If there are none, we look for the closest match with you."
+    },
+    {
+      "q": "My shower grout is black or leaking. What can be done?",
+      "a": "Dark grout that stays black after cleaning usually needs raking out and regrouting, with fresh silicone around the tray and corners. If water is already getting behind the tiles, the tiles in that area have to come up so the cause can be found and fixed before retiling. One Step Fix It checks which it is at the site visit and puts the work in the quote. Good ventilation helps stop mould coming back."
+    },
+    {
+      "q": "Can dull or etched marble be restored, and how should I clean it?",
+      "a": "Usually, yes. One Step Fix It polishes dull, scratched or etched marble floors and countertops and repairs chips. Etch marks come from acids such as lemon juice, vinegar and soft drinks. Stone-care makers such as Mapei say sealing slows stains but doesn’t stop etching, and advise wiping spills quickly and cleaning with a pH-neutral stone cleaner rather than vinegar or harsh chemicals."
+    },
+    {
+      "q": "Will outdoor tiles crack in Dubai’s heat?",
+      "a": "Good laying makes cracking much less likely. Tiles in the sun expand and contract every day, so industry guidance calls for a flexible adhesive outdoors, and adhesive makers such as Laticrete and Mapei call for movement joints. One Step Fix It plans patio and terrace work around the summer midday break, when outdoor work in direct sun stops from 12:30 to 3:00 pm, 15 June to 15 September."
+    }
   ],
   "related": ["home-renovations", "kitchen-works", "wooden-flooring"],
   "imageAlt": "Polished marble floor with patterned stone tiles in a large hall",
@@ -51,8 +78,9 @@
     "description": "Premium tiles & marbles in Dubai for your renovation. One Step Fix It ensures stunning floors. Call 050 369 9774 today!"
   },
   "todoOwner": [
-    "TODO(owner): Add whether a workmanship warranty is offered on tiling and marble work, and for how long.",
-    "TODO(owner): Add typical timeframes (e.g. bathroom retile) if you want them shown.",
-    "TODO(owner): Confirm whether waterproofing under bathroom/shower tiles is part of this service."
+    "TODO(owner): Do you supply tiles/marble, or install client-bought material only (or both)?",
+    "TODO(owner): Is waterproofing under bathroom/shower tiles part of this service (we say wet areas are 'sealed again')?",
+    "TODO(owner): Typical time for a bathroom retile, if you want it shown.",
+    "TODO(owner): Do you tile over existing tiles, or always remove them?"
   ]
 }

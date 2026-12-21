@@ -33,9 +33,38 @@
     ]
   },
   "faq": [
-    { "q": "What is an annual maintenance contract?", "a": "It is a yearly agreement where we provide preventive maintenance and repair call-outs for your home. We agree what it covers for your property and look after that maintenance through the year." },
-    { "q": "Is the AMC available for both apartments and villas?", "a": "Yes. We quote each contract for the property, whether it is an apartment or a villa in Dubai." },
-    { "q": "How do I sign up?", "a": "Request a quote online, call or WhatsApp us with your property details. We confirm what the contract covers and send a written quote, with VAT at 5% applied." }
+    {
+      "q": "What is an annual maintenance contract?",
+      "a": "It’s a yearly agreement where One Step Fix It looks after your home: regular preventive maintenance to catch small problems early, plus repair call-outs when something goes wrong, with one number to call. We look at your property first and agree with you what the contract covers, so it fits your apartment or villa rather than a fixed package."
+    },
+    {
+      "q": "What does the contract cover, and what isn’t included?",
+      "a": "Everything covered is listed in your written quote before you sign, so there are no surprises later. Typically that means the systems you want looked after, such as AC, plumbing and electrics, and how often we visit. Work outside the list, such as renovation or new installations, is quoted separately and only done if you agree. One Step Fix It doesn’t do structural or engineering work."
+    },
+    {
+      "q": "Are spare parts and materials included?",
+      "a": "Your written quote states whether spare parts and materials are included or charged as needed. When a part is charged, One Step Fix It tells you the price before fitting it, so nothing is added without your agreement."
+    },
+    {
+      "q": "How many visits do I get, and how often is the AC serviced?",
+      "a": "The number of visits is agreed for your home and written into the contract. For AC, manufacturers such as Daikin recommend a professional clean at least once a year, and twice for systems that run most of the day. Between visits, DEWA advises cleaning AC filters at least once a month in summer. One Step Fix It suggests a schedule after seeing your system."
+    },
+    {
+      "q": "How much does an AMC cost?",
+      "a": "It’s quoted for your property, because an apartment with two split units needs far less than a large villa with ducted AC. One Step Fix It visits, agrees the cover with you and sends a written quote. There are no fixed packages or hidden fees, and VAT at 5% applies."
+    },
+    {
+      "q": "What happens if something breaks urgently?",
+      "a": "Call or WhatsApp One Step Fix It. Our emergency call-out runs from 5:00 am to 11:00 pm, and our team gets to you within 1 to 3 hours within Dubai. Whether emergency call-outs are included in your contract or charged separately is written into your quote, so you know before anything happens."
+    },
+    {
+      "q": "I rent my home. Should I or my landlord take out the AMC?",
+      "a": "Check your tenancy contract. Dubai’s tenancy law makes the landlord responsible for maintenance unless the contract says otherwise, and many contracts give tenants small, routine jobs. Either of you can hold the contract with One Step Fix It. Tenants who want works beyond routine upkeep need the landlord’s consent first."
+    },
+    {
+      "q": "Is the AMC available for apartments and villas?",
+      "a": "Yes. One Step Fix It quotes each contract for the property, whether it’s an apartment or a villa in Dubai. Apartments usually focus on AC, plumbing and electrics, while villas usually need more, such as outdoor areas, agreed for your property, and the visits are planned around your building’s or community’s rules."
+    }
   ],
   "related": ["ac-cleaning", "plumbing-and-electrician", "corporate-clients"],
   "imageAlt": "Illustration of a person signing a maintenance contract",
@@ -44,8 +73,8 @@
     "description": "Hassle-free annual maintenance contracts in Dubai. One Step Fix It keeps your home perfect. Contact us at 050 369 9774!"
   },
   "todoOwner": [
-    "TODO(owner): What a typical contract covers (visits per year, call-outs, systems) if you want it shown.",
-    "TODO(owner): Confirm whether materials/spare parts are included or charged separately.",
-    "TODO(owner): Confirm whether emergency call-outs are covered and any response-time commitment."
+    "TODO(owner): Typical contract (visits per year, systems) if you want it shown.",
+    "TODO(owner): Are spare parts usually included or charged? Are emergency call-outs included?",
+    "TODO(owner): Contract length, renewal and cancellation terms."
   ]
 }
