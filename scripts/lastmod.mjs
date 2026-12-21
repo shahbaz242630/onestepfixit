@@ -8,7 +8,10 @@
 //      updatedDate, else the git date of the last commit that touched the file.
 //   3. Static route files (src/pages/<path>.astro|.md|.mdx|/index.*): the git
 //      date of the last commit that touched that file.
-//   4. Anything else: no lastmod at all (omitting is honest; faking is not).
+//   4. Pages built from data by a dynamic template (/<slug>/details, /emergency/checkout/1):
+//      the newest git date among the data files and the template they are built from.
+//      If any of those files has no trustworthy date, the page gets none.
+//   5. Anything else: no lastmod at all (omitting is honest; faking is not).
 //
 // Git dates need full history. In a shallow clone every file would look like it
 // was edited in the latest commit, so git dates are skipped entirely there
@@ -115,5 +118,29 @@ export function buildLastmodIndex() {
     const date = gitDate(file);
     if (date && !index.has(url)) index.set(url, date);
   }
+
+  // 4: data-built pages from dynamic routes. Newest source wins; any undated source → no date.
+  const newest = (files) => {
+    let best = null;
+    for (const f of files) {
+      const abs = join(ROOT, ...f.split('/'));
+      if (!existsSync(abs)) continue;
+      const d = gitDate(abs);
+      if (!d) return null;
+      if (!best || d > best) best = d;
+    }
+    return best;
+  };
+  const shared = ['src/data/pricing.json', 'src/data/services.json'];
+  const servicesFile = join(ROOT, 'src', 'data', 'services.json');
+  const services = existsSync(servicesFile) ? JSON.parse(readFileSync(servicesFile, 'utf8')) : [];
+  for (const s of services) {
+    if (!s.hasDetailsPage) continue;
+    const url = `/${s.slug}/details`;
+    const date = newest([`src/data/service-content/${s.slug}.json`, ...shared, 'src/pages/[service]/details.astro']);
+    if (date && !index.has(url)) index.set(url, date);
+  }
+  const em = newest([...shared, 'src/data/site.json', 'src/pages/[service]/checkout/1.astro']);
+  if (em && !index.has('/emergency/checkout/1')) index.set('/emergency/checkout/1', em);
   return index;
 }
