@@ -10,8 +10,6 @@ interface Props {
   bookNote?: string;
   waText?: string;
   tone?: 'plum' | 'light';
-  /** run the line past the last station (parent clips it into its amber bottom border) */
-  extend?: boolean;
   /** one-time entrance: line draws down, stations pop, buttons slide in (homepage hero only) */
   animate?: boolean;
 }
@@ -21,13 +19,12 @@ const {
   bookNote = 'Pick a service and a time slot',
   waText,
   tone = 'plum',
-  extend = false,
   animate = false,
 } = Astro.props;
 ---
 
 <ol
-  class:list={['croute', `croute--${tone}`, { 'croute--extend': extend, 'croute--animate': animate }]}
+  class:list={['croute', `croute--${tone}`, { 'croute--animate': animate }]}
   aria-label="Ways to reach us"
 >
   <li>
@@ -75,10 +72,6 @@ const {
   }
   .croute li:last-child::before {
     display: none;
-  }
-  .croute--extend li:last-child::before {
-    display: block;
-    height: 100vh;
   }
   /* station */
   .croute li::after {

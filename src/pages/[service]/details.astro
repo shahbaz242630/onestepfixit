@@ -92,7 +92,7 @@ const waText = serviceWaText(service.name, service.mode);
         <p class="shero__meta">{hoursLabel}</p>
       </div>
       <div class="shero__route">
-        <ContactRoute bookHref={checkoutPath(service.slug)} bookLabel={ctaLabel} bookNote={ctaNote} waText={waText} extend />
+        <ContactRoute bookHref={checkoutPath(service.slug)} bookLabel={ctaLabel} bookNote={ctaNote} waText={waText} />
       </div>
     </div>
   </section>
@@ -186,17 +186,10 @@ const waText = serviceWaText(service.name, service.mode);
     </aside>
   </div>
 
-  <CtaEnd
-    id="band-h"
-    heading={isQuote ? `Planning ${service.name}?` : `Need ${service.name}?`}
-    text={isQuote ? 'Free site survey, then a fixed written quote with no hidden costs.' : 'Choose a time online in a few steps, or call or WhatsApp us.'}
-    href={checkoutPath(service.slug)}
-    label={ctaLabel}
-  />
-
+  {/* related services sit above the closing CTA (tinted), so the page ends on the call to action */}
   {
     related.length > 0 && (
-      <section class="section" aria-labelledby="rel-h">
+      <section class="section section--tint" aria-labelledby="rel-h">
         <div class="wrap">
           <h2 id="rel-h" class="rel-h">Related services</h2>
           <ServiceLineMap slugs={related.map((r) => r.slug)} />
@@ -204,6 +197,13 @@ const waText = serviceWaText(service.name, service.mode);
       </section>
     )
   }
+  <CtaEnd
+    id="band-h"
+    heading={isQuote ? `Planning ${service.name}?` : `Need ${service.name}?`}
+    text={isQuote ? 'Free site survey, then a fixed written quote with no hidden costs.' : 'Choose a time online in a few steps, or call or WhatsApp us.'}
+    href={checkoutPath(service.slug)}
+    label={ctaLabel}
+  />
 </BaseLayout>
 
 <style>
