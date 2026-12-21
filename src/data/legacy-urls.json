@@ -313,7 +313,9 @@
  {
   "path": "/how-to-simplify-home-renovation-and-maintenance-in-dubai-with-one-step-fix-it",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/home-renovations/details",
+  "note": "removed 2026-12-21: case-study story we cannot verify (owner decision)"
  },
  {
   "path": "/insulation-work/checkout/1",
@@ -435,7 +437,9 @@
  {
   "path": "/simplify-home-ownership-with-full-home-maintenance-services-in-dubai",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/plumbing-and-electrician/details",
+  "note": "removed 2026-12-21: case-study story we cannot verify (owner decision)"
  },
  {
   "path": "/sitting-lounge-upgrade-transform-your-living-space-with-style-comfort",
