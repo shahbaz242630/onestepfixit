@@ -161,7 +161,7 @@
   },
   "/es/garden-works/details": {
     "en": "7ba8736d7d8fab8d",
-    "own": "4fefda8c0f2b8278"
+    "own": "fa1884b3b8448970"
   },
   "/es/home-painting/details": {
     "en": "29b77ce3aff73d57",
@@ -169,7 +169,7 @@
   },
   "/es/home-renovations/details": {
     "en": "1b41a9bdff5052a2",
-    "own": "ac6f66a028a3e0ff"
+    "own": "0c939af6a6ed594c"
   },
   "/es/kitchen-works/details": {
     "en": "4a618a1446160ede",
@@ -185,7 +185,7 @@
   },
   "/es/tiles-and-marbles/details": {
     "en": "0fcec7c69e6b09a8",
-    "own": "5955a45e6819637c"
+    "own": "70481b3972075b6e"
   },
   "/es/wooden-flooring/details": {
     "en": "257a5566c8f0966c",
@@ -321,7 +321,7 @@
   },
   "/zh": {
     "en": "01d6a8fe356f08f3",
-    "own": "5503992cde25f3a9"
+    "own": "9ef3f64c89d34a2e"
   },
   "/zh/about-us": {
     "en": "f49d4852034690ca",
@@ -345,7 +345,7 @@
   },
   "/zh/corporate-clients/details": {
     "en": "369105b6b3a93c79",
-    "own": "5914089102cf9269"
+    "own": "ed68a69f69e0a847"
   },
   "/zh/electric-water-heater/details": {
     "en": "7ea9c4d307b66306",
@@ -353,7 +353,7 @@
   },
   "/zh/garden-works/details": {
     "en": "7ba8736d7d8fab8d",
-    "own": "146f07d6954d8218"
+    "own": "baa6ef15493e9de5"
   },
   "/zh/home-painting/details": {
     "en": "29b77ce3aff73d57",
@@ -361,7 +361,7 @@
   },
   "/zh/home-renovations/details": {
     "en": "1b41a9bdff5052a2",
-    "own": "d2af78059b540fab"
+    "own": "364b60c76f70a13f"
   },
   "/zh/kitchen-works/details": {
     "en": "4a618a1446160ede",
@@ -377,10 +377,10 @@
   },
   "/zh/tiles-and-marbles/details": {
     "en": "0fcec7c69e6b09a8",
-    "own": "3edda059b6f5fe1d"
+    "own": "943bec27fbb0664b"
   },
   "/zh/wooden-flooring/details": {
     "en": "257a5566c8f0966c",
-    "own": "32f39e41f8b75897"
+    "own": "5635a78713b3e572"
   }
 }

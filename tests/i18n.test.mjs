@@ -34,6 +34,7 @@ test('routing: English at the root, translations under their prefix, links keep 
   assert.equal(t.localize('/ac-cleaning/checkout/1', 'ar'), '/ac-cleaning/checkout/1');
   assert.equal(t.switchTo('/reviews', 'ar'), '/ar', 'switcher: no translation → that language home');
   assert.equal(t.switchTo('/terms', 'ar'), '/ar/terms', 'switcher: legal twin');
+  assert.equal(t.switchTo('/reviews', 'en'), '/reviews', 'switcher: English on an English-only page stays on the page');
 });
 
 test('routing: a language that is not ready is not built and nothing links to it', () => {

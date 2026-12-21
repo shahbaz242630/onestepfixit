@@ -104,6 +104,8 @@ export function createRouting(config, services) {
     if (TRANSLATED_SET.has(en)) return pathIn(en, lang);
     const enLegal = Object.keys(LEGAL_PAIRS).find((k) => k === p || Object.values(LEGAL_PAIRS[k]).includes(p));
     if (enLegal) return lang === DEFAULT_LANG ? enLegal : (LEGAL_PAIRS[enLegal][lang] ?? pathIn('/', lang));
+    // English-only page (blog, reviews, booking, 404): "English" keeps you on this page.
+    if (lang === DEFAULT_LANG) return p;
     return pathIn('/', lang);
   }
 
