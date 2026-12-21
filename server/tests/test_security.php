@@ -74,3 +74,39 @@ if ($linked) {
 } else {
     fwrite(STDERR, "  (symlink test skipped: platform cannot create symlinks)\n");
 }
+
+// ── rate-limit file names: HMAC with a server-side key ─────────────────────
+$rl = tmpdir('sec-hmac');
+$t = time();
+RateLimit::hit($rl, 'request', '203.0.113.9', 3, 900, $t);
+$keyFile = $rl . '/' . RateLimit::KEY_FILE;
+check('rate limit key: created on first use', is_file($keyFile) && strlen((string) file_get_contents($keyFile)) === 32);
+if (DIRECTORY_SEPARATOR === '/') {
+    check('rate limit key: mode 0600', (fileperms($keyFile) & 0777) === 0600);
+}
+$key = (string) file_get_contents($keyFile);
+check('rate limit key: reused', RateLimit::key($rl) === $key);
+$names = array_map('basename', glob($rl . '/*.json') ?: []);
+check('rate limit file: HMAC name, not a plain hash of the IP', $names === [hash_hmac('sha256', 'request|203.0.113.9', $key) . '.json']
+    && !in_array(hash('sha256', 'request|203.0.113.9') . '.json', $names, true));
+$rl2 = tmpdir('sec-hmac2');
+RateLimit::hit($rl2, 'request', '203.0.113.9', 3, 900, $t);
+check('rate limit key: each store has its own key', (string) file_get_contents($rl2 . '/' . RateLimit::KEY_FILE) !== $key
+    && (glob($rl2 . '/*.json') ?: []) !== [] && basename((glob($rl2 . '/*.json') ?: [''])[0]) !== $names[0]);
+
+// ── rate-limit sweep: deterministic, at most once an hour ──────────────────
+$rl = tmpdir('sec-sweep');
+$t = time();
+$old = $rl . '/' . str_repeat('a', 64) . '.json';
+file_put_contents($old, '{"start":1,"count":1}');
+touch($old, $t - RateLimit::MAX_AGE - 10);
+$fresh = $rl . '/' . str_repeat('b', 64) . '.json';
+file_put_contents($fresh, '{"start":1,"count":1}');
+touch($fresh, $t - 60);
+check('sweep: first hit sweeps', RateLimit::hit($rl, 'request', '203.0.113.9', 3, 900, $t) && !is_file($old));
+check('sweep: keeps counters under a day old', is_file($fresh));
+check('sweep: keeps the key file', is_file($rl . '/' . RateLimit::KEY_FILE));
+file_put_contents($old, '{"start":1,"count":1}');
+touch($old, $t - RateLimit::MAX_AGE - 10);
+check('sweep: not again within the hour', !RateLimit::maybeSweep($rl, $t + RateLimit::SWEEP_EVERY - 1) && is_file($old));
+check('sweep: again after an hour', RateLimit::maybeSweep($rl, $t + RateLimit::SWEEP_EVERY) && !is_file($old));

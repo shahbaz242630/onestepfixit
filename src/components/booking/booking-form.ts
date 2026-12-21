@@ -153,7 +153,7 @@ export function initBookingForm(form: HTMLFormElement): void {
   // Messages passed back by the server (?error=…&fields=…, ?cancelled=1).
   const params = new URLSearchParams(window.location.search);
   const error = params.get('error');
-  if (status && error) status.textContent = ERROR_TEXT[error] ?? ERROR_TEXT.validation;
+  if (status && error) status.textContent = (Object.hasOwn(ERROR_TEXT, error) ? ERROR_TEXT[error] : ERROR_TEXT.validation);
   else if (status && params.get('cancelled') === '1') status.textContent = 'Payment cancelled. Nothing was charged. You can change your booking and try again.';
   for (const name of (params.get('fields') ?? '').split(',')) {
     if (!/^[a-z]+$/.test(name)) continue;

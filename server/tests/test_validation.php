@@ -98,7 +98,7 @@ check('input: form', Http::input(['CONTENT_TYPE' => 'application/x-www-form-urle
 
 // Rate limit
 $rl = tmpdir('rl');
-// Use the real clock: RateLimit::hit() randomly (1/200) sweeps files whose mtime is older
+// Use the real clock: RateLimit::hit() sweeps (at most hourly) files whose mtime is older
 // than $now - 1 day, so a fake future $now made this test fail at random.
 $t = time();
 $results = [];

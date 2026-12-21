@@ -97,7 +97,7 @@ jobs:
       # Anthropic SDK for the chat assistant. Production deploys ship server/vendor
       # built the same way (composer install --no-dev --optimize-autoloader).
       - name: Composer install (server)
-        run: composer install --no-dev --no-interaction --prefer-dist --no-progress --optimize-autoloader --working-dir=server
+        run: composer install --no-dev --no-interaction --prefer-dist --no-progress --optimize-autoloader --no-scripts --no-plugins --working-dir=server
 
       - name: Composer audit (fail on advisories)
         run: composer audit --no-interaction --working-dir=server
