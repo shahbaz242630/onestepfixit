@@ -146,12 +146,14 @@ How it works:
 - Tell us about the job: For an apartment, choose the size and colours, see the full price and pay securely online. Or call or WhatsApp us with photos. Villas get a free survey and a fixed written quote first.
 - We confirm scope, colours and timing: We agree what will be painted, the colours and finish, and a date that suits you and your building.
 - Our painters prepare and paint: Furniture and floors are covered, surfaces are prepared, and the painting is done room by room.
-- Walk-through together: We check the finished walls with you before we leave. Online bookings are paid when you book, with VAT at 5% shown separately; anything extra is agreed with you first.
+- Walk-through together: You inspect the finished walls with us, and the job is only complete once you tell us you’re happy with the quality. Online bookings are paid when you book, with VAT at 5% shown separately; anything extra is agreed with you first.
 FAQs:
 - Q: What does the fixed apartment price include?
   A: The fixed price covers labour and paint for the walls of your apartment. It depends on the number of bedrooms and whether all walls are one colour or several: a 1-bedroom apartment is AED 850 in one colour or AED 1,150 in different colours, and ceilings are AED 150 extra. VAT at 5% is added. One Step Fix It shows the full price before you pay online. Villas and exteriors get a free survey and a fixed written quote.
 - Q: Which paint do you use?
   A: The paint you choose. One Step Fix It’s standard paint is Jotun Fenomastic, and the fixed online apartment prices are based on it. If you’d prefer another brand, or a cheaper or more premium range, we use that instead and the price is adjusted to match, agreed with you before work starts.
+- Q: How long does painting take, and when is the job finished?
+  A: It depends on the size of your home and the condition of the walls: cracks, holes or damp patches need more preparation than walls in good shape. One Step Fix It confirms the timing with you before work starts. The job is only finished when you’ve inspected the walls with us and told us you’re happy with the quality.
 - Q: I’m moving out. Do I have to repaint, and can you match the original colour?
   A: It depends on your tenancy contract. Dubai’s tenancy law says you hand the home back in the condition you received it, apart from ordinary wear and tear, and many contracts add a repainting clause. Check yours, and agree with your landlord what’s needed before you move out. One Step Fix It can repaint to the original colour, and apartments can be booked online at the fixed price.
 - Q: Do I need permission from my building or landlord before painting?
@@ -200,6 +202,8 @@ FAQs:
   A: Most homes need a professional clean at least once a year, ideally before summer, and twice a year if the AC runs most of the day or the home is dusty. That’s in line with manufacturers such as Daikin. Between visits, DEWA advises cleaning the filters at least once a month in summer. One Step Fix It can suggest a schedule after seeing your system.
 - Q: What’s the difference between the regular clean and the duct and deep clean?
   A: The regular clean is AED 250 per unit: filters, vents and the water tray are cleaned with a water pressure machine, the drain pipe is flushed and the unit gets basic checks. Adding duct and deep cleaning costs AED 210 more per unit and goes into the coil and the ducts as well. Prices are plus 5% VAT. One Step Fix It shows the full price before you pay online.
+- Q: How long does AC cleaning take?
+  A: Around 1 to 2 hours per unit, depending on the type of unit, how dirty it is and whether duct and deep cleaning is added. One Step Fix It tells you the expected time when we confirm your booking, so with several units you can plan your day around the visit.
 - Q: Do I really need duct cleaning?
   A: Not every time. The US Environmental Protection Agency advises cleaning ducts when there is a reason, such as visible mould, pests, or dust blowing out of the vents, rather than as routine. Filters, coils and drain trays need cleaning far more often. If you’re not sure, send One Step Fix It photos of your vents on WhatsApp before you book.
 - Q: How do I know my AC needs cleaning?
@@ -299,6 +303,8 @@ FAQs:
   A: You book and pay for the first hour online: AED 150 plus 5% VAT. Bigger pieces like wardrobes and cabinets depend on size, materials and finish, so One Step Fix It agrees the full price with you before work starts. Any extra time or materials are agreed first and paid on site against a receipt.
 - Q: What handyman jobs do you do?
   A: All the everyday jobs around the home, such as hanging shelves, curtain rails and mirrors, mounting TVs, assembling furniture and repairing doors, hinges and cabinets. Book the first hour online for AED 150 plus 5% VAT and tell One Step Fix It what needs doing. If the list takes longer, extra time is agreed with you first.
+- Q: How soon can a carpenter come?
+  A: Usually within one day. Book the first hour online, or call or WhatsApp One Step Fix It, and we confirm a time that suits you. Small fixes are done on that visit; made-to-measure wardrobes and cabinets take longer, and we agree the making and fitting dates with you once the design and sizes are confirmed.
 - Q: What material do you use for wardrobes and cabinets?
   A: MDF. One Step Fix It makes wardrobes, cabinets and units from MDF, a smooth, stable board that is easy to cut to size and takes paint and laminate finishes well. In Dubai’s humidity the main thing is keeping it away from standing water: MDF can swell at the edges if it gets wet, so leaks near sinks and washing machines need fixing quickly.
 - Q: Can you build a cabinet around my washing machine?
@@ -351,6 +357,8 @@ FAQs:
   A: Small changes, yes, where your existing plumbing and wiring allow, such as moving a sink a short way or adding a socket. One Step Fix It doesn’t lay new DEWA supply pipes or install new electrical boards. Gas is different: in Dubai, gas work must be done by a gas company approved by Civil Defence, so switching to an induction hob means no new gas pipework.
 - Q: Will my cabinets swell near the sink in Dubai’s humidity?
   A: Not if they stay dry. One Step Fix It builds cabinets from MDF, which is stable in normal kitchen conditions, but like any wood-based board it can swell if water sits on it. Most swelling starts under the sink after a slow leak goes unnoticed, so check the pipes now and then and get drips fixed quickly. Our plumbers can fix sink leaks.
+- Q: Do you supply the worktop, or do I buy it?
+  A: Either way, it’s your choice and depends on your budget and the look you want. One Step Fix It can show you samples and supply the worktop, or you can choose and buy the material yourself and we cut and fit it. Whichever you pick, it’s written into your quote before work starts.
 - Q: Will a quartz worktop crack or stain?
   A: Quartz is hard-wearing, but a very hot pan put straight on it can crack or mark it, so manufacturers such as Caesarstone advise using trivets. Standard indoor quartz can also fade in direct sunlight, so it isn’t the right choice for an outdoor kitchen. One Step Fix It helps you compare worktop materials for how you cook and where the kitchen sits.
 - Q: Can you install my built-in appliances?

@@ -56,7 +56,7 @@
     },
     {
       "title": "Walk-through together",
-      "text": "We check the finished walls with you before we leave. Online bookings are paid when you book, with VAT at 5% shown separately; anything extra is agreed with you first."
+      "text": "You inspect the finished walls with us, and the job is only complete once you tell us you’re happy with the quality. Online bookings are paid when you book, with VAT at 5% shown separately; anything extra is agreed with you first."
     }
   ],
   "dubai": {
@@ -74,6 +74,10 @@
     {
       "q": "Which paint do you use?",
       "a": "The paint you choose. One Step Fix It’s standard paint is Jotun Fenomastic, and the fixed online apartment prices are based on it. If you’d prefer another brand, or a cheaper or more premium range, we use that instead and the price is adjusted to match, agreed with you before work starts."
+    },
+    {
+      "q": "How long does painting take, and when is the job finished?",
+      "a": "It depends on the size of your home and the condition of the walls: cracks, holes or damp patches need more preparation than walls in good shape. One Step Fix It confirms the timing with you before work starts. The job is only finished when you’ve inspected the walls with us and told us you’re happy with the quality."
     },
     {
       "q": "I’m moving out. Do I have to repaint, and can you match the original colour?",
@@ -111,7 +115,6 @@
     "description": "Professional home painting in Dubai by One Step Fix It. Quality finishes for your renovation. Call 050 369 9774 for a free quote!"
   },
   "todoOwner": [
-    "TODO(owner): Is paint included in the price or supplied separately? Is there any warranty on painting work?",
-    "TODO(owner): Typical time to paint a room / a 1–2 bedroom apartment / a villa exterior, if you want to share it."
+    "TODO(owner): Any warranty on painting work?"
   ]
 }

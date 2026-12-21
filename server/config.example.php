@@ -48,7 +48,7 @@ return [
     // with a monthly spend limit.
     'ANTHROPIC_API_KEY' => 'change-me',
     'CHAT_ENABLED' => false,
-    'CHAT_DAILY_LIMIT' => 1500,            // chat requests per day for all visitors together
+    'CHAT_DAILY_LIMIT' => 200,             // chat requests per day for all visitors together
 
     // Optional overrides.
     // 'PRICING_JSON' => __DIR__ . '/pricing.json',        // default; deploy copies src/data/pricing.json here
