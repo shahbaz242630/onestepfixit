@@ -172,7 +172,7 @@
     "roof-waterproofing": {
       "name": "Roof Waterproofing",
       "mode": "book",
-      "note": "Villa roof waterproofing and pipe insulation with booster, clear roofs up to 425 m². Roofs with stones or an existing membrane need a free survey first.",
+      "note": "Villa roof waterproofing and AC pipe insulation with a booster cover, clear roofs up to 425 m². Roofs with stones or an existing membrane need a free survey first.",
       "fields": [
         {
           "name": "homeType",
