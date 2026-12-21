@@ -115,14 +115,14 @@
         { "name": "ductCleaning", "type": "bool", "label": "Add duct & deep cleaning (AED 220.50 per unit incl. VAT)", "default": false }
       ],
       "lines": [
-        { "type": "perUnit", "field": "units", "label": "AC cleaning, {units} × AED 250", "unitFils": 25000 },
-        { "type": "flag", "field": "ductCleaning", "label": "Duct & deep cleaning, {units} × AED 210", "amountFils": 21000, "multiplyBy": "units" }
+        { "type": "perUnit", "field": "units", "label": "AC cleaning, {units} × AED 250 + VAT", "unitFils": 25000 },
+        { "type": "flag", "field": "ductCleaning", "label": "Duct & deep cleaning, {units} × AED 210 + VAT", "amountFils": 21000, "multiplyBy": "units" }
       ]
     },
     "plumbing-and-electrician": {
       "name": "Plumbing & Electrician",
       "mode": "book",
-      "note": "AED 157.50 per hour including 5% VAT (AED 150 + VAT). You pay the first hour now; extra hours and materials are charged on site against the receipt.",
+      "note": "AED 157.50 per hour including 5% VAT (AED 150 + VAT). You pay the first hour now; extra hours and materials are charged on site against a receipt.",
       "fields": [
         {
           "name": "homeType",
@@ -152,7 +152,7 @@
     "carpenter-and-handyman": {
       "name": "Carpenter & Handyman",
       "mode": "book",
-      "note": "AED 157.50 per hour including 5% VAT (AED 150 + VAT). You pay the first hour now; extra hours and materials are charged on site against the receipt.",
+      "note": "AED 157.50 per hour including 5% VAT (AED 150 + VAT). You pay the first hour now; extra hours and materials are charged on site against a receipt.",
       "fields": [
         {
           "name": "homeType",
@@ -237,7 +237,7 @@
     "emergency": {
       "name": "Emergency",
       "mode": "book",
-      "note": "The call-out fee covers a technician's visit to find out what the problem is. Any repair is priced and agreed with you before the work starts. Emergency calls 5 am to 11 pm. Response time 1 to 3 hours within Dubai; rain or road closures can make it longer.",
+      "note": "The call-out fee covers a technician's visit to find out what the problem is. Any repair is priced and agreed with you before the work starts, and charged on top of the call-out fee. Emergency calls 5:00 am – 11:00 pm. Response time 1 to 3 hours within Dubai; rain or road closures can make it longer.",
       "notesRequired": true,
       "notesLabel": "What is the emergency?",
       "hours": { "from": "05:00", "to": "23:00" },
