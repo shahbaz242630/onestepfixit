@@ -600,7 +600,7 @@ FAQs:
 - How it is priced: free survey, then a fixed written quote. No online price.
 About: We renovate and maintain offices and commercial spaces for businesses in Dubai, from layout changes and partitions to HVAC, plumbing and electrical repairs when you need them.
 Businesses need their premises to work without disruption. We handle office renovations that create practical, attractive workspaces, and repairs and maintenance that keep systems running and small problems from becoming bigger ones.
-You can use us for a one-off project, such as reconfiguring an office layout, or call us for repairs and maintenance whenever you need them. We don’t run maintenance contracts; each job is quoted or booked on its own. We agree the scope and schedule with you so the work fits around your operations.
+You can use us for a one-off project, such as reconfiguring an office layout, or call us for repairs and maintenance whenever you need them. Each job is quoted or booked on its own. We agree the scope and schedule with you so the work fits around your operations.
 What\'s included:
 - Office layout and design: Planning office layouts that make better use of space and suit how your team works.
 - Partitioning and space planning: Installing partitions to create offices, meeting rooms and work areas.
@@ -618,7 +618,7 @@ How it works:
 - Review and sign-off: We review the completed work with your team, close out any snags and invoice as agreed.
 FAQs:
 - Q: Do you take on one-off projects as well as repairs?
-  A: Yes. One Step Fix It handles office renovation projects such as new layouts, partitions, ceilings, lighting and joinery, and repairs and maintenance of AC, plumbing and electrics whenever you need them. We don’t run maintenance contracts: each job is quoted or booked on its own, so you only pay for the work you ask for.
+  A: Yes. One Step Fix It handles office renovation projects such as new layouts, partitions, ceilings, lighting and joinery, and repairs and maintenance of AC, plumbing and electrics whenever you need them. Each job is quoted or booked on its own, so you only pay for the work you ask for.
 - Q: Do we need approvals for office works, and who arranges them?
   A: Usually, yes. Tenants need the landlord’s or building’s NOC first. On the mainland, Dubai Municipality usually requires a decoration permit for units over 100 m², while free zones such as DDA areas, JAFZA and DMCC run their own fit-out approvals. One Step Fix It arranges approvals through consultants: consultant fees at cost plus VAT and government fees at cost, with no margin added.
 - Q: Can work be scheduled around our business hours?

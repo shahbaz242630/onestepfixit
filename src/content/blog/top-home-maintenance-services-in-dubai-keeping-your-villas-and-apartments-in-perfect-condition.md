@@ -63,22 +63,14 @@ Custom carpentry can enhance the functionality and aesthetics of your home. We s
 -   Creating built-in wardrobes and shelving.
 -   Refinishing wood for a polished look.
 
-### 5\. Roof Waterproofing and Insulation
+### 5\. Roof Waterproofing
 
 Dubai’s occasional rains can wreak havoc on roofs without proper waterproofing. Our services ensure:
 
--   Leak-proof roofing solutions.
--   Improved insulation to regulate indoor temperatures.
+-   Waterproofing that keeps rain out of the roof.
+-   Insulation of the AC pipes on the roof.
 -   Protection against mold and dampness.
 
-### 6\. Deep Cleaning Services
-
-Maintaining a spotless home can be challenging, especially for larger properties. We offer:
-
--   Deep cleaning for kitchens, bathrooms, and living areas.
--   Carpet and upholstery cleaning.
--   Move-in/move-out cleaning for renters.
--   Sanitization for a healthier home environment.
 
 ## Home Maintenance for Villas
 
@@ -87,7 +79,6 @@ Villas in Dubai often come with additional features like gardens, swimming pools
 ### Key Services for Villas
 
 -   **Garden Maintenance**: Landscaping, irrigation system repairs, and pest control.
--   **Swimming Pool Maintenance**: Cleaning, water testing, and equipment servicing.
 -   **Facade Cleaning**: Removing dirt and grime from exteriors for a polished look.
 -   **Gutter Cleaning**: Ensuring proper drainage to prevent water damage.
 

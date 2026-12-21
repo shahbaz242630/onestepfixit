@@ -44,8 +44,8 @@ Avoid power outages and safety hazards with routine electrical inspections, repa
 **Painting and Carpentry**\
 Refresh your interiors with professional painting services and repair or install wooden fixtures with precision carpentry.
 
-**Roof Waterproofing and Insulation**\
-Protect your home from leaks and minimize energy consumption with high-quality waterproofing and insulation solutions.
+**Roof Waterproofing**\
+Protect your home from leaks with roof waterproofing, including insulation of the AC pipes on the roof.
 
 **Tiles and Marble Work**\
 Restore your flooring’s elegance by repairing or replacing damaged tiles and marble.
