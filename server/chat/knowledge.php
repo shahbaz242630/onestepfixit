@@ -46,7 +46,7 @@ Company
 - Phone: +971 50 369 9774 (tel:+971503699774); WhatsApp: https://wa.me/971503699774; email: admin@onestepfixit.com
 - Office hours: 07:00 to 19:00, every day (Friday: closed 12:00 to 15:30)
 - Normal appointments can be booked between 08:00 and 17:30, up to 60 days ahead.
-- Emergency call-outs: 05:00 to 23:00, response time 1-3 hours within Dubai. The emergency call-out fee covers a technician\'s visit to find out what the problem is. Any repair is priced and agreed with you before the work starts.
+- Emergency call-outs: 05:00 to 23:00, response time 1-3 hours within Dubai. The emergency call-out fee covers a technician\'s visit to find out what the problem is. It is separate from the repair: any repair is priced and agreed with you before the work starts, and charged on top of the call-out fee.
 - Currency AED. Every price includes 5% VAT; prices below give the total including VAT first, then the before-VAT amount.
 - Payment for bookable services: by card online at booking (secure Stripe checkout).
 - Pages: home /, about /about-us, contact /contact-us, reviews /reviews, blog /blogs.
