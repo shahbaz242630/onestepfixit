@@ -33,16 +33,16 @@ const guides = readdirSync(GUIDES)
 // 86 migrated. Retired with a 301: the insulation post (2026-12-20, service dropped by the owner) → /roof-waterproofing/details,
 // the AMC Silver/Gold/Platinum packages post (2026-12-21, packages + discounts not true) and the 12 other
 // annual-maintenance-contract posts (2026-12-21, owner dropped the AMC offer) → /, and post 65, an exact duplicate
-// of post 64 (2026-12-21) → post 64.
-test('all 69 kept migrated posts exist', () => {
-  assert.equal(posts.length, 69);
+// of post 64 (2026-12-21) → post 64. 2026-12-22 (owner): 17 weak or off-topic posts → cost guides, service page or /blogs.
+test('all 52 kept migrated posts exist', () => {
+  assert.equal(posts.filter((p) => p.data.legacyId !== undefined).length, 52);
 });
 
 test('every legacy blog URL has a post with the exact same slug', () => {
   const nonBlog = new Set(['/', '/about-us', '/contact-us', '/reviews', '/blogs']);
   const isService = (p) => services.some((s) => p.startsWith(`/${s.slug}/`));
   const blogPaths = legacy.filter((u) => u.action === 'keep' && !nonBlog.has(u.path) && !isService(u.path)).map((u) => u.path);
-  assert.ok(blogPaths.length >= 69, `expected ≥ 69 legacy blog URLs, got ${blogPaths.length}`);
+  assert.ok(blogPaths.length >= 52, `expected ≥ 52 legacy blog URLs, got ${blogPaths.length}`);
   const missing = blogPaths.filter((p) => !existsSync(join(DIR, `${p.slice(1)}.md`)));
   assert.deepEqual(missing, []);
 });
@@ -57,8 +57,12 @@ test('frontmatter is valid', () => {
     assert.ok(data.description.length <= 170, `${file}: description ${data.description.length} > 170`);
     assert.ok(!Number.isNaN(Date.parse(data.pubDate)), `${file}: bad pubDate`);
     if (data.updatedDate) assert.ok(Date.parse(data.updatedDate) > Date.parse(data.pubDate), `${file}: updatedDate not after pubDate`);
-    assert.ok(Number.isInteger(data.legacyId) && !ids.has(data.legacyId), `${file}: legacyId missing or duplicate`);
-    ids.add(data.legacyId);
+    // migrated posts carry their old id; new posts (after launch, 2026-12-22) have none
+    if (data.legacyId === undefined) assert.ok(Date.parse(data.pubDate) >= Date.parse('2026-12-22'), `${file}: legacyId missing`);
+    else {
+      assert.ok(Number.isInteger(data.legacyId) && !ids.has(data.legacyId), `${file}: legacyId invalid or duplicate`);
+      ids.add(data.legacyId);
+    }
     for (const s of data.relatedServices ?? []) assert.ok(serviceSlugs.has(s), `${file}: unknown service ${s}`);
     if (data.image) {
       const img = resolve(DIR, data.image);
@@ -140,11 +144,20 @@ test('chart guides: rendered instead of the Markdown note, prices from the data 
   for (const { file, slug, text } of guides) {
     const html = readFileSync(join('dist', `${slug}.html`), 'utf8');
     assert.doesNotMatch(html, /src\/components\/guides/, `${slug}: placeholder note published`);
-    assert.doesNotMatch(text, /AED \d/, `${file}: typed price, use renovation-costs.json`);
+    // JSX drops the space at a line break next to a tag or {value}: "toAED 630", "945per m²"
+    const prose = html.slice(html.indexOf('class="prose post"'), html.indexOf('<aside')).replace(/<\/?(strong|a)\b[^>]*>/g, '');
+    assert.doesNotMatch(prose, /[a-z]AED|\bto\d|\d(per|for|to|on|and|in)\b/, `${slug}: missing space around a price`);
+    assert.doesNotMatch(html, /[a-z]<a href|<\/a>[a-z]/, `${slug}: missing space around a link`);
+    assert.doesNotMatch(text, /AED \d/, `${file}: typed price, use renovation-costs.json or pricing.json`);
   }
   const { villas } = JSON.parse(readFileSync('src/data/renovation-costs.json', 'utf8'));
   const html = readFileSync(join('dist', 'how-much-does-it-cost-to-renovate-a-villa-in-dubai-full-home-renovation-in-dubai.html'), 'utf8');
   for (const n of [...villas.threeBed.basic, ...villas.fiveBed.basic]) {
     assert.ok(html.includes(((n * 105) / 100).toLocaleString('en-US')), `missing price incl. VAT for ${n}`);
   }
+});
+
+test('no redirect hides a page that exists', { skip: !existsSync('dist') && 'run npm run build first' }, () => {
+  const hidden = legacy.filter((u) => u.action !== 'keep' && existsSync(join('dist', `${u.path.slice(1)}.html`))).map((u) => u.path);
+  assert.deepEqual(hidden, []);
 });

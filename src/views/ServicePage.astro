@@ -21,6 +21,14 @@ import { translator } from '../i18n/t';
 
 export type { ServiceContent } from '../i18n/content';
 
+// Cost guides in the blog (English only so far), linked under the prices.
+const COST_GUIDES: Record<string, { path: string; text: string }> = {
+  'home-painting': { path: '/painting-cost-in-dubai', text: 'Painting cost in Dubai: prices, examples and move-out tips' },
+  'home-renovations': {
+    path: '/how-much-does-it-cost-to-renovate-a-villa-in-dubai-full-home-renovation-in-dubai',
+    text: 'How much does it cost to renovate a villa in Dubai?',
+  },
+};
 const banners = import.meta.glob<ImageMetadata>('../assets/banners/*.jpg', { eager: true, import: 'default' });
 
 interface Props {
@@ -111,6 +119,13 @@ const vat = Math.round(site.vatRate * 100);
       </section>
 
       <PriceTable slug={service.slug} lang={lang} />
+      {
+        lang === DEFAULT_LANG && COST_GUIDES[service.slug] && (
+          <p class="cost-guide">
+            <a href={COST_GUIDES[service.slug].path}>{COST_GUIDES[service.slug].text}</a>
+          </p>
+        )
+      }
 
       {
         c.signs.length > 0 && (

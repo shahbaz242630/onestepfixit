@@ -1,0 +1,149 @@
+---
+// Body of the painting cost guide (frontmatter in src/content/blog/painting-cost-in-dubai.md).
+// Every price is the live online booking price: src/data/pricing.json via priceTable().
+import Faq from '../Faq.astro';
+import RangeChart from './RangeChart.astro';
+import { aed, inclVat, priceTable } from '../../lib/price-table';
+
+const data = priceTable('home-painting');
+if (!data || data.mode !== 'book' || !data.matrix) throw new Error('painting guide: no price matrix');
+const incl = (fils: number) => aed(inclVat(fils));
+const sizes = data.matrix.rows.map((r) => {
+  const [same, different] = r.fils;
+  if (same == null || different == null) throw new Error(`painting guide: missing price for ${r.label}`);
+  return { name: r.label.replace(/ painting$/, ''), same, different };
+});
+const size = (name: string) => {
+  const s = sizes.find((x) => x.name === name);
+  if (!s) throw new Error(`painting guide: no size ${name}`);
+  return s;
+};
+const ceilingAddOn = data.addOns.find((a) => /ceiling/i.test(a.label));
+if (!ceilingAddOn) throw new Error('painting guide: no ceiling price');
+const ceiling = ceilingAddOn.fils;
+const first = sizes[0];
+const last = sizes[sizes.length - 1];
+const max = inclVat(Math.max(...sizes.map((s) => s.different)));
+
+const examples = [
+  { what: 'Studio, one colour', fils: size('Studio').same },
+  { what: '1-bedroom, one colour, with ceilings', fils: size('1-bedroom').same + ceiling },
+  { what: '2-bedroom, different colours', fils: size('2-bedroom').different },
+  { what: '3-bedroom, different colours, with ceilings', fils: size('3-bedroom').different + ceiling },
+];
+
+export const faq = [
+  {
+    q: 'Is paint included in the price?',
+    a: 'Yes. The online apartment prices cover labour and paint, based on Jotun Fenomastic. If you want another brand or range, we use that and agree the new price with you before work starts.',
+  },
+  {
+    q: 'Is it cheaper to keep all walls one colour?',
+    a: 'Yes, for every apartment size. You choose “same colour” or “different colours” when you book, and the price updates before you pay.',
+  },
+  {
+    q: 'Can I pay after I have seen the finished walls?',
+    a: 'Online bookings are paid by card when you book. The job is only finished once you have inspected the walls with us and told us you are happy with the quality.',
+  },
+  {
+    q: 'How long does it take to paint an apartment?',
+    a: 'It depends on the size of the home and the condition of the walls. Cracks, holes and damp patches need more preparation. We confirm the timing with you before work starts.',
+  },
+];
+---
+
+<p>
+  Painting an apartment in Dubai costs from <strong>AED {incl(first.same)} for a studio</strong> to{' '}
+  <strong>AED {incl(last.same)} for a 4-bedroom</strong> in one colour with us. With different colours, it is AED {incl(first.different)} to{' '}
+  {incl(last.different)}. Ceilings are AED {incl(ceiling)} extra.
+</p>
+<p>These are our real online booking prices, not estimates. They include paint, labour and 5% VAT. Villas get a free survey and a fixed written quote.</p>
+
+<RangeChart
+  title="Apartment painting prices, including VAT"
+  legend={['One colour on all walls', 'Different colours']}
+  max={max}
+  rows={sizes.flatMap((s) => [
+    { label: `${s.name}, one colour`, value: `AED ${incl(s.same)}`, from: 0, to: inclVat(s.same) },
+    { label: `${s.name}, different colours`, value: `AED ${incl(s.different)}`, from: 0, to: inclVat(s.different), tone: 'branded' as const },
+  ])}
+  note={`Painting the ceilings adds AED ${incl(ceiling)} to any apartment size.`}
+/>
+
+<h2>What would my apartment cost?</h2>
+<p>Four examples with everything added up:</p>
+<table>
+  <thead>
+    <tr><th scope="col">Apartment</th><th scope="col">Total, including VAT</th></tr>
+  </thead>
+  <tbody>
+    {examples.map((e) => <tr><th scope="row">{e.what}</th><td>AED {incl(e.fils)}</td></tr>)}
+  </tbody>
+</table>
+<p>Pick your own size and colours on the <a href="/home-painting/checkout/1">booking page</a> and you see the full price before you pay.</p>
+
+<h2>Online price, or talk to us first?</h2>
+<div class="versus">
+  <section>
+    <h3>Fixed online price</h3>
+    <ul>
+      <li>Apartments, from a studio up</li>
+      <li>Inside walls, with or without ceilings</li>
+      <li>Standard paint: Jotun Fenomastic</li>
+      <li>Walls in normal condition</li>
+    </ul>
+  </section>
+  <section class="versus__up">
+    <h3>Talk to us first</h3>
+    <ul>
+      <li>Villas, inside or outside: free survey</li>
+      <li>Damp, peeling or badly cracked walls</li>
+      <li>Wallpaper to remove or hang</li>
+      <li>Painting as part of a renovation</li>
+    </ul>
+  </section>
+</div>
+
+<h2>What changes the price?</h2>
+<ul>
+  <li><strong>Size.</strong> More bedrooms means more wall to paint.</li>
+  <li><strong>Number of colours.</strong> Each colour change takes extra time and care at the edges.</li>
+  <li><strong>Ceilings.</strong> They are a separate choice, so you only pay if you need them.</li>
+  <li><strong>The paint.</strong> You can choose another brand, or a cheaper or more premium range.</li>
+  <li><strong>The condition of the walls.</strong> If we find something extra to repair, we agree it with you first.</li>
+</ul>
+
+<h2>What does villa painting cost?</h2>
+<p>
+  There is no honest flat price for a villa. Wall height, outside walls, sun damage and access differ from one villa to the next. We
+  visit for free and send a fixed written quote.
+</p>
+<p>
+  For outside walls, your community usually has to approve the work and often expects the existing colour. We can arrange that
+  approval. Painting as part of a bigger project? See our{' '}
+  <a href="/how-much-does-it-cost-to-renovate-a-villa-in-dubai-full-home-renovation-in-dubai">villa renovation cost guide</a>.
+</p>
+
+<h2>Moving out? Check before you paint</h2>
+<p>
+  Dubai’s tenancy law says you hand the home back as you received it, apart from ordinary wear and tear. Many contracts also ask for a
+  repaint. So before you spend money:
+</p>
+<ol class="steps">
+  <li><strong>Read your contract.</strong> Look for a repainting clause.</li>
+  <li><strong>Ask your landlord.</strong> Get what they expect in writing, including the colour.</li>
+  <li><strong>Tell building management.</strong> Many buildings want notice and set working hours.</li>
+  <li><strong>Book the repaint.</strong> We can repaint in the original colour.</li>
+</ol>
+
+<h2>Fix damp first, then paint</h2>
+<p>
+  Peeling or bubbling paint usually means moisture in the wall. New paint will fail again until the cause is fixed. It may be a leaking
+  pipe, an AC drain or water from the roof. Send us photos first: our <a href="/plumbing-and-electrician/details">plumbers</a> and{' '}
+  <a href="/roof-waterproofing/details">roof waterproofing</a> team can deal with it before the painters start.
+</p>
+
+<h2>Questions people ask</h2>
+<Faq items={faq} collapsible />
+
+<p>Ready to start? <a href="/home-painting/checkout/1">Book your painting online</a> or read more about our <a href="/home-painting/details">painting service</a>.</p>
