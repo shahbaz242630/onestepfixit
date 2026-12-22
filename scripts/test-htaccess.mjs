@@ -49,6 +49,7 @@ export const FIXTURES = {
   'backup.zip': 'PK',
   'error.log': 'log',
   'package.json': '{}',
+  'staging/index.html': '<!doctype html><title>staging</title>',
   'composer.json': '{}',
   'app.js.map': '{}',
   '.well-known/acme-challenge/__fx-token': 'acme-ok',
@@ -276,7 +277,7 @@ async function securityChecks() {
     return;
   }
   for (const p of ['/.env', '/.git/config', '/.htaccess', '/README.md', '/dump.sql', '/backup.zip', '/error.log',
-    '/package.json', '/composer.json', '/app.js.map', '/api/config.php', '/api/_bootstrap.php', '/api/lib/stripe.php',
+    '/package.json', '/staging', '/staging/', '/staging/index.html', '/composer.json', '/app.js.map', '/api/config.php', '/api/_bootstrap.php', '/api/lib/stripe.php',
     '/api/data/ratelimit.json', '/api/notes.txt', '/api/', '/api']) {
     const r = await request(ORIGIN + p);
     check(r.status === 403 || r.status === 404, `${p} → ${r.status}, expected 403/404 (must not be served)`);

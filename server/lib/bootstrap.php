@@ -33,8 +33,12 @@ require_once __DIR__ . '/Chat.php';
 
 final class Config
 {
-    /** Keys that must be set (and not left as the placeholder) before anything runs. */
-    public const REQUIRED = ['STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET', 'MAIL_TO', 'MAIL_FROM', 'SITE_URL', 'DATA_DIR'];
+    /**
+     * Keys that must be set (and not left as the placeholder) before anything runs.
+     * The Stripe keys are separate (paymentsReady()): without them the contact and
+     * survey forms still work, only online payment and the webhook are off.
+     */
+    public const REQUIRED = ['MAIL_TO', 'MAIL_FROM', 'SITE_URL', 'DATA_DIR'];
 
     /** @var array<string,mixed>|null */
     private static ?array $cfg = null;
@@ -64,14 +68,33 @@ final class Config
             array_push($required, 'SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASSWORD');
         }
         foreach ($required as $key) {
-            $v = $cfg[$key] ?? null;
-            if ($v === null || $v === '' || $v === 'change-me' || (is_string($v) && str_contains($v, 'CHANGE-ME'))) {
+            if (!self::isSet($cfg[$key] ?? null)) {
                 throw new RuntimeException('config key not set: ' . $key);
             }
         }
-        if (!str_starts_with((string) $cfg['STRIPE_SECRET_KEY'], 'sk_') && !str_starts_with((string) $cfg['STRIPE_SECRET_KEY'], 'rk_')) {
+        $key = $cfg['STRIPE_SECRET_KEY'] ?? null;
+        if (self::isSet($key) && !str_starts_with((string) $key, 'sk_') && !str_starts_with((string) $key, 'rk_')) {
             throw new RuntimeException('STRIPE_SECRET_KEY looks wrong');
         }
+    }
+
+    /**
+     * Online payment needs BOTH Stripe secrets: with only the API key a customer
+     * could pay while the webhook that e-mails us the booking is still refused.
+     *
+     * @param array<string,mixed> $cfg
+     */
+    public static function paymentsReady(array $cfg): bool
+    {
+        $hooks = (array) ($cfg['STRIPE_WEBHOOK_SECRET'] ?? []);
+        return self::isSet($cfg['STRIPE_SECRET_KEY'] ?? null)
+            && $hooks !== []
+            && array_filter($hooks, static fn($s) => !self::isSet($s)) === [];
+    }
+
+    private static function isSet(mixed $v): bool
+    {
+        return $v !== null && $v !== '' && $v !== 'change-me' && !(is_string($v) && str_contains($v, 'CHANGE-ME'));
     }
 
     /** @param array<string,mixed> $cfg */

@@ -99,6 +99,23 @@ Api::request('contact');
 ob_end_clean();
 check('flow: foreign origin → 403', http_response_code() === 403);
 
+// 8. Stripe keys not entered yet: forms work, payment and webhook are politely off.
+$reset();
+$cfg = $cfgProp->getValue();
+$cfgProp->setValue(null, ['STRIPE_SECRET_KEY' => 'change-me', 'STRIPE_WEBHOOK_SECRET' => 'change-me'] + $cfg);
+Config::check($cfgProp->getValue());
+check('flow: contact form works without Stripe keys', $post('203.0.113.92', $valid)[0] === 200);
+$_SERVER['REMOTE_ADDR'] = '203.0.113.93';
+$_POST = ['service' => 'emergency'];
+ob_start();
+Api::checkout();
+$body = json_decode((string) ob_get_clean(), true);
+check('flow: checkout without Stripe keys → payment_unavailable', http_response_code() === 503 && ($body['error'] ?? '') === 'payment_unavailable');
+ob_start();
+Api::webhook();
+ob_end_clean();
+check('flow: webhook without Stripe keys → 503 (Stripe retries)', http_response_code() === 503);
+
 $cfgProp->setValue(null, null);
 $_SERVER = $origServer;
 $_POST = [];

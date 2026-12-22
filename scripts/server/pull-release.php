@@ -39,6 +39,24 @@ function release_problems(string $dir): array
     return $bad;
 }
 
+/**
+ * The production .htaccess adapted for staging: own canonical host, noindex, and
+ * only reachable as staging.onestepfixit.ae. The subdomain's folder sits inside the
+ * production web root (Hostinger rule), so onestepfixit.ae/staging/ must be a 404.
+ */
+function staging_htaccess(string $h): string
+{
+    $h = str_replace('https://onestepfixit.ae', 'https://staging.onestepfixit.ae', $h);
+    $guard = "  RewriteEngine On\n"
+        . "  RewriteCond %{HTTP_HOST} !^staging\\.onestepfixit\\.ae(:[0-9]+)?$ [NC]\n"
+        . "  RewriteRule ^ - [R=404,L]\n";
+    $h = preg_replace_callback('/^[ \t]*RewriteEngine On[ \t]*\r?\n/m', static fn(): string => $guard, $h, 1, $n);
+    if ($n !== 1 || !is_string($h)) {
+        throw new RuntimeException('staging .htaccess: "RewriteEngine On" not found');
+    }
+    return $h . "\n<IfModule mod_headers.c>\n  Header always set X-Robots-Tag \"noindex, nofollow\"\n</IfModule>\n";
+}
+
 // Tests include this file for the helpers above only.
 if (defined('OSF_PULL_RELEASE_LIB')) {
     return;
@@ -49,7 +67,9 @@ $target = $args[0] ?? '';
 $force = in_array('--force', $args, true);
 $dryRun = in_array('--dry-run', $args, true);
 $targets = [
-    'staging'    => ['base' => '_staging', 'link' => 'public_html/staging', 'domain' => 'staging.onestepfixit.ae'],
+    // The staging subdomain serves public_html/staging, which links to _staging/current:
+    // every production release below carries that link, so it survives each switch.
+    'staging'    => ['base' => '_staging', 'link' => '_staging/current',    'domain' => 'staging.onestepfixit.ae'],
     'production' => ['base' => '_prod',    'link' => 'public_html',         'domain' => 'onestepfixit.ae'],
 ];
 if (!isset($targets[$target])) {
@@ -197,12 +217,13 @@ try {
 
     if ($target === 'staging') {
         $ht = "$rel_dir/public/.htaccess";
-        $h = str_replace('https://onestepfixit.ae', 'https://staging.onestepfixit.ae', (string) file_get_contents($ht));
-        $h .= "\n<IfModule mod_headers.c>\n  Header always set X-Robots-Tag \"noindex, nofollow\"\n</IfModule>\n";
-        file_put_contents($ht, $h);
+        file_put_contents($ht, staging_htaccess((string) file_get_contents($ht)));
         // Allow crawling so search engines SEE the noindex header (a robots.txt block would hide it
         // and blocked URLs can still be listed). Google: do not combine Disallow with noindex.
         file_put_contents("$rel_dir/public/robots.txt", "User-agent: *\nAllow: /\n");
+    }
+    if ($target === 'production' && !symlink("$root/_staging/current", "$rel_dir/public/staging")) {
+        throw new RuntimeException("$tag could not link staging");
     }
     if (is_file("$shared/config.php")) symlink("$shared/config.php", "$rel_dir/server/config.php");
     exec('find ' . escapeshellarg($rel_dir) . ' -type d -exec chmod 755 {} + && find ' . escapeshellarg($rel_dir) . ' -type f -exec chmod 644 {} +');

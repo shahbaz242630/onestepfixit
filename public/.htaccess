@@ -44,6 +44,11 @@ ErrorDocument 410 /404.html
   RewriteCond %{REQUEST_URI} !^/\.well-known/
   RewriteRule (^|/)\. - [R=404,L]
 
+  # ── Staging folder (pull-release.php links it here; the staging subdomain's
+  # folder must sit in this web root) → 404 on the main domain.
+  RewriteCond %{HTTP_HOST} !^staging\. [NC]
+  RewriteRule ^staging(/|$) - [R=404,L]
+
   # ── PHP endpoints (deployed from server/ into /api/) ──────────────────────
   # Only /api/<name>.php is reachable. Subfolders (libraries, data, rate-limit
   # files), config*.php, _*.php includes and every non-PHP file → 404.

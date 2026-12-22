@@ -75,6 +75,13 @@ if ($linked) {
     fwrite(STDERR, "  (symlink test skipped: platform cannot create symlinks)\n");
 }
 
+// ── deploy: staging copy of .htaccess ──────────────────────────────────────
+$ht = staging_htaccess((string) file_get_contents(OSF_REPO_ROOT . '/public/.htaccess'));
+check('staging .htaccess: own canonical host only', !str_contains($ht, 'https://onestepfixit.ae'));
+check('staging .htaccess: noindex on everything', str_contains($ht, 'Header always set X-Robots-Tag "noindex, nofollow"' . "\n</IfModule>"));
+check('staging .htaccess: other hosts get 404 before any other rule', preg_match('/RewriteEngine On\n  RewriteCond %\{HTTP_HOST\} !\^staging\\\\\.onestepfixit\\\\\.ae\S* \[NC\]\n  RewriteRule \^ - \[R=404,L\]\n/', $ht) === 1);
+throws('staging .htaccess: refuses a file it cannot guard', static fn() => staging_htaccess("Options -Indexes\n"), RuntimeException::class);
+
 // ── rate-limit file names: HMAC with a server-side key ─────────────────────
 $rl = tmpdir('sec-hmac');
 $t = time();
