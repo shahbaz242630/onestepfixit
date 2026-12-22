@@ -531,9 +531,9 @@ FAQs:
 - Booking link: /garden-works/checkout/1
 - Details page: /garden-works/details
 - How it is priced: free survey, then a fixed written quote. No online price.
-About: We design, build and maintain gardens in Dubai, from planting and irrigation to paths, lighting and regular upkeep for villas and outdoor spaces.
+About: We design and build gardens in Dubai, from planting and irrigation to paths and lighting for villas and outdoor spaces.
 A garden in Dubai needs more planning than in milder climates. We start with a consultation to understand how you want to use the space, your preferred style and your budget, then put together a plan that works for your property.
-That might be a low-maintenance modern layout, a family garden for entertaining, or a greener space with structured beds and pathways. We handle the work from design through to planting, and can keep it looking good afterwards with ongoing maintenance.
+That might be a low-maintenance modern layout, a family garden for entertaining, or a greener space with structured beds and pathways. We handle the work from design through to planting.
 What\'s included:
 - Garden and landscape design: A consultation and a design plan based on your space, style and budget, from formal layouts to relaxed, natural designs.
 - Hardscaping: Pathways, edging and other hard landscaping elements that give a garden its structure.
@@ -541,7 +541,6 @@ What\'s included:
 - Irrigation: Setting up irrigation so plants get the water they need.
 - Artificial grass and pergolas: Installed by specialist partner contractors, with their price in your quote at cost and no margin added, and managed by us as part of your project.
 - Garden lighting: Outdoor lighting to make the garden usable and attractive in the evening.
-- Ongoing garden maintenance: Regular upkeep such as lawn care, trimming and keeping the garden healthy through the year.
 Signs you may need this:
 - Your garden is bare, overgrown or hard to maintain
 - Plants struggle or die off in the summer heat
@@ -554,7 +553,7 @@ How it works:
 - Review and handover: We walk round the finished garden with you, explain watering and care, and the final payment (10%) is made as set out in your quote.
 FAQs:
 - Q: Do you only design gardens, or also build and maintain them?
-  A: All of it. One Step Fix It designs gardens, builds the hard landscaping, plants, installs irrigation and lighting, and can keep the garden looking good afterwards with regular maintenance. You can use us for one part or the whole project, and garden upgrades can also go into a wider villa renovation.
+  A: We design and build. One Step Fix It designs gardens, builds the hard landscaping, plants, and installs irrigation and lighting. We don’t offer regular garden care such as mowing, trimming or pest control. You can use us for one part or the whole project, and garden upgrades can also go into a wider villa renovation.
 - Q: How is a garden project priced?
   A: It starts with a free site visit. One Step Fix It looks at the space, the sun and shade and your existing irrigation, talks through how you want to use the garden and your budget, then sends a fixed written quote. The price only changes if you add or change work. VAT at 5% applies.
 - Q: Do you install artificial grass and pergolas?
