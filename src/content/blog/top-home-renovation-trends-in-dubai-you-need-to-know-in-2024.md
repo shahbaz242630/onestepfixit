@@ -40,8 +40,6 @@ Popular smart home features include:
 -   Smart security cameras and doorbells
 -   Voice-activated assistants like Google Home or Amazon Alexa
 
-At **One Step Fix It**, we ensure that your home renovation incorporates the latest smart technology, providing both comfort and peace of mind.
-
 **4\. Minimalist and Functional Designs**
 
 Less is more in 2024. Minimalist design focuses on clean lines, neutral colors, and functional spaces without unnecessary clutter. This trend emphasizes quality over quantity, with homeowners opting for sleek, elegant furniture and decor that serves a purpose.

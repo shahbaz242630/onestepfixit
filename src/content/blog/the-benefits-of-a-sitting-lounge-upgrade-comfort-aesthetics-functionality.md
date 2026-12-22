@@ -98,10 +98,9 @@ At **One Step Fix It**, we provide **expert renovation services in Dubai**, ensu
 
 ### Why Clients Trust Us:
 
-✅ **Expert Designers & Renovation Specialists**\
+✅ **More Than 20 Years of Experience in Our Team**\
 ✅ **Customized & Luxury-Grade Solutions**\
-✅ **On-Time Project Completion with No Delays**\
-✅ **Use of Premium Materials & Smart Technology**\
+✅ **Use of Premium Materials**\
 ✅ **Affordable & Transparent Pricing**
 
 Whether you need a **full home renovation in Dubai** or a simple **sitting lounge makeover**, we deliver **top-quality results** that match your vision.
@@ -110,7 +109,7 @@ Whether you need a **full home renovation in Dubai** or a simple **sitting loung
 
 A sitting lounge upgrade is one of the **best investments** you can make for your home. It **improves comfort, enhances aesthetics, optimizes functionality, and increases property value**.
 
-📌 If you're looking for **full home maintenance in Dubai**, including lounge upgrades, kitchen renovations, and smart home enhancements, **One Step Fix It** is your go-to expert.
+📌 If you're looking for **full home maintenance in Dubai**, including lounge upgrades and kitchen renovations, **One Step Fix It** is your go-to expert.
 
 📞 **Call us now:** 050 369 9774\
 📱 **WhatsApp:** +971 50 369 9774\

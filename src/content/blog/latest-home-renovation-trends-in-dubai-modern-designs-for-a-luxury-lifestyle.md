@@ -21,7 +21,7 @@ With Dubai’s fast-paced lifestyle, **smart home technology** is no longer a lu
 ✔ **Automated Security Systems** – Smart locks, cameras, and motion sensors for added safety.\
 ✔ **Energy-Efficient Homes** – AI-powered systems reduce electricity consumption.
 
-💡 **Pro Tip:** If you’re planning a **full home renovation in Dubai**, integrate **smart home automation** early in the design phase for a seamless upgrade.
+💡 **Pro Tip:** If you’re planning a **full home renovation in Dubai**, plan any **smart home automation** early in the design phase. We don’t install smart home systems, so book a specialist and tell us what wiring they need.
 
 ## 2\. Open-Concept Living Spaces: Maximizing Space & Natural Light
 

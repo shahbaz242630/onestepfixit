@@ -70,17 +70,13 @@ If your home’s electrical panel is outdated or experiencing issues, it’s tim
 
 Routine electrical inspections are essential to maintain the safety of your home. Our electricians conduct thorough inspections, identifying potential hazards such as faulty wiring, overloaded circuits, or outdated panels, and recommend the necessary repairs.
 
-**5\. Smart Home Solutions**
-
-Dubai’s residents are embracing smart home technology for increased convenience and energy efficiency. Our electricians install and configure smart lighting, thermostats, security systems, and more, allowing you to control your home with the touch of a button.
-
 **Why Choose One Step Fix It for Plumbing and Electrician Services?**
 
 At **One Step Fix It**, we pride ourselves on delivering high-quality plumbing and electrical services across Dubai. Here’s what makes us stand out:
 
 **Skilled and Experienced Professionals**
 
-Our team consists of trained plumbers and electricians with extensive experience in their respective fields. We adhere to all safety standards and regulations, ensuring every job is completed with precision and professionalism.
+Our team has more than 20 years of experience. We adhere to all safety standards and regulations, ensuring every job is completed with precision and professionalism.
 
 **Quick Response Time**
 

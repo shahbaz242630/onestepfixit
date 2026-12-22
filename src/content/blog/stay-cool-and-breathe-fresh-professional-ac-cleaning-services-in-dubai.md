@@ -52,7 +52,7 @@ When it comes to AC cleaning in Dubai, we pride ourselves on delivering top-notc
 
 **Expert Technicians**
 
-Our team consists of highly trained professionals with extensive experience in AC cleaning and maintenance. You can trust us to handle your system with care and expertise.
+Our team has more than 20 years of experience. You can trust us to handle your system with care and expertise.
 
 **Tailored Solutions**
 

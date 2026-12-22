@@ -1,11 +1,11 @@
 {
   "title": "Jardinería y paisajismo en Dubái | One Step Fix It",
-  "description": "Diseño de jardines, plantación, paisajismo duro, riego, iluminación exterior y mantenimiento para villas en Dubái. Solicite un presupuesto para su jardín.",
+  "description": "Diseño de jardines, plantación, paisajismo duro, riego e iluminación exterior para villas en Dubái. Solicite un presupuesto para su jardín.",
   "h1": "Jardinería y paisajismo en Dubái",
-  "lede": "Diseñamos, construimos y mantenemos jardines en Dubái: desde la plantación y el riego hasta caminos, iluminación y cuidado periódico para villas y espacios exteriores.",
+  "lede": "Diseñamos y construimos jardines en Dubái: desde la plantación y el riego hasta caminos e iluminación para villas y espacios exteriores.",
   "intro": [
     "Un jardín en Dubái requiere más planificación que en climas más suaves. Empezamos con una consulta para entender cómo quiere usar el espacio, el estilo que prefiere y su presupuesto, y después preparamos un plan adecuado para su propiedad.",
-    "Puede ser un diseño moderno de poco mantenimiento, un jardín familiar para recibir invitados o un espacio más verde con parterres y caminos bien definidos. Nos encargamos del trabajo desde el diseño hasta la plantación y podemos mantenerlo en buen estado después con un mantenimiento periódico."
+    "Puede ser un diseño moderno de poco mantenimiento, un jardín familiar para recibir invitados o un espacio más verde con parterres y caminos bien definidos. Nos encargamos del trabajo desde el diseño hasta la plantación."
   ],
   "included": [
     { "title": "Diseño de jardines y paisajismo", "text": "Una consulta y un plan de diseño según su espacio, estilo y presupuesto, desde trazados formales hasta diseños naturales y relajados." },
@@ -13,8 +13,7 @@
     { "title": "Plantación", "text": "Selección y plantación de árboles, arbustos, flores y plantas tapizantes, incluidas especies autóctonas y opciones que necesitan menos agua." },
     { "title": "Riego", "text": "Instalación del riego para que las plantas reciban el agua que necesitan." },
     { "title": "Césped artificial y pérgolas", "text": "Los instalan contratistas especializados asociados, con su precio incluido en su presupuesto a coste y sin margen añadido, y los gestionamos nosotros como parte de su proyecto." },
-    { "title": "Iluminación del jardín", "text": "Iluminación exterior para que el jardín sea práctico y atractivo por la noche." },
-    { "title": "Mantenimiento periódico del jardín", "text": "Cuidado regular, como el mantenimiento del césped, la poda y mantener el jardín sano durante todo el año." }
+    { "title": "Iluminación del jardín", "text": "Iluminación exterior para que el jardín sea práctico y atractivo por la noche." }
   ],
   "signs": [
     "Su jardín está vacío, descuidado o es difícil de mantener",
@@ -38,7 +37,7 @@
   "faq": [
     {
       "q": "¿Solo diseñan jardines o también los construyen y mantienen?",
-      "a": "Todo. One Step Fix It diseña jardines, construye el paisajismo duro, planta, instala el riego y la iluminación, y puede mantener el jardín en buen estado después con un mantenimiento periódico. Puede contar con nosotros para una parte o para todo el proyecto, y las mejoras del jardín también pueden formar parte de una renovación más amplia de la villa."
+      "a": "Diseñamos y construimos. One Step Fix It diseña jardines, construye el paisajismo duro, planta e instala el riego y la iluminación. No ofrecemos cuidado periódico del jardín, como cortar el césped, podar o controlar plagas. Puede contar con nosotros para una parte o para todo el proyecto, y las mejoras del jardín también pueden formar parte de una renovación más amplia de la villa."
     },
     {
       "q": "¿Cómo se calcula el precio de un proyecto de jardín?",

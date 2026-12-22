@@ -37,7 +37,7 @@ Some of our key services include:
 
 **Why Choose One Step Fix It?**
 
-At **One Step Fix It**, we are more than just a [**roof waterproofing specialist**](/) – we are your partner in full home protection and renovation. With years of experience in the industry, we have established ourselves as a reliable provider of [**full home renovation in Dubai**](/home-renovations/checkout/1). Our team of experts is committed to delivering high-quality workmanship, using the latest materials and techniques to ensure your home is fully protected.
+At **One Step Fix It**, we are more than just a [**roof waterproofing specialist**](/) – we are your partner in full home protection and renovation. With more than 20 years of experience in our team, we have established ourselves as a reliable provider of [**full home renovation in Dubai**](/home-renovations/checkout/1). Our team of experts is committed to delivering high-quality workmanship, using the latest materials and techniques to ensure your home is fully protected.
 
 We take a comprehensive approach to every project, offering a one-stop solution for all your home renovation and waterproofing needs. Whether you are upgrading your current home or building a new one, **One Step Fix It** is here to provide expert services that exceed your expectations.
 

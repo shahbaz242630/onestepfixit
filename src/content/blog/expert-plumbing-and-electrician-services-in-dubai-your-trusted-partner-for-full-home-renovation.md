@@ -30,13 +30,13 @@ We offer a comprehensive range of plumbing services tailored to meet the specifi
 
 **Why Choose One Step Fix It for Plumbing Services?**
 
-Choosing One Step Fix It for your plumbing needs means partnering with a company that prioritizes quality, safety, and customer satisfaction. Our plumbers are skilled professionals with extensive experience in handling all types of plumbing projects. We use the latest tools and techniques to deliver results that exceed expectations.
+Choosing One Step Fix It for your plumbing needs means partnering with a company that prioritizes quality, safety, and customer satisfaction. Our team has more than 20 years of experience. We use the latest tools and techniques to deliver results that exceed expectations.
 
 Moreover, our [plumbing services](/home-renovations/checkout/1) are integrated with our full home renovation offerings, ensuring that every aspect of your renovation is seamless and well-coordinated. Whether you're renovating a single room or your entire home, we ensure that your plumbing system is robust, efficient, and built to last.
 
 **The Role of Electricians in Home Renovation**
 
-Just like plumbing, electrical systems play a vital role in any home renovation. From lighting and power outlets to complex wiring and home automation systems, the work of a professional electrician is critical to the safety and functionality of your home.
+Just like plumbing, electrical systems play a vital role in any home renovation. From lighting and power outlets to complex wiring, the work of a professional electrician is critical to the safety and functionality of your home.
 
 Electrical work is not only about providing power but also ensuring that it is done safely and meets all regulatory standards. Poor electrical work can result in short circuits, fires, and other hazards that can put your home and family at risk. That's why it's essential to work with experienced, qualified electricians who understand the complexities of electrical systems.
 
@@ -49,14 +49,13 @@ Our electrical services cover every aspect of your home renovation, ensuring tha
 -   **Wiring and Rewiring:** Whether you're building a new home or renovating an existing one, proper wiring is essential. We install new wiring systems and upgrade old ones to ensure your home is safe and compliant with the latest standards.
 -   **Lighting Installation:** Lighting is a key element in creating the right ambiance in your home. We install a variety of lighting solutions, from recessed lighting and chandeliers to outdoor and security lighting, ensuring that every room is well-lit and inviting.
 -   **Power Outlets and Switches:** The placement of power outlets and switches is crucial for the functionality of your home. We strategically install outlets and switches in convenient locations, making it easy to power your appliances and devices.
--   **Home Automation:** Modern homes are increasingly incorporating smart technology. We offer home automation services that allow you to control lighting, temperature, security systems, and more, all from your smartphone or tablet.
 -   **Electrical Panel Upgrades:** An outdated electrical panel can be a safety hazard and may not be able to handle the demands of modern appliances. We upgrade electrical panels to ensure they can support your home's electrical needs.
 -   **Surge Protection:** Protect your home and appliances from power surges with our surge protection services. We install surge protectors that safeguard your electronics from voltage spikes.
 -   **Safety Inspections:** Regular safety inspections are essential to identify potential electrical hazards. Our electricians conduct thorough inspections to ensure your electrical system is safe and up to code.
 
 **Why Choose One Step Fix It for Electrical Services?**
 
-At One Step Fix It, we take pride in offering [top-notch electrical services](/home-renovations/checkout/1) that are safe, efficient, and tailored to your needs. Our electricians are skilled professionals with years of experience in handling all types of electrical work. We stay up-to-date with the latest industry standards and regulations to ensure that your home is equipped with a reliable and safe electrical system.
+At One Step Fix It, we take pride in offering [top-notch electrical services](/home-renovations/checkout/1) that are safe, efficient, and tailored to your needs. We stay up-to-date with the latest industry standards and regulations to ensure that your home is equipped with a reliable and safe electrical system.
 
 In addition to our expertise, we offer personalized service that takes into account your specific needs and preferences. Whether you're installing new lighting, upgrading your electrical panel, or automating your home, we work with you every step of the way to ensure your vision becomes a reality.
 
@@ -64,7 +63,7 @@ In addition to our expertise, we offer personalized service that takes into acco
 
 When you choose One Step Fix It for your plumbing and electrical needs, you're not just hiring a contractor; you're partnering with a company that offers a complete solution for full home renovation in Dubai. Our comprehensive services ensure that every aspect of your renovation project is handled with care and precision, from the initial design to the final installation.
 
-Our team of skilled professionals works together to deliver a cohesive and well-coordinated renovation experience. We take the stress out of home renovation by managing every detail, ensuring that your project is completed on time, within budget, and to the highest standards.
+Our team of skilled professionals works together to deliver a cohesive and well-coordinated renovation experience. We take the stress out of home renovation by managing every detail, and keeping you updated as the work moves forward.
 
 **Conclusion: Trust One Step Fix It for Your Plumbing and Electrical Needs**
 

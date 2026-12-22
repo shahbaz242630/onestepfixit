@@ -1,12 +1,12 @@
 {
   "slug": "garden-works",
   "title": "Garden Works & Landscaping in Dubai | One Step Fix It",
-  "description": "Garden design, planting, hardscaping, irrigation, outdoor lighting and ongoing garden maintenance for villas in Dubai. Request a quote for your garden.",
+  "description": "Garden design, planting, hardscaping, irrigation and outdoor lighting for villas in Dubai. Request a quote for your garden.",
   "h1": "Garden Works & Landscaping in Dubai",
-  "lede": "We design, build and maintain gardens in Dubai, from planting and irrigation to paths, lighting and regular upkeep for villas and outdoor spaces.",
+  "lede": "We design and build gardens in Dubai, from planting and irrigation to paths and lighting for villas and outdoor spaces.",
   "intro": [
     "A garden in Dubai needs more planning than in milder climates. We start with a consultation to understand how you want to use the space, your preferred style and your budget, then put together a plan that works for your property.",
-    "That might be a low-maintenance modern layout, a family garden for entertaining, or a greener space with structured beds and pathways. We handle the work from design through to planting, and can keep it looking good afterwards with ongoing maintenance."
+    "That might be a low-maintenance modern layout, a family garden for entertaining, or a greener space with structured beds and pathways. We handle the work from design through to planting."
   ],
   "included": [
     { "title": "Garden and landscape design", "text": "A consultation and a design plan based on your space, style and budget, from formal layouts to relaxed, natural designs." },
@@ -14,8 +14,7 @@
     { "title": "Planting", "text": "Selecting and planting trees, shrubs, flowers and ground cover, including native and lower-water options." },
     { "title": "Irrigation", "text": "Setting up irrigation so plants get the water they need." },
     { "title": "Artificial grass and pergolas", "text": "Installed by specialist partner contractors, with their price in your quote at cost and no margin added, and managed by us as part of your project." },
-    { "title": "Garden lighting", "text": "Outdoor lighting to make the garden usable and attractive in the evening." },
-    { "title": "Ongoing garden maintenance", "text": "Regular upkeep such as lawn care, trimming and keeping the garden healthy through the year." }
+    { "title": "Garden lighting", "text": "Outdoor lighting to make the garden usable and attractive in the evening." }
   ],
   "signs": [
     "Your garden is bare, overgrown or hard to maintain",
@@ -39,7 +38,7 @@
   "faq": [
     {
       "q": "Do you only design gardens, or also build and maintain them?",
-      "a": "All of it. One Step Fix It designs gardens, builds the hard landscaping, plants, installs irrigation and lighting, and can keep the garden looking good afterwards with regular maintenance. You can use us for one part or the whole project, and garden upgrades can also go into a wider villa renovation."
+      "a": "We design and build. One Step Fix It designs gardens, builds the hard landscaping, plants, and installs irrigation and lighting. We don’t offer regular garden care such as mowing, trimming or pest control. You can use us for one part or the whole project, and garden upgrades can also go into a wider villa renovation."
     },
     {
       "q": "How is a garden project priced?",

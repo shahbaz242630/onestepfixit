@@ -72,14 +72,7 @@ With **harsh sunlight and humidity**, home exteriors and interiors can fade or c
 ✔️ **Fixing wall cracks** prevents moisture damage.\
 ✔️ **Protecting wooden furniture** from heat and humidity.
 
-### 5\. Pest Control Services
-
-Dubai’s warm climate makes it a breeding ground for **pests like cockroaches, termites, and ants**. Regular pest control helps:\
-✔️ **Prevent infestations** that can damage furniture and health.\
-✔️ **Keep your home hygienic and safe** for your family.\
-✔️ **Ensure food safety** in the kitchen.
-
-### 6\. Waterproofing & Roof Maintenance
+### 5\. Waterproofing & Roof Maintenance
 
 Even though Dubai gets minimal rainfall, **waterproofing** is crucial to prevent:\
 ✔️ **Water leaks** in basements and walls.\
@@ -112,5 +105,4 @@ At **One Step Fix It**, we offer **full home maintenance in Dubai** to keep your
 🔹 **Plumbing & Water Leak Repairs**\
 🔹 **Electrical Maintenance**\
 🔹 **Painting & Wall Fixes**\
-🔹 **Pest Control & Sanitization**\
 🔹 **Waterproofing & Roof Inspections**

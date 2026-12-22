@@ -76,7 +76,7 @@ At **One Step Fix It**, we pride ourselves on delivering high-quality, reliable 
 
 **Experienced and Skilled Professionals**
 
-Our team consists of skilled carpenters and handymen with years of experience. We are dedicated to delivering top-notch service, ensuring that every project is completed with precision and professionalism.
+Our team has more than 20 years of experience. We are dedicated to delivering top-notch service, ensuring that every project is completed with precision and professionalism.
 
 **Tailored Solutions**
 

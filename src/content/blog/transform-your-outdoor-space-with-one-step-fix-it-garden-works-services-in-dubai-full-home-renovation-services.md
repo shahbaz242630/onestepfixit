@@ -31,9 +31,9 @@ Whether you have a small patio garden or a large villa with a spacious backyard,
 
 Our team works with you to create a custom landscape design that reflects your personal style and complements the architecture of your home. We plan every detail, from plant selection to the layout of paths, patios, and water features.
 
-**2\. Lawn Installation and Maintenance**
+**2\. Lawn Installation**
 
-We provide professional **lawn installation services**, using the best quality grass suited for Dubai’s climate. Our maintenance services include mowing, fertilizing, and weed control to ensure your lawn stays healthy and vibrant year-round.
+We provide professional **lawn installation services**, using the best quality grass suited for Dubai’s climate.
 
 **3\. Irrigation System Installation**
 
@@ -43,15 +43,11 @@ An efficient irrigation system is essential for keeping your garden lush and gre
 
 Choosing the right plants for your garden is key to ensuring that they thrive in Dubai’s environment. We offer expert advice on selecting native or drought-resistant plants that require less water and are more resilient to the region’s extreme temperatures.
 
-**5\. Garden Maintenance**
-
-Regular garden maintenance is essential to keep your outdoor space looking its best. Our maintenance services include pruning, fertilizing, pest control, and cleaning, so your garden stays healthy and beautiful throughout the year.
-
-**6\. Hardscaping**
+**5\. Hardscaping**
 
 Incorporating hardscaping elements such as stone pathways, patios, and outdoor seating areas can enhance both the functionality and beauty of your garden. Our team provides expert hardscaping services that integrate seamlessly with your overall garden design.
 
-**7\. Outdoor Lighting**
+**6\. Outdoor Lighting**
 
 Outdoor lighting can highlight your garden’s best features and create a warm, inviting atmosphere for evening gatherings. We design and install lighting systems that enhance the beauty of your garden while providing safety and security.
 
@@ -78,11 +74,11 @@ At **One Step Fix It**, we pride ourselves on delivering top-quality services to
 
 **Why We Stand Out:**
 
--   **Experienced Professionals:** Our team consists of skilled professionals with years of experience in landscaping and home renovation.
+-   **Experienced Professionals:** Our team has more than 20 years of experience.
 -   **Tailored Solutions:** We work closely with you to understand your vision and provide customized solutions that match your style, needs, and budget.
 -   **High-Quality Materials:** We use only the best materials to ensure that your garden and home renovations are durable and long-lasting.
 -   **Affordable Pricing:** We offer competitive pricing without compromising on quality, ensuring you get the best value for your investment.
--   **Timely Completion:** We understand the importance of timely project completion, and we work efficiently to meet deadlines without sacrificing quality.
+
 
 **Contact One Step Fix It Today!**
 

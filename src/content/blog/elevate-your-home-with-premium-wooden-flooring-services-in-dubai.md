@@ -84,7 +84,7 @@ With so many options available, choosing the right flooring provider is crucial.
 
 **Expertise and Experience**
 
-Our team consists of skilled professionals with years of experience in wooden flooring installation and renovation. We have successfully completed numerous projects in homes, offices, and commercial spaces across Dubai.
+Our team has more than 20 years of experience.
 
 **Customized Solutions**
 

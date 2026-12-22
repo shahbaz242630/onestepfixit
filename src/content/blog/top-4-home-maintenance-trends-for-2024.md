@@ -12,7 +12,7 @@ As home maintenance becomes more streamlined and sophisticated, several trends a
 
 ## 1\. Smart Home Integrations
 
-Smart technology is now a staple in home maintenance, including lighting, AC, and security systems. From voice-activated devices to smartphone-controlled AC units, these solutions offer easy management of essential systems, allowing homeowners to conserve energy and customize their living environment. One Step Fix It provides smart technology solutions within our _Full Home Renovation in Dubai_, incorporating advanced controls to maximize convenience.
+Smart technology is now a staple in home maintenance, including lighting, AC, and security systems. From voice-activated devices to smartphone-controlled AC units, these solutions offer easy management of essential systems, allowing homeowners to conserve energy and customize their living environment. We don’t install smart home systems ourselves, so plan them with a specialist before the renovation starts.
 
 ## 2\. Eco-Friendly Upgrades
 
