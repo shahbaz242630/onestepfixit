@@ -246,6 +246,16 @@ try {
     file_put_contents("$shared/current-tag", "$tag\n");
     logline("[$target] deployed $tag (previous: " . ($prev ? basename(dirname($prev)) : 'none') . ')');
 
+    // Tell Bing which pages changed. The site is already live: a problem here is only logged.
+    if ($target === 'production') {
+        try {
+            require_once __DIR__ . '/indexnow.php';
+            logline('[production] IndexNow: ' . indexnow_notify("$rel_dir/public", "$shared/indexnow-state.json", 'indexnow_post'));
+        } catch (Throwable $e) {
+            logline('[production] IndexNow skipped: ' . $e->getMessage());
+        }
+    }
+
     // 5. Keep the newest KEEP releases (never the live one).
     $dirs = glob("$base/releases/release-*", GLOB_ONLYDIR) ?: [];
     usort($dirs, static fn($a, $b) => filemtime($b) <=> filemtime($a));
