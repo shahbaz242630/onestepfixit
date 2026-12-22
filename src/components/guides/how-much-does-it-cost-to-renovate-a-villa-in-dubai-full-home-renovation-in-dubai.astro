@@ -1,0 +1,259 @@
+---
+// Body of the villa renovation cost guide (post text lives here, frontmatter in the .md).
+// Every price comes from src/data/renovation-costs.json (excl. VAT) and is shown incl. VAT.
+import Faq from '../Faq.astro';
+import RangeChart from './RangeChart.astro';
+import costs from '../../data/renovation-costs.json';
+import { aed, inclVat } from '../../lib/price-table';
+
+const incl = (n: number) => aed(inclVat(n * 100));
+const range = ([a, b]: number[]) => `AED ${incl(a)} to ${incl(b)}`;
+const upTo = ([, b]: number[]) => `up to AED ${incl(b)}`;
+const { villas, rooms, items, workingDays } = costs;
+const v3 = villas.threeBed;
+const v5 = villas.fiveBed;
+const checked = new Date(costs.checkedOn).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const days = ([a, b]: number[]) => `${a} to ${b} working days`;
+const bar = ([from, to]: number[]) => ({ from, to });
+
+export const faq = [
+  {
+    q: 'Why can’t you give one exact price online?',
+    a: 'Because the materials decide most of it, and their prices move. We need to see the villa, know what you want and know your budget. The survey is free, and after it you get a fixed written quote that only changes if you change the scope.',
+  },
+  {
+    q: 'Can I renovate the villa in stages?',
+    a: 'Yes. You can start with one bathroom or the kitchen and do the rest later. Tell us the full plan at the survey, so work done first does not have to be opened up again.',
+  },
+  {
+    q: 'Can I buy the materials myself?',
+    a: 'Yes. We can supply the materials, or you can buy items such as tiles, marble, flooring and worktops and we fit them.',
+  },
+  {
+    q: 'Do you build villa extensions?',
+    a: 'No. We do finishing and fit-out work, not structural or engineering work. An extension is a structural project, so none of the prices here include one.',
+  },
+];
+---
+
+<p>
+  Renovating a <strong>3-bedroom villa</strong> in Dubai costs about <strong>{range(v3.basic)}</strong> with basic to mid-range
+  materials. A <strong>5-bedroom villa</strong> costs about <strong>{range(v5.basic)}</strong>. Choose branded materials and those
+  totals can reach AED {incl(v3.branded[1])} and AED {incl(v5.branded[1])}.
+</p>
+<p>
+  These are estimates from our own jobs and quotes, including 5% VAT, checked in {checked}. Your fixed price comes after a free survey.
+</p>
+
+<RangeChart
+  title="Villa renovation cost in Dubai, including VAT"
+  legend
+  max={v5.branded[1]}
+  rows={[
+    { label: '3-bedroom villa, basic to mid-range', value: range(v3.basic), ...bar(v3.basic) },
+    { label: '3-bedroom villa, branded', value: upTo(v3.branded), ...bar(v3.branded), tone: 'branded' },
+    { label: '5-bedroom villa, basic to mid-range', value: range(v5.basic), ...bar(v5.basic) },
+    { label: '5-bedroom villa, branded', value: upTo(v5.branded), ...bar(v5.branded), tone: 'branded' },
+  ]}
+  note={`There is no real ceiling. We once quoted AED ${incl(v5.highestQuote)} for a 5-bedroom villa where the client wanted everything branded.`}
+/>
+
+<h2>What does the basic price include?</h2>
+<p>For a 3-bedroom villa, the basic to mid-range estimate covers the work most homes need:</p>
+<ul>
+  <li>Bathroom renovations</li>
+  <li>A new kitchen</li>
+  <li><a href="/home-painting/details">Painting</a></li>
+  <li><a href="/wooden-flooring/details">Parquet flooring</a></li>
+  <li><a href="/roof-waterproofing/details">Waterproofing</a></li>
+</ul>
+<p>
+  “Basic to mid-range” means everyday tiles, sanitary ware and fittings made in China, India or locally. “Branded” usually means
+  European or American products.
+</p>
+
+<h2>Same item, very different price</h2>
+<p>This is why two villas of the same size can cost such different amounts. All prices include VAT.</p>
+<table>
+  <thead>
+    <tr><th scope="col">Item</th><th scope="col">Basic</th><th scope="col">Branded or high-end</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Toilet</th><td>about AED {incl(items.toilet.basic)}</td><td>about AED {incl(items.toilet.branded)}</td></tr>
+    <tr><th scope="row">Bathtub</th><td>from AED {incl(items.bathtub.basic)}</td><td>up to AED {incl(items.bathtub.branded)}</td></tr>
+    <tr><th scope="row">Kitchen island</th><td>AED {incl(items.kitchenIsland.basic)}</td><td>AED {incl(items.kitchenIsland.branded)}</td></tr>
+  </tbody>
+</table>
+<p>
+  Both kitchen islands are real choices by our clients. Another client picked a bathroom tile at AED {incl(items.brandedTilePerSqm)}{' '}
+  per m². The tiles alone came to AED {incl(items.brandedTileBathroomTotal)}.
+</p>
+
+<h2>Cost by room</h2>
+<RangeChart
+  title="Bathroom and kitchen renovation cost, including VAT"
+  legend
+  max={rooms.kitchen.all[1]}
+  rows={[
+    { label: 'Bathroom, basic to mid-range', value: range(rooms.bathroom.basic), ...bar(rooms.bathroom.basic) },
+    { label: 'Bathroom, high-end', value: range(rooms.bathroom.branded), ...bar(rooms.bathroom.branded), tone: 'branded' },
+    { label: 'Kitchen, from simple to bespoke', value: `${range(rooms.kitchen.all)} or more`, ...bar(rooms.kitchen.all), tone: 'mixed' },
+  ]}
+/>
+<h3>Bathroom</h3>
+<p>A full bathroom renovation covers tiles, sanitary ware, waterproofing, ceiling, lights and niches. The tile and the brand of the fittings set the price.</p>
+<h3>Kitchen</h3>
+<p>
+  An IKEA kitchen and a bespoke one are different budgets. Hydraulic cabinets, a built-in fridge and microwave, and real marble
+  instead of porcelain all add to the total. See our <a href="/kitchen-works/details">kitchen works</a>.
+</p>
+<h3>Living room and bedrooms</h3>
+<p>
+  The cost depends on what you change: new <a href="/tiles-and-marbles/details">tiles</a> or parquet, a TV wall, built-in wardrobes
+  or only fresh paint. We price these after seeing the rooms.
+</p>
+<h3>Garden and pool</h3>
+<p>
+  Budget for these separately. A typical 4 × 6 m swimming pool costs about AED {incl(items.pool4x6)} on its own. Flower beds, new
+  irrigation and garden tiles also add up.
+</p>
+
+<h2>What keeps the price down, and what pushes it up</h2>
+<div class="versus">
+  <section>
+    <h3>Keeps it down</h3>
+    <ul>
+      <li>Tiles from India, China or local makers</li>
+      <li>Standard sanitary ware</li>
+      <li>A ready-made kitchen</li>
+      <li>Porcelain with a marble look</li>
+      <li>Leaving the garden as it is</li>
+    </ul>
+  </section>
+  <section class="versus__up">
+    <h3>Pushes it up</h3>
+    <ul>
+      <li>Branded tiles from Europe or the US</li>
+      <li>Designer showers and bathtubs</li>
+      <li>A bespoke kitchen with built-in appliances</li>
+      <li>Real marble</li>
+      <li>A pool, new irrigation or garden tiling</li>
+    </ul>
+  </section>
+</div>
+
+<h2>Why prices are moving right now</h2>
+<p>
+  The war in the region has made material prices in Dubai jump from one day to the next. One example from our own buying: the same
+  type of 60 × 60 cm tile, on three different days.
+</p>
+<RangeChart
+  title="Price of a 60 × 60 cm tile per m², including VAT"
+  max={100}
+  rows={items.tile60x60PerSqm.map((n, i) => ({ label: ['First price', 'Next price', 'Price after that'][i], value: `AED ${incl(n)}`, from: 0, to: n }))}
+/>
+<p>So treat any online price, including ours, as a guide. Only a written quote for your villa is a price you can plan with.</p>
+
+<h2>How long does it take?</h2>
+<RangeChart
+  title="Working days per room"
+  max={workingDays.bathroom[1]}
+  rows={[
+    { label: 'Powder room', value: days(workingDays.powderRoom), ...bar(workingDays.powderRoom) },
+    { label: 'Normal-size bathroom', value: days(workingDays.bathroom), ...bar(workingDays.bathroom) },
+  ]}
+/>
+<p>Rooms can overlap, so a whole villa is not the sum of its rooms. We give you a timeline for your villa after the survey.</p>
+
+<h2>What is not included in these prices?</h2>
+<ul>
+  <li><strong>Structural work.</strong> We don’t take down structural walls or build extensions.</li>
+  <li>
+    <strong>Permits and NOCs.</strong> Many villa communities need approval before work starts. We arrange it through approval
+    consultants: their fees at cost plus VAT and government fees at cost, with no margin added.
+  </li>
+  <li><strong>Pool and garden work</strong>, unless your quote says so.</li>
+</ul>
+
+<h2>How to get a fixed price</h2>
+<ol class="steps">
+  <li><strong>Send us the basics.</strong> Villa size, rooms, a few photos and a rough budget.</li>
+  <li><strong>Free survey.</strong> We visit and talk through materials and what you expect.</li>
+  <li><strong>Fixed written quote.</strong> The price only changes if you change the scope.</li>
+  <li><strong>Work, with weekly site meetings.</strong> You see the progress and approve each stage.</li>
+</ol>
+<p>
+  <a href="/home-renovations/checkout/1">Request a free survey</a> or read more about our{' '}
+  <a href="/home-renovations/details">full home renovations</a>.
+</p>
+
+<h2>Questions people ask</h2>
+<Faq items={faq} collapsible />
+
+<style>
+  :global(.post .faq__q) {
+    margin-top: 0;
+  }
+  table th[scope='row'] {
+    font-weight: 600;
+  }
+  .versus {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .versus section {
+    padding: var(--s-5);
+    background: var(--plum-50);
+    border-top: var(--line-w) solid var(--plum-300);
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+  .versus .versus__up {
+    border-top-color: var(--plum-800);
+  }
+  .versus h3 {
+    margin: 0;
+  }
+  .versus ul {
+    margin-top: var(--s-3);
+  }
+  @media (min-width: 40rem) {
+    .versus {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .steps {
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .steps li {
+    position: relative;
+    margin: 0;
+    padding: 0 0 var(--s-5) 3.5rem;
+    counter-increment: step;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    inset: 0 auto auto 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 4px solid var(--line);
+    border-radius: 50%;
+    background: #fff;
+    font-weight: 700;
+    color: var(--plum-800);
+  }
+  .steps li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    bottom: -0.5rem;
+    left: calc(1.125rem - var(--line-w) / 2);
+    width: var(--line-w);
+    background: var(--line);
+  }
+</style>

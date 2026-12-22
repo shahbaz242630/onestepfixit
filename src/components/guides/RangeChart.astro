@@ -1,0 +1,129 @@
+---
+// Horizontal range bars for blog guides. Every value is real text (search engines, AI tools
+// and screen readers read it); the bars only repeat it, so they are aria-hidden.
+// Bar geometry sits in SVG attributes because the CSP forbids inline styles.
+interface Row {
+  label: string;
+  value: string;
+  from: number;
+  to: number;
+  tone?: 'basic' | 'branded' | 'mixed';
+}
+interface Props {
+  title: string;
+  max: number;
+  rows: Row[];
+  legend?: boolean;
+  note?: string;
+}
+const { title, max, rows, legend = false, note } = Astro.props;
+for (const r of rows) {
+  if (r.from < 0 || r.to <= r.from || r.to > max) throw new Error(`RangeChart "${title}": bad range for ${r.label}`);
+}
+const x = (n: number) => Math.round((n / max) * 1000);
+---
+
+<figure class="chart on-plum">
+  <figcaption class="chart__title">{title}</figcaption>
+  {
+    legend && (
+      <p class="chart__legend">
+        <span class="key key--basic">Basic to mid-range</span>
+        <span class="key key--branded">Higher-end and branded</span>
+      </p>
+    )
+  }
+  <ul class="chart__rows">
+    {
+      rows.map((r) => (
+        <li>
+          <span class="chart__label">{r.label}</span>
+          <strong class="chart__value">{r.value}</strong>
+          <svg class="chart__bar" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <rect class="track" x="0" y="4" width="1000" height="2" />
+            <rect class={r.tone ?? 'basic'} x={x(r.from)} y="0" width={Math.max(8, x(r.to) - x(r.from))} height="10" />
+          </svg>
+        </li>
+      ))
+    }
+  </ul>
+  {note && <p class="chart__note">{note}</p>}
+</figure>
+
+<style>
+  .chart {
+    margin: var(--s-6) 0;
+    padding: var(--s-5);
+    background: var(--plum-800);
+    color: var(--ink-on-plum);
+    border-top: var(--line-w) solid var(--line);
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+  .chart__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-1);
+    line-height: 1.25;
+  }
+  .chart__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-5);
+    margin-top: var(--s-2);
+    font-size: var(--step--1);
+    color: var(--ink-on-plum-2);
+  }
+  .key::before {
+    content: '';
+    display: inline-block;
+    width: 1.5rem;
+    height: 0.625rem;
+    margin-inline-end: var(--s-2);
+    background: var(--line);
+  }
+  .key--branded::before {
+    background: #fff;
+  }
+  .chart__rows {
+    display: grid;
+    gap: var(--s-4);
+    margin: var(--s-5) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chart__rows li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--s-4);
+    margin: 0;
+  }
+  .chart .chart__value {
+    color: var(--ink-on-plum);
+    font-variant-numeric: tabular-nums;
+  }
+  .chart__bar {
+    display: block;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 0.875rem;
+    margin-top: var(--s-2);
+  }
+  .track {
+    fill: var(--plum-600);
+  }
+  .basic {
+    fill: var(--line);
+  }
+  .branded {
+    fill: #fff;
+  }
+  .mixed {
+    fill: var(--plum-300);
+  }
+  .chart__note {
+    margin-top: var(--s-4);
+    font-size: var(--step--1);
+    color: var(--ink-on-plum-2);
+  }
+</style>

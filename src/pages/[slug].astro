@@ -1,6 +1,7 @@
 ---
 // Blog posts at the site root: /{slug}, exactly the old Laravel URLs.
 import type { GetStaticPaths } from 'astro';
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
 import { getImage, Image } from 'astro:assets';
 import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -8,7 +9,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import BlogCard from '../components/BlogCard.astro';
 import ContactRoute from '../components/ContactRoute.astro';
 import Icon from '../components/Icon.astro';
-import { breadcrumbSchema } from '../lib/schema';
+import { breadcrumbSchema, faqSchema } from '../lib/schema';
 import { absUrl, checkoutPath, detailsPath, ORG_ID, site, telHref, waHref, WEBSITE_ID } from '../lib/site';
 import {
   BLOG_PATH,
@@ -49,6 +50,10 @@ interface Props {
   pageTitle: string;
 }
 const { post, related, pageTitle } = Astro.props;
+// Guides with charts: src/components/guides/<post id>.astro replaces the Markdown body.
+const guides = import.meta.glob<{ default: AstroComponentFactory; faq?: { q: string; a: string }[] }>('../components/guides/*.astro', { eager: true });
+const guide = guides[`../components/guides/${post.id}.astro`];
+const Guide = guide?.default;
 const { Content } = await render(post);
 const { title, pubDate, updatedDate, image, imageAlt } = post.data;
 
@@ -67,6 +72,7 @@ const crumbs = [
 
 const schema = [
   breadcrumbSchema(crumbs),
+  ...(guide?.faq ? [faqSchema(guide.faq)] : []),
   {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -135,7 +141,7 @@ const bookNote = primary ? primary.name : 'Choose a service';
         )
       }
       <div class="prose post">
-        <Content />
+        {Guide ? <Guide /> : <Content />}
       </div>
     </article>
 
