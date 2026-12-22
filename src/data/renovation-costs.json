@@ -1,0 +1,22 @@
+{
+  "$comment": "Renovation price ranges from the owner's real jobs and quotes (owner, 2026-12-22). Whole AED, EXCLUDING 5% VAT; pages show them including VAT via inclVat(). Estimates for guides only: never bookable, never charged. When a figure changes, update checkedOn too.",
+  "checkedOn": "2026-12-22",
+  "villas": {
+    "threeBed": { "basic": [100000, 150000], "branded": [150000, 500000] },
+    "fiveBed": { "basic": [200000, 400000], "branded": [400000, 1500000], "highestQuote": 3500000 }
+  },
+  "rooms": {
+    "bathroom": { "basic": [10000, 35000], "branded": [50000, 150000] },
+    "kitchen": { "all": [10000, 200000] }
+  },
+  "items": {
+    "toilet": { "basic": 300, "branded": 1500 },
+    "bathtub": { "basic": 800, "branded": 20000 },
+    "kitchenIsland": { "basic": 1200, "branded": 80000 },
+    "pool4x6": 120000,
+    "brandedTilePerSqm": 900,
+    "brandedTileBathroomTotal": 56000,
+    "tile60x60PerSqm": [60, 85, 75]
+  },
+  "workingDays": { "bathroom": [15, 20], "powderRoom": [7, 10] }
+}

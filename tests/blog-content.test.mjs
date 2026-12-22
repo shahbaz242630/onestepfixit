@@ -24,6 +24,12 @@ function parse(file) {
 }
 const posts = files.map((f) => ({ file: f, slug: f.replace(/\.md$/, ''), ...parse(f) }));
 
+// Posts with charts keep their text in src/components/guides/<slug>.astro: same claim rules.
+const GUIDES = 'src/components/guides';
+const guides = readdirSync(GUIDES)
+  .filter((f) => posts.some((p) => `${p.slug}.astro` === f))
+  .map((f) => ({ file: `${GUIDES}/${f}`, slug: f.replace(/\.astro$/, ''), text: readFileSync(join(GUIDES, f), 'utf8') }));
+
 // 86 migrated. Retired with a 301: the insulation post (2026-12-20, service dropped by the owner) → /roof-waterproofing/details,
 // the AMC Silver/Gold/Platinum packages post (2026-12-21, packages + discounts not true) and the 12 other
 // annual-maintenance-contract posts (2026-12-21, owner dropped the AMC offer) → /, and post 65, an exact duplicate
@@ -120,11 +126,25 @@ const BLOG_CLAIMS = [
 
 test('no untrue claims in blog posts (24/7, 90-minute, guarantees, certified, licensed, insured, discounts, packages)', () => {
   const found = [];
-  for (const { file, text } of posts) {
+  for (const { file, text } of [...posts, ...guides]) {
     for (const re of BLOG_CLAIMS) {
       const m = text.match(new RegExp(`.{0,50}${re.source}.{0,30}`, 'i'));
       if (m) found.push(`${file}: "${m[0].trim()}"`);
     }
   }
   assert.deepEqual(found, [], `untrue claims in blog posts:\n${found.join('\n')}`);
+});
+
+test('chart guides: rendered instead of the Markdown note, prices from the data file, shown incl. VAT', { skip: !existsSync('dist') && 'run npm run build first' }, () => {
+  assert.ok(guides.length >= 1);
+  for (const { file, slug, text } of guides) {
+    const html = readFileSync(join('dist', `${slug}.html`), 'utf8');
+    assert.doesNotMatch(html, /src\/components\/guides/, `${slug}: placeholder note published`);
+    assert.doesNotMatch(text, /AED \d/, `${file}: typed price, use renovation-costs.json`);
+  }
+  const { villas } = JSON.parse(readFileSync('src/data/renovation-costs.json', 'utf8'));
+  const html = readFileSync(join('dist', 'how-much-does-it-cost-to-renovate-a-villa-in-dubai-full-home-renovation-in-dubai.html'), 'utf8');
+  for (const n of [...villas.threeBed.basic, ...villas.fiveBed.basic]) {
+    assert.ok(html.includes(((n * 105) / 100).toLocaleString('en-US')), `missing price incl. VAT for ${n}`);
+  }
 });
