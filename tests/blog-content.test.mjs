@@ -169,3 +169,21 @@ test('old posts tell no project stories and type no prices (prices live in the g
     assert.doesNotMatch(body, /AED\s?\d/, `${file}: typed price`);
   }
 });
+
+// 2026-12-22, owner: no smart home installs, no garden care, no pest control, outside designers are partners.
+test('old posts and the garden page claim only what the owner confirmed', () => {
+  const never = [
+    [/local (base )?SEO/i, 'SEO filler'],
+    [/\b(we|our)\b[^.\n]*\b(install|offer|provide|integrate)[^.\n]*\b(smart home|smart technology|home automation|smart thermostat)/i, 'we do not install smart home systems', /don[’']t install/],
+    [/\b(our|we)\b[^.\n]*\b(garden maintenance|mowing|pest control)/i, 'no garden care or pest control', /don[’']t offer/],
+    [/\bour (architects|designers|engineers|design team)\b/i, 'designers are outside partners'],
+    [/\bour\b[^.\n]*\bon time\b|on-time project completion|on time(,| and) within budget/i, 'on-time / in-budget promise'],
+  ];
+  const garden = readFileSync(new URL('../src/data/service-content/garden-works.json', import.meta.url), 'utf8');
+  for (const { file, body } of [...posts, { file: 'garden-works.json', body: garden }]) {
+    for (const [re, why, unless] of never) {
+      const hit = body.split(/(?<=[.\n])/).find((s) => re.test(s) && !unless?.test(s));
+      assert.equal(hit, undefined, `${file}: ${why}`);
+    }
+  }
+});

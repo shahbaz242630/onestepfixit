@@ -28,7 +28,7 @@ Five years ago, homeowners were limited in terms of design choices and smart hom
 
 From energy-efficient cooling systems perfect for Dubai’s climate to stunning, locally sourced tiles and sustainable wood, the options are endless—and better than ever. Plus, smart kitchens, automated lighting, and water-saving fixtures are now affordable and accessible.
 
-When you combine style with sustainability, you're not just renovating for today—you’re future-proofing your home. Many of our recent **full home maintenance in Dubai** projects now integrate smart home technology as a basic standard, and clients love the convenience (and the savings).
+When you combine style with sustainability, you're not just renovating for today—you’re future-proofing your home.
 
 ## Contractors and Services Are More Specialized
 

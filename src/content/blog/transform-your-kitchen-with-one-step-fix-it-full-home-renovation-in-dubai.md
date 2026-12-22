@@ -35,7 +35,7 @@ Maximizing storage is essential, especially in a smaller kitchen. Our innovative
 
 ### 5\. Stylish Design Elements
 
-Your kitchen should reflect your personal style. We offer a range of design options, from sleek, modern lines to more traditional aesthetics. Our team of designers will work with you to select the perfect color schemes, lighting, and finishes that make your kitchen a true reflection of your taste.
+Your kitchen should reflect your personal style. We offer a range of design options, from sleek, modern lines to more traditional aesthetics. We will work with you to select the perfect color schemes, lighting, and finishes that make your kitchen a true reflection of your taste.
 
 ## The Full Home Renovation Process with One Step Fix It
 
@@ -47,11 +47,11 @@ Our process begins with an in-depth consultation where we discuss your vision, b
 
 ### 2\. Design and Planning
 
-Once we have a clear understanding of your needs, our design team will create a comprehensive plan that includes layout designs, material selections, and a project timeline. We’ll work closely with you during this phase to ensure that every detail is perfect.
+Once we have a clear understanding of your needs, we will put together a plan that includes layout designs, material selections, and a project timeline. We’ll work closely with you during this phase to ensure that every detail is perfect.
 
 ### 3\. Execution
 
-With the design and planning phase complete, our skilled craftsmen will begin the renovation process. We take care of every aspect, from demolition to the final touches, ensuring that the project is completed on time and within budget.
+With the design and planning phase complete, our skilled craftsmen will begin the renovation process. We take care of every aspect, from demolition to the final touches.
 
 ### 4\. Final Inspection and Handover
 
@@ -87,7 +87,7 @@ Choosing the right renovation company is crucial to the success of your project.
 
 ### 1\. Experienced Professionals
 
-Our team of experienced professionals brings years of expertise to every project. We are dedicated to delivering top-notch workmanship and ensuring that your renovation exceeds your expectations.
+Our team has more than 20 years of experience. We are dedicated to delivering top-notch workmanship and ensuring that your renovation exceeds your expectations.
 
 ### 2\. Comprehensive Services
 

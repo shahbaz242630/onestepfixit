@@ -86,7 +86,7 @@ A modern kitchen should be **beautiful, but also practical**. Here are some **ke
 
 Upgrading your kitchen is a **structured process** that requires expert planning. Here’s how it works:
 
-📌 **Step 1: Consultation & Design Planning** – Our experts **assess your space, discuss ideas, and create 3D designs**.\
+📌 **Step 1: Consultation & Design Planning** – We **assess your space and discuss your ideas**. We work with architects, designers and engineers who prepare the 3D designs, and your quote says clearly when an outside party is involved.\
 📌 **Step 2: Material Selection & Customization** – Choose the **best quality countertops, cabinets, and finishes**.\
 📌 **Step 3: Installation & Execution** – Our skilled team **handles everything from plumbing to lighting and appliance installation**.\
 📌 **Step 4: Finishing Touches & Inspection** – We ensure every detail is perfect before **handover**.
@@ -95,7 +95,7 @@ At **One Step Fix It**, we make the entire process **smooth, efficient, and hass
 
 ## 5\. Why Choose One Step Fix It for Your Kitchen Renovation in Dubai?
 
-✅ **Expert Designers & Technicians** – We bring years of experience in creating stylish, high-functioning kitchens.\
+✅ **Experienced Team** – More than 20 years of experience in our team.\
 ✅ **Premium Materials & Finishes** – We use **top-quality materials** for durability and aesthetics.\
 ✅ **Custom & Budget-Friendly Solutions** – Whether you want a **high-end luxury kitchen or an affordable upgrade**, we offer **tailored solutions**.\
 ✅ **Timely Completion & Professional Service** – We **respect deadlines** and ensure a smooth renovation process.

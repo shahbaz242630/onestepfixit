@@ -20,7 +20,7 @@ Dirty filters restrict airflow and overwork the unit. A filter clogged with dust
 
 ## 3\. Thermostat Malfunctions
 
-Malfunctioning thermostats lead to uneven temperatures and wasted energy. Ensure the thermostat is placed away from heat sources, regularly check the batteries, and recalibrate as needed. For optimal efficiency, our experts can install smart thermostats that automate temperature control.
+Malfunctioning thermostats lead to uneven temperatures and wasted energy. Ensure the thermostat is placed away from heat sources, regularly check the batteries, and recalibrate as needed.
 
 ## 4\. Clogged Drains
 

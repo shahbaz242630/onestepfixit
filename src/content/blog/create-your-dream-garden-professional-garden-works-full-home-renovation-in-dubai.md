@@ -33,10 +33,6 @@ Outdoor lighting not only extends the usability of your garden into the evening 
 
 A well-designed irrigation system is essential for maintaining a lush and healthy garden in Dubai. Our experts install efficient irrigation systems that provide the right amount of water to each plant, reducing water waste and ensuring optimal growth. With automated controls, you can enjoy a beautiful garden without the hassle of daily watering.
 
-**Incorporating Sustainable Practices**
-
-Sustainability is at the heart of our garden works. We promote eco-friendly practices such as rainwater harvesting, composting, and the use of organic fertilizers. By incorporating these practices, we help you create a garden that is not only beautiful but also environmentally responsible.
-
 **Full Home Renovation Integration**
 
 Your garden should be an integral part of your home’s overall design. At One Step Fix It, we [seamlessly integrate garden works](/home-renovations/checkout/1) with full home renovation projects. Whether you're upgrading your villa or remodeling your apartment, our team ensures that the indoor and outdoor spaces flow together harmoniously, creating a cohesive and inviting environment.
@@ -45,16 +41,12 @@ Your garden should be an integral part of your home’s overall design. At One S
 
 Every garden is unique, and adding custom features can make it truly yours. Whether you want a bespoke pergola, a custom-built BBQ area, or a personalized water feature, One Step Fix It can bring your ideas to life. Our [custom garden solutions](/) are designed to meet your specific needs, adding functionality and character to your outdoor space.
 
-**Ongoing Garden Maintenance**
-
-Creating a beautiful garden is just the beginning. Maintaining its beauty requires ongoing care and attention. Our [garden maintenance services](/) ensure that your garden remains in pristine condition throughout the year. From regular pruning and fertilizing to seasonal cleanups, our team takes care of all aspects of garden maintenance, allowing you to enjoy your outdoor space without the effort.
-
 **Why Choose One Step Fix It?**
 
-With extensive experience in [full home renovation in Dubai](/home-renovations/checkout/1), One Step Fix It is the perfect partner for your garden transformation. We combine creativity, expertise, and attention to detail to deliver garden works that exceed your expectations. Our commitment to quality and customer satisfaction ensures that your garden becomes a cherished part of your home.
+With more than 20 years of experience in our team, One Step Fix It is the perfect partner for your garden transformation. We combine creativity, expertise, and attention to detail to deliver garden works that exceed your expectations. Our commitment to quality and customer satisfaction ensures that your garden becomes a cherished part of your home.
 
 **Conclusion**
 
-Creating your dream garden in Dubai is a rewarding experience with the right team by your side. One Step Fix It offers comprehensive garden works that enhance the beauty, functionality, and value of your property. Whether you're looking to transform a small backyard or a sprawling villa garden, our professionals are here to make your vision a reality. [Contact us today](/) to start your garden transformation journey with One Step Fix It, the leaders in full home renovation in Dubai.
+Creating your dream garden in Dubai is a rewarding experience with the right team by your side. One Step Fix It offers comprehensive garden works that enhance the beauty, functionality, and value of your property. Whether you're looking to transform a small backyard or a sprawling villa garden, our professionals are here to make your vision a reality. [Contact us today](/) to start your garden transformation journey with One Step Fix It.
 
 For more information about services we provide, kindly visit: [Home Painting](/home-painting/details), [A/C Servicing](/ac-cleaning/details), [Plumbing & Electrician](/plumbing-and-electrician/details), [Carpentry](/carpenter-and-handyman/details), [Kitchen Works](/kitchen-works/details), [Roof Waterproofing](/roof-waterproofing/details), [Tiles & Marbles](/tiles-and-marbles/details), [Wooden Flooring](/wooden-flooring/details), [Garden Works](/garden-works/details), [Home Renovations](/home-renovations/details), [Electric Water Heater](/electric-water-heater/details)

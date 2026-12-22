@@ -12,7 +12,7 @@ Dubai is home to some of the most **stunning luxury villas**, offering breathtak
 
 Whether you own a **waterfront villa in Palm Jumeirah, a contemporary home in Emirates Hills, or a sophisticated space in Jumeirah Golf Estates**, a **villa renovation in Dubai** can transform your property into an ultra-modern, stylish, and high-value asset.
 
-At **One Step Fix It**, we specialize in **full home renovation in Dubai**, offering top-tier solutions to revamp your villa into a masterpiece. From **interior makeovers** to **smart technology integrations**, we provide **bespoke renovation services** tailored to your unique needs.
+At **One Step Fix It**, we specialize in **full home renovation in Dubai**, offering top-tier solutions to revamp your villa into a masterpiece. We provide **bespoke renovation services** tailored to your unique needs.
 
 Let’s explore how a **luxury villa renovation** can elevate your living experience in Dubai.
 
@@ -45,8 +45,7 @@ First impressions matter! A **stunning villa entrance** sets the tone for your l
 Your living area is the heart of your villa—make it **opulent and inviting**.
 
 ✔ **Marble flooring & premium wall finishes**\
-✔ **Statement chandeliers & designer lighting**\
-✔ **Smart home automation for seamless control**
+✔ **Statement chandeliers & designer lighting**
 
 ### C. Kitchen Transformation – The Luxury Touch
 
@@ -72,14 +71,6 @@ Dubai’s climate makes **outdoor living a must-have**.
 ✔ **Lush garden landscaping with lighting effects**\
 ✔ **Outdoor seating areas with firepits & entertainment zones**
 
-### F. Smart Home Integration for Ultimate Convenience
-
-Upgrade your villa with the latest **smart technology**:
-
-✔ **Voice-controlled lighting & climate systems**\
-✔ **Automated security & surveillance**\
-✔ **Home theater & soundproofing solutions**
-
 With **One Step Fix It**, you can customize every aspect of your villa renovation to match your **vision of luxury and sophistication**.
 
 ## 3\. The Villa Renovation Process – Step by Step
@@ -87,7 +78,7 @@ With **One Step Fix It**, you can customize every aspect of your villa renovatio
 Renovating a villa requires **expert planning, precision, and execution**. Here’s a step-by-step breakdown of how we bring your **dream home to life**:
 
 📌 **Step 1: Consultation & Site Inspection** – We assess your villa, discuss your vision, and provide expert recommendations.\
-📌 **Step 2: Concept & 3D Design Planning** – Our design team creates **detailed renderings** for your approval.\
+📌 **Step 2: Concept & 3D Design Planning** – We work with architects, designers and engineers who prepare the 3D designs, and your quote says clearly when an outside party is involved.\
 📌 **Step 3: Material Selection & Budgeting** – Choose from a **wide range of high-end materials, finishes, and fixtures**.\
 📌 **Step 4: Renovation & Execution** – Our skilled professionals handle **everything from demolition to installation**.\
 📌 **Step 5: Finishing Touches & Handover** – We conduct a final **quality check** to ensure perfection before delivering your renovated villa.
@@ -96,8 +87,7 @@ At **One Step Fix It**, we work to make your renovation **stress-free, efficient
 
 ## 4\. Why Choose One Step Fix It for Your Villa Renovation in Dubai?
 
-✅ **Expert Design & Renovation Team** – Our architects, designers, and engineers have extensive experience in **luxury villa makeovers**.\
+✅ **Experienced Team** – More than 20 years of experience in our team.\
 ✅ **Customized Solutions** – We tailor each renovation to your **personal style, needs, and budget**.\
 ✅ **Premium Quality Materials** – We source and use **only the finest materials** for a high-end finish.\
-✅ **On-Time Project Completion** – We value your time and ensure **seamless, efficient execution**.\
 ✅ **Hassle-Free Process** – From permits to project management, we handle **everything for you**.

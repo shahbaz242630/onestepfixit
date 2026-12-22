@@ -78,14 +78,12 @@ Upgrading your lounge is often part of a bigger home improvement project. A **fu
 At **One Step Fix It**, we provide:\
 ✅ **Custom lounge renovations** tailored to your style.\
 ✅ **High-quality materials** for long-lasting upgrades.\
-✅ **Professional installation** of flooring, lighting, and décor.\
-✅ **Smart home integrations** for modern living.
+✅ **Professional installation** of flooring, lighting, and décor.
 
 ## Why Choose One Step Fix It for Your Sitting Lounge Upgrade?
 
 If you’re looking for **full home maintenance in Dubai** and high-end renovations, **One Step Fix It** is your trusted partner. Our team of experts ensures:\
 ✔ **Seamless execution** from design to completion.\
-✔ **Timely project delivery** with minimal disruption.\
 ✔ **Premium materials** for durability and style.\
 ✔ **Competitive pricing** with top-quality service.
 

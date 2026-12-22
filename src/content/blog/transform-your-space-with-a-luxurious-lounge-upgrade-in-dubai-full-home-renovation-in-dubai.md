@@ -40,7 +40,7 @@ At **One Step Fix It**, we are dedicated to providing comprehensive [**home reno
 
 Here’s why we stand out:
 
--   **Expert Craftsmanship**: Our team of skilled professionals has years of experience in designing and executing luxury home renovations in Dubai. From concept to completion, we ensure every detail is meticulously crafted to perfection.
+-   **Expert Craftsmanship**: Our team has more than 20 years of experience.
 -   **Tailored Solutions**: We work closely with you to understand your vision and provide customized renovation solutions that align with your taste, budget, and lifestyle.
 -   **High-Quality Materials**: We use only premium materials and finishes to ensure your lounge upgrade is not only beautiful but also built to last.
 -   **Comprehensive Services**: Whether you’re looking for a full home renovation or a specific room upgrade, we offer a wide range of services, including **kitchen renovations**, **bathroom remodeling**, and more.
@@ -50,8 +50,8 @@ Here’s why we stand out:
 Ready to transform your lounge? Here’s how you can get started with **One Step Fix It**:
 
 1.  **Consultation**: Schedule a consultation with our team to discuss your ideas, preferences, and budget. We’ll assess your current space and provide expert recommendations.
-2.  **Design and Planning**: Our designers will create a design based on your needs. From choosing materials to selecting finishes, we’ll guide you through every step of the design process.
-3.  **Execution**: Once the design is finalized, our team of professionals will begin the renovation process. We’ll ensure the project is completed on time and within budget, with minimal disruption to your daily life.
+2.  **Design and Planning**: We plan the design around your needs. If an outside designer is involved, your quote says so. From choosing materials to selecting finishes, we’ll guide you through every step of the design process.
+3.  **Execution**: Once the design is finalized, our team of professionals will begin the renovation process. You get regular updates along the way.
 4.  **Completion**: After the renovation is complete, we’ll walk you through the finished space to ensure you’re fully satisfied with the results.
 
 **Beyond Lounge Renovations**

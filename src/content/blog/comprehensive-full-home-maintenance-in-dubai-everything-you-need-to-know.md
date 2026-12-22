@@ -55,7 +55,7 @@ Restore your flooring’s elegance by repairing or replacing damaged tiles and m
 With so many service providers in Dubai, why should you trust **One Step Fix IT** with your property?
 
 **Experienced Professionals**\
-Our team consists of skilled technicians with years of experience in handling home maintenance tasks for villas and apartments across Dubai.
+Our team has more than 20 years of experience and looks after homes across Dubai, both villas and apartments.
 
 **Comprehensive Services**\
 From minor repairs to full renovations, we offer a wide range of services to meet all your home maintenance needs.

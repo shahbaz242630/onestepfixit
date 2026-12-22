@@ -54,7 +54,7 @@ As a provider of **full home renovation services in Dubai**, we offer a wide ran
 
 **4\. Seamless Execution**
 
-Once the design is finalized, our team of skilled craftsmen will begin the renovation process. We manage every aspect of the project, ensuring that the renovation is completed on time, within budget, and with minimal disruption to your daily life. With **One Step Fix It**, you can trust that your villa will be in expert hands from start to finish.
+Once the design is finalized, our team of skilled craftsmen will begin the renovation process. We manage every aspect of the project and keep you updated as it moves forward. With **One Step Fix It**, you can trust that your villa will be in expert hands from start to finish.
 
 **5\. Final Walkthrough and Satisfaction**
 
@@ -66,7 +66,7 @@ When it comes to **villa renovations in Dubai**, **One Step Fix It** stands out 
 
 **1\. Expert Team**
 
-Our team of experienced professionals has extensive knowledge of Dubai’s unique building codes and design trends. We’re dedicated to delivering high-quality craftsmanship and attention to detail in every project.
+Our team has more than 20 years of experience. We’re dedicated to delivering high-quality craftsmanship and attention to detail in every project.
 
 **2\. Bespoke Solutions**
 

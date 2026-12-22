@@ -86,8 +86,7 @@ If you're looking for a **trusted home renovation expert in Dubai**, we are here
 
 🏡 **Customized Home Renovation Solutions**\
 🔨 **High-Quality Materials & Workmanship**\
-💰 **Affordable & Transparent Pricing**\
-⏳ **On-Time Project Completion**
+💰 **Affordable & Transparent Pricing**
 
 📞 **Call or WhatsApp**: +971 50 369 9774\
 🌐 **Visit**: [onestepfixit.ae](/)

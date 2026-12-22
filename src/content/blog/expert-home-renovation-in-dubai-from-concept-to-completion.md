@@ -39,7 +39,7 @@ By focusing on these aspects, we ensure a **clear roadmap** from concept to exec
 
 ## Step 2: Design & Concept Development
 
-Once the plan is in place, we move on to the design phase. Our designers create **detailed layouts, 3D models, and material selections** to give you a visual representation of the final outcome.
+Once the plan is in place, we move on to the design phase. We work with architects, designers and engineers who prepare the 3D designs, and your quote says clearly when an outside party is involved.
 
 ### Popular Home Renovation Trends in Dubai:
 
@@ -62,8 +62,6 @@ After finalizing the designs, we move on to the execution phase. Our **skilled c
 🔹 **Flooring & Tiling** – Replacing old tiles with marble, wood, or ceramic options.\
 🔹 **False Ceilings & Lighting** – Enhancing interiors with modern lighting solutions.
 
-With our **local base SEO in Dubai**, we use the best **materials and craftsmanship** to ensure durability and a premium finish.
-
 ## Step 4: Quality Inspection & Final Touches
 
 Before handing over your newly renovated space, we conduct a thorough **quality check** to ensure every detail meets your expectations.
@@ -81,7 +79,7 @@ Once everything is perfected, we **hand over your dream home**—ready to move i
 
 Choosing the right renovation company is crucial to achieving the best results. Here’s why **One Step Fix It** is a trusted name in **full home maintenance and renovation in Dubai**:
 
-✅ **Experienced Team** – Skilled designers, architects, and contractors.\
+✅ **Experienced Team** – More than 20 years of experience in our team.\
 ✅ **High-Quality Materials** – Premium finishes that last.\
 ✅ **Timely Completion** – We respect deadlines and ensure smooth execution.\
 ✅ **Affordable Pricing** – Transparent quotes with no hidden charges.\
