@@ -7,28 +7,16 @@
 // The key is NOT a secret: it is published on purpose at
 // https://onestepfixit.ae/<KEY>-indexnow.txt so engines can verify ownership.
 //
-// Change detection: a manifest { url: sha1(normalised HTML) } of every sitemap
-// URL. After a deploy, only URLs that are new or whose HTML changed are sent.
-// The manifest must survive between deploys (CI: actions/cache keyed on the
-// run, restore-keys on the prefix, or keep it on the server outside the web root).
-//
-// Usage (run AFTER the deploy, so pages and the key file are live):
-//   node scripts/indexnow.mjs --changed            submit changed URLs, save manifest
-//   node scripts/indexnow.mjs --changed --dry-run  show what would be sent
-//   node scripts/indexnow.mjs --seed               save manifest, send nothing
-//   node scripts/indexnow.mjs --all [--dry-run]    submit every sitemap URL (launch day)
+// Everyday use is automatic: after each production deploy the server compares the
+// pages and sends only new, edited or removed ones (scripts/server/indexnow.php).
+// This script is for manual submits only (launch day, one-off pages):
+//   node scripts/indexnow.mjs --all [--dry-run]    submit every sitemap URL
 //   node scripts/indexnow.mjs <url> [<url> …]      submit specific URLs
-//   --state <file>   manifest path (default .indexnow-state.json or $INDEXNOW_STATE)
-//
-// --changed NEVER fails (exit 0) so it can't break a deploy; problems are
-// printed as GitHub Actions warnings. With no previous manifest it seeds one
-// and sends nothing (avoids re-submitting the whole site on every fresh runner).
 
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { HOST, ORIGIN, pathToDistFile, urlPath } from './url-rules.mjs';
+import { HOST, ORIGIN } from './url-rules.mjs';
 
 export const KEY = 'c622c41de78db78aa1aa331db3daf9ff';
 export const KEY_FILE = `${KEY}-indexnow.txt`;
@@ -47,26 +35,6 @@ export function urlsFromSitemap(dist = DIST) {
     }
   }
   return [...locs].sort();
-}
-
-const sha1 = (s) => createHash('sha1').update(s).digest('hex');
-
-// Strip Astro's content hashes from /_astro/ asset names before hashing: one
-// shared CSS bundle is renamed whenever any page's styles change, which would
-// otherwise make every page look "changed".
-export const normalizeHtml = (html) => html.replace(/\/_astro\/[A-Za-z0-9._-]+\.(css|js|webp|avif|png|jpe?g|svg|woff2?)/g, '/_astro/asset.$1');
-
-export function computeManifest(dist = DIST) {
-  const manifest = {};
-  for (const url of urlsFromSitemap(dist)) {
-    const file = pathToDistFile(urlPath(url), dist);
-    if (existsSync(file)) manifest[url] = sha1(normalizeHtml(readFileSync(file, 'utf8')));
-  }
-  return manifest;
-}
-
-export function diffManifest(prev, curr) {
-  return Object.keys(curr).filter((u) => !prev || prev[u] !== curr[u]).sort();
 }
 
 const STATUS_MEANING = {
@@ -101,47 +69,17 @@ const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(imp
 if (isMain) {
   const args = process.argv.slice(2);
   const flag = (f) => args.includes(f);
-  const stateIdx = args.indexOf('--state');
-  const state = stateIdx >= 0 ? args[stateIdx + 1] : process.env.INDEXNOW_STATE || '.indexnow-state.json';
   const dryRun = flag('--dry-run');
-  const explicit = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--state');
-  const warn = (msg) => console.log(process.env.GITHUB_ACTIONS ? `::warning::IndexNow: ${msg}` : `⚠️  ${msg}`);
-  const readState = () => { try { return JSON.parse(readFileSync(state, 'utf8')); } catch { return null; } };
-  const saveState = (m) => writeFileSync(state, JSON.stringify(m));
+  const explicit = args.filter((a) => !a.startsWith('--'));
+  if (!existsSync(join('public', KEY_FILE))) console.warn(`key file public/${KEY_FILE} missing`);
 
-  if (!existsSync(join('public', KEY_FILE))) warn(`key file public/${KEY_FILE} missing`);
-
-  if (flag('--seed')) {
-    const m = computeManifest();
-    saveState(m);
-    console.log(`Seeded ${state} with ${Object.keys(m).length} page hashes (nothing submitted).`);
-  } else if (flag('--changed')) {
-    try {
-      const curr = computeManifest();
-      const prev = readState();
-      if (!prev) {
-        if (!dryRun) saveState(curr);
-        console.log(`No previous manifest at ${state}: ${dryRun ? 'would seed' : 'seeded'} it, nothing submitted.`);
-      } else {
-        const changed = diffManifest(prev, curr);
-        console.log(`${changed.length} changed URL(s)${dryRun ? ' (dry run)' : ''}:`);
-        const { ok, status } = await submitUrls(changed, { dryRun });
-        if (ok) { if (!dryRun) saveState(curr); }
-        else warn(`submission failed (HTTP ${status}); manifest not updated, will retry next deploy`);
-      }
-    } catch (err) {
-      warn(String(err?.message || err));
-    }
-    process.exit(0); // never fail a deploy
-  } else {
-    const urls = flag('--all') ? urlsFromSitemap() : explicit;
-    if (!urls.length) {
-      console.error('Nothing to submit. See the usage notes at the top of scripts/indexnow.mjs.');
-      process.exit(1);
-    }
-    console.log(`IndexNow → ${ENDPOINT} (key file ${KEY_LOCATION})`);
-    const { ok } = await submitUrls(urls, { dryRun });
-    if (dryRun) console.log('(dry run: nothing sent)');
-    process.exit(ok ? 0 : 1);
+  const urls = flag('--all') ? urlsFromSitemap() : explicit;
+  if (!urls.length) {
+    console.error('Nothing to submit. See the usage notes at the top of scripts/indexnow.mjs.');
+    process.exit(1);
   }
+  console.log(`IndexNow → ${ENDPOINT} (key file ${KEY_LOCATION})`);
+  const { ok } = await submitUrls(urls, { dryRun });
+  if (dryRun) console.log('(dry run: nothing sent)');
+  process.exit(ok ? 0 : 1);
 }
