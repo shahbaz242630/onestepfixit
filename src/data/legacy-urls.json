@@ -74,7 +74,9 @@
  {
   "path": "/before-after-full-home-renovation-projects-in-dubai-that-will-inspire-your-next-upgrade",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/home-renovations/details",
+  "note": "project stories were not real (owner, 2026-12-22)"
  },
  {
   "path": "/blogs",
@@ -84,7 +86,9 @@
  {
   "path": "/budget-friendly-renovation-in-dubai-full-renovation-in-6-weeks",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/how-much-does-it-cost-to-renovate-a-villa-in-dubai-full-home-renovation-in-dubai",
+  "note": "weak or off-topic old post, removed 2026-12-22 (owner decision)"
  },
  {
   "path": "/carpenter-and-handyman/checkout/1",
@@ -140,7 +144,9 @@
  {
   "path": "/creating-functional-and-stylish-homes-the-full-renovation-experience-with-one-step-fix-it",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/home-renovations/details",
+  "note": "weak or off-topic old post, removed 2026-12-22 (owner decision)"
  },
  {
   "path": "/dubai-living-upgraded-how-full-home-renovation-in-dubai-can-transform-your-space",
@@ -207,7 +213,9 @@
  {
   "path": "/from-old-to-outstanding-real-stories-of-home-renovations-in-dubai-that-paid-off",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/home-renovations/details",
+  "note": "client stories were not real (owner, 2026-12-22)"
  },
  {
   "path": "/full-home-maintenance-ac-electrical-plumbing-services-dubai",
@@ -232,27 +240,37 @@
  {
   "path": "/full-home-renovation-in-dubai-transform-your-living-space-with-expert-solutions",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/home-renovations/details",
+  "note": "weak or off-topic old post, removed 2026-12-22 (owner decision)"
  },
  {
   "path": "/full-home-renovation-in-dubai-transform-your-space-with-expert-solutions",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/home-renovations/details",
+  "note": "weak or off-topic old post, removed 2026-12-22 (owner decision)"
  },
  {
   "path": "/full-home-renovation-in-dubai-transforming-your-living-space",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/home-renovations/details",
+  "note": "weak or off-topic old post, removed 2026-12-22 (owner decision)"
  },
  {
   "path": "/full-home-renovation-services-in-dubai-transform-your-home-with-one-step-fix-it",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/home-renovations/details",
+  "note": "weak or off-topic old post, removed 2026-12-22 (owner decision)"
  },
  {
   "path": "/future-of-property-investment-in-dubai-luxury-sustainability-tech",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/blogs",
+  "note": "weak or off-topic old post, removed 2026-12-22 (owner decision)"
  },
  {
   "path": "/garden-works/checkout/1",
@@ -277,7 +295,9 @@
  {
   "path": "/home-renovations-in-dubai-enhance-comfort-value",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/home-renovations/details",
+  "note": "weak or off-topic old post, removed 2026-12-22 (owner decision)"
  },
  {
   "path": "/home-renovations/checkout/1",
@@ -308,7 +328,9 @@
  {
   "path": "/how-to-plan-a-budget-friendly-full-home-renovation-in-dubai-without-cutting-corners",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/how-much-does-it-cost-to-renovate-a-villa-in-dubai-full-home-renovation-in-dubai",
+  "note": "weak or off-topic old post, removed 2026-12-22 (owner decision)"
  },
  {
   "path": "/how-to-simplify-home-renovation-and-maintenance-in-dubai-with-one-step-fix-it",
@@ -395,7 +417,9 @@
  {
   "path": "/professional-home-painting-services-near-me-in-dubai-quality-and-affordability",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/painting-cost-in-dubai",
+  "note": "weak or off-topic old post, removed 2026-12-22 (owner decision)"
  },
  {
   "path": "/register",
@@ -459,7 +483,9 @@
  {
   "path": "/the-benefits-of-living-in-a-gated-community-in-dubai-enhance-comfort-and-quality",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/blogs",
+  "note": "weak or off-topic old post, removed 2026-12-22 (owner decision)"
  },
  {
   "path": "/the-complete-guide-to-full-home-renovation-in-dubai-from-planning-to-execution",
@@ -474,7 +500,9 @@
  {
   "path": "/the-cost-of-full-home-renovation-in-dubai-budgeting-tips-for-a-stylish-makeover",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/how-much-does-it-cost-to-renovate-a-villa-in-dubai-full-home-renovation-in-dubai",
+  "note": "weak or off-topic old post, removed 2026-12-22 (owner decision)"
  },
  {
   "path": "/the-impact-of-rain-destruction-in-dubai-2024-and-how-one-step-fix-it-can-help",
@@ -494,7 +522,9 @@
  {
   "path": "/the-smart-homeowners-guide-to-full-home-renovation-in-dubai-costs-trends-timeframes",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/how-much-does-it-cost-to-renovate-a-villa-in-dubai-full-home-renovation-in-dubai",
+  "note": "weak or off-topic old post, removed 2026-12-22 (owner decision)"
  },
  {
   "path": "/the-ultimate-guide-to-annual-maintenance-contracts-in-dubai-benefits-and-services",
@@ -511,7 +541,9 @@
  {
   "path": "/the-ultimate-guide-to-home-cleaning-in-dubai-tips-for-a-spotless-space",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/blogs",
+  "note": "cleaning is not a service we offer (owner, 2026-12-22)"
  },
  {
   "path": "/tiles-and-marbles/checkout/1",
@@ -526,7 +558,9 @@
  {
   "path": "/top-10-up-and-coming-areas-in-dubai-to-invest-in-properties-full-home-renovation-in-dubai",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/blogs",
+  "note": "weak or off-topic old post, removed 2026-12-22 (owner decision)"
  },
  {
   "path": "/top-4-home-maintenance-trends-for-2024",
@@ -562,7 +596,9 @@
  {
   "path": "/transform-your-home-with-expert-home-painting-services-in-dubai-full-home-renovation-services-by-one-step-fix-it",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/painting-cost-in-dubai",
+  "note": "weak or off-topic old post, removed 2026-12-22 (owner decision)"
  },
  {
   "path": "/transform-your-kitchen-with-one-step-fix-it-full-home-renovation-in-dubai",
@@ -582,12 +618,16 @@
  {
   "path": "/upgrade-your-home-with-expert-renovation-services-in-dubai",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/home-renovations/details",
+  "note": "weak or off-topic old post, removed 2026-12-22 (owner decision)"
  },
  {
   "path": "/villa-or-apartment-which-is-better-to-live-in-dubai",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/blogs",
+  "note": "weak or off-topic old post, removed 2026-12-22 (owner decision)"
  },
  {
   "path": "/villa-renovations-in-dubai-transform-your-luxury-space-with-one-step-fix-it",
@@ -652,5 +692,12 @@
   "oldStatus": 404,
   "action": "redirect",
   "to": "/"
+ },
+ {
+  "path": "/blogs/6",
+  "oldStatus": 404,
+  "action": "redirect",
+  "to": "/blogs",
+  "note": "blog list is 5 pages since the 2026-12-22 cleanup; delete this entry when the blog has more than 60 posts"
  }
 ]

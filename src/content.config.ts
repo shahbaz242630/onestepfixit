@@ -15,7 +15,7 @@ const blog = defineCollection({
       updatedDate: z.coerce.date().optional(), // only when materially edited
       image: image().optional(), // src/assets/blog/<slug>.webp
       imageAlt: z.string().optional(),
-      legacyId: z.number(),
+      legacyId: z.number().optional(), // only posts migrated from the old site
       relatedServices: z.array(z.string()).default([]), // slugs from src/data/services.json
     }),
 });

@@ -47,7 +47,7 @@ export const faq = [
 
 <RangeChart
   title="Villa renovation cost in Dubai, including VAT"
-  legend
+  legend={['Basic to mid-range', 'Higher-end and branded']}
   max={v5.branded[1]}
   rows={[
     { label: '3-bedroom villa, basic to mid-range', value: range(v3.basic), ...bar(v3.basic) },
@@ -92,7 +92,7 @@ export const faq = [
 <h2>Cost by room</h2>
 <RangeChart
   title="Bathroom and kitchen renovation cost, including VAT"
-  legend
+  legend={['Basic to mid-range', 'Higher-end and branded']}
   max={rooms.kitchen.all[1]}
   rows={[
     { label: 'Bathroom, basic to mid-range', value: range(rooms.bathroom.basic), ...bar(rooms.bathroom.basic) },
@@ -110,7 +110,7 @@ export const faq = [
 <h3>Living room and bedrooms</h3>
 <p>
   The cost depends on what you change: new <a href="/tiles-and-marbles/details">tiles</a> or parquet, a TV wall, built-in wardrobes
-  or only fresh paint. We price these after seeing the rooms.
+  or only <a href="/painting-cost-in-dubai">fresh paint</a>. We price these after seeing the rooms.
 </p>
 <h3>Garden and pool</h3>
 <p>
@@ -189,71 +189,3 @@ export const faq = [
 
 <h2>Questions people ask</h2>
 <Faq items={faq} collapsible />
-
-<style>
-  :global(.post .faq__q) {
-    margin-top: 0;
-  }
-  table th[scope='row'] {
-    font-weight: 600;
-  }
-  .versus {
-    display: grid;
-    gap: var(--s-4);
-  }
-  .versus section {
-    padding: var(--s-5);
-    background: var(--plum-50);
-    border-top: var(--line-w) solid var(--plum-300);
-    border-radius: 0 0 var(--radius) var(--radius);
-  }
-  .versus .versus__up {
-    border-top-color: var(--plum-800);
-  }
-  .versus h3 {
-    margin: 0;
-  }
-  .versus ul {
-    margin-top: var(--s-3);
-  }
-  @media (min-width: 40rem) {
-    .versus {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  .steps {
-    padding: 0;
-    list-style: none;
-    counter-reset: step;
-  }
-  .steps li {
-    position: relative;
-    margin: 0;
-    padding: 0 0 var(--s-5) 3.5rem;
-    counter-increment: step;
-  }
-  .steps li::before {
-    content: counter(step);
-    position: absolute;
-    inset: 0 auto auto 0;
-    z-index: 1;
-    display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border: 4px solid var(--line);
-    border-radius: 50%;
-    background: #fff;
-    font-weight: 700;
-    color: var(--plum-800);
-  }
-  .steps li:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    top: 0.5rem;
-    bottom: -0.5rem;
-    left: calc(1.125rem - var(--line-w) / 2);
-    width: var(--line-w);
-    background: var(--line);
-  }
-</style>

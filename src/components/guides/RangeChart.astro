@@ -1,4 +1,5 @@
 ---
+import '../../styles/guides.css';
 // Horizontal range bars for blog guides. Every value is real text (search engines, AI tools
 // and screen readers read it); the bars only repeat it, so they are aria-hidden.
 // Bar geometry sits in SVG attributes because the CSP forbids inline styles.
@@ -13,10 +14,11 @@ interface Props {
   title: string;
   max: number;
   rows: Row[];
-  legend?: boolean;
+  /** what the amber and the white bars mean */
+  legend?: [string, string];
   note?: string;
 }
-const { title, max, rows, legend = false, note } = Astro.props;
+const { title, max, rows, legend, note } = Astro.props;
 for (const r of rows) {
   if (r.from < 0 || r.to <= r.from || r.to > max) throw new Error(`RangeChart "${title}": bad range for ${r.label}`);
 }
@@ -28,8 +30,8 @@ const x = (n: number) => Math.round((n / max) * 1000);
   {
     legend && (
       <p class="chart__legend">
-        <span class="key key--basic">Basic to mid-range</span>
-        <span class="key key--branded">Higher-end and branded</span>
+        <span class="key key--basic">{legend[0]}</span>
+        <span class="key key--branded">{legend[1]}</span>
       </p>
     )
   }

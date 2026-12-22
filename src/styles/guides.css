@@ -1,0 +1,66 @@
+/* Shared by the blog guides in src/components/guides/ (loaded by RangeChart). */
+.post .faq__q {
+  margin-top: 0;
+}
+.post table th[scope='row'] {
+  font-weight: 600;
+}
+.post .versus {
+  display: grid;
+  gap: var(--s-4);
+}
+.post .versus section {
+  padding: var(--s-5);
+  background: var(--plum-50);
+  border-top: var(--line-w) solid var(--plum-300);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.post .versus .versus__up {
+  border-top-color: var(--plum-800);
+}
+.post .versus h3 {
+  margin: 0;
+}
+.post .versus ul {
+  margin-top: var(--s-3);
+}
+@media (min-width: 40rem) {
+  .post .versus {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.post .steps {
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.post .steps li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 var(--s-5) 3.5rem;
+  counter-increment: step;
+}
+.post .steps li::before {
+  content: counter(step);
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 4px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  font-weight: 700;
+  color: var(--plum-800);
+}
+.post .steps li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  bottom: -0.5rem;
+  left: calc(1.125rem - var(--line-w) / 2);
+  width: var(--line-w);
+  background: var(--line);
+}
