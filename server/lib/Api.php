@@ -67,6 +67,12 @@ final class Api
             return;
         }
 
+        if (!Config::paymentsReady($api->cfg)) {
+            error_log('[osf] checkout: Stripe keys not set, online payment is off');
+            $api->fail(503, 'payment_unavailable', $fallback);
+            return;
+        }
+
         $service = (array) $pricing->service($slug);
         $window = $pricing->data()['bookingWindow'];
         [$customer, $errors] = Validate::customer($in, [
@@ -143,6 +149,11 @@ final class Api
         } catch (Throwable $e) {
             error_log('[osf] webhook config: ' . $e->getMessage());
             Http::json(503, ['ok' => false]);
+            return;
+        }
+        if (!Config::paymentsReady($cfg)) {
+            error_log('[osf] webhook: Stripe keys not set');
+            Http::json(503, ['ok' => false]); // Stripe retries, so nothing is lost
             return;
         }
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {

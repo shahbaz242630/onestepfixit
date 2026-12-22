@@ -112,8 +112,13 @@ check('rate limit: window resets', RateLimit::hit($rl, 'checkout', '203.0.113.9'
 check('rate limit: IP stored hashed', !str_contains(implode('', array_map('basename', glob($rl . '/*') ?: [])), '203.0.113'));
 
 // Config refuses placeholders
-throws('config: placeholder refused', static fn() => Config::check(['STRIPE_SECRET_KEY' => 'change-me', 'STRIPE_WEBHOOK_SECRET' => 'x', 'MAIL_TO' => 'x', 'MAIL_FROM' => 'x', 'SITE_URL' => 'x', 'DATA_DIR' => 'x', 'MAIL_TRANSPORT' => 'mail']), RuntimeException::class);
+throws('config: placeholder refused', static fn() => Config::check(['STRIPE_SECRET_KEY' => 'sk_test_x', 'STRIPE_WEBHOOK_SECRET' => 'x', 'MAIL_TO' => 'change-me', 'MAIL_FROM' => 'x', 'SITE_URL' => 'x', 'DATA_DIR' => 'x', 'MAIL_TRANSPORT' => 'mail']), RuntimeException::class);
 throws('config: SMTP password required', static fn() => Config::check(['STRIPE_SECRET_KEY' => 'sk_test_x', 'STRIPE_WEBHOOK_SECRET' => 'x', 'MAIL_TO' => 'x', 'MAIL_FROM' => 'x', 'SITE_URL' => 'x', 'DATA_DIR' => 'x', 'SMTP_HOST' => 'h', 'SMTP_PORT' => 465, 'SMTP_USER' => 'u', 'SMTP_PASSWORD' => 'change-me']), RuntimeException::class);
 throws('config: publishable key in secret slot refused', static fn() => Config::check(['STRIPE_SECRET_KEY' => 'pk_live_x', 'STRIPE_WEBHOOK_SECRET' => 'x', 'MAIL_TO' => 'x', 'MAIL_FROM' => 'x', 'SITE_URL' => 'x', 'DATA_DIR' => 'x', 'MAIL_TRANSPORT' => 'mail']), RuntimeException::class);
 $example = require dirname(__DIR__) . '/config.example.php';
 throws('config.example.php is refused as-is', static fn() => Config::check($example), RuntimeException::class);
+check('payments: ready with both Stripe secrets', Config::paymentsReady(['STRIPE_SECRET_KEY' => 'sk_test_x', 'STRIPE_WEBHOOK_SECRET' => 'whsec_x']));
+check('payments: ready while rotating two webhook secrets', Config::paymentsReady(['STRIPE_SECRET_KEY' => 'sk_test_x', 'STRIPE_WEBHOOK_SECRET' => ['whsec_x', 'whsec_y']]));
+check('payments: off without the API key', !Config::paymentsReady(['STRIPE_SECRET_KEY' => 'change-me', 'STRIPE_WEBHOOK_SECRET' => 'whsec_x']));
+check('payments: off without the webhook secret', !Config::paymentsReady(['STRIPE_SECRET_KEY' => 'sk_test_x', 'STRIPE_WEBHOOK_SECRET' => 'change-me']));
+check('payments: off when keys are absent', !Config::paymentsReady([]));

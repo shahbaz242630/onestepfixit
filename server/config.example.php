@@ -3,7 +3,8 @@
  * Copy to server/config.php ON THE SERVER ONLY and fill in real values.
  * config.php is git-ignored and must never be committed. File mode 0600.
  * The endpoints refuse to run (HTTP 503) while any required key is missing
- * or still says "change-me".
+ * or still says "change-me". Exception: without the two Stripe keys only online
+ * payment is off; the contact and survey forms still work.
  */
 declare(strict_types=1);
 
