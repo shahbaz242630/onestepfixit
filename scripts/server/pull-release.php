@@ -57,6 +57,12 @@ function staging_htaccess(string $h): string
     return $h . "\n<IfModule mod_headers.c>\n  Header always set X-Robots-Tag \"noindex, nofollow\"\n</IfModule>\n";
 }
 
+/** Tag from the URL github.com/<repo>/releases/latest redirects to ('' = no promoted release). */
+function tag_from_latest_url(string $loc): string
+{
+    return preg_match('~/releases/tag/([^/?#]+)$~D', $loc, $m) === 1 ? rawurldecode($m[1]) : '';
+}
+
 // Tests include this file for the helpers above only.
 if (defined('OSF_PULL_RELEASE_LIB')) {
     return;
@@ -170,7 +176,7 @@ try {
         curl_exec($ch);
         $loc = (string) curl_getinfo($ch, CURLINFO_REDIRECT_URL);
         curl_close($ch);
-        $tag = preg_match('#/releases/tag/([^/?#]+)$#', $loc, $m) ? rawurldecode($m[1]) : '';
+        $tag = tag_from_latest_url($loc);
     } else {
         $atom = http("$web.atom");
         $tag = preg_match('#/releases/tag/(release-[0-9]+-[0-9a-f]+)"#', $atom, $m) ? $m[1] : '';

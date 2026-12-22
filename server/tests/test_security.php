@@ -75,6 +75,10 @@ if ($linked) {
     fwrite(STDERR, "  (symlink test skipped: platform cannot create symlinks)\n");
 }
 
+// ── deploy: which release is promoted to production ────────────────────────
+check('latest release: tag read from the redirect', tag_from_latest_url('https://github.com/o/r/releases/tag/release-142-525e76d') === 'release-142-525e76d');
+check('latest release: none promoted', tag_from_latest_url('https://github.com/o/r/releases') === '');
+
 // ── deploy: staging copy of .htaccess ──────────────────────────────────────
 $ht = staging_htaccess((string) file_get_contents(OSF_REPO_ROOT . '/public/.htaccess'));
 check('staging .htaccess: own canonical host only', !str_contains($ht, 'https://onestepfixit.ae'));
