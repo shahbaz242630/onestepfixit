@@ -33,11 +33,7 @@ Having clear goals ensures that your project stays **on track and within budget*
 
 ## Step 2: Plan Your Budget
 
-A well-planned budget prevents unexpected expenses. Here’s how you can estimate costs:
-
-🔹 **Minor Renovations** (Painting, Flooring, Kitchen Cabinets) – AED 10,000 to AED 50,000\
-🔹 **Medium-Scale Renovations** (Bathroom Upgrade, Room Upgrades) – AED 50,000 to AED 150,000\
-🔹 **Full Home Renovation** (Layout Changes, Luxury Finishes) – AED 200,000+
+A well-planned budget prevents unexpected expenses. For real price ranges by villa size, room and material, see our [villa renovation cost guide](/how-much-does-it-cost-to-renovate-a-villa-in-dubai-full-home-renovation-in-dubai).
 
 💡 **Pro Tip:** Always keep an additional 10-15% of your budget for unexpected costs.
 

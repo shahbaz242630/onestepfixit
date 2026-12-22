@@ -74,7 +74,9 @@
  {
   "path": "/before-after-full-home-renovation-projects-in-dubai-that-will-inspire-your-next-upgrade",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/home-renovations/details",
+  "note": "project stories were not real (owner, 2026-12-22)"
  },
  {
   "path": "/blogs",
@@ -211,7 +213,9 @@
  {
   "path": "/from-old-to-outstanding-real-stories-of-home-renovations-in-dubai-that-paid-off",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/home-renovations/details",
+  "note": "client stories were not real (owner, 2026-12-22)"
  },
  {
   "path": "/full-home-maintenance-ac-electrical-plumbing-services-dubai",
@@ -537,7 +541,9 @@
  {
   "path": "/the-ultimate-guide-to-home-cleaning-in-dubai-tips-for-a-spotless-space",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/blogs",
+  "note": "cleaning is not a service we offer (owner, 2026-12-22)"
  },
  {
   "path": "/tiles-and-marbles/checkout/1",

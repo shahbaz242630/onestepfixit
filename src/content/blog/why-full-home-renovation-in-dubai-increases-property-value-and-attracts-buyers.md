@@ -78,8 +78,6 @@ Dubai's climate allows for **year-round outdoor living**, making gardens, terrac
 ✔ **Infinity pools and water features** – A must-have for luxury villas.\
 ✔ **Shaded pergolas and stylish seating areas** – Enhances outdoor usability.
 
-💡 **Pro Tip:Well-designed outdoor spaces** increase property value by **10-15%** in Dubai.
-
 ## 7\. Full Home Maintenance: Ensuring Long-Term Value
 
 A beautifully renovated home won’t attract buyers if it has **hidden maintenance issues**. Before listing your property, conduct a **full home maintenance check** to fix:

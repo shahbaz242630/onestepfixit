@@ -33,16 +33,16 @@ const guides = readdirSync(GUIDES)
 // 86 migrated. Retired with a 301: the insulation post (2026-12-20, service dropped by the owner) → /roof-waterproofing/details,
 // the AMC Silver/Gold/Platinum packages post (2026-12-21, packages + discounts not true) and the 12 other
 // annual-maintenance-contract posts (2026-12-21, owner dropped the AMC offer) → /, and post 65, an exact duplicate
-// of post 64 (2026-12-21) → post 64. 2026-12-22 (owner): 17 weak or off-topic posts → cost guides, service page or /blogs.
-test('all 52 kept migrated posts exist', () => {
-  assert.equal(posts.filter((p) => p.data.legacyId !== undefined).length, 52);
+// of post 64 (2026-12-21) → post 64. 2026-12-22 (owner): 17 weak or off-topic posts → cost guides, service page or /blogs; also 2 posts with invented project stories and the cleaning guide.
+test('all 49 kept migrated posts exist', () => {
+  assert.equal(posts.filter((p) => p.data.legacyId !== undefined).length, 49);
 });
 
 test('every legacy blog URL has a post with the exact same slug', () => {
   const nonBlog = new Set(['/', '/about-us', '/contact-us', '/reviews', '/blogs']);
   const isService = (p) => services.some((s) => p.startsWith(`/${s.slug}/`));
   const blogPaths = legacy.filter((u) => u.action === 'keep' && !nonBlog.has(u.path) && !isService(u.path)).map((u) => u.path);
-  assert.ok(blogPaths.length >= 52, `expected ≥ 52 legacy blog URLs, got ${blogPaths.length}`);
+  assert.ok(blogPaths.length >= 49, `expected ≥ 49 legacy blog URLs, got ${blogPaths.length}`);
   const missing = blogPaths.filter((p) => !existsSync(join(DIR, `${p.slice(1)}.md`)));
   assert.deepEqual(missing, []);
 });
@@ -160,4 +160,12 @@ test('chart guides: rendered instead of the Markdown note, prices from the data 
 test('no redirect hides a page that exists', { skip: !existsSync('dist') && 'run npm run build first' }, () => {
   const hidden = legacy.filter((u) => u.action !== 'keep' && existsSync(join('dist', `${u.path.slice(1)}.html`))).map((u) => u.path);
   assert.deepEqual(hidden, []);
+});
+
+// 2026-12-22: old posts told invented client stories and contradicted our real prices (owner).
+test('old posts tell no project stories and type no prices (prices live in the guides)', () => {
+  for (const { file, body } of posts) {
+    assert.doesNotMatch(body, /real[- ]life|case study|one of our recent projects/i, `${file}: project story, only real owner-confirmed jobs`);
+    assert.doesNotMatch(body, /AED\s?\d/, `${file}: typed price`);
+  }
 });
