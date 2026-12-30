@@ -119,7 +119,9 @@
  {
   "path": "/comprehensive-roof-waterproofing-in-dubai-from-leaky-roofs-to-lasting-protection",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/roof-waterproofing-cost-in-dubai",
+  "note": "old roof post, merged into the roof cost guide 2026-12-30"
  },
  {
   "path": "/contact-us",
@@ -446,7 +448,9 @@
  {
   "path": "/roof-waterproofing-services-in-dubai-enhance-comfort-and-quality",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/roof-waterproofing-cost-in-dubai",
+  "note": "old roof post, merged into the roof cost guide 2026-12-30"
  },
  {
   "path": "/roof-waterproofing/checkout/1",
@@ -507,7 +511,9 @@
  {
   "path": "/the-impact-of-rain-destruction-in-dubai-2024-and-how-one-step-fix-it-can-help",
   "oldStatus": 200,
-  "action": "keep"
+  "action": "redirect",
+  "to": "/roof-waterproofing-cost-in-dubai",
+  "note": "old roof post, merged into the roof cost guide 2026-12-30"
  },
  {
   "path": "/the-importance-of-regular-home-maintenance-in-dubai-for-long-lasting-comfort",
