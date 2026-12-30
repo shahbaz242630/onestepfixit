@@ -34,15 +34,16 @@ const guides = readdirSync(GUIDES)
 // the AMC Silver/Gold/Platinum packages post (2026-12-21, packages + discounts not true) and the 12 other
 // annual-maintenance-contract posts (2026-12-21, owner dropped the AMC offer) → /, and post 65, an exact duplicate
 // of post 64 (2026-12-21) → post 64. 2026-12-22 (owner): 17 weak or off-topic posts → cost guides, service page or /blogs; also 2 posts with invented project stories and the cleaning guide.
-test('all 49 kept migrated posts exist', () => {
-  assert.equal(posts.filter((p) => p.data.legacyId !== undefined).length, 49);
+// 2026-12-30: 3 old roof and rain posts → roof cost guide.
+test('all 46 kept migrated posts exist', () => {
+  assert.equal(posts.filter((p) => p.data.legacyId !== undefined).length, 46);
 });
 
 test('every legacy blog URL has a post with the exact same slug', () => {
   const nonBlog = new Set(['/', '/about-us', '/contact-us', '/reviews', '/blogs']);
   const isService = (p) => services.some((s) => p.startsWith(`/${s.slug}/`));
   const blogPaths = legacy.filter((u) => u.action === 'keep' && !nonBlog.has(u.path) && !isService(u.path)).map((u) => u.path);
-  assert.ok(blogPaths.length >= 49, `expected ≥ 49 legacy blog URLs, got ${blogPaths.length}`);
+  assert.ok(blogPaths.length >= 46, `expected ≥ 46 legacy blog URLs, got ${blogPaths.length}`);
   const missing = blogPaths.filter((p) => !existsSync(join(DIR, `${p.slice(1)}.md`)));
   assert.deepEqual(missing, []);
 });
