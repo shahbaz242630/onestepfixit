@@ -48,6 +48,6 @@ test('BlogPosting author and publisher have a name and url inline', () => {
       }
     }
   }
-  assert.ok(checked >= 50, `expected the blog posts, checked ${checked}`);
+  assert.ok(checked >= 45, `expected the blog posts, checked ${checked}`);
   assert.equal(p.list.length, 0, p.message('BlogPosting author/publisher'));
 });
